@@ -6,6 +6,8 @@
 *firebase-adminsdk*.json
 *serviceAccount*.json
 *service-account*.json
+zelo-planejamento-*.json
+chaves/
 *.pem
 *.key
 .env
