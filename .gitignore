@@ -29,6 +29,7 @@ set-out_26/
 /*.json
 
 # --- documentos de trabalho (nao servem num site estatico publico) ---
+*.pdf
 *.docx
 *.doc
 *.xlsx
