@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hub — Zelo Consultoria</title>
+<!-- Fontes do design system (Google Fonts, gratuito): Inter na interface, Fraunces itálica
+     nos destaques. O arquivo da fonte só é baixado quando algum texto usa a fonte. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..600,0..100,0..1&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F2F2F2;min-height:100vh;padding:1.5rem}
@@ -71,8 +76,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   .nav-item{flex:1;justify-content:center;padding:9px 6px}
   .nav-item .nav-ico{display:none}
   .side-foot{margin-top:0}
-}
-
 }
 
 /* AUTH / LOGIN */
@@ -1110,6 +1113,154 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
   .nav-item{font-size:12px;padding:10px 9px}
   .main-title{font-size:17px}
 }
+
+/* ════ CAMADA DO DESIGN SYSTEM (prévia 2, aprovada em 05/12/2026) ══════════════
+   Só aparência: cores, fontes, cantos, sombras e foco. Nada aqui esconde, corta ou
+   move conteúdo, e nenhuma regra mexe em dado. Vem por último para valer sobre as
+   regras antigas sem precisar reescrevê-las; as antigas continuam sendo a base.
+   Fonte da verdade dos valores: .claude/design-system/preview-2.html. */
+:root{
+  --papel:#FCFAF6; --papel-2:#F5F2ED; --linha:#E3DFD9; --linha-2:#D1CDC6;
+  --tinta:#211E18; --tinta-2:#534F49; --tinta-3:#77726B; --branco:#FFFFFF;
+  --teal-50:#E6FCFF; --teal-100:#C6F7FE; --teal-200:#86EFFE; --teal-300:#43DBED; --teal-400:#20BCCD; --teal-500:#199EAC; --teal-600:#127E8A; --teal-700:#0C646D; --teal-800:#064C53; --teal-900:#03353A;
+  --terra-50:#FFF4EF; --terra-100:#FEE8DC; --terra-200:#FED2BB; --terra-300:#FDAF85; --terra-400:#EB8C55; --terra-500:#CC7039; --terra-600:#AC5416; --terra-700:#8A4009; --terra-800:#6A2F05;
+  --ocre-50:#FFF6E4; --ocre-100:#FEEBC2; --ocre-200:#F8D995; --ocre-300:#E6BF68; --ocre-400:#C8A24A; --ocre-500:#AC862B; --ocre-600:#8C6A0E; --ocre-700:#6F5309; --ocre-800:#543F05;
+  --azul-50:#EEF9FF; --azul-100:#D9F1FE; --azul-500:#1898CB; --azul-700:#0B6081;
+  --verde-50:#E4FFEC; --verde-100:#C8FCD8; --verde-600:#12854D; --verde-700:#0C693C;
+}
+@supports (color: oklch(50% 0.1 200)){
+  :root{
+    --papel:oklch(98.5% 0.005 80); --papel-2:oklch(96.2% 0.007 80); --linha:oklch(90.5% 0.009 80); --linha-2:oklch(85% 0.011 80);
+    --tinta:oklch(23.5% 0.012 80); --tinta-2:oklch(43% 0.012 80); --tinta-3:oklch(55.5% 0.012 80); --branco:oklch(100% 0 0);
+    --teal-50:oklch(97.5% 0.023 206.8); --teal-100:oklch(94.5% 0.051 206.8); --teal-200:oklch(89.5% 0.1 206.8); --teal-300:oklch(82% 0.125 206.8); --teal-400:oklch(73% 0.12 206.8); --teal-500:oklch(64% 0.105 206.8); --teal-600:oklch(54.5% 0.09 206.8); --teal-700:oklch(46% 0.076 206.8); --teal-800:oklch(38% 0.063 206.8); --teal-900:oklch(30% 0.05 206.8);
+    --terra-50:oklch(97.5% 0.013 49.5); --terra-100:oklch(94.5% 0.03 49.5); --terra-200:oklch(89.5% 0.059 49.5); --terra-300:oklch(82% 0.107 49.5); --terra-400:oklch(73% 0.135 49.5); --terra-500:oklch(64% 0.135 49.5); --terra-600:oklch(54.5% 0.135 49.5); --terra-700:oklch(46% 0.118 49.5); --terra-800:oklch(38% 0.097 49.5);
+    --ocre-50:oklch(97.5% 0.026 85.5); --ocre-100:oklch(94.5% 0.057 85.5); --ocre-200:oklch(89.5% 0.092 85.5); --ocre-300:oklch(82% 0.115 85.5); --ocre-400:oklch(73% 0.115 85.5); --ocre-500:oklch(64% 0.115 85.5); --ocre-600:oklch(54.5% 0.107 85.5); --ocre-700:oklch(46% 0.091 85.5); --ocre-800:oklch(38% 0.075 85.5);
+    --azul-50:oklch(97.5% 0.014 232); --azul-100:oklch(94.5% 0.031 232); --azul-500:oklch(64% 0.125 232); --azul-700:oklch(46% 0.09 232);
+    --verde-50:oklch(97.5% 0.037 155); --verde-100:oklch(94.5% 0.072 155); --verde-600:oklch(54.5% 0.129 155); --verde-700:oklch(46% 0.109 155);
+  }
+}
+:root{
+  /* papéis */
+  --fundo:var(--papel); --sup:var(--branco); --sup-2:var(--papel-2);
+  --texto:var(--tinta); --texto-2:var(--tinta-2); --texto-3:var(--tinta-3);
+  --acao:var(--teal-600); --acao-forte:var(--teal-700); --acao-suave:var(--teal-50);
+  --feito:var(--verde-600); --feito-suave:var(--verde-50);
+  --f-ui:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-destaque:'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --xh:.546;
+  --r-1:8px; --r-2:12px; --r-3:16px; --r-card:22px; --r-full:999px;
+  --s-1:0 0 0 1px rgba(33,30,24,.06), 0 1px 2px rgba(33,30,24,.05), 0 3px 10px -4px rgba(33,30,24,.08);
+  --s-2:0 0 0 1px rgba(33,30,24,.05), 0 8px 18px -6px rgba(33,30,24,.12), 0 22px 44px -18px rgba(33,30,24,.16);
+  --s-3:0 0 0 1px rgba(33,30,24,.06), 0 20px 40px -16px rgba(33,30,24,.20), 0 44px 90px -30px rgba(33,30,24,.22);
+  --s-card:0 1px 2px rgba(33,30,24,.05), 0 4px 12px -6px rgba(33,30,24,.10);   /* cards que já têm borda */
+  --d-1:120ms; --d-2:200ms; --d-3:320ms; --d-4:480ms;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --mola:linear(0, 0.023, 0.083, 0.169, 0.270, 0.378, 0.488, 0.593, 0.691, 0.778, 0.854, 0.918, 0.970, 1.010, 1.041, 1.062, 1.075, 1.082, 1.083, 1.081, 1.076, 1.068, 1.060, 1.050, 1.041, 1.033, 1.025, 1.017, 1.011, 1.006, 1.002, 0.999, 0.996, 0.995, 0.994, 0.993, 0.993, 0.993, 0.994, 0.994, 1);
+
+  /* as variáveis antigas passam a apontar para a paleta nova: tudo que já usava
+     var(--z-…) muda junto, sem tocar na regra */
+  --z-teal:var(--teal-600); --z-teal-light:var(--teal-50);
+  --z-terra:var(--terra-500); --z-terra-light:var(--terra-50);
+  --z-ocre:var(--ocre-200); --z-ocre-dark:var(--ocre-600); --z-ocre-light:var(--ocre-50);
+  --z-text:var(--tinta); --z-text-sec:var(--tinta-2);
+  --z-border:var(--linha); --z-bg:var(--papel-2);
+  --t1:var(--terra-500); --t1-l:var(--terra-50);
+  --t2:var(--teal-600); --t2-l:var(--teal-50);
+  --t3:var(--tinta-2); --t3-l:var(--papel-2);
+  --tm:var(--ocre-600); --tm-l:var(--ocre-50);
+}
+
+/* base */
+body{font-family:var(--f-ui);background:var(--fundo);color:var(--texto);
+  font-optical-sizing:auto;font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit}
+::selection{background:var(--teal-100)}
+:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+.acento{font-family:var(--f-destaque);font-style:italic;font-weight:400;font-size-adjust:var(--xh);letter-spacing:-.005em;font-variation-settings:'SOFT' 100,'WONK' 0;color:var(--acao)}
+
+/* moldura: menu lateral e cabeçalho */
+.sidebar{border:0;border-radius:var(--r-card);box-shadow:var(--s-1)}
+.brand-sub{color:var(--texto-3);letter-spacing:.08em}
+.nav-item{border-radius:12px;color:var(--texto-2);font-weight:560;transition:background var(--d-2),color var(--d-2),box-shadow var(--d-2),transform var(--d-1)}
+.nav-item.active{background:var(--acao-suave);color:var(--acao-forte);font-weight:650;box-shadow:inset 0 0 0 1px rgba(18,126,138,.22)}
+@media (hover:hover){
+  .nav-item:hover{background:var(--sup-2);color:var(--texto)}
+  .nav-item.active:hover{background:var(--acao-suave);color:var(--acao-forte)}
+}
+.nav-ico{width:24px;display:inline-grid;place-items:center}
+.nav-ico img{display:block;width:22px;height:22px;filter:drop-shadow(0 3px 4px rgba(33,30,24,.16));transition:transform var(--d-4) var(--mola)}
+@media (hover:hover){ .nav-item:hover .nav-ico img{transform:scale(1.1) rotate(-5deg)} }
+.side-foot{border-top-color:var(--linha)}
+/* e-mail comprido (o do Bonina) não cabia ao lado do "Sair" com a Inter: o "Sair" desce */
+.side-user{flex-wrap:wrap;row-gap:4px}
+.side-sair{margin-left:auto}
+.main-head{border-bottom:1px solid var(--linha)}
+.main-title{font-weight:720;letter-spacing:-.022em;color:var(--texto)}
+.main-sub{color:var(--texto-3)}
+
+/* superfícies: cantos maiores e sombra macia (a borda de cada uma continua) */
+.sec-card,.copy-card,.dv-card,.doc-card,.atas-panel,.sp-panel,.pd-panel,.plan-card,.mac-cyc,.mac-feat,
+.camp-peca,.camp-destaque,.add-ciclo-form,.mx-card,.mx-chartwrap,.rc-chart,.rc-manual,.car-frame,.feed-abrir,
+.dv-ref,.dv-lastedit,.plan-iframe-wrap{border-radius:var(--r-3);box-shadow:var(--s-card)}
+.cc-toggle{border-radius:15px 15px 0 0}
+.dv-q,.dv-mat,.ata-item,.sp-pessoa,.slide-card,.col-card,.vcol,.pm-calc-card,.rc-best,.mac-band,.mac-quote,.gabi-banner,.copy-hint,.howto-step,.save-bar{border-radius:var(--r-2)}
+.auth-card{border:0;border-radius:var(--r-card);box-shadow:var(--s-2)}
+.impc-box,.data-box,.cmt-pop,.za-panel{border-radius:var(--r-card);box-shadow:var(--s-3)}
+.za-panel{border-color:var(--linha)}
+.toast{background:var(--tinta);box-shadow:var(--s-2)}
+@media (hover:hover){
+  .copy-card:hover,.sec-card:hover{box-shadow:var(--s-2)}
+  .plan-card:hover{box-shadow:var(--s-2)}
+}
+/* blocos de destaque em degradê: mesma ideia, rampa do teal novo */
+.dv-hero,.mac-hero{border-radius:var(--r-card);background:linear-gradient(135deg in oklch, var(--teal-600), var(--teal-800))}
+.mac-destaque{border-radius:var(--r-3);background:linear-gradient(120deg in oklch, var(--teal-600), var(--teal-800))}
+.hub-header,.za-head{background:linear-gradient(135deg in oklch, var(--teal-600), var(--teal-800))}
+.za-fab{background:linear-gradient(135deg in oklch, var(--teal-500), var(--teal-700));box-shadow:0 8px 22px -6px rgba(12,100,109,.55)}
+
+/* botões de ação: pílula */
+.auth-btn,.enviar-btn,.data-ok,.impc-actions button,.acf-save,.acf-cancel,.avisar-btn,.back-ciclos,.copy-imp-btn,
+.copy-gabi-btn,.ata-del,.ideia-usada,.bx-btn,.dz-btn,.mx-vbtn,.copy-row,.plan-link,.pop-save,.pop-cancel,.za-act{border-radius:var(--r-full)}
+.auth-btn,.enviar-btn,.data-ok:not(.sec),.impc-actions .impc-go,.plan-vitor{background:var(--acao);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 6px 14px -6px rgba(18,126,138,.6)}
+.auth-btn:hover,.enviar-btn:hover,.data-ok:not(.sec):hover,.impc-actions .impc-go:hover{background:var(--acao-forte)}
+.avisar-btn,.acf-save{box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 6px 14px -6px rgba(204,112,57,.6)}
+.cc-toggle:hover .cc-openhint{background:var(--acao-forte)}
+.auth-btn,.enviar-btn,.avisar-btn,.data-ok,.acf-save,.back-ciclos,.copy-imp-btn,.bx-btn,.dz-btn{transition:background var(--d-2),box-shadow var(--d-2),scale var(--d-3) var(--mola)}
+.auth-btn:active,.enviar-btn:active,.avisar-btn:active,.data-ok:active,.acf-save:active,.back-ciclos:active,.copy-imp-btn:active{scale:.97}
+
+/* campos: borda visível, canto 10 e anel de foco na cor de ação */
+.fld input[type=text],.fld textarea,.cf textarea,.cf input[type=text],.rt-editor,.busca-inp,.copy-cycle-sel,.acf-inp,
+.ata-row input,.ata-row textarea,.pm-field input,.mx-table input,.rc-field input,.data-linha input,.data-linha select,
+.za-inp,.ideias-panel select,.dlist-item input[type=text],.plat-url-inp,.ci-leg,.fmt-emo-busca{border-color:var(--linha-2);border-width:1px}
+.fld input[type=text],.fld textarea,.cf textarea,.cf input[type=text],.rt-editor,.acf-inp,.ata-row input,.ata-row textarea,
+.rc-field input,.data-linha input,.data-linha select,.za-inp,.ideias-panel select{border-radius:10px}
+.fld input:focus,.fld textarea:focus,.cf textarea:focus,.cf input:focus,.rt-editor:focus,.busca-inp:focus,.copy-cycle-sel:focus,
+.acf-inp:focus,.ata-row input:focus,.ata-row textarea:focus,.pm-field input:focus,.mx-table input:focus,.rc-field input:focus,
+.data-linha input:focus,.data-linha select:focus,.za-inp:focus,.dlist-item input:focus,.plat-url-inp:focus{
+  outline:none;border-color:var(--acao);box-shadow:0 0 0 3px rgba(18,126,138,.16)}
+.rt-editor:empty::before{color:var(--tinta-3)}
+
+/* estados "feito / aprovado": verde da paleta no lugar do verde solto */
+.st-chip.on.finalizado,.gd-chip.on.aprovado,.cs-btn.is-assinado,.copy-gabi-btn.copied,.copy-row.copied{
+  background:var(--verde-50);border-color:var(--verde-600);color:var(--verde-700)}
+.enviado-tag,.mx-delta.up{color:var(--verde-700)}
+.st-chip.on.andamento,.gd-chip.on.revisao_necessaria,.gd-chip.on.ajustes_necessarios,.cs-btn.is-pendente{background:var(--ocre-50)}
+
+/* A Inter é um pouco mais larga que a fonte antiga. As duas colunas de materiais não
+   encolhiam (1fr) e um título comprido empurrava a página para o lado: agora as colunas
+   encolhem e o título quebra em até duas linhas, em vez de cortar com reticências. */
+.dv-mats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){ .dv-mats{grid-template-columns:minmax(0,1fr)} }
+.dv-mat-tit{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
+
+/* celular: a camada acima não pode desfazer os ajustes de toque do bloco CELULAR */
+@media(max-width:620px){
+  .sidebar{border-radius:var(--r-3)}
+  .nav-item .nav-ico img{width:27px;height:27px;margin:0 auto}
+  .nav-item.active{background:var(--acao-suave)}
+  .main-title{font-weight:720}
+}
 </style>
 </head>
 <body>
@@ -1119,7 +1270,7 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
   <div id="auth-screen" class="auth-screen" style="display:none">
     <div class="auth-card">
       <img class="brand-logo auth-logo" src="logo.png" alt="Zelo Consultoria" onerror="this.onerror=null;this.src='logo.svg'">
-      <div class="auth-title">HUB do Cliente</div>
+      <div class="auth-title">HUB do <span class="acento">Cliente</span></div>
       <div class="auth-sub" id="auth-msg">Entre com sua conta Google para acessar o HUB.</div>
       <div class="auth-btn-wrap">
         <button class="auth-btn" id="auth-google" onclick="entrarGoogle()">
@@ -2024,12 +2175,20 @@ let anoAtivo = 2026;     // ano selecionado em Planejamento / Copy / Conteúdos
 
 // ── BUILD HUB ─────────────────────────────────────────────────────────────────
 const TAB_META = {
-  plan:   { ico:'📅', title:'Planejamento',       sub:'Ciclos de conteúdo do cliente' },
-  copy:   { ico:'✍️', title:'Copy',               sub:'Produção e validação de textos' },
-  design: { ico:'🎨', title:'Conteúdos', sub:'Artes e vídeos para aprovação' },
-  metricas:{ ico:'📊', title:'Métricas',          sub:'Desempenho nas redes e no site' },
-  dados:  { ico:'🗂️', title:'Base de Dados',      sub:'Onboarding, briefing e materiais' }
+  plan:   { ico:'📅', f3d:'Calendar/3D/calendar_3d.png',                         title:'Planejamento',  sub:'Ciclos de conteúdo do cliente' },
+  copy:   { ico:'✍️', f3d:'Writing hand/Default/3D/writing_hand_3d_default.png', title:'Copy',          sub:'Produção e validação de textos' },
+  design: { ico:'🎨', f3d:'Artist palette/3D/artist_palette_3d.png',             title:'Conteúdos',     sub:'Artes e vídeos para aprovação' },
+  metricas:{ ico:'📊', f3d:'Bar chart/3D/bar_chart_3d.png',                      title:'Métricas',      sub:'Desempenho nas redes e no site' },
+  dados:  { ico:'🗂️', f3d:'Card index dividers/3D/card_index_dividers_3d.png',  title:'Base de Dados', sub:'Onboarding, briefing e materiais' }
 };
+// Ícones 3D do menu: Fluent Emoji da Microsoft (licença MIT), fixados num commit para
+// nunca mudarem sozinhos. Se a imagem não carregar, volta o emoji de antes.
+const F3D_BASE = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/';
+function icoNav(key) {
+  const m = TAB_META[key];
+  const src = F3D_BASE + m.f3d.split('/').map(encodeURIComponent).join('/');
+  return `<img src="${src}" alt="" width="22" height="22" decoding="async" onerror="this.replaceWith('${m.ico}')">`;
+}
 // Logo da Zelo. Usa logo.png (arquivo real do cliente); se ausente, cai no logo.svg recriado.
 function brandLogo() { return `<img class="brand-logo" src="logo.png" alt="Zelo Consultoria" onerror="this.onerror=null;this.src='logo.svg'">`; }
 
@@ -2037,7 +2196,7 @@ function buildHub() {
   const m = TAB_META[tabAtivo] || TAB_META.plan;
   // O rótulo fica num span próprio para o celular poder escondê-lo e deixar só
   // o ícone na barra de baixo (title/aria mantêm o nome acessível).
-  const navItem = (key) => `<button class="nav-item${tabAtivo===key?' active':''}" onclick="setTab('${key}')" title="${esc(TAB_META[key].title)}" aria-label="${esc(TAB_META[key].title)}"><span class="nav-ico">${TAB_META[key].ico}</span><span class="nav-lbl">${TAB_META[key].title}</span></button>`;
+  const navItem = (key) => `<button class="nav-item${tabAtivo===key?' active':''}" onclick="setTab('${key}')" title="${esc(TAB_META[key].title)}" aria-label="${esc(TAB_META[key].title)}"><span class="nav-ico">${icoNav(key)}</span><span class="nav-lbl">${TAB_META[key].title}</span></button>`;
   const brandSub = ehCliente() ? 'Área do cliente' : ehVisualizador() ? 'Equipe de design' : 'HUB do Cliente';
   const linkBtn = (ROLE === 'editor') ? `<button class="copy-row" id="btn-copiar" onclick="copiarLink()">🔗 Link de redirecionamento</button>` : '';
   document.getElementById('view-edit').innerHTML = `
