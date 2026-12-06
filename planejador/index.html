@@ -226,6 +226,34 @@ select.gabi-select-fmt{font-size:11px;padding:2px 8px;border-radius:20px;backgro
 select.gabi-select-fmt:focus{outline:none;border-color:var(--z-ocre-dark)}
 .gabi-badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:20px;background:var(--z-terra-light);color:var(--z-terra);font-weight:600;margin-left:6px;vertical-align:middle}
 .pill-modified{border:1.5px solid var(--z-terra)!important}
+/* ── Caixinha da etapa 1 (a mesma trilha do HUB) ─────────────────────────── */
+.ph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em}
+.tr-cx{display:flex;flex-direction:column;align-items:center;gap:3px;width:46px;padding:0;margin:0;border:0;background:none;cursor:pointer;font:inherit;color:#534F49}
+span.tr-cx{cursor:default}
+.tr-box{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;border:1.5px solid #D1CDC6;background:#fff;color:#77726B;transition:transform .12s,box-shadow .12s}
+button.tr-cx:hover .tr-box{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(33,30,24,.06),0 3px 10px -4px rgba(33,30,24,.18)}
+button.tr-cx:focus-visible{outline:none}
+button.tr-cx:focus-visible .tr-box{outline:2px solid #127E8A;outline-offset:2px}
+.tr-box.vazio{border-style:dashed;background:transparent}
+.tr-box.curso{background:#FFF6E4;border-color:#C8A24A;color:#6F5309}
+.tr-box.vez{background:#EEF9FF;border-color:#1898CB;color:#0B6081}
+.tr-box.trava{background:#FFF4EF;border-color:#EB8C55;color:#8A4009}
+.tr-box.ok{background:#E4FFEC;border-color:#12854D;color:#0C693C}
+.tr-lbl{font-size:10px;line-height:1.1;font-weight:600;white-space:nowrap}
+.tr-menu{position:fixed;z-index:9000;width:min(270px,calc(100vw - 16px));background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(33,30,24,.06),0 20px 40px -16px rgba(33,30,24,.2),0 44px 90px -30px rgba(33,30,24,.22);padding:6px;font-size:13px;color:#211E18;font-family:inherit}
+.tm-h{padding:6px 8px 2px;font-size:12px;color:#534F49}
+.tm-atual{display:flex;align-items:center;gap:8px;padding:4px 8px 8px;border-bottom:1px solid #E3DFD9;margin-bottom:4px}
+.tm-op{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border:0;background:none;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;color:#211E18;text-align:left}
+.tm-op:hover,.tm-op:focus-visible{background:#F5F2ED;outline:none}
+.tm-op.on{font-weight:650}
+.tm-op .tm-ok{margin-left:auto;color:#0C693C;font-size:15px}
+.tm-op .tr-box,.tm-atual .tr-box{width:24px;height:24px;font-size:14px;border-radius:7px}
+.tm-nota{padding:4px 8px 6px;font-size:11.5px;color:#77726B;line-height:1.4}
+@media(max-width:620px){ .tr-cx{width:44px} .tr-box{width:34px;height:34px} }
+.ph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em}
+.ph:first-child{margin-inline-end:.35em}
+.cc-cab-chev .ph,.cx-plano .ph,.tr-box .ph{margin:0}
+.cc-cab-chev{display:inline-grid;place-items:center;line-height:0}
 </style>
 </head>
 <body>
@@ -263,7 +291,7 @@ select.gabi-select-fmt:focus{outline:none;border-color:var(--z-ocre-dark)}
   <div class="page-title">Novo planejamento</div>
   <div class="page-sub">Preencha as informações e monte a grade de conteúdos</div>
 
-  <button type="button" class="imp-btn" id="imp-open-btn" onclick="abrirImport()">⬆ Importar planejamento (JSON)</button>
+  <button type="button" class="imp-btn" id="imp-open-btn" onclick="abrirImport()"><i data-ph="upload-simple"></i>Importar planejamento (JSON)</button>
 
   <div class="section">
     <div class="section-label">Cabeçalho</div>
@@ -315,14 +343,14 @@ select.gabi-select-fmt:focus{outline:none;border-color:var(--z-ocre-dark)}
   </div>
 
   <button class="action-btn primary" onclick="salvarEVisualizar()">
-    → Salvar e visualizar documento
+    <i data-ph="arrow-right"></i>Salvar e visualizar documento
   </button>
 </div>
 
 <!-- TELA DO DOCUMENTO -->
 <div id="screen-doc" class="screen">
   <button id="btn-voltar" class="action-btn" onclick="goToEdit()" style="margin-bottom:1.5rem">
-    ← Voltar e editar
+    <i data-ph="arrow-left"></i>Voltar e editar
   </button>
 
   <!-- Banner da Gabi (visível apenas no modo ?view=validacao) -->
@@ -369,7 +397,7 @@ select.gabi-select-fmt:focus{outline:none;border-color:var(--z-ocre-dark)}
     <div id="mes-bar-doc"></div>
     <div id="d-cards"></div>
     <button class="action-btn" onclick="exportarWhatsApp()" style="margin-top:1rem">
-      ↓ Exportar resumo para WhatsApp
+      <i data-ph="download-simple"></i>Exportar resumo para WhatsApp
     </button>
   </div>
 </div>
@@ -402,6 +430,8 @@ const isValidacao = new URLSearchParams(window.location.search).get('view') === 
 
 // ─── CONSTANTES ───────────────────────────────────────────────────────────────
 const _params = new URLSearchParams(window.location.search);
+// ro=1: o HUB abre assim para a Bonina — ela vê a caixinha do planejamento, mas não marca.
+const somenteLeitura = _params.get('ro') === '1';
 const DOC_ID = _params.get('doc') || "maio-junho-2027";
 const ANO = parseInt(_params.get('ano'), 10) || 2027;
 const CTX_FIELDS = { periodo:'e-periodo', ciclo:'e-ciclo', cicloNome:'e-ciclo-nome', cicloTitulo:'e-ciclo-titulo', cicloDesc:'e-ciclo-desc', publicos:'e-publicos', intencao:'e-intencao' };
@@ -459,7 +489,7 @@ function avisarGradeNaoCarregada() {
   d.id = 'aviso-grade';
   d.setAttribute('role', 'alert');
   d.style.cssText = 'position:sticky;top:0;z-index:999;background:#FBEAE7;color:#1A1A1A;border-left:4px solid #C0392B;padding:12px 16px;font-size:13.5px;line-height:1.45;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
-  d.innerHTML = '<span style="flex:1;min-width:220px">⚠ <b>Não consegui ler esta grade do servidor.</b> Para não apagar nada, as alterações nesta tela <b>não estão sendo salvas</b>.</span>'
+  d.innerHTML = '<span style="flex:1;min-width:220px">' + ph('warning') + ' <b>Não consegui ler esta grade do servidor.</b> Para não apagar nada, as alterações nesta tela <b>não estão sendo salvas</b>.</span>'
     + '<button type="button" onclick="location.reload()" style="border:1px solid #C0392B;background:#fff;color:#C0392B;border-radius:8px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer">Recarregar</button>';
   document.body.prepend(d);
 }
@@ -515,7 +545,8 @@ async function carregarDoFirebase() {
   ajustarMesInicial();   // abre no bimestre inteiro, sem mês pré-selecionado
 
   if (isValidacao) {
-    document.getElementById('gabi-banner').style.display = 'block';
+    // Quem só lê (Bonina, ro=1) não vê o recado da Gabi nem os campos dela.
+    if (!somenteLeitura) document.getElementById('gabi-banner').style.display = 'block';
     document.getElementById('btn-voltar').style.display = 'none';
     buildDoc();
     document.getElementById('screen-edit').classList.remove('active');
@@ -526,6 +557,7 @@ async function carregarDoFirebase() {
 }
 
 function agendarSalvamento() {
+  if (somenteLeitura) return;            // ro=1: esta aba nunca grava
   clearTimeout(saveTimeout);
   saveTimeout = setTimeout(salvarNoFirebase, 1200);
 }
@@ -668,7 +700,7 @@ window.renderEditItems = function() {
         <div class="item-row-title">Conteúdo ${i+1}</div>
         <div class="item-row-acts">
           <button class="dup-btn" title="Duplicar este conteúdo" onclick="dupItem(${it.id})">⧉ duplicar</button>
-          <button class="del-btn" onclick="delItem(${it.id})">✕ remover</button>
+          <button class="del-btn" onclick="delItem(${it.id})">${ph('x')}remover</button>
         </div>
       </div>
       <div class="edit-field" style="margin-bottom:6px">
@@ -882,7 +914,7 @@ function buildDoc() {
     <div class="doc-eyebrow">Planejamento de conteúdo</div>
     <div class="doc-title">${periodo}</div>
     <div class="doc-pills">
-      <span class="doc-pill">📅 ${items.length} conteúdos</span>
+      <span class="doc-pill">${ph('calendar-blank')}${items.length} conteúdos</span>
       <span class="doc-pill">Bimestral</span>
       <span class="doc-pill accent">${ciclo}</span>
     </div>`;
@@ -963,7 +995,7 @@ function buildChecklist() {
     {label:"Blog Post (mín. 1)", ok:items.filter(c=>c.formato==="Blog Post").length>=1}
   ];
   let hq = '';
-  quadros.forEach(q => { hq += `<div class="chk-row"><div class="chk-lbl">${q.label}</div>${q.ok?'<div class="chk-ok">✓ Ok</div>':'<div class="chk-warn">⚠ Faltando</div>'}</div>`; });
+  quadros.forEach(q => { hq += `<div class="chk-row"><div class="chk-lbl">${q.label}</div>${q.ok?`<div class="chk-ok">${ph('check')}Ok</div>`:`<div class="chk-warn">${ph('warning')}Faltando</div>`}</div>`; });
   document.getElementById('d-quadros').innerHTML = hq;
 }
 
@@ -977,6 +1009,90 @@ function atualizarStats() {
     <div class="stat"><div class="stat-lbl">Pendentes</div><div class="stat-val" style="color:#5A5A5A">${pe}</div></div>
     <div class="stat"><div class="stat-lbl">Bloqueados</div><div class="stat-val" style="color:#05A8CC">${bl}</div></div>`;
 }
+
+// ── Caixinha da etapa 1 ───────────────────────────────────────────────────────
+// A mesma caixinha "Plano" da trilha do HUB, no lugar do selo e dos quatro botões de
+// status: clicar abre as opções; clicar de novo no status atual desmarca (setStatus).
+// Ícones: Phosphor (regular, licença MIT), embutidos.
+const PH = {
+  'lightbulb':'M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z',
+  'caret-down':'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
+  'arrow-u-up-left':'M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z',
+  'upload-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z',
+  'arrow-right':'M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z',
+  'arrow-left':'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z',
+  'download-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
+  'x':'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',
+  'warning':'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
+  'calendar-blank':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+  'calendar-check':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z',
+  'sliders-horizontal':'M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z',
+  'lock':'M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z',
+  'arrows-left-right':'M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z',
+  'check':'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+};
+function ph(nome){ return `<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="${PH[nome] || ''}"/></svg>`; }
+document.querySelectorAll('i[data-ph]').forEach(e => { e.outerHTML = ph(e.dataset.ph); });
+const OPCOES_PLANO = { '':['Pendente','calendar-blank','vazio'], aprovado:['Aprovado','calendar-check','ok'],
+  ajuste:['Ajuste','sliders-horizontal','curso'], bloqueado:['Bloqueado','lock','trava'],
+  redirecionado:['Redirecionado','arrows-left-right','vez'] };
+function caixaPlanoHTML(id){
+  const s = estados[id] || '', op = OPCOES_PLANO[s] || OPCOES_PLANO[''];
+  const tit = 'Planejamento: ' + op[0];
+  const dentro = `<span class="tr-box ${op[2]}">${ph(op[1])}</span><span class="tr-lbl">Plano</span>`;
+  return somenteLeitura
+    ? `<span class="tr-cx" id="cx-${id}" title="${tit}" role="img" aria-label="${tit}" onclick="event.stopPropagation()">${dentro}</span>`
+    : `<button type="button" class="tr-cx" id="cx-${id}" title="${tit}" aria-label="${tit}" aria-haspopup="menu" onclick="abrirMenuPlano(event,${id})">${dentro}</button>`;
+}
+function atualizarCaixa(id){
+  const el = document.getElementById('cx-' + id); if (el) el.outerHTML = caixaPlanoHTML(id);
+  const m = document.getElementById('menu-plano'); if (m && +m.dataset.id === +id) m.innerHTML = menuPlanoHTML(id);
+}
+function menuPlanoHTML(id){
+  const s = estados[id] || '', op = OPCOES_PLANO[s] || OPCOES_PLANO[''];
+  return `<div class="tm-h">Etapa 1 · <strong>Planejamento</strong></div>
+    <div class="tm-atual"><span class="tr-box ${op[2]}">${ph(op[1])}</span><span>${op[0]}</span></div>`
+    + Object.entries(OPCOES_PLANO).filter(([k]) => k).map(([k, o]) =>
+      `<button type="button" role="menuitemradio" aria-checked="${k === s}" class="tm-op${k === s ? ' on' : ''}" onclick="escolherPlano(${id},'${k}')"
+        ${k === s ? 'aria-description="clique de novo para desmarcar"' : ''}><span class="tr-box ${o[2]}">${ph(o[1])}</span>${o[0]}${k === s ? `<span class="tm-ok">${ph('check')}</span>` : ''}</button>`).join('')
+    + `<div class="tm-nota">Ajuste, bloqueio ou redirecionamento: escreva o motivo na observação do conteúdo.</div>`;
+}
+window.abrirMenuPlano = function(ev, id){
+  ev.stopPropagation();
+  const aberto = document.getElementById('menu-plano');
+  const mesmo = aberto && +aberto.dataset.id === +id;
+  fecharMenuPlano();
+  if (mesmo) return;
+  const alvo = ev.currentTarget;
+  const m = document.createElement('div');
+  m.id = 'menu-plano'; m.className = 'tr-menu'; m.setAttribute('role', 'menu'); m.dataset.id = id;
+  m.innerHTML = menuPlanoHTML(id);
+  m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharMenuPlano(); alvo.focus(); } });
+  document.body.appendChild(m);
+  const r = alvo.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8)) + 'px';
+  m.style.top = ((r.bottom + 6 + mh > window.innerHeight && r.top - 6 - mh > 8) ? r.top - 6 - mh : r.bottom + 6) + 'px';
+  const b = m.querySelector('button'); if (b) b.focus({ preventScroll: true });
+  setTimeout(() => {
+    document.addEventListener('pointerdown', fecharPlanoFora, true);
+    window.addEventListener('scroll', fecharPlanoRolagem, true);
+    window.addEventListener('resize', fecharMenuPlano);
+  }, 0);
+};
+function fecharPlanoFora(e){ const m = document.getElementById('menu-plano'); if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('.tr-cx'))) fecharMenuPlano(); }
+function fecharPlanoRolagem(e){ const m = document.getElementById('menu-plano'); if (m && !m.contains(e.target)) fecharMenuPlano(); }
+window.fecharMenuPlano = function(){
+  const m = document.getElementById('menu-plano'); if (m) m.remove();
+  document.removeEventListener('pointerdown', fecharPlanoFora, true);
+  window.removeEventListener('scroll', fecharPlanoRolagem, true);
+  window.removeEventListener('resize', fecharMenuPlano);
+};
+window.escolherPlano = function(id, k){
+  if (somenteLeitura) return;
+  setStatus(id, k);
+  // ajuste/bloqueio/redirecionamento: abre o card para a observação aparecer
+  if (['ajuste','bloqueado','redirecionado'].includes(estados[id] || '') && !planExpandido.has(id)) togglePlanCard(id);
+};
 
 // Conteúdos abrem um por vez, como nas abas de Copy e Conteúdos do HUB.
 const LBL_STATUS = { aprovado:'✓ Aprovado', ajuste:'✏ Ajuste', bloqueado:'⛔ Bloqueado', redirecionado:'↪ Redirecionado' };
@@ -1002,18 +1118,18 @@ function renderCards() {
       const aberto = planExpandido.has(it.id);
       // Cabecalho sempre visivel: data, titulo e situacao. O resto so abre no
       // clique -- com 20 conteudos por ciclo, tudo aberto vira uma parede.
-      const selo = s ? `<span class="cc-selo is-${s}">${LBL_STATUS[s]||s}</span>` : '<span class="cc-selo vazio">a validar</span>';
+      const selo = caixaPlanoHTML(it.id);
       hc += `<div class="cc ${s}${aberto?' open':''}" id="cc-${it.id}">`;
       hc += `<div class="cc-cab" onclick="togglePlanCard(${it.id})" role="button" tabindex="0">
         <div class="cc-cab-txt">
-          <span class="cc-cab-data">📅 ${esc(it.data)||'--'}</span>
+          <span class="cc-cab-data">${ph('calendar-blank')}<span class="cc-cab-dt">${esc(it.data)||'--'}</span></span>
           <span class="cc-cab-tit">${esc(it.titulo)||'(sem titulo)'}</span>
         </div>
-        <div class="cc-cab-dir">${selo}<span class="cc-cab-chev">▾</span></div>
+        <div class="cc-cab-dir">${selo}<span class="cc-cab-chev">${ph('caret-down')}</span></div>
       </div>`;
       hc += `<div class="cc-corpo">`;
 
-      if (isValidacao) {
+      if (isValidacao && !somenteLeitura) {
         // Modo Gabi: campos editáveis
         hc += `<div class="field-wrap fw-block${gf.titulo?' gabi-modified':''}" id="gf-${it.id}-titulo">
           <input class="gabi-title" type="text" value="${esc(it.titulo)}"
@@ -1038,9 +1154,9 @@ function renderCards() {
         hc += `</div>`; // /pills
       } else {
         // Modo Vitor: leitura com indicadores de edição da Gabi
-        if (gabiEditedAny) hc += `<div class="cc-title"><span class="gabi-badge">↩ Gabi editou</span></div>`;
+        if (gabiEditedAny) hc += `<div class="cc-title"><span class="gabi-badge">${ph('arrow-u-up-left')}Gabi editou</span></div>`;
         hc += `<div class="pills">
-          <span class="pill p-data${gf.data?' pill-modified':''}">📅 ${esc(it.data)||'--'}</span>
+          <span class="pill p-data${gf.data?' pill-modified':''}">${ph('calendar-blank')}${esc(it.data)||'--'}</span>
           <span class="pill p-pilar${gf.pilar?' pill-modified':''}">${esc(it.pilar)}</span>
           <span class="pill p-fmt${gf.formato?' pill-modified':''}">${esc(it.formato)}</span>
           <span class="pill p-camada">${it.camada}</span>
@@ -1048,18 +1164,12 @@ function renderCards() {
       }
 
       // Descrição / ideia do conteúdo (Vitor escreve na edição; leitura nos dois modos)
-      if (it.descricao) hc += `<div class="cc-desc"><span class="cc-desc-lbl">💡 Ideia do conteúdo</span>${esc(it.descricao)}</div>`;
+      if (it.descricao) hc += `<div class="cc-desc"><span class="cc-desc-lbl">${ph('lightbulb')}Ideia do conteúdo</span>${esc(it.descricao)}</div>`;
 
-      // Botões de status (iguais nos dois modos)
-      hc += `<div class="srow">
-        <button class="sbtn${s==='aprovado'?' is-aprovado':''}" data-s="aprovado" onclick="setStatus(${it.id},'aprovado')"><span>Aprovado</span></button>
-        <button class="sbtn${s==='ajuste'?' is-ajuste':''}" data-s="ajuste" onclick="setStatus(${it.id},'ajuste')"><span>Ajuste</span></button>
-        <button class="sbtn${s==='bloqueado'?' is-bloqueado':''}" data-s="bloqueado" onclick="setStatus(${it.id},'bloqueado')"><span>Bloqueado</span></button>
-        <button class="sbtn${s==='redirecionado'?' is-redirecionado':''}" data-s="redirecionado" onclick="setStatus(${it.id},'redirecionado')"><span>Redirecionado</span></button>
-      </div>`;
+      // O status agora é a caixinha "Plano" no cabeçalho do card (caixaPlanoHTML).
       hc += `<div class="saving-indicator" id="si-${it.id}">⟳ Salvando...</div>`;
       hc += `<div class="obs-area" id="ob-${it.id}" style="${(s==='ajuste'||s==='bloqueado'||s==='redirecionado')?'display:block':''}">
-        <textarea id="ta-${it.id}" rows="2" placeholder="Observação ou referência..." oninput="saveObs(${it.id})">${observacoes[it.id]||''}</textarea>
+        <textarea id="ta-${it.id}" rows="2" placeholder="Observação ou referência..."${somenteLeitura ? ' readonly' : ` oninput="saveObs(${it.id})"`}>${observacoes[it.id]||''}</textarea>
       </div>`;
       hc += `</div>`; // /cc-corpo
       hc += `</div>`; // /cc
@@ -1074,11 +1184,8 @@ function atualizarCardsValidacao() {
     const card = document.getElementById('cc-'+it.id);
     if (!card) return;
     const s = estados[it.id]||'';
-    card.className = 'cc'+(s?' '+s:'');
-    card.querySelectorAll('.sbtn').forEach(b => {
-      b.className = 'sbtn';
-      if (b.dataset.s === s) b.className = 'sbtn is-'+s;
-    });
+    card.className = 'cc'+(s?' '+s:'')+(planExpandido.has(it.id)?' open':'');
+    atualizarCaixa(it.id);
     const obs = document.getElementById('ob-'+it.id);
     if (obs) obs.style.display = (s==='ajuste'||s==='bloqueado'||s==='redirecionado')?'block':'none';
     const ta = document.getElementById('ta-'+it.id);
@@ -1095,24 +1202,22 @@ function atualizarCardsValidacao() {
 // mensagem simplesmente não encontra ouvinte.
 const LBL_ESTADO = { aprovado:'aprovou', ajuste:'pediu ajuste', bloqueado:'bloqueou', redirecionado:'redirecionou' };
 function avisarHub(id, oque) {
-  if (!isValidacao) return;                 // só o modo de validação é da Gabi
+  if (!isValidacao || somenteLeitura) return;   // só o modo de validação é da Gabi
   try {
     window.parent.postMessage({ tipo:'zelo:atividade-gabi', id, oque, docId: DOC_ID }, window.location.origin);
   } catch (e) { /* sem parent acessível: não é erro, só não há a quem avisar */ }
 }
 
 window.setStatus = function(id, status) {
+  if (somenteLeitura) return;
   const prev = estados[id];
   if (prev === status) { estados[id] = ''; } else { estados[id] = status; }
   avisarHub(id, estados[id] ? (LBL_ESTADO[estados[id]] || 'marcou') + ' no planejamento' : 'tirou a marcação no planejamento');
   const s = estados[id]||'';
   const card = document.getElementById('cc-'+id);
   if (!card) return;
-  card.className = 'cc'+(s?' '+s:'');
-  card.querySelectorAll('.sbtn').forEach(b => {
-    b.className = 'sbtn';
-    if (b.dataset.s === s) b.className = 'sbtn is-'+s;
-  });
+  card.className = 'cc'+(s?' '+s:'')+(planExpandido.has(id)?' open':'');
+  atualizarCaixa(id);
   const obs = document.getElementById('ob-'+id);
   if (obs) obs.style.display = (s==='ajuste'||s==='bloqueado'||s==='redirecionado')?'block':'none';
   atualizarStats();
@@ -1137,6 +1242,7 @@ async function gravarStatus(id) {
 }
 
 window.saveObs = function(id) {
+  if (somenteLeitura) return;
   observacoes[id] = document.getElementById('ta-'+id).value;
   if ((observacoes[id]||'').trim()) avisarHub(id, 'escreveu uma observação no planejamento');
   agendarSalvamento();
@@ -1144,6 +1250,7 @@ window.saveObs = function(id) {
 
 // Gabi edita um campo de conteúdo
 window.saveGabiField = function(id, field, value) {
+  if (somenteLeitura) return;
   const it = items.find(x => x.id === id);
   if (it) it[field] = value;
   if (!gabiEdits[id]) gabiEdits[id] = {};
@@ -1152,8 +1259,8 @@ window.saveGabiField = function(id, field, value) {
   if (wrap) wrap.classList.add('gabi-modified');
   // O cabeçalho do card mostra data e título: mantém em dia enquanto ela digita.
   if (field === 'titulo' || field === 'data') {
-    const cab = document.querySelector('#cc-'+id+' .cc-cab-'+(field==='titulo'?'tit':'data'));
-    if (cab) cab.textContent = (field==='data' ? '📅 ' : '') + (value || (field==='data'?'--':'(sem título)'));
+    const cab = document.querySelector('#cc-'+id+' .cc-cab-'+(field==='titulo'?'tit':'dt'));
+    if (cab) cab.textContent = value || (field==='data'?'--':'(sem título)');
   }
   const si = document.getElementById('si-'+id);
   if (si) { si.classList.add('show'); setTimeout(()=>si.classList.remove('show'),2000); }

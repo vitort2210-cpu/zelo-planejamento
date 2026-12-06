@@ -1303,30 +1303,338 @@ span.tr-cancel{cursor:default}
 .tm-btns{display:flex;gap:6px;justify-content:flex-end;padding:6px 4px 2px}
 .tm-btn{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);color:var(--texto);cursor:pointer}
 .tm-btn.pri{background:var(--terra-600);border-color:var(--terra-600);color:#fff}
+/* ════ UM MODO SÓ: link de abrir, engrenagem e topo da Base de Dados ════════ */
+.abrir-row{display:flex;align-items:center;gap:8px}
+.abrir-link{display:inline-flex;align-items:center;gap:7px;padding:6px 2px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--acao);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color var(--d-1) var(--ease)}
+.abrir-link .ph{font-size:18px}
+.abrir-link:hover{color:var(--acao-forte);text-decoration-color:currentColor}
+.abrir-eng{margin-left:auto;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);color:var(--texto-2);font-size:18px;cursor:pointer;transition:color var(--d-1),border-color var(--d-1),transform var(--d-2) var(--ease)}
+.abrir-eng:hover{color:var(--acao-forte);border-color:var(--acao);transform:rotate(30deg)}
+.modo-eng{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);color:var(--texto-2);cursor:pointer;white-space:nowrap}
+.modo-eng .ph{font-size:16px;transition:transform var(--d-2) var(--ease)}
+.modo-eng:hover{border-color:var(--acao);color:var(--acao-forte)}
+.modo-eng:hover .ph{transform:rotate(30deg)}
+.modo-eng.on{background:var(--acao-suave);border-color:var(--acao);color:var(--acao-forte)}
+.hh-dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.hh-acoes{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.hh-acoes:empty{display:none}
+.hh-ult{font-size:12px;line-height:1.35;color:var(--texto-3);text-align:right;max-width:250px}
+.hh-ult.cli{color:var(--ocre-700)}
+.val-box{margin-top:.8rem;padding:12px 14px;border:1px solid var(--linha);border-radius:var(--r-2);background:var(--sup-2)}
+.val-box .cf{margin-bottom:0}
+@media(max-width:620px){ .hh-dir,.hh-acoes{justify-content:flex-start} .hh-ult{text-align:left} }
 /* o título não se espreme: sem espaço, a trilha desce para a linha de baixo */
 .cc-head:has(.trilha){flex-wrap:wrap;row-gap:10px}
 .cc-head:has(.trilha) .cc-meta{flex:1 1 260px}
 .cc-head:has(.trilha) .cc-head-right{flex-shrink:1;min-width:0}
 @media(max-width:620px){ .tr-cx{width:44px} .tr-box{width:34px;height:34px}
   .cc-head:has(.trilha) .cc-meta{flex:none} }   /* no celular o cabeçalho é coluna */
+/* ════ CASCA (passo A da prévia 2) ════════════════════════════════════════════
+   Trilho de ícones 3D à esquerda no lugar do menu largo; avatar no pé com e-mail,
+   papel, link e Sair; cabeçalho de cada área com a placa do ícone; no celular, o
+   trilho vira a pílula de vidro que flutua sobre a página. */
+.container{max-width:1140px}
+.shell{display:flex;gap:1.75rem;align-items:flex-start}
+.sidebar{width:78px;flex:none;position:sticky;top:1.5rem;height:calc(100vh - 3rem);max-height:720px;min-height:430px;
+  padding:16px 0;border:0;border-radius:var(--r-card);background:var(--sup-2);box-shadow:inset 0 0 0 1px var(--linha);
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+/* o trilho fica acima do conteúdo: a dica do nome da área sai para a direita e passava por baixo */
+.sidebar{z-index:50}   /* no celular o trilho é estático e isto não vale; a pílula tem o próprio z-index */
+.sidebar .brand{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sup);box-shadow:var(--s-1);margin-bottom:12px}
+.sidebar .brand-logo{width:40px;height:auto}
+.side-nav{display:flex;flex-direction:column;align-items:center;gap:6px}
+.nav-item{position:relative;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;cursor:pointer;
+  transition:background var(--d-2),box-shadow var(--d-2),scale var(--d-3) var(--mola)}
+.nav-item .nav-ico{display:block;width:auto;line-height:0;font-size:26px}
+.nav-item .nav-ico img{width:31px;height:31px;margin:0;filter:drop-shadow(0 3px 4px rgba(33,30,24,.16));transition:transform var(--d-4) var(--mola)}
+.nav-item:active{scale:.94}
+.nav-item.active,.nav-item.active:hover{background:var(--sup);box-shadow:var(--s-1)}
+.nav-item .indica{position:absolute;left:-13px;top:50%;width:4px;height:0;border-radius:0 4px 4px 0;background:var(--acao);translate:0 -50%;transition:height var(--d-3) var(--mola)}
+.nav-item.active .indica{height:22px}
+@media (hover:hover){
+  .nav-item:hover{background:var(--sup)}
+  .nav-item:hover .nav-ico img{transform:scale(1.1) rotate(-5deg)}
+  .nav-item::after{content:attr(data-dica);position:absolute;left:calc(100% + 14px);top:50%;translate:-4px -50%;z-index:30;
+    padding:5px 9px;border-radius:9px;background:var(--tinta);color:var(--sup);font-size:12px;font-weight:560;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity var(--d-1),translate var(--d-2) var(--ease)}
+  .nav-item:hover::after,.nav-item:focus-visible::after{opacity:1;translate:0 -50%}
+}
+.side-foot{margin-top:auto;padding:0;border:0;display:flex;flex-direction:column;align-items:center}
+.avatar-btn{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(135deg in oklch, var(--teal-500), var(--teal-700));color:#fff;font:inherit;font-size:15px;font-weight:700;
+  box-shadow:0 0 0 3px var(--sup), var(--s-1);transition:scale var(--d-3) var(--mola),box-shadow var(--d-2)}
+.avatar-btn:hover{box-shadow:0 0 0 3px var(--sup), var(--s-2)}
+.avatar-btn:active{scale:.94}
+.avatar-btn[aria-expanded="true"]{box-shadow:0 0 0 3px var(--acao-suave), 0 0 0 5px var(--acao)}
+.avatar-menu{position:fixed;z-index:9500;width:max-content;min-width:250px;max-width:calc(100vw - 16px);background:var(--sup);border-radius:var(--r-3);box-shadow:var(--s-3);padding:6px;
+  animation:avEntra var(--d-3) var(--ease) both}
+@keyframes avEntra{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.av-quem{display:flex;align-items:center;gap:10px;padding:8px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--linha)}
+.av-ini{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg in oklch, var(--teal-500), var(--teal-700))}
+.av-email{font-size:13px;font-weight:620;color:var(--texto);overflow-wrap:anywhere}
+.av-papel{font-size:11.5px;color:var(--texto-3);margin-top:1px}
+.av-op{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:13.5px;color:var(--texto);cursor:pointer;text-align:left}
+.av-op .ph{font-size:18px;color:var(--texto-2)}
+.av-op:hover,.av-op:focus-visible{background:var(--papel-2);outline:none}
+.av-op.sair,.av-op.sair .ph{color:var(--terra-700)}
+.av-op.copied,.av-op.copied .ph{color:var(--verde-700)}
+/* cabeçalho da área: placa do ícone 3D, título e o que é a área */
+.main-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin-bottom:1.6rem;padding-bottom:0;border-bottom:0}
+.area-tile{display:grid;place-items:center;width:70px;height:70px;border-radius:18px;background:var(--tile, var(--sup));box-shadow:inset 0 0 0 1px rgba(33,30,24,.05)}
+.area-tile img{width:46px;height:46px;translate:0 -1px;filter:drop-shadow(0 6px 8px rgba(33,30,24,.14))}
+.area-tit{min-width:0}
+.main-title{margin:0;font-size:clamp(26px, 1.6vw + 14px, 34px);font-weight:690;letter-spacing:-.022em;line-height:1.05;color:var(--texto)}
+.main-sub{margin-top:7px;font-size:14px;line-height:1.45;color:var(--texto-2);max-width:62ch}
+/* migalhas: onde a pessoa está dentro da área; o nome da área volta para a lista de ciclos */
+.migalhas{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-bottom:6px;font-size:13px;line-height:1.3;color:var(--texto-3)}
+.migalhas[hidden]{display:none}
+.migalhas button{padding:2px 0;border:0;background:none;font:inherit;font-weight:560;color:var(--acao);cursor:pointer;
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color var(--d-1) var(--ease)}
+.migalhas button:hover{text-decoration-color:currentColor}
+.migalhas .ph{font-size:11px;color:var(--texto-3)}
+.migalhas [aria-current]{font-variant-numeric:tabular-nums}
+.main-title .acento{font-weight:400}
+.main-head .hh-save{min-width:6.5em;text-align:right;font-variant-numeric:tabular-nums}   /* "Salvando…" e "✓ Salvo" sem empurrar o título */
+@media(max-width:860px){ .main-head .hh-save{text-align:left} }
+.esperando{position:relative;color:transparent!important;pointer-events:none}
+.esperando > *{visibility:hidden}
+.esperando::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+  border:2px solid var(--acao);border-right-color:transparent;animation:gira .7s linear infinite}
+@keyframes gira{to{rotate:360deg}}
+@media(max-width:860px){
+  .container{max-width:none}
+  .shell{flex-direction:row;align-items:flex-start;gap:1.1rem}
+  .sidebar{width:78px;position:sticky;flex-direction:column}
+  .side-nav{flex-direction:column;gap:6px}
+  .nav-item{flex:none;padding:0}
+  .nav-item .nav-ico{display:block}
+  .main-head{grid-template-columns:auto minmax(0,1fr)}
+  .main-head .hh-dir{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:620px){
+  .container{padding-bottom:7rem}
+  .shell{flex-direction:column;align-items:stretch;gap:.9rem}
+  .sidebar{position:static;width:auto;height:auto;min-height:0;max-height:none;flex-direction:row;justify-content:space-between;align-items:center;
+    padding:8px 10px 8px 14px;border-radius:var(--r-3);background:var(--sup);box-shadow:var(--s-1)}
+  .sidebar .brand{width:auto;height:auto;background:none;box-shadow:none;margin:0}
+  .sidebar .brand-logo{width:70px}
+  .side-foot{margin:0}
+  /* a pílula de vidro: solta das bordas, o conteúdo rola por trás */
+  .side-nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1100;
+    flex-direction:row;justify-content:space-around;align-items:center;gap:0;height:68px;margin:0;padding:0 6px;
+    border:0;border-radius:28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    box-shadow:var(--s-3), inset 0 0 0 1px rgba(255,255,255,.65)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .side-nav{background:rgba(255,255,255,.96)} }
+  .nav-item{width:54px;height:54px;min-height:0;flex:none;border-radius:19px;padding:0;background:transparent}
+  .nav-item .nav-ico{opacity:1;transform:none;font-size:26px}
+  .nav-item .nav-ico img{width:30px;height:30px}
+  .nav-item.active,.nav-item.active:hover{background:var(--sup);box-shadow:var(--s-1)}
+  .nav-item.active .nav-ico{transform:none}
+  .nav-item.active .nav-ico img{transform:scale(1.08)}
+  .nav-item .indica,.nav-item::after{display:none}
+  .main-head{gap:12px;margin-bottom:1.1rem}
+  .area-tile{width:50px;height:50px;border-radius:16px}
+  .area-tile img{width:32px;height:32px}
+  .main-title{font-size:24px}
+  .main-sub{font-size:13px;margin-top:4px}
+  .za-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+/* ── cartão de ciclo (prévia 2, "Abrir um ciclo") ── */
+:root{ --campo-teal:#75BFC9; --campo-terra:#E79D74; --campo-ocre:#EFD08F; --campo-azul:#86C0DF; --campo-areia:#E5DDD0; }
+@supports (color: oklch(50% 0.1 200)){ :root{ --campo-teal:oklch(76% 0.075 206.8); --campo-terra:oklch(76% 0.105 49.5); --campo-ocre:oklch(87% 0.09 85.5); --campo-azul:oklch(78% 0.075 232); --campo-areia:oklch(90% 0.02 80); } }
+/* grão (textura de ruído) por cima das faixas coloridas */
+.grao{position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='.75'/><feFuncG type='linear' slope='.75'/><feFuncB type='linear' slope='.75'/><feFuncA type='linear' slope='.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.toque{position:relative}
+.toque::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%;border-radius:inherit}
+.ciclos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:16px}
+.ciclo-card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card);background:var(--sup);box-shadow:var(--s-1);
+  transition:box-shadow var(--d-2) var(--ease),translate var(--d-3) var(--mola)}
+@media (hover:hover){ .ciclo-card:hover{box-shadow:var(--s-2);translate:0 -2px} .ciclo-card:hover .ciclo-campo img{scale:1.06} }
+.ciclo-campo{position:relative;display:flex;align-items:center;justify-content:center;height:128px;overflow:hidden;background:var(--campo)}
+.ciclo-campo img{position:relative;width:64px;height:64px;filter:drop-shadow(0 12px 14px rgba(33,30,24,.22));transition:scale var(--d-4) var(--mola)}
+.ciclo-campo img:nth-of-type(2){margin:0 -10px;width:78px;height:78px;z-index:1}
+.ciclo-campo img:nth-of-type(1){rotate:-10deg} .ciclo-campo img:nth-of-type(3){rotate:9deg}
+.ciclo-corpo{display:flex;flex-direction:column;flex:1;padding:14px 18px 6px}
+.ciclo-sup{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ciclo-quando{font-size:12.5px;color:var(--texto-3);font-variant-numeric:tabular-nums}
+.ciclo-tit{margin:3px 0 0;font-size:1.15rem;font-weight:670;letter-spacing:-.016em;line-height:1.22;color:var(--texto);text-wrap:balance}
+.ciclo-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px;color:var(--texto-2)}
+.ciclo-meta span{display:inline-flex;align-items:center;gap:5px}
+.ciclo-meta .ph{font-size:15px;color:var(--texto-3)}
+.ciclo-meta b{font-weight:640;color:var(--texto);font-variant-numeric:tabular-nums}
+.ciclo-pe{margin-top:auto;padding-top:12px}
+.ciclo-pe .abrir-row{margin-top:4px;padding-top:6px;border-top:1px solid var(--linha);min-height:48px}
+.ciclo-del{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:var(--r-full);background:none;color:var(--texto-3);font-size:16px;cursor:pointer;opacity:1}
+.ciclo-del:hover{background:var(--terra-50);color:var(--terra-700)}
+.so-vitor{margin-left:auto;font-size:12px;color:var(--texto-3)}
+.so-vitor + .abrir-eng{margin-left:0}
+.ciclo-card{container-type:inline-size}
+.ciclo-pe .abrir-link,.so-vitor{white-space:nowrap}
+@container (max-width:310px){ .ciclo-pe .so-vitor{display:none} .ciclo-pe .abrir-eng{margin-left:auto} }
+@media(max-width:620px){ .ciclos-grade{grid-template-columns:minmax(0,1fr);gap:12px} .ciclo-campo{height:108px} }
+/* ── peças de base (prévia 2, seção 7) ── */
+/* sombra diz o que a coisa é: nível 1 = dá para mexer (cards); 2 = apareceu agora (hover,
+   menus); 3 = por cima de tudo. Some a borda cinza em volta; ficam só as faixas de cor
+   que querem dizer algo (o filete do lado do card, o topo das métricas). */
+.copy-card,.sec-card{border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent;box-shadow:var(--s-1)}
+.mx-card{border-left-color:transparent;border-right-color:transparent;border-bottom-color:transparent;box-shadow:var(--s-1)}
+.dv-card,.doc-card,.atas-panel,.sp-panel,.feed-abrir,.camp-peca,.dv-ref,.rc-chart,.pd-panel.ok,.pd-panel.calmo,.add-ciclo-form{border-color:transparent;box-shadow:var(--s-1)}
+@media (hover:hover){
+  .copy-card:hover,.sec-card:hover,.feed-abrir:hover,.camp-peca:hover{box-shadow:var(--s-2);border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent}
+  .feed-abrir:hover,.camp-peca:hover{border-color:transparent}
+}
+/* chip = liga e desliga: borda, reage ao mouse; ligado fica em tinta escura */
+.mes-chip,.st-fchip,.mx-mchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--r-full);border:1px solid var(--linha);
+  background:var(--sup);color:var(--texto-2);font-size:13px;font-weight:540;cursor:pointer;transition:border-color var(--d-1),color var(--d-1),background var(--d-1),scale var(--d-3) var(--mola)}
+.mes-chip:hover,.st-fchip:hover,.mx-mchip:hover{border-color:var(--linha-2);color:var(--texto);background:var(--sup)}
+.mes-chip:active,.st-fchip:active,.mx-mchip:active{scale:.96}
+.mes-chip.on,.st-fchip.on,.mx-mchip.on,.mes-chip.on:hover,.st-fchip.on:hover,.mx-mchip.on:hover{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.mes-chip.on .mes-n,.st-fchip.on .mes-n{background:rgba(255,255,255,.18);color:var(--sup)}
+/* etiqueta = só informa: sem borda, parada */
+.cc-tag,.doc-pill,.mac-cyc-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-full);background:var(--sup-2);color:var(--texto-2);font-size:12px;font-weight:540;line-height:1.2}
+.cc-tag.fmt{background:var(--ocre-50);color:var(--ocre-700)}
+.doc-pill.terra{background:var(--terra-50);color:var(--terra-700)}
+/* seletor de ano: controle segmentado */
+.ano-bar{display:inline-flex;gap:0;padding:3px;margin:0 0 1.1rem;border:0;border-radius:13px;background:var(--sup-2);box-shadow:inset 0 0 0 1px var(--linha)}
+.ano-tab{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--texto-2);font-size:13.5px;font-weight:560;font-variant-numeric:tabular-nums;transition:background var(--d-2),color var(--d-2),box-shadow var(--d-2)}
+.ano-tab:hover{color:var(--texto);background:transparent}
+.ano-tab.on,.ano-tab.on:hover{background:var(--sup);color:var(--texto);box-shadow:var(--s-1)}
+.ano-tab.on::after{display:none}
+.ano-tab .ano-n{background:var(--papel-2);color:var(--texto-3)}
+.ano-tab.on .ano-n{background:var(--acao-suave);color:var(--acao-forte)}
+/* onda ao clicar (Ripple Button, Magic UI) */
+.com-onda{overflow:hidden!important;isolation:isolate}
+.onda{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:var(--onda, rgba(255,255,255,.45));
+  transform:translate(-50%,-50%) scale(0);animation:onda 600ms var(--ease) forwards}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* ── esqueleto de carregamento ── */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.esqueleto{display:flex;flex-direction:column;gap:12px}
+.esqueleto.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.esq-card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--r-3);background:var(--sup);box-shadow:var(--s-1)}
+.esq-l{display:block;height:11px;border-radius:6px}
+.esq-l.alto{height:17px}
+.esq-l.w30{width:30%} .esq-l.w40{width:40%} .esq-l.w55{width:55%} .esq-l.w70{width:70%} .esq-l.w80{width:80%}
+.esq-trilha{display:flex;gap:6px;margin-top:2px}
+.esq-trilha i{width:30px;height:30px;border-radius:9px}
+.esq-l,.esq-trilha i{background:linear-gradient(90deg, var(--papel-2) 0%, var(--linha) 45%, var(--papel-2) 90%);background-size:220% 100%;animation:esqBrilho 1.4s var(--ease) infinite}
+@keyframes esqBrilho{from{background-position:100% 0}to{background-position:-120% 0}}
+.loading{background:var(--fundo);flex-direction:column;gap:14px}
+.loading-logo{width:96px;height:auto;animation:esqPulso 1.6s var(--ease) infinite alternate}
+@keyframes esqPulso{from{opacity:.45;scale:.97}to{opacity:1;scale:1}}
+/* ── tela de entrada (prévia 2, seção 1, no espírito do Portrait) ── */
+.auth-screen{min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:12px 0 72px}
+.hero{position:relative;isolation:isolate;min-height:min(620px, 86vh);display:grid;place-items:center;padding:96px 24px;border-radius:30px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%, var(--sup) 0%, var(--papel) 62%);box-shadow:var(--s-2)}
+.hero-pontos{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(circle, rgba(33,30,24,.17) 1.1px, transparent 1.6px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 46%, #000 18%, transparent 74%);mask-image:radial-gradient(ellipse 72% 68% at 50% 46%, #000 18%, transparent 74%)}
+.hero > .grao{z-index:-1;opacity:.22}
+.hero-centro{position:relative;z-index:2;text-align:center;max-width:780px;translate:0 -2%}
+.hero-logo{display:block;width:104px;height:auto;aspect-ratio:202/146;margin:0 auto 30px}
+.hero-tit{margin:0;font-size:clamp(2.6rem, 1.5rem + 3.7vw, 4.6rem);font-weight:720;letter-spacing:-.03em;line-height:1;color:var(--texto);text-wrap:balance}
+.hero-tit .acento{font-weight:400;letter-spacing:-.01em;padding-right:.08em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg in oklch, var(--teal-600), var(--azul-500) 70%, var(--teal-500))}
+.hero-sub{margin:24px auto 0;max-width:46ch;font-size:1.1875rem;line-height:1.55;color:var(--texto-2)}
+.hero-acoes{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-acoes .auth-btn{width:auto;height:48px;padding:0 26px;font-size:15px;font-weight:620}
+.hero-nota{font-size:12.5px;color:var(--texto-3)}
+.flutua{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot));
+  filter:drop-shadow(0 18px 22px rgba(33,30,24,.17));z-index:1;pointer-events:none;
+  animation:aparece 900ms var(--mola) both, boia 7s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--i) * 90ms), calc(var(--i) * -900ms)}
+@keyframes aparece{from{opacity:0;scale:.6}}
+@keyframes boia{from{translate:0 0}to{translate:0 -14px}}
+@media (max-width:900px){
+  .flutua{--w:58px!important}
+  .flutua:nth-of-type(n+5){display:none}
+  .flutua:nth-of-type(1){--x:10%!important;--y:9%!important} .flutua:nth-of-type(2){--x:90%!important;--y:9%!important}
+  .flutua:nth-of-type(3){--x:10%!important;--y:92%!important} .flutua:nth-of-type(4){--x:90%!important;--y:92%!important}
+  .hero{padding:110px 20px}
+}
+.como{margin-top:64px;padding:0 4px}
+.como-cab{margin-bottom:40px}
+.como-cab h2{margin:0;font-size:clamp(28px, 1.6vw + 16px, 42px);font-weight:690;letter-spacing:-.02em;line-height:1.05;color:var(--texto)}
+.como-grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+.como-item{animation:entra var(--d-4) var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes entra{from{opacity:0;translate:0 12px;scale:.985}}
+.como-tile{display:grid;place-items:center;width:76px;height:76px;border-radius:18px;background:var(--tile, var(--sup));box-shadow:inset 0 0 0 1px rgba(33,30,24,.05)}
+.como-tile img{width:52px;height:52px;translate:0 -2px;filter:drop-shadow(0 6px 8px rgba(33,30,24,.14))}
+.como-passo{display:block;margin-top:16px;font-size:12px;font-weight:560;color:var(--texto-3)}
+.como-item h3{margin:4px 0 8px;font-size:1.25rem;font-weight:640;letter-spacing:-.014em;color:var(--texto)}
+.como-item p{margin:0;color:var(--texto-2);line-height:1.55;max-width:32ch;font-size:14.5px}
+@media (max-width:1060px){ .como-grade{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){ .como-grade{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:440px){ .como-grade{gap:28px 18px} .como-tile{width:64px;height:64px} .como-tile img{width:44px;height:44px} .como-item h3{font-size:1.125rem} }
+@media (max-width:330px){ .como-grade{grid-template-columns:1fr} }
+@media(max-width:620px){ .hero{min-height:560px;border-radius:24px} .auth-screen{padding-bottom:40px} }
+/* ── ícones Phosphor no lugar dos emojis de interface ── */
+/* ícone antes do texto ganha um respiro; nos lugares que são só ícone, não */
+.ph:first-child{margin-inline-end:.38em}
+.pd-ico .ph,.atas-ico .ph,.dv-q-ico .ph,.dv-mat-ico .ph,.camp-ico .ph,.mac-destaque-ico .ph,.busca-ico .ph,.feed-abrir-ico .ph,.za-head-ico .ph,
+.save-bar-ico .ph,.dz-erro-ico .ph,.mac-cyc-chev .ph,.pd-chev .ph,.ata-chev .ph,.atas-chev .ph,.dv-q-chev .ph,.cc-chevron .ph,.pd-go .ph,
+.dv-mat-arrow .ph,.dv-rede-seta .ph,.dv-rede-ico .ph,.ideia-tipo .ph,.feed-ico .ph,.tr-box .ph,.abrir-eng .ph,.za-fab .ph,.za-close .ph,.za-send .ph,
+.busca-x .ph,.dz-del .ph,.tb-x .ph,.col-x .ph,.rt-w-x .ph,.mx-del .ph,.dz-erro-x .ph,.fmtb .ph,.plan-newtab .ph,.ciclo-del .ph,.avatar-btn .ph,.cc-date span .ph,
+.sp-chegada b .ph,.abrir-link .ph,.av-op .ph,.tm-op .ph,.trilha .ph,.tr-cancel .ph,.modo-eng .ph{margin-inline-end:0}
+.abrir-link .ph,.av-op .ph,.modo-eng .ph{margin:0}
+.mac-destaque-cta .ph,.camp-cta .ph{margin:0 0 0 .3em}
+.pd-ico,.atas-ico,.camp-ico,.mac-destaque-ico,.dv-q-ico,.dv-mat-ico,.feed-abrir-ico{color:var(--acao)}
+.pd-chev,.ata-chev,.atas-chev,.dv-q-chev,.cc-chevron,.mac-cyc-chev{display:inline-grid;place-items:center;line-height:0}
+.dv-card-t{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.dv-card-t > .ph{color:var(--acao);font-size:1.15em}
+.back-ciclos{display:inline-flex;align-items:center}
+.za-fab .ph{font-size:26px}
+.za-head-ico .ph{font-size:22px}
+.cc-date{display:inline-flex;align-items:center}
+.mx-delta .ph{margin-inline-end:.15em;vertical-align:-.1em}
+/* quem pede "reduzir movimento" no sistema não vê animação */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="loading" id="loading">Carregando hub...</div>
+  <div class="loading" id="loading" role="status"><img class="loading-logo" src="logo.png" alt="" width="96" onerror="this.remove()"><span class="vh">Carregando o HUB…</span></div>
   <div class="toast" id="toast"></div>
   <div id="auth-screen" class="auth-screen" style="display:none">
-    <div class="auth-card">
-      <img class="brand-logo auth-logo" src="logo.png" alt="Zelo Consultoria" onerror="this.onerror=null;this.src='logo.svg'">
-      <div class="auth-title">HUB do <span class="acento">Cliente</span></div>
-      <div class="auth-sub" id="auth-msg">Entre com sua conta Google para acessar o HUB.</div>
-      <div class="auth-btn-wrap">
-        <button class="auth-btn" id="auth-google" onclick="entrarGoogle()">
-          <span class="g-badge">G</span><span>Entrar com Google</span>
-        </button>
+    <section class="hero" aria-labelledby="hero-tit">
+      <span class="hero-pontos" aria-hidden="true"></span><span class="grao" aria-hidden="true"></span>
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Calendar/3D/calendar_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:12%;--y:21%;--w:92px;--rot:-10deg;--i:0">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Writing%20hand/Default/3D/writing_hand_3d_default.png" alt="" decoding="async" onerror="this.remove()" style="--x:87%;--y:19%;--w:86px;--rot:9deg;--i:1">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Artist%20palette/3D/artist_palette_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:11%;--y:78%;--w:88px;--rot:7deg;--i:2">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bar%20chart/3D/bar_chart_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:88%;--y:77%;--w:90px;--rot:-7deg;--i:3">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Card%20index%20dividers/3D/card_index_dividers_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:95%;--y:48%;--w:60px;--rot:6deg;--i:4">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bell/3D/bell_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:5%;--y:48%;--w:56px;--rot:-8deg;--i:5">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Megaphone/3D/megaphone_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:30%;--y:90%;--w:58px;--rot:10deg;--i:6">
+      <img class="flutua" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkles/3D/sparkles_3d.png" alt="" decoding="async" onerror="this.remove()" style="--x:70%;--y:9%;--w:50px;--rot:0deg;--i:7">
+      <div class="hero-centro">
+        <img class="hero-logo" src="logo.png" alt="Zelo Consultoria" width="202" height="146" onerror="this.onerror=null;this.src='logo.svg'">
+        <h1 class="hero-tit" id="hero-tit">Tudo da Zelo, <span class="acento">num lugar só.</span></h1>
+        <p class="hero-sub" id="auth-msg">Planejamento, textos, artes e resultados, do rascunho ao post publicado.</p>
+        <div class="hero-acoes">
+          <button class="auth-btn" id="auth-google" onclick="entrarGoogle()">
+            <span class="g-badge">G</span><span>Entrar com Google</span>
+          </button>
+          <span class="hero-nota">Só para as contas convidadas.</span>
+          <button class="auth-link" id="auth-signout" onclick="sairHub()" style="display:none">Sair e tentar outra conta</button>
+        </div>
       </div>
-      <button class="auth-link" id="auth-signout" onclick="sairHub()" style="display:none">Sair e tentar outra conta</button>
-    </div>
+    </section>
+    <section class="como" aria-labelledby="como-tit">
+      <div class="como-cab"><h2 id="como-tit">Como o HUB <span class="acento">funciona</span></h2></div>
+      <div class="como-grade">
+        <div class="como-item" style="--i:0"><span class="como-tile" style="--tile:var(--teal-50)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Calendar/3D/calendar_3d.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"></span>
+          <span class="como-passo">Passo 1</span><h3>Planejamento</h3><p>O que vamos publicar, e quando. A grade de cada ciclo, aprovada antes de tudo.</p></div>
+        <div class="como-item" style="--i:1"><span class="como-tile" style="--tile:var(--ocre-100)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Writing%20hand/Default/3D/writing_hand_3d_default.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"></span>
+          <span class="como-passo">Passo 2</span><h3>Copy</h3><p>Os textos de cada peça, lidos, sugeridos e aprovados aqui.</p></div>
+        <div class="como-item" style="--i:2"><span class="como-tile" style="--tile:var(--terra-100)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Artist%20palette/3D/artist_palette_3d.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"></span>
+          <span class="como-passo">Passo 3</span><h3>Conteúdos</h3><p>As artes e os vídeos, prontos para aprovar.</p></div>
+        <div class="como-item" style="--i:3"><span class="como-tile" style="--tile:var(--azul-100)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bar%20chart/3D/bar_chart_3d.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"></span>
+          <span class="como-passo">Passo 4</span><h3>Métricas</h3><p>Como cada conteúdo foi, nas redes e no site.</p></div>
+        <div class="como-item" style="--i:4"><span class="como-tile" style="--tile:var(--papel-2)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Card%20index%20dividers/3D/card_index_dividers_3d.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"></span>
+          <span class="como-passo">Sempre à mão</span><h3>Base de Dados</h3><p>O que sustenta a marca: identidade, público, atas e o sprint.</p></div>
+      </div>
+    </section>
   </div>
   <div id="view-edit"></div>
 </div>
@@ -1579,7 +1887,7 @@ function avisarBaseNaoCarregada() {
     el.className = 'base-erro';
     avisosTopo().appendChild(el);
   }
-  el.innerHTML = `<span>⚠ <strong>Não consegui ler a Base de Dados.</strong> Para não apagar o que está salvo, as alterações desta aba NÃO estão sendo gravadas.</span>
+  el.innerHTML = `<span>${ph('warning')} <strong>Não consegui ler a Base de Dados.</strong> Para não apagar o que está salvo, as alterações desta aba NÃO estão sendo gravadas.</span>
     <button onclick="recarregarBase()">Tentar de novo</button>`;
   el.style.display = 'flex';
 }
@@ -1824,8 +2132,8 @@ function renderSecK() {
   document.getElementById('bod-k').innerHTML = `
     <div class="fld"><label class="fl">Status do contrato</label>
       <div class="cs-row">
-        <button class="cs-btn${c.status==='pendente'?' is-pendente':''}" onclick="setContrato('pendente')">⏳ Pendente</button>
-        <button class="cs-btn${c.status==='assinado'?' is-assinado':''}" onclick="setContrato('assinado')">✓ Assinado</button>
+        <button class="cs-btn${c.status==='pendente'?' is-pendente':''}" onclick="setContrato('pendente')">${ph('hourglass-simple')}Pendente</button>
+        <button class="cs-btn${c.status==='assinado'?' is-assinado':''}" onclick="setContrato('assinado')">${ph('check')}Assinado</button>
       </div>
     </div>
     ${fld('Link para o PDF do contrato','contrato.link','Google Drive, Dropbox...')}
@@ -1867,29 +2175,19 @@ function renderSecM() {
   // A Visão Macro existe só para 2027 (2026 não tem plano macro).
   const destaque = (anoAtivo !== 2027) ? '' : `
     <div class="mac-destaque" onclick="abrirMacro()" role="button" tabindex="0">
-      <div class="mac-destaque-ico">🗺️</div>
+      <div class="mac-destaque-ico">${ph('map-trifold')}</div>
       <div class="mac-destaque-txt">
         <div class="mac-destaque-t">Visão Macro 2027</div>
         <div class="mac-destaque-s">O plano do ano que guia todos os ciclos — funil, temas e indicadores</div>
       </div>
-      <div class="mac-destaque-cta">Explorar →</div>
+      <div class="mac-destaque-cta">Explorar${ph('arrow-right')}</div>
     </div>`;
   const cards = ciclosDoAno().map(({ p, i }) => {
-    const links = (ROLE === 'editor')
-      ? `<button class="plan-link plan-vitor" onclick="abrirPlan(${i},'edit')">✏ Editar</button>
-         <button class="plan-link plan-gabi" onclick="abrirPlan(${i},'valida')">👁 Visualizar</button>`
-      : `<button class="plan-link plan-gabi" onclick="abrirPlan(${i},'valida')" style="grid-column:1/-1">👁 Visualizar</button>`;
     const delBtn = (ROLE === 'editor' && !cicloEhBase(cicloDocId(p)))
-      ? `<button class="ciclo-del" title="Excluir este ciclo" onclick="removerCiclo('${esc(cicloDocId(p))}')">🗑</button>` : '';
-    return `
-    <div class="plan-card">
-      <div class="plan-card-head">
-        <div class="plan-period">${esc(p.periodo)}</div>
-        <div class="plan-cycle-wrap"><div class="plan-cycle">${esc(p.ciclo)}</div>${delBtn}</div>
-      </div>
-      <div class="plan-links">${links}</div>
-    </div>`;
-  }).join('') || `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo em ${anoAtivo} ainda.</p>`;
+      ? `<button type="button" class="ciclo-del toque" title="Excluir este ciclo" aria-label="Excluir este ciclo" onclick="removerCiclo('${esc(cicloDocId(p))}')">${ph('trash')}</button>` : '';
+    return cicloCardHTML(p, 'plan', `abrirPlan(${i},'valida')`, ROLE === 'editor' ? `abrirPlan(${i},'edit')` : '', delBtn);
+  }).join('');
+  const cardsBloco = cards ? `<div class="ciclos-grade">${cards}</div>` : `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo em ${anoAtivo} ainda.</p>`;
   const addBlock = (ROLE !== 'editor') ? '' : (addCicloOpen
     ? `<div class="add-ciclo-form">
         <div class="acf-title">Novo ciclo em ${anoAtivo}</div>
@@ -1901,7 +2199,7 @@ function renderSecM() {
         </div>
       </div>`
     : `<button class="add-ciclo-btn" onclick="abrirAddCiclo()">+ Adicionar ciclo</button>`);
-  document.getElementById('bod-m').innerHTML = anoBarHTML() + destaque + campanhasHTML() + cards + addBlock;
+  document.getElementById('bod-m').innerHTML = anoBarHTML() + destaque + campanhasHTML() + cardsBloco + addBlock;
 }
 
 // ── Campanhas ─────────────────────────────────────────────────────────────────
@@ -1922,10 +2220,10 @@ function campanhasHTML(){
   return lista.map(k => {
     const n = asstCache.carregado ? pecasDaCampanha(k.id).length : null;
     return `<div class="camp-destaque" onclick="abrirCampanha('${esc(k.id)}')" role="button" tabindex="0">
-      <div class="camp-ico">📣</div>
+      <div class="camp-ico">${ph('megaphone')}</div>
       <div class="mac-destaque-txt"><div class="camp-k">Campanha</div><div class="mac-destaque-t">${esc(k.nome)}</div>
         <div class="mac-destaque-s">${n != null ? `${n} peças entre os ciclos · ` : ''}${esc(k.objetivo || '')}</div></div>
-      <div class="camp-cta">Ver a campanha →</div>
+      <div class="camp-cta">Ver a campanha${ph('arrow-right')}</div>
     </div>`;
   }).join('');
 }
@@ -1940,8 +2238,7 @@ window.campanhaAbrirPeca = function(docId, id){
 function renderCampanha(id){
   const cont = document.getElementById('tab-content'); if (!cont) return;
   const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === id);
-  const barra = `<div class="cycle-open-bar"><button class="back-ciclos" onclick="fecharCampanha()">← Voltar aos ciclos</button>
-    <div class="cycle-open-info"><span class="cycle-open-modo">📣 Campanha</span></div></div>`;
+  const barra = `<div class="cycle-open-bar"><button class="back-ciclos" onclick="fecharCampanha()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button></div>`;
   if (!k || !asstCache.carregado) { cont.innerHTML = barra + `<p class="feed-legenda">${k ? 'Carregando as peças…' : 'Campanha não encontrada.'}</p>`; return; }
   const chip = (ok, txt, cls) => `<span class="camp-st ${ok ? 'ok' : (cls || '')}">${txt}</span>`;
   const linhas = pecasDaCampanha(id).map(({ c, it }) => {
@@ -1951,7 +2248,7 @@ function renderCampanha(id){
     return `<button type="button" class="camp-peca" onclick="campanhaAbrirPeca('${esc(c.docId)}', ${+it.id})">
       <span class="camp-data">${esc(it.data || '--')}<small>${c.ano}</small></span>
       <span class="camp-info"><b>${esc(it.titulo || '(sem título)')}</b><small>${esc(it.formato || '')} · ${esc(c.periodo || '')}</small></span>
-      <span class="camp-sts">${chip(cp.statusCopy === 'finalizado', cp.statusCopy === 'bloqueado' ? 'Copy 🔒' : 'Copy', cp.statusCopy === 'bloqueado' ? 'aj' : '')}${gabi}${chip(temArte, dz.statusDesign === 'aprovado' ? 'Arte ✓' : 'Arte')}</span>
+      <span class="camp-sts">${chip(cp.statusCopy === 'finalizado', cp.statusCopy === 'bloqueado' ? 'Copy (travado)' : 'Copy', cp.statusCopy === 'bloqueado' ? 'aj' : '')}${gabi}${chip(temArte, dz.statusDesign === 'aprovado' ? 'Arte ✓' : 'Arte')}</span>
     </button>`;
   }).join('');
   const arco = (k.arco || []).map(a => `<div class="camp-etapa"><b>${esc(a.nome)}</b><span>${esc(a.quando)}</span><small>${esc(a.texto)}</small></div>`).join('');
@@ -1974,20 +2271,21 @@ function renderPlanIframe() {
     + '&periodo=' + encodeURIComponent(p.periodo || '')
     + '&ciclo=' + encodeURIComponent(p.ciclo || '')
     + '&ano=' + anoCiclo(p);
-  const src = planOpen.mode === 'edit' ? base : (base + '&view=validacao');
-  const modoLbl = planOpen.mode === 'edit' ? '✏ Edição' : '👁 Visualização / Validação';
+  // ro=1: a Bonina vê a caixinha do planejamento, mas não marca (o planejador não sabe quem é quem)
+  const src = planOpen.mode === 'edit' ? base : (base + '&view=validacao' + (ehVisualizador() ? '&ro=1' : ''));
   cont.innerHTML = `
     <div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarPlan()">← Voltar aos ciclos</button>
-      <div class="cycle-open-info">
-        <span class="cycle-open-nome">${esc(p.periodo || '')}</span>
-        <span class="cycle-open-modo">${modoLbl}</span>
-      </div>
-      ${planOpen.mode === 'edit' ? `<button class="avisar-btn" onclick="avisarPlanCiclo(${planOpen.idx})">🔔 Avisar a Gabi</button>` : ''}
-      <a class="plan-newtab" href="${esc(src)}" target="_blank" title="Abrir em nova aba">↗</a>
+      <button class="back-ciclos" onclick="voltarPlan()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
+      ${planOpen.mode === 'edit' ? `<button class="avisar-btn" onclick="avisarPlanCiclo(${planOpen.idx})">${ph('bell-ringing')}Avisar a Gabi</button>` : ''}
+      <a class="plan-newtab" href="${esc(src)}" target="_blank" title="Abrir em nova aba" aria-label="Abrir em nova aba">${ph('arrow-up-right')}</a>
     </div>
     <div class="plan-iframe-wrap"><iframe class="plan-iframe" src="${esc(src)}" title="Planejamento — ${esc(p.periodo || '')}"></iframe></div>`;
 }
+window.trocarModoPlan = function() {
+  if (!planOpen || ROLE !== 'editor') return;
+  planOpen = { ...planOpen, mode: planOpen.mode === 'edit' ? 'valida' : 'edit' };
+  renderTabContent(); navegou();
+};
 // Planejamento: avisa a Gabi que a grade do ciclo está pronta para validação (um aviso).
 window.avisarPlanCiclo = function(idx) {
   const p = (estado.planejamentos || [])[idx] || {};
@@ -2027,14 +2325,14 @@ function macroCiclosHTML() {
           <div class="mac-cyc-tema">${esc(c.tema)}</div>
         </div>
         <div class="mac-cyc-tag">${esc(c.tag)}</div>
-        <div class="mac-cyc-chev">▸</div>
+        <div class="mac-cyc-chev">${ph('caret-right')}</div>
       </div>
       <div class="mac-cyc-body">
         <div class="mac-cyc-desc">${esc(c.desc)}</div>
         <div class="mac-datas">${(c.datas || []).map(d => `<span class="mac-data">${esc(d)}</span>`).join('')}</div>
         <div class="mac-mini-t">O que gera</div>
         <div class="mac-gera">${esc(c.gera)}</div>
-        <div><span class="mac-ind">🎯 Indicador-âncora: ${esc(c.ind)}</span>${c.live ? '<span class="mac-live">🔴 Live do ciclo</span>' : ''}</div>
+        <div><span class="mac-ind">${ph('target')}Indicador-âncora: ${esc(c.ind)}</span>${c.live ? `<span class="mac-live">${ph('broadcast')}Live do ciclo</span>` : ''}</div>
       </div>
     </div>`).join('');
 }
@@ -2061,8 +2359,7 @@ function renderMacroView() {
   if (!cont) return;
   const barra = `
     <div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="fecharMacro()">← Voltar aos ciclos</button>
-      <div class="cycle-open-info"><span class="cycle-open-modo">🗺️ Visão macro do ano</span></div>
+      <button class="back-ciclos" onclick="fecharMacro()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
     </div>`;
   if (!estrategiaCache) {
     cont.innerHTML = barra + `<div class="mac-wrap"><div class="mac-sec"><div class="mac-sec-d">${
@@ -2222,62 +2519,163 @@ let addCicloOpen = false; // form de "adicionar ciclo" aberto (editor)
 let anoAtivo = 2026;     // ano selecionado em Planejamento / Copy / Conteúdos
 
 // ── BUILD HUB ─────────────────────────────────────────────────────────────────
+// tile = fundo da placa do ícone 3D no cabeçalho de cada área (prévia 2, "Como o HUB funciona")
 const TAB_META = {
-  plan:   { ico:'📅', f3d:'Calendar/3D/calendar_3d.png',                         title:'Planejamento',  sub:'Ciclos de conteúdo do cliente' },
-  copy:   { ico:'✍️', f3d:'Writing hand/Default/3D/writing_hand_3d_default.png', title:'Copy',          sub:'Produção e validação de textos' },
-  design: { ico:'🎨', f3d:'Artist palette/3D/artist_palette_3d.png',             title:'Conteúdos',     sub:'Artes e vídeos para aprovação' },
-  metricas:{ ico:'📊', f3d:'Bar chart/3D/bar_chart_3d.png',                      title:'Métricas',      sub:'Desempenho nas redes e no site' },
-  dados:  { ico:'🗂️', f3d:'Card index dividers/3D/card_index_dividers_3d.png',  title:'Base de Dados', sub:'Onboarding, briefing e materiais' }
+  plan:   { ico:'📅', f3d:'Calendar/3D/calendar_3d.png',                         title:'Planejamento',  tile:'var(--teal-50)',  sub:'O que vamos publicar, e quando. A Gabi aprova a grade do ciclo.' },
+  copy:   { ico:'✍️', f3d:'Writing hand/Default/3D/writing_hand_3d_default.png', title:'Copy',          tile:'var(--ocre-100)', sub:'Os textos de cada peça. A Gabi lê, sugere e aprova.' },
+  design: { ico:'🎨', f3d:'Artist palette/3D/artist_palette_3d.png',             title:'Conteúdos',     tile:'var(--terra-100)', sub:'As artes e os vídeos do Bonina, prontos para aprovar.' },
+  metricas:{ ico:'📊', f3d:'Bar chart/3D/bar_chart_3d.png',                      title:'Métricas',      tile:'var(--azul-100)', sub:'Como cada conteúdo foi, nas redes e no site.' },
+  dados:  { ico:'🗂️', f3d:'Card index dividers/3D/card_index_dividers_3d.png',  title:'Base de Dados', tile:'var(--papel-2)',  sub:'O que sustenta a marca: identidade, público, atas e o sprint.' }
 };
+const AREAS_ORDEM = ['dados', 'plan', 'copy', 'design', 'metricas'];   // ordem do trilho (prévia 2)
 // Ícones 3D do menu: Fluent Emoji da Microsoft (licença MIT), fixados num commit para
 // nunca mudarem sozinhos. Se a imagem não carregar, volta o emoji de antes.
 const F3D_BASE = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/';
-function icoNav(key) {
+function icoNav(key, t = 22) {
   const m = TAB_META[key];
   const src = F3D_BASE + m.f3d.split('/').map(encodeURIComponent).join('/');
-  return `<img src="${src}" alt="" width="22" height="22" decoding="async" onerror="this.replaceWith('${m.ico}')">`;
+  return `<img src="${src}" alt="" width="${t}" height="${t}" decoding="async" onerror="this.replaceWith('${m.ico}')">`;
+}
+// Outros ícones 3D (formatos de peça, estados vazios), do mesmo Fluent Emoji fixado.
+const F3D_EXTRA = {
+  carrossel:'Bookmark tabs/3D/bookmark_tabs_3d.png', post:'Framed picture/3D/framed_picture_3d.png',
+  reels:'Clapper board/3D/clapper_board_3d.png', story:'Mobile phone/3D/mobile_phone_3d.png', blog:'Open book/3D/open_book_3d.png',
+  ampulheta:'Hourglass not done/3D/hourglass_not_done_3d.png', lupa:'Magnifying glass tilted right/3D/magnifying_glass_tilted_right_3d.png',
+  bell:'Bell/3D/bell_3d.png', megafone:'Megaphone/3D/megaphone_3d.png', sparkles:'Sparkles/3D/sparkles_3d.png'
+};
+function img3d(k, t) {
+  const cam = (TAB_META[k] && TAB_META[k].f3d) || F3D_EXTRA[k];
+  return `<img src="${F3D_BASE + cam.split('/').map(encodeURIComponent).join('/')}" alt="" width="${t}" height="${t}" decoding="async" onerror="this.remove()">`;
+}
+// Cartão de ciclo (prévia 2, "Abrir um ciclo"): faixa colorida da área com os ícones 3D
+// dos formatos, rótulo e período, o tema do ciclo como título, quantos conteúdos e
+// campanhas (quando o cache do painel já leu), e o link + engrenagem no pé.
+const CAMPO_AREA = { plan:'var(--campo-teal)', copy:'var(--campo-ocre)', design:'var(--campo-terra)', metricas:'var(--campo-azul)' };
+function cicloCardHTML(p, area, abrir, editar, extra) {
+  const docId = cicloDocId(p);
+  const partes = String(p.ciclo || '').split(/\s*·\s*/);
+  const rot = partes.length > 1 ? partes[0] : '';
+  const tema = partes.length > 1 ? partes.slice(1).join(' · ') : (p.ciclo || '');
+  const c = asstCache.carregado ? (asstCache.cycles || []).find(x => x.docId === docId) : null;
+  let meta = '';
+  if (c) {
+    const n = (c.items || []).length;
+    const camps = new Set((c.items || []).map(it => it.campanha).filter(Boolean)).size;
+    meta = `<span>${ph('file-text')}<b>${n}</b> ${n === 1 ? 'conteúdo' : 'conteúdos'}</span>`
+         + (camps ? `<span>${ph('flag')}${camps} ${camps === 1 ? 'campanha' : 'campanhas'}</span>` : '');
+  }
+  return `
+    <article class="ciclo-card">
+      <div class="ciclo-campo" style="--campo:${CAMPO_AREA[area] || CAMPO_AREA.plan}" aria-hidden="true"><span class="grao"></span>${img3d('carrossel', 64)}${img3d('post', 78)}${img3d('reels', 64)}</div>
+      <div class="ciclo-corpo">
+        <div class="ciclo-sup"><span class="ciclo-quando">${rot ? esc(rot) + ' · ' : ''}${esc(p.periodo || '')}</span>${extra || ''}</div>
+        <h3 class="ciclo-tit">${esc(tema || p.periodo || '')}</h3>
+        ${meta ? `<div class="ciclo-meta">${meta}</div>` : ''}
+        <div class="ciclo-pe">${abrirLinkHTML(abrir, editar)}</div>
+      </div>
+    </article>`;
 }
 // Logo da Zelo. Usa logo.png (arquivo real do cliente); se ausente, cai no logo.svg recriado.
 function brandLogo() { return `<img class="brand-logo" src="logo.png" alt="Zelo Consultoria" onerror="this.onerror=null;this.src='logo.svg'">`; }
 
+// ── Onda ao clicar (prévia 2): nos botões de ação, chips e no seletor de ano. A cor da
+// onda segue o texto do botão (clara em botão escuro, teal em botão claro). Quem pede
+// "reduzir movimento" no sistema não vê.
+const ONDA_SEL = '.auth-btn,.enviar-btn,.avisar-btn,.acf-save,.acf-cancel,.add-ciclo-btn,.add-btn,.data-ok,.impc-actions button,.back-ciclos,.copy-imp-btn,.copy-gabi-btn,.bx-btn,.dz-btn,.modo-eng,.mes-chip,.st-fchip,.mx-mchip,.ano-tab,.tm-btn,.pop-save,.pop-cancel,.za-act,.feed-abrir,.copy-row,.av-op';
+const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest && e.target.closest(ONDA_SEL);
+  if (!b || b.disabled || semMovimento.matches) return;
+  const r = b.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2;
+  const cor = getComputedStyle(b).color, m = cor.match(/\d+(\.\d+)?/g);
+  const claro = m && (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) > 186;
+  if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+  const o = document.createElement('span');
+  o.className = 'onda';
+  o.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;width:${d}px;height:${d}px;--onda:${claro ? 'rgba(255,255,255,.42)' : 'color-mix(in oklch, var(--acao) 26%, transparent)'}`;
+  b.classList.add('com-onda');
+  b.appendChild(o);
+  setTimeout(() => { o.remove(); if (!b.querySelector('.onda')) b.classList.remove('com-onda'); }, 650);
+}, { passive: true });
+// Esqueleto enquanto o Firestore responde (prévia 2, "mudança de layout"): o lugar dos
+// cards fica reservado, e o texto de carregamento continua para leitor de tela.
+function esqueletoHTML(rotulo, tipo) {
+  const card = tipo === 'metricas'
+    ? `<div class="esq-card esq-met"><span class="esq-l w40"></span><span class="esq-l w70 alto"></span><span class="esq-l w55"></span></div>`
+    : `<div class="esq-card"><span class="esq-l w30"></span><span class="esq-l w80 alto"></span><span class="esq-l w55"></span><div class="esq-trilha"><i></i><i></i><i></i></div></div>`;
+  const n = tipo === 'metricas' ? 4 : 3;
+  return `<div class="esqueleto${tipo === 'metricas' ? ' grade' : ''}" role="status" aria-busy="true"><span class="vh">${esc(rotulo || 'Carregando…')}</span>${card.repeat(n)}</div>`;
+}
+// Casca da prévia 2: trilho de ícones 3D à esquerda (no celular, a pílula que flutua
+// embaixo), avatar no pé do trilho com e-mail, papel, link e Sair, e o cabeçalho de
+// cada área com a placa do ícone 3D.
+function papelRotulo() { return ehCliente() ? 'Área do cliente' : ehVisualizador() ? 'Equipe de design' : 'Editor do HUB'; }
 function buildHub() {
+  fecharAvatar();
   const m = TAB_META[tabAtivo] || TAB_META.plan;
-  // O rótulo fica num span próprio para o celular poder escondê-lo e deixar só
-  // o ícone na barra de baixo (title/aria mantêm o nome acessível).
-  const navItem = (key) => `<button class="nav-item${tabAtivo===key?' active':''}" onclick="setTab('${key}')" title="${esc(TAB_META[key].title)}" aria-label="${esc(TAB_META[key].title)}"><span class="nav-ico">${icoNav(key)}</span><span class="nav-lbl">${TAB_META[key].title}</span></button>`;
-  const brandSub = ehCliente() ? 'Área do cliente' : ehVisualizador() ? 'Equipe de design' : 'HUB do Cliente';
-  const linkBtn = (ROLE === 'editor') ? `<button class="copy-row" id="btn-copiar" onclick="copiarLink()">🔗 Link de redirecionamento</button>` : '';
+  // O nome de cada área vai no aria-label e na dica (data-dica) que aparece ao passar o mouse.
+  const navItem = (key) => `<button type="button" class="nav-item${tabAtivo===key?' active':''}" onclick="setTab('${key}')" data-dica="${esc(TAB_META[key].title)}" aria-label="${esc(TAB_META[key].title)}"${tabAtivo===key?' aria-current="page"':''}><span class="indica" aria-hidden="true"></span><span class="nav-ico">${icoNav(key, 31)}</span></button>`;
+  const inicial = (USER_EMAIL || '?').trim().charAt(0).toUpperCase();
   document.getElementById('view-edit').innerHTML = `
     <div class="shell">
-      <aside class="sidebar">
-        <div class="brand">${brandLogo()}
-          <div class="brand-sub">${brandSub}</div>
-        </div>
+      <aside class="sidebar" aria-label="Áreas do HUB">
+        <div class="brand" title="Zelo · ${esc(papelRotulo())}">${brandLogo()}</div>
         <nav class="side-nav">
-          ${navItem('plan')}${navItem('copy')}${navItem('design')}${navItem('metricas')}${navItem('dados')}
+          ${AREAS_ORDEM.map(navItem).join('')}
         </nav>
         <div class="side-foot">
-          ${linkBtn}
-          <div class="side-user">
-            <span class="side-email" title="${esc(USER_EMAIL)}">${esc(USER_EMAIL || '')}</span>
-            <button class="side-sair" onclick="sairHub()">Sair</button>
-          </div>
+          <button type="button" class="avatar-btn toque" id="avatar-btn" onclick="abrirAvatar(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta (${esc(USER_EMAIL || '')})">${esc(inicial)}</button>
         </div>
       </aside>
       <main class="main">
         <div class="main-head">
-          <div><div class="main-title">${esc(m.title)}</div><div class="main-sub">${esc(m.sub)}</div></div>
-          <div class="hh-save" id="save-status"></div>
+          <span class="area-tile" style="--tile:${m.tile}" aria-hidden="true">${icoNav(tabAtivo, 46)}</span>
+          <div class="area-tit"><nav class="migalhas" id="migalhas" aria-label="Você está em" hidden></nav><h1 class="main-title" id="main-title">${esc(m.title)}</h1><div class="main-sub">${esc(m.sub)}</div></div>
+          <div class="hh-dir"><div class="hh-acoes" id="hh-acoes"></div><div class="hh-save" id="save-status"></div></div>
         </div>
         <div id="tab-content" class="tab-content"></div>
       </main>
     </div>`;
   renderTabContent();
 }
+// Menu do avatar: quem entrou, o papel, o link (só o Vitor) e Sair.
+function avatarMenuHTML() {
+  const link = (ROLE === 'editor') ? `<button type="button" class="av-op" id="btn-copiar" role="menuitem" onclick="copiarLink()">${ph('link')}<span>Link de redirecionamento</span></button>` : '';
+  return `<div class="av-quem"><span class="av-ini" aria-hidden="true">${esc((USER_EMAIL || '?').charAt(0).toUpperCase())}</span>
+      <div><div class="av-email">${esc(USER_EMAIL || '')}</div><div class="av-papel">${esc(papelRotulo())}</div></div></div>
+    ${link}
+    <button type="button" class="av-op sair" role="menuitem" onclick="sairHub()">${ph('sign-out')}<span>Sair</span></button>`;
+}
+function fecharAvatar() {
+  const mn = document.getElementById('avatar-menu'); if (mn) mn.remove();
+  const b = document.getElementById('avatar-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('pointerdown', foraDoAvatar, true);
+  document.removeEventListener('keydown', escAvatar, true);
+}
+function foraDoAvatar(e) { if (!e.target.closest('#avatar-menu,#avatar-btn')) fecharAvatar(); }
+function escAvatar(e) { if (e.key === 'Escape') { fecharAvatar(); const b = document.getElementById('avatar-btn'); if (b) b.focus(); } }
+window.abrirAvatar = function(ev) {
+  if (document.getElementById('avatar-menu')) { fecharAvatar(); return; }
+  const b = document.getElementById('avatar-btn'); if (!b) return;
+  const mn = document.createElement('div');
+  mn.id = 'avatar-menu'; mn.className = 'avatar-menu'; mn.setAttribute('role', 'menu'); mn.setAttribute('aria-label', 'Sua conta');
+  mn.innerHTML = avatarMenuHTML();
+  document.body.appendChild(mn);
+  const r = b.getBoundingClientRect(), W = mn.offsetWidth, H = mn.offsetHeight;
+  const celular = window.matchMedia('(max-width:620px)').matches;
+  let x = celular ? r.right - W : r.right + 10, y = celular ? r.bottom + 8 : r.bottom - H;
+  mn.style.left = Math.max(8, Math.min(x, innerWidth - W - 8)) + 'px';
+  mn.style.top = Math.max(8, Math.min(y, innerHeight - H - 8)) + 'px';
+  b.setAttribute('aria-expanded', 'true');
+  document.addEventListener('pointerdown', foraDoAvatar, true);
+  document.addEventListener('keydown', escAvatar, true);
+  const prim = mn.querySelector('.av-op'); if (prim) prim.focus();
+};
 
 function renderTabContent() {
   const cont = document.getElementById('tab-content');
   if (!cont) return;
+  pintarCabecalho();
   if (tabAtivo === 'plan') {
     if (planView === 'macro') { renderMacroView(); return; }
     if (planView && planView.startsWith('campanha:')) { renderCampanha(planView.slice(9)); return; }
@@ -2286,7 +2684,7 @@ function renderTabContent() {
     renderSecM();
   } else if (tabAtivo === 'copy') {
     if (copyMode === null) { buildCopyCiclos(); return; }
-    cont.innerHTML = `<div style="font-size:13px;color:var(--z-text-sec);padding:8px 0">Carregando copies...</div>`;
+    cont.innerHTML = esqueletoHTML('Carregando os textos do ciclo…');
     const docId = copyCiclo || cicloDocId((estado.planejamentos||[])[0]);
     if (!docId) {
       cont.innerHTML = `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo de planejamento disponível. Adicione um planejamento primeiro na aba Planejamento.</p>`;
@@ -2295,7 +2693,7 @@ function renderTabContent() {
     carregarCiclo(docId).then(() => { if (tabAtivo === 'copy' && copyMode !== null) buildCopyTab(); });
   } else if (tabAtivo === 'design') {
     if (designMode === null) { if (designView === 'feed') renderFeed(); else buildDesignCiclos(); return; }
-    cont.innerHTML = `<div style="font-size:13px;color:var(--z-text-sec);padding:8px 0">Carregando artes...</div>`;
+    cont.innerHTML = esqueletoHTML('Carregando as artes do ciclo…');
     const docId = copyCiclo || cicloDocId((estado.planejamentos||[])[0]);
     if (!docId) {
       cont.innerHTML = `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo de planejamento disponível. Adicione um planejamento primeiro na aba Planejamento.</p>`;
@@ -2303,24 +2701,16 @@ function renderTabContent() {
     }
     carregarCiclo(docId).then(() => { if (tabAtivo === 'design' && designMode !== null) buildDesignTab(); });
   } else if (tabAtivo === 'metricas') {
-    cont.innerHTML = `<div style="font-size:13px;color:var(--z-text-sec);padding:8px 0">Carregando métricas...</div>`;
+    cont.innerHTML = esqueletoHTML('Carregando as métricas…', 'metricas');
     carregarMetricas().then(() => { if (tabAtivo === 'metricas') buildMetricasTab(); });
   } else {
-    if (ehVisualizador()) {
-      subMode = 'vis'; // equipe de design só visualiza a Base de Dados
-      cont.innerHTML = `<div id="sprint-wrap"></div><div id="pend-wrap"></div><div id="ideias-wrap"></div><div id="atas-wrap"></div><div id="sub-content"></div>`;
-    } else {
-      cont.innerHTML = `
-        <div id="sprint-wrap"></div>
-        <div id="pend-wrap"></div>
-        <div id="ideias-wrap"></div>
-        <div id="atas-wrap"></div>
-        <div class="sub-bar">
-          <button class="sub-btn${subMode==='vis'?' active':''}" onclick="setSubMode('vis')">👁 Visualização</button>
-          <button class="sub-btn${subMode==='edit'?' active':''}" onclick="setSubMode('edit')">✏ Edição</button>
-        </div>
-        <div id="sub-content"></div>`;
-    }
+    // A engrenagem da Base de Dados vale para todos os papéis, inclusive o Bonina (combinado 04/12).
+    cont.innerHTML = `
+      <div id="sprint-wrap"></div>
+      <div id="pend-wrap"></div>
+      <div id="ideias-wrap"></div>
+      <div id="atas-wrap"></div>
+      <div id="sub-content"></div>`;
     renderSprint();
     renderPendencias();
     renderSubContent();
@@ -2349,7 +2739,7 @@ function buildEditSections() {
     </div>`;
   }
   document.getElementById('sub-content').innerHTML = `
-    <div class="save-bar saved" id="save-bar"><span class="save-bar-ico">✓</span> As alterações são salvas automaticamente</div>
+    <div class="save-bar saved" id="save-bar"><span class="save-bar-ico">${ph('check')}</span> As alterações são salvas automaticamente</div>
     <div class="tier-lbl t1"><span class="tier-badge">Tier 1</span> Cliente preenche sozinho</div>
     ${sc('a','t1','A','Dados da empresa','Informações básicas de cadastro')}
     ${sc('b','t1','B','Dados fiscais para NF-e','Para emissão de nota fiscal eletrônica')}
@@ -2377,28 +2767,116 @@ function buildEditSections() {
 // Selo nas seções que ficam na área do cliente (Tier 1) — deixa claro de onde
 // veio a informação sem precisar abrir a Edição.
 function dvTagCliente() { return '<span class="dv-tag-cli">área do cliente</span>'; }
-// Faixa "última atualização": quem mexeu por último na Base de Dados e quando.
+// "Última atualização": quem mexeu por último na Base de Dados e quando. Só texto, no
+// topo da página, ao lado da engrenagem (antes era um bloco no meio da visualização).
 function dvUltimaEdicaoHTML() {
   const u = (estado.meta && estado.meta.ultimaEdicao) || null;
   if (!u || !u.em) return '';
-  const d = new Date(u.em);
-  const quando = isNaN(d) ? '' : d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  // mesmo formato do cabeçalho dos ciclos ("Atualizado ontem às 14:02 por Gabi");
+  // quando foi a cliente, a frase fica na cor dela para chamar a atenção
   const cli = u.role === 'cliente';
-  return `<div class="dv-lastedit${cli ? ' cli' : ''}">
-    <span class="dv-le-ico">${cli ? '🔔' : '✓'}</span>
-    <span>Última atualização ${cli ? '<strong>pelo cliente</strong>' : ''} — ${esc(u.por || '')}${quando ? ' · ' + quando : ''}</span>
-  </div>`;
+  const nome = nomeDeQuem(u.por || u.role);
+  return `<span class="hh-ult${cli ? ' cli' : ''}">Atualizado ${quandoRelativo(u.em)}${nome ? ' por ' + (cli ? '<strong>' + esc(nome) + '</strong>' : esc(nome)) : ''}</span>`;
+}
+// Topo da Base de Dados: última atualização + engrenagem (Vitor e Gabi; a Bonina só lê).
+function dadosTopoHTML() {
+  return dvUltimaEdicaoHTML() + engrenagemHTML(subMode === 'edit', `setSubMode('${subMode === 'edit' ? 'vis' : 'edit'}')`);
+}
+// ── Cabeçalho de cada área (prévia 2): migalhas, título com o período em itálico,
+// "Atualizado … por" e a engrenagem à direita. Só desenha: não lê nem grava nada no banco.
+const MESES_NOMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+// "Junho — Agosto 2026" → "junho a agosto"; "Janeiro — Fevereiro 2027" → "janeiro e fevereiro".
+function periodoFrase(periodo) {
+  const t = String(periodo || '').toLowerCase().replace(/\d{4}/g, '').trim();
+  const ms = MESES_NOMES.filter(m => t.includes(m)).sort((a, b) => t.indexOf(a) - t.indexOf(b));
+  if (!ms.length) return t.replace(/\s*[—–-]\s*/g, ' a ').trim();
+  if (ms.length === 1) return ms[0];
+  const i = MESES_NOMES.indexOf(ms[0]), j = MESES_NOMES.indexOf(ms[ms.length - 1]);
+  return ms[0] + (((j - i + 12) % 12) === 1 ? ' e ' : ' a ') + ms[ms.length - 1];
+}
+function nomeDeQuem(quem) {
+  const q = String(quem || '');
+  const p = papelDoEmail(q) || (['editor', 'cliente', 'visualizador'].includes(q) ? q : null);
+  return p === 'editor' ? 'Vitor' : p === 'cliente' ? 'Gabi' : p === 'visualizador' ? 'Bonina' : q.split('@')[0];
+}
+function quandoRelativo(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const hoje = new Date(), dia = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+  const dif = Math.round((dia(hoje) - dia(d)) / 864e5);
+  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (dif === 0) return 'hoje às ' + hora;
+  if (dif === 1) return 'ontem às ' + hora;
+  return 'em ' + d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', ...(d.getFullYear() !== hoje.getFullYear() ? { year: 'numeric' } : {}) });
+}
+// O registro mais novo do histórico das peças do ciclo aberto (copy ou design).
+function ultimoDoHistorico(dados) {
+  let ult = null;
+  for (const peca of Object.values((dados && dados.itens) || {}))
+    for (const h of ((peca && peca.historico) || []))
+      if (h && h.em && (!ult || h.em > ult.em)) ult = h;
+  return ult;
+}
+function atualizadoHTML(ev) {
+  if (!ev || !ev.em) return '';
+  const quando = quandoRelativo(ev.em), nome = nomeDeQuem(ev.por);
+  return `<span class="hh-ult">Atualizado ${quando}${nome ? ' por ' + esc(nome) : ''}</span>`;
+}
+// Em que lugar da área a pessoa está: null = na lista de ciclos.
+function lugarNaArea() {
+  const plist = estado.planejamentos || [];
+  const doCiclo = () => plist.find(p => cicloDocId(p) === copyCiclo) || plist[0] || {};
+  if (tabAtivo === 'plan') {
+    if (planView === 'macro') return { onde: 'Visão macro', titulo: 'Visão <span class="acento">macro do ano</span>', voltar: 'fecharMacro()' };
+    if (planView && planView.startsWith('campanha:')) {
+      const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === planView.slice(9));
+      return { onde: 'Campanha', titulo: 'Campanha' + (k && k.nome ? ` <span class="acento">${esc(k.nome)}</span>` : ''), voltar: 'fecharCampanha()' };
+    }
+    if (planOpen) {
+      const p = plist[planOpen.idx] || {};
+      return { periodo: p.periodo, voltar: 'voltarPlan()',
+               gear: ROLE === 'editor' ? engrenagemHTML(planOpen.mode === 'edit', 'trocarModoPlan()') : '' };
+    }
+  } else if (tabAtivo === 'copy' && copyMode !== null) {
+    return { periodo: doCiclo().periodo, voltar: 'voltarCiclosCopy()', dados: copyData,
+             gear: ROLE === 'editor' ? engrenagemHTML(copyMode === 'edit', 'trocarModoCopy()') : '' };
+  } else if (tabAtivo === 'design') {
+    if (designMode !== null) return { periodo: doCiclo().periodo, voltar: 'voltarCiclosDesign()', dados: designData };
+    if (designView === 'feed') return { onde: 'Feed do Instagram', titulo: 'Feed do <span class="acento">Instagram</span>', voltar: 'fecharFeed()' };
+  }
+  return null;
+}
+function pintarCabecalho() {
+  const m = TAB_META[tabAtivo] || TAB_META.plan;
+  const mig = document.getElementById('migalhas'), tit = document.getElementById('main-title');
+  const acoes = document.getElementById('hh-acoes');
+  if (!tit) return;
+  const l = lugarNaArea();
+  if (!l) {
+    tit.textContent = m.title;
+    if (mig) { mig.hidden = true; mig.innerHTML = ''; }
+    if (acoes) acoes.innerHTML = tabAtivo === 'dados' ? dadosTopoHTML() : '';
+    return;
+  }
+  const onde = l.periodo ? String(l.periodo) : l.onde;
+  tit.innerHTML = l.periodo
+    ? `${esc(m.title)} de <span class="acento">${esc(periodoFrase(l.periodo))}</span>`
+    : l.titulo;
+  if (mig) {
+    mig.hidden = false;
+    mig.innerHTML = `<button type="button" onclick="${l.voltar}">${esc(m.title)}</button>${ph('caret-right')}<span aria-current="page">${esc(onde)}</span>`;
+  }
+  if (acoes) acoes.innerHTML = (l.dados ? atualizadoHTML(ultimoDoHistorico(l.dados)) : '') + (l.gear || '');
 }
 // Perfis oficiais da Zelo — servem de link quando o campo de URL da plataforma
 // ainda está vazio na Base de Dados (o cliente pode sobrescrever em Edição).
 const REDES_ZELO = {
-  'Instagram': { url:'https://www.instagram.com/zeloconsultoria', ico:'📸' },
-  'Facebook':  { url:'https://www.facebook.com/ZeloConsultoria/', ico:'👍' },
-  'LinkedIn':  { url:'https://www.linkedin.com/company/zeloconsultoria/posts/?feedView=all', ico:'💼' },
-  'Site':      { url:'https://www.zeloconsultoria.com.br', ico:'🌐' },
-  'Blog':      { url:'', ico:'📝' },
-  'TikTok':    { url:'', ico:'🎵' },
-  'YouTube':   { url:'', ico:'▶️' },
+  'Instagram': { url:'https://www.instagram.com/zeloconsultoria', ico:'instagram-logo' },
+  'Facebook':  { url:'https://www.facebook.com/ZeloConsultoria/', ico:'facebook-logo' },
+  'LinkedIn':  { url:'https://www.linkedin.com/company/zeloconsultoria/posts/?feedView=all', ico:'linkedin-logo' },
+  'Site':      { url:'https://www.zeloconsultoria.com.br', ico:'globe' },
+  'Blog':      { url:'', ico:'article' },
+  'TikTok':    { url:'', ico:'tiktok-logo' },
+  'YouTube':   { url:'', ico:'youtube-logo' },
 };
 function buildDocView() {
   function pillsCSV(str, cls) {
@@ -2427,25 +2905,25 @@ function buildDocView() {
 
   // SWOT interativa (2x2, hover/clique revela os itens)
   const swotMeta = [
-    { key:'forcas',        lbl:'Forças',        ico:'💪', cls:'f' },
-    { key:'fraquezas',     lbl:'Fraquezas',     ico:'🔧', cls:'w' },
-    { key:'oportunidades', lbl:'Oportunidades', ico:'🚀', cls:'o' },
-    { key:'ameacas',       lbl:'Ameaças',       ico:'⚠️', cls:'a' }
+    { key:'forcas',        lbl:'Forças',        ico:'barbell', cls:'f' },
+    { key:'fraquezas',     lbl:'Fraquezas',     ico:'wrench', cls:'w' },
+    { key:'oportunidades', lbl:'Oportunidades', ico:'rocket-launch', cls:'o' },
+    { key:'ameacas',       lbl:'Ameaças',       ico:'warning', cls:'a' }
   ];
   const swotHTML = swotMeta.map(q => {
     const items = (sw[q.key] || '').split('\n').map(s => s.trim()).filter(Boolean);
     const lis = items.length ? items.map(it => `<li>${esc(it)}</li>`).join('') : '<li class="dv-q-empty">— nada informado —</li>';
     return `<div class="dv-q dv-q-${q.cls}" onclick="this.classList.toggle('open')">
-      <div class="dv-q-head"><span class="dv-q-ico">${q.ico}</span><span class="dv-q-lbl">${q.lbl}</span><span class="dv-q-count">${items.length}</span><span class="dv-q-chev">▼</span></div>
+      <div class="dv-q-head"><span class="dv-q-ico">${ph(q.ico)}</span><span class="dv-q-lbl">${q.lbl}</span><span class="dv-q-count">${items.length}</span><span class="dv-q-chev">${ph('caret-down')}</span></div>
       <ul class="dv-q-items">${lis}</ul>
       ${items.length ? '<div class="dv-q-hint">toque para abrir</div>' : ''}
     </div>`;
   }).join('');
 
   const matsHTML = mats.length ? mats.map(m => {
-    const inner = `<div class="dv-mat-ico">📎</div>
+    const inner = `<div class="dv-mat-ico">${ph('paperclip')}</div>
       <div class="dv-mat-txt"><div class="dv-mat-tit">${esc(m.titulo || m.tipo || 'Material')}</div>${m.tipo ? `<div class="dv-mat-tipo">${esc(m.tipo)}</div>` : ''}</div>
-      ${m.link ? '<div class="dv-mat-arrow">↗</div>' : ''}`;
+      ${m.link ? `<div class="dv-mat-arrow">${ph('arrow-up-right')}</div>` : ''}`;
     return m.link ? `<a class="dv-mat" href="${esc(m.link)}" target="_blank" rel="noopener">${inner}</a>`
                   : `<div class="dv-mat dv-mat-nolink">${inner}</div>`;
   }).join('') : '<div class="dv-empty">Nenhum material adicionado ainda. Adicione em <strong>Edição → Materiais de apoio</strong>.</div>';
@@ -2454,7 +2932,7 @@ function buildDocView() {
   // continua no modo Edição, mas não polui a visualização.
   const refsHTML = refs.map(r => `
     <div class="dv-ref">
-      <div class="dv-ref-top"><span class="dv-ref-nome">${esc(r.nome)}</span>${r.link ? `<a class="dv-ref-link" href="${esc(r.link)}" target="_blank" rel="noopener">↗ ver</a>` : ''}</div>
+      <div class="dv-ref-top"><span class="dv-ref-nome">${esc(r.nome)}</span>${r.link ? `<a class="dv-ref-link" href="${esc(r.link)}" target="_blank" rel="noopener">${ph('arrow-up-right')}ver</a>` : ''}</div>
     </div>`).join('');
 
   // ── Blocos que a Visualização não mostrava ──────────────────────────────────
@@ -2467,16 +2945,16 @@ function buildDocView() {
     emp.email, emp.whatsapp || emp.telefone, emp.site, emp.endereco, emp.cnpj && 'CNPJ ' + emp.cnpj
   ].filter(Boolean);
   const cardEmpresa = empLinhas.length ? `<div class="dv-card">
-      <div class="dv-card-t">🏢 Empresa e Contato ${dvTagCliente()}</div>
+      <div class="dv-card-t">${ph('buildings')}Empresa e Contato ${dvTagCliente()}</div>
       <div class="dv-blk-v">${esc(emp.nomeFantasia || emp.razaoSocial || '')}</div>
       ${empLinhas.map(l => `<div class="dv-line">${esc(l)}</div>`).join('')}
     </div>` : '';
   const cardPlats = plats.length ? `<div class="dv-card">
-      <div class="dv-card-t">🌐 Presença Digital ${dvTagCliente()}</div>
+      <div class="dv-card-t">${ph('globe')}Presença Digital ${dvTagCliente()}</div>
       <div class="dv-redes">${plats.map(p => {
-        const ico = (REDES_ZELO[p.nome]||{}).ico || '🔗';
+        const ico = ph((REDES_ZELO[p.nome]||{}).ico || 'link');
         return p.url
-          ? `<a class="dv-rede" href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir ${esc(p.nome)}"><span class="dv-rede-ico">${ico}</span><span class="dv-rede-nome">${esc(p.nome)}</span><span class="dv-rede-seta">↗</span></a>`
+          ? `<a class="dv-rede" href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir ${esc(p.nome)}"><span class="dv-rede-ico">${ico}</span><span class="dv-rede-nome">${esc(p.nome)}</span><span class="dv-rede-seta">${ph('arrow-up-right')}</span></a>`
           : `<span class="dv-rede off" title="Sem link cadastrado"><span class="dv-rede-ico">${ico}</span><span class="dv-rede-nome">${esc(p.nome)}</span></span>`;
       }).join('')}</div>
       ${blk('Quem cuidava antes', pres.gestorAnterior)}
@@ -2484,7 +2962,7 @@ function buildDocView() {
     </div>` : '';
   const relTem = rel.motivacao || rel.oQueJaTentou || rel.disponibilidade || rel.fontesInternas || rel.materiaisExistentes;
   const cardRel = relTem ? `<div class="dv-card">
-      <div class="dv-card-t">💬 Relação com as redes ${dvTagCliente()}</div>
+      <div class="dv-card-t">${ph('chat-circle')}Relação com as redes ${dvTagCliente()}</div>
       ${blk('Por que investir agora', rel.motivacao)}
       ${blk('O que já tentou', rel.oQueJaTentou)}
       ${blk('Disponibilidade', rel.disponibilidade)}
@@ -2493,15 +2971,14 @@ function buildDocView() {
     </div>` : '';
   // Concorrentes segue o mesmo padrão enxuto das Referências: nome + link.
   const cardConc = conc.length ? `<div class="dv-card dv-card-full">
-      <div class="dv-card-t">🔎 Concorrentes</div>
+      <div class="dv-card-t">${ph('magnifying-glass')}Concorrentes</div>
       <div class="dv-refs">${conc.map(c => `<div class="dv-ref">
-        <div class="dv-ref-top"><span class="dv-ref-nome">${esc(c.nome)}</span>${c.link ? `<a class="dv-ref-link" href="${esc(c.link)}" target="_blank" rel="noopener">↗ ver</a>` : ''}</div>
+        <div class="dv-ref-top"><span class="dv-ref-nome">${esc(c.nome)}</span>${c.link ? `<a class="dv-ref-link" href="${esc(c.link)}" target="_blank" rel="noopener">${ph('arrow-up-right')}ver</a>` : ''}</div>
       </div>`).join('')}</div>
     </div>` : '';
   const extras = cardEmpresa + cardPlats + cardRel;
 
   document.getElementById('sub-content').innerHTML = `
-    ${dvUltimaEdicaoHTML()}
     <div class="dv-hero">
       ${id.slogan ? `<div class="dv-hero-slogan">“${esc(id.slogan)}”</div>` : ''}
       ${id.posicionamento ? `<div class="dv-hero-pos">${esc(id.posicionamento)}</div>` : ''}
@@ -2510,27 +2987,27 @@ function buildDocView() {
 
     <div class="dv-grid">
       <div class="dv-card">
-        <div class="dv-card-t">🎯 Identidade</div>
+        <div class="dv-card-t">${ph('target')}Identidade</div>
         ${id.naoE ? `<div class="dv-blk"><div class="dv-blk-l">O que NÃO somos</div><div class="dv-blk-v">${esc(id.naoE)}</div></div>` : ''}
         <div class="dv-blk"><div class="dv-blk-l">Temas centrais</div><div class="dv-pills">${pillsCSV(id.temasOK)}</div></div>
         <div class="dv-blk"><div class="dv-blk-l">Temas a evitar</div><div class="dv-pills">${pillsCSV(id.temasEvitar,'terra')}</div></div>
       </div>
       <div class="dv-card">
-        <div class="dv-card-t">👥 Público-Alvo</div>
+        <div class="dv-card-t">${ph('users')}Público-Alvo</div>
         <div class="dv-blk-v">${esc(pub.descricao) || '—'}</div>
         ${blk('Pergunta que a marca responde', pub.perguntaChave)}
         ${blk('O que esse público precisa saber', pub.oQuePrecisaSaber)}
         ${blk('Jornada até virar cliente', pub.jornada)}
       </div>
       <div class="dv-card">
-        <div class="dv-card-t">🚩 Objetivos</div>
+        <div class="dv-card-t">${ph('flag')}Objetivos</div>
         <div class="dv-blk-v">${esc(obj.objetivo6m) || '—'}</div>
         ${blk('Como medir o sucesso', obj.metrica)}
         ${blk('Eventos e datas à frente', obj.eventosProximos)}
         ${blk('O que seria um fracasso', obj.fracasso)}
       </div>
       <div class="dv-card">
-        <div class="dv-card-t">🗣️ Guia de Voz</div>
+        <div class="dv-card-t">${ph('microphone-stage')}Guia de Voz</div>
         ${voz.tomFrase ? `<div class="dv-blk-v">${esc(voz.tomFrase)}</div>` : ''}
         <div class="dv-blk"><div class="dv-blk-l">Vocabulário positivo</div><div class="dv-pills">${pillsCSV(voz.palavrasOK)}</div></div>
         <div class="dv-blk"><div class="dv-blk-l">A evitar</div><div class="dv-pills">${pillsCSV(voz.palavrasEvitar,'terra')}</div></div>
@@ -2539,17 +3016,17 @@ function buildDocView() {
     </div>
 
     <div class="dv-card dv-card-full">
-      <div class="dv-card-t">📊 Análise SWOT <span class="dv-card-hint">passe o mouse (ou toque) em cada quadrante</span></div>
+      <div class="dv-card-t">${ph('chart-bar')}Análise SWOT <span class="dv-card-hint">passe o mouse (ou toque) em cada quadrante</span></div>
       <div class="dv-swot">${swotHTML}</div>
     </div>
 
     <div class="dv-card dv-card-full">
-      <div class="dv-card-t">📎 Materiais de Apoio</div>
+      <div class="dv-card-t">${ph('paperclip')}Materiais de Apoio</div>
       <div class="dv-mats">${matsHTML}</div>
     </div>
 
     ${refs.length ? `<div class="dv-card dv-card-full">
-      <div class="dv-card-t">⭐ Referências de Marca</div>
+      <div class="dv-card-t">${ph('star')}Referências de Marca</div>
       <div class="dv-refs">${refsHTML}</div>
     </div>` : ''}
 
@@ -2620,25 +3097,25 @@ function pendCalcular(){
     const artePronta   = (id)=>temArte(id)  && !['aprovado','ajustes_necessarios'].includes(des(id));
 
     if (ehCliente()) {
-      add('📅', 'Planejamento do ciclo para validar', planPendente, 'plan', c.docId, null, true);
-      add('✍️', 'Textos prontos esperando sua validação', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', true);
-      add('🎨', 'Artes e vídeos esperando sua validação', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', true);
+      add('calendar-blank', 'Planejamento do ciclo para validar', planPendente, 'plan', c.docId, null, true);
+      add('pen-nib', 'Textos prontos esperando sua validação', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', true);
+      add('palette', 'Artes e vídeos esperando sua validação', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', true);
     } else if (ehVisualizador()) {
       // Texto aprovado pela Gabi = liberado para produzir. É a fila da Bonina.
-      add('✅', 'Textos aprovados, prontos para produzir', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'copy', c.docId, 'aprovado', true);
-      add('✏️', 'Artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', true);
+      add('check-circle', 'Textos aprovados, prontos para produzir', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'copy', c.docId, 'aprovado', true);
+      add('pencil-simple', 'Artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', true);
     } else {
       // O Vitor coordena, então vê o processo inteiro — mas separado: o que está NA MÃO
       // dele conta no número; o que está com a Gabi ou com a Bonina fica numa fila à
       // parte. Misturar as duas fazia a fila dos outros parecer cobrança para ele.
-      add('✏️', 'Textos com ajuste pedido pela Gabi', its.filter(it=>gabi(it.id)==='revisao_necessaria').length, 'copy', c.docId, 'ajustes', true);
-      add('📝', 'Conteúdos ainda sem copy', its.filter(it=>!temTexto(it.id)).length, 'copy', c.docId, 'semtexto', false);
-      add('📊', `No ar há mais de ${DIAS_CARENCIA_METRICA} dias e ainda sem métrica`, its.filter(it=>pendDataPassou(it.data, c.ano, DIAS_CARENCIA_METRICA) && (temTexto(it.id)||temArte(it.id)) && !comDados(it.id)).length, 'metricas', c.docId, null, false);
-      add('📅', 'planejamento para validar', planPendente, 'plan', c.docId, null, false, 'Gabi');
-      add('⏳', 'textos para validar', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', false, 'Gabi');
-      add('⏳', 'artes para validar', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', false, 'Gabi');
-      add('🖼', 'textos aprovados ainda sem arte', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'design', c.docId, 'semtexto', false, 'Bonina');
-      add('✏️', 'artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', false, 'Bonina');
+      add('pencil-simple', 'Textos com ajuste pedido pela Gabi', its.filter(it=>gabi(it.id)==='revisao_necessaria').length, 'copy', c.docId, 'ajustes', true);
+      add('note-pencil', 'Conteúdos ainda sem copy', its.filter(it=>!temTexto(it.id)).length, 'copy', c.docId, 'semtexto', false);
+      add('chart-bar', `No ar há mais de ${DIAS_CARENCIA_METRICA} dias e ainda sem métrica`, its.filter(it=>pendDataPassou(it.data, c.ano, DIAS_CARENCIA_METRICA) && (temTexto(it.id)||temArte(it.id)) && !comDados(it.id)).length, 'metricas', c.docId, null, false);
+      add('calendar-blank', 'planejamento para validar', planPendente, 'plan', c.docId, null, false, 'Gabi');
+      add('hourglass-simple', 'textos para validar', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', false, 'Gabi');
+      add('hourglass-simple', 'artes para validar', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', false, 'Gabi');
+      add('image', 'textos aprovados ainda sem arte', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'design', c.docId, 'semtexto', false, 'Bonina');
+      add('pencil-simple', 'artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', false, 'Bonina');
     }
   });
   linhas.sort((a,b)=>(b.urg?1:0)-(a.urg?1:0));
@@ -2647,7 +3124,7 @@ function pendCalcular(){
 function renderPendencias(){
   const wrap=document.getElementById('pend-wrap'); if(!wrap) return;
   if(!asstCache.carregado){
-    wrap.innerHTML=`<div class="pd-panel"><div class="pd-head"><span class="pd-ico">🧭</span><span class="pd-t">O que está esperando você</span><span class="pd-load">carregando…</span></div></div>`;
+    wrap.innerHTML=`<div class="pd-panel"><div class="pd-head"><span class="pd-ico">${ph('compass')}</span><span class="pd-t">O que está esperando você</span><span class="pd-load">carregando…</span></div></div>`;
     return;
   }
   const linhas=pendCalcular();
@@ -2656,7 +3133,7 @@ function renderPendencias(){
   const totalOutros=linhas.filter(l=>l.dono!=='voce').reduce((a,l)=>a+l.n,0);
   const janela = ciclosDoPainel().map(c=>c.periodo).filter(Boolean).join(' · ');
   if(!total && !totalOutros){
-    wrap.innerHTML=`<div class="pd-panel ok"><div class="pd-head"><span class="pd-ico">✅</span><span class="pd-t">Tudo em dia por aqui</span>${janela?`<span class="pd-janela">${esc(janela)}</span>`:''}</div></div>`;
+    wrap.innerHTML=`<div class="pd-panel ok"><div class="pd-head"><span class="pd-ico">${ph('check-circle')}</span><span class="pd-t">Tudo em dia por aqui</span>${janela?`<span class="pd-janela">${esc(janela)}</span>`:''}</div></div>`;
     return;
   }
   // O nome vem do cadastro de planejamentos; se o ciclo ainda não estiver lá,
@@ -2684,16 +3161,16 @@ function renderPendencias(){
         const cab = nome ? `<div class="pd-grupo">${esc(nome)}</div>` : '';
         return cab + porCiclo.get(docId).map(({l,i})=>{
           const outro = l.dono!=='voce';
-          const txt = outro ? `${l.ico} <span class="pd-quem">${esc(l.dono)}</span> · ${esc(l.txt)}` : `${l.ico} ${esc(l.txt)}`;
+          const txt = outro ? `${ph(l.ico)}<span class="pd-quem">${esc(l.dono)}</span> · ${esc(l.txt)}` : `${ph(l.ico)}${esc(l.txt)}`;
           return `<button class="pd-row${l.urg&&!outro?' urg':''}${outro?' outro':''}" onclick="irPend(${i})">
            <span class="pd-n">${l.n}</span>
            <span class="pd-txt">${txt}</span>
-           <span class="pd-go">→</span>
+           <span class="pd-go">${ph('arrow-right')}</span>
          </button>`;
         }).join('');
       }).join('');
     };
-    const minhas = total ? grupos(l=>l.dono==='voce') : `<div class="pd-vazio">✅ Nada na sua mão agora.</div>`;
+    const minhas = total ? grupos(l=>l.dono==='voce') : `<div class="pd-vazio">${ph('check-circle')}Nada na sua mão agora.</div>`;
     const outras = totalOutros ? `<div class="pd-secao">Com os outros <span>— não depende de você</span></div>` + grupos(l=>l.dono!=='voce') : '';
     corpo = `<div class="pd-body">${minhas}${outras}</div>`;
   }
@@ -2704,9 +3181,9 @@ function renderPendencias(){
     ? `<div class="pd-janela-bar">Mostrando só o ciclo atual e o próximo</div>` : '';
   wrap.innerHTML=`<div class="pd-panel${total?'':' calmo'}">
     <div class="pd-head" onclick="togglePend()">
-      <span class="pd-ico">${total?'🧭':'✅'}</span><span class="pd-t">${total?'O que está esperando você':'Nada na sua mão agora'}</span>
+      <span class="pd-ico">${ph(total?'compass':'check-circle')}</span><span class="pd-t">${total?'O que está esperando você':'Nada na sua mão agora'}</span>
       ${totalOutros?`<span class="pd-outros" title="Itens com a Gabi ou com a Bonina">${totalOutros} com os outros</span>`:''}
-      ${total?`<span class="pd-total">${total}</span>`:''}<span class="pd-chev">${pendAberto?'▾':'▸'}</span>
+      ${total?`<span class="pd-total">${total}</span>`:''}<span class="pd-chev">${ph(pendAberto?'caret-down':'caret-right')}</span>
     </div>${faixa}${corpo}</div>`;
 }
 window.togglePend = function(){ pendAberto=!pendAberto; renderPendencias(); };
@@ -2805,24 +3282,24 @@ function renderSprint(){
       pend: atras.reduce((a, x) => a + (x.r.total - x.r.feito), 0) };
   });
   const meu = ROLE === 'editor' ? 'Vitor' : (ehCliente() ? 'Gabi' : 'Bonina');
-  const titulo = `🏁 Sprint · ${esc(s.nome)} de ${sem.length} · ${fmtDiaMes(s.inicio)}–${fmtDiaMes(s.fim)}`;
+  const titulo = `${ph('flag-checkered')}Sprint · ${esc(s.nome)} de ${sem.length} · ${fmtDiaMes(s.inicio)}–${fmtDiaMes(s.fim)}`;
   const resumo = pessoas.map(p => `<span class="sp-mini"><b style="color:${SPRINT_QUEM[p.quem].cor}">${p.quem}</b> ${p.total ? `${p.feito}/${p.total}` : '—'}${p.pend ? ` <span class="sp-mini-atras">+${p.pend}</span>` : ''}</span>`).join('');
   if (!sprintAberto) {
     wrap.innerHTML = `<div class="sp-panel"><div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0">
-      <span class="sp-t">${titulo}</span>${resumo}<span class="pd-chev">▸</span></div></div>`;
+      <span class="sp-t">${titulo}</span>${resumo}<span class="pd-chev">${ph('caret-right')}</span></div></div>`;
     return;
   }
   const trilha = sem.map((w, i) => `<div class="sp-sem${i < ia ? ' passou' : ''}${i === ia ? ' agora' : ''}">
       <b>${esc(w.nome)}</b><span>${fmtDiaMes(w.inicio)}</span></div>`).join('')
-    + `<div class="sp-sem sp-chegada"><b>🏁</b><span>${fmtDiaMes(sprintPlano.chegada)}</span></div>`;
+    + `<div class="sp-sem sp-chegada"><b>${ph('flag-checkered')}</b><span>${fmtDiaMes(sprintPlano.chegada)}</span></div>`;
   const notas = (x) => {
     if (x.r.semGrade && !['plano', 'validar-plano'].includes(x.t.etapa)) return `<span class="sp-esp">a grade ainda não existe</span>`;
-    return Object.entries(x.r.espera).map(([q, n]) => `<span class="sp-esp">⏸ ${n} esperando ${(SPRINT_QUEM[q] || {}).artigo || 'o'} ${q}</span>`).join('')
-      + (x.r.travado ? `<span class="sp-esp trav">🔒 ${x.r.travado} travado${x.r.travado > 1 ? 's' : ''}</span>` : '');
+    return Object.entries(x.r.espera).map(([q, n]) => `<span class="sp-esp">${ph('pause')}${n} esperando ${(SPRINT_QUEM[q] || {}).artigo || 'o'} ${q}</span>`).join('')
+      + (x.r.travado ? `<span class="sp-esp trav">${ph('lock')}${x.r.travado} travado${x.r.travado > 1 ? 's' : ''}</span>` : '');
   };
   const tarefa = (x) => {
     const ok = x.r.total && x.r.feito >= x.r.total;
-    return `<div class="sp-tar${ok ? ' ok' : ''}"><span class="sp-tar-t">${ok ? '✓ ' : ''}${esc(x.t.rotulo || SPRINT_ETAPA[x.t.etapa] || '')}</span>
+    return `<div class="sp-tar${ok ? ' ok' : ''}"><span class="sp-tar-t">${ok ? ph('check') : ''}${esc(x.t.rotulo || SPRINT_ETAPA[x.t.etapa] || '')}</span>
       <span class="sp-tar-n">${x.r.total ? `${x.r.feito} de ${x.r.total}` : '—'}</span>${notas(x)}</div>`;
   };
   const pistas = pessoas.map(p => {
@@ -2835,12 +3312,12 @@ function renderSprint(){
       <div class="sp-pista" role="img" aria-label="${p.quem}: ${pct}% da semana"><div class="sp-feito" style="width:${pct}%;background:${cor}"></div>
         <div class="sp-corredor" style="left:${pct}%;border-color:${cor}">${p.quem[0]}</div></div>
       ${p.desta.length ? p.desta.map(tarefa).join('') : ''}
-      ${p.pend ? `<div class="sp-atras">↩ ${p.pend} ainda de semanas anteriores: ${p.atras.map(x => esc(x.t.rotulo || '')).join(' · ')}</div>` : ''}
+      ${p.pend ? `<div class="sp-atras">${ph('arrow-u-up-left')}${p.pend} ainda de semanas anteriores: ${p.atras.map(x => esc(x.t.rotulo || '')).join(' · ')}</div>` : ''}
     </div>`;
   }).join('');
   wrap.innerHTML = `<div class="sp-panel aberto">
     <div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0"><span class="sp-t">${titulo}</span>
-      ${faltam != null ? `<span class="sp-faltam">${faltam > 0 ? `faltam ${faltam} dias para a chegada` : 'chegada'}</span>` : ''}<span class="pd-chev">▾</span></div>
+      ${faltam != null ? `<span class="sp-faltam">${faltam > 0 ? `faltam ${faltam} dias para a chegada` : 'chegada'}</span>` : ''}<span class="pd-chev">${ph('caret-down')}</span></div>
     ${sprintPlano.nota ? `<div class="sp-nota">${esc(sprintPlano.nota)}</div>` : ''}
     <div class="sp-trilha">${trilha}</div>
     <div class="sp-pistas">${pistas}</div>
@@ -2868,11 +3345,11 @@ window.irPend = function(i){
 // qualquer lado. Quando vira pauta de verdade, marca como aproveitada e sai da
 // lista ativa (fica guardada, não some).
 const IDEIA_TIPOS = [
-  { k:'conteudo', ico:'💡', lbl:'Conteúdo' },
-  { k:'campanha', ico:'🎯', lbl:'Campanha' },
-  { k:'arte',     ico:'🎨', lbl:'Arte' },
-  { k:'video',    ico:'🎬', lbl:'Vídeo' },
-  { k:'outro',    ico:'🗒️', lbl:'Outro' },
+  { k:'conteudo', ico:'lightbulb', lbl:'Conteúdo' },
+  { k:'campanha', ico:'target', lbl:'Campanha' },
+  { k:'arte',     ico:'palette', lbl:'Arte' },
+  { k:'video',    ico:'film-slate', lbl:'Vídeo' },
+  { k:'outro',    ico:'note', lbl:'Outro' },
 ];
 const ideiaTipo = (k) => IDEIA_TIPOS.find(t=>t.k===k) || IDEIA_TIPOS[0];
 let ideiasPainelAberto = false, ideiaAbertaId = null, ideiasVerUsadas = false;
@@ -2908,10 +3385,10 @@ function renderIdeias(){
     const i=ensureIdeiaDoc(i0.id);
     const ab=ideiaAbertaId===i.id, t=ideiaTipo(i.tipo);
     const head=`<div class="ata-item-head" onclick="toggleIdeia(${i.id})">
-        <span class="ideia-tipo" title="${t.lbl}">${t.ico}</span>
+        <span class="ideia-tipo" title="${t.lbl}">${ph(t.ico)}</span>
         <span class="ata-titulo">${esc(i.titulo||'Ideia sem título')}</span>
         <span class="ideia-autor">${esc(nomeCurto(i.autor))}</span>
-        <span class="ata-chev">${ab?'▾':'▸'}</span>
+        <span class="ata-chev">${ph(ab?'caret-down':'caret-right')}</span>
       </div>`;
     let body='';
     if(ab){
@@ -2920,15 +3397,15 @@ function renderIdeias(){
       body = pode
         ? `<div class="ata-item-body">
             <div class="ata-row"><label class="ata-lbl">Tipo</label>
-              <select onchange="updateIdeia(${i.id},'tipo',this.value)">${IDEIA_TIPOS.map(x=>`<option value="${x.k}"${x.k===(i.tipo||'conteudo')?' selected':''}>${x.ico} ${x.lbl}</option>`).join('')}</select></div>
+              <select onchange="updateIdeia(${i.id},'tipo',this.value)">${IDEIA_TIPOS.map(x=>`<option value="${x.k}"${x.k===(i.tipo||'conteudo')?' selected':''}>${x.lbl}</option>`).join('')}</select></div>
             <div class="ata-row"><label class="ata-lbl">Ideia</label><input type="text" value="${esc(i.titulo||'')}" placeholder="Ex.: série sobre adaptação escolar" oninput="updateIdeia(${i.id},'titulo',this.value)"></div>
             <div class="ata-row"><label class="ata-lbl">Detalhes</label>
               ${fmtbarHTML('ideia','ideia'+i.id,'selecione o texto e clique em N / I',true)}
               ${doc}
               <span class="ata-prog" id="ideia-prog-${i.id}"></span></div>
             <div class="ideia-acts">
-              <button class="ideia-usada" onclick="toggleIdeiaUsada(${i.id})">${i.usada?'↩ Voltar para as ativas':'✓ Já virou pauta'}</button>
-              <button class="ata-del" onclick="removeIdeia(${i.id})">✕ Remover</button>
+              <button class="ideia-usada" onclick="toggleIdeiaUsada(${i.id})">${i.usada?ph('arrow-u-up-left')+'Voltar para as ativas':ph('check')+'Já virou pauta'}</button>
+              <button class="ata-del" onclick="removeIdeia(${i.id})">${ph('x')}Remover</button>
             </div>
             <div class="ideia-rodape">Sugerida por ${esc(i.autor||'—')} · ${esc(fmtDataAta(i.data))}</div>
           </div>`
@@ -2946,7 +3423,7 @@ function renderIdeias(){
       <button class="ideia-aba${ideiasVerUsadas?' on':''}" onclick="setIdeiasVer(true)">Aproveitadas <span class="mes-n">${usadas.length}</span></button>
     </div>` : '';
   wrap.innerHTML=`<div class="atas-panel ideias-panel">
-      <div class="atas-head" onclick="toggleIdeiasPainel()"><span class="atas-ico">🧠</span><span class="atas-t">Brainstorming</span><span class="atas-count">${ativas.length}</span><span class="atas-chev">${ideiasPainelAberto?'▾':'▸'}</span></div>
+      <div class="atas-head" onclick="toggleIdeiasPainel()"><span class="atas-ico">${ph('brain')}</span><span class="atas-t">Brainstorming</span><span class="atas-count">${ativas.length}</span><span class="atas-chev">${ph(ideiasPainelAberto?'caret-down':'caret-right')}</span></div>
       ${ideiasPainelAberto?`<div class="atas-body">${abas}${vazio}${itens}${addBtn}</div>`:''}
     </div>`;
   // As células da tabela nascem na altura mínima: sem esta passada o texto some.
@@ -2972,7 +3449,7 @@ window.updateIdeia=function(id,campo,val){
   const head=document.querySelector('.ideias-panel .ata-item.open .ata-item-head');
   if(!head) return;
   if(campo==='titulo'){ const h=head.querySelector('.ata-titulo'); if(h) h.textContent=val||'Ideia sem título'; }
-  if(campo==='tipo'){ const t=head.querySelector('.ideia-tipo'); const meta=ideiaTipo(val); if(t){ t.textContent=meta.ico; t.title=meta.lbl; } }
+  if(campo==='tipo'){ const t=head.querySelector('.ideia-tipo'); const meta=ideiaTipo(val); if(t){ t.innerHTML=ph(meta.ico); t.title=meta.lbl; } }
 };
 window.toggleIdeiaUsada=function(id){ const i=(estado.ideias||[]).find(x=>x.id===id); if(i){ i.usada=!i.usada; ideiaAbertaId=null; agendarSalvamento(); renderIdeias(); showToast(i.usada?'✓ Ideia marcada como aproveitada':'Ideia voltou para as ativas'); } };
 window.removeIdeia=function(id){ if(!ideiasPodeEditar()) return; if(!confirm('Remover esta ideia?')) return; estado.ideias=(estado.ideias||[]).filter(x=>x.id!==id); agendarSalvamento(); renderIdeias(); };
@@ -3011,7 +3488,7 @@ function renderAtas(){
   const lista=atas.slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
   const itens=lista.map(a0=>{
     const a=ensureAtaDoc(a0.id), ab=atasAbertaId===a.id;
-    const head=`<div class="ata-item-head" onclick="toggleAta(${a.id})"><span class="ata-data">${esc(fmtDataAta(a.data))}</span><span class="ata-titulo">${esc(a.titulo||'Sem título')}</span><span class="ata-chev">${ab?'▾':'▸'}</span></div>`;
+    const head=`<div class="ata-item-head" onclick="toggleAta(${a.id})"><span class="ata-data">${esc(fmtDataAta(a.data))}</span><span class="ata-titulo">${esc(a.titulo||'Sem título')}</span><span class="ata-chev">${ph(ab?'caret-down':'caret-right')}</span></div>`;
     let body='';
     if(ab){
       const doc=`<div class="ata-doc" id="ata-doc-${a.id}">${
@@ -3024,7 +3501,7 @@ function renderAtas(){
               ${fmtbarHTML('ata','ata'+a.id,'selecione o texto e clique em N / I',true)}
               ${doc}
               <span class="ata-prog" id="ata-prog-${a.id}"></span></div>
-            <button class="ata-del" onclick="removeAta(${a.id})">✕ Remover ata</button>
+            <button class="ata-del" onclick="removeAta(${a.id})">${ph('x')}Remover ata</button>
           </div>`
         : `<div class="ata-item-body">${(a.texto||'').trim()?doc:'<div class="ata-texto">(sem anotações)</div>'}</div>`;
     }
@@ -3033,7 +3510,7 @@ function renderAtas(){
   const addBtn=pode?`<button class="ata-add" onclick="addAta()">+ Nova ata</button>`:'';
   const vazio=!atas.length?`<div class="ata-vazio">Nenhuma ata ainda.${pode?' Clique em “+ Nova ata” para registrar uma reunião.':''}</div>`:'';
   wrap.innerHTML=`<div class="atas-panel">
-      <div class="atas-head" onclick="toggleAtasPainel()"><span class="atas-ico">📋</span><span class="atas-t">Atas de reunião</span><span class="atas-count">${atas.length}</span><span class="atas-chev">${atasPainelAberto?'▾':'▸'}</span></div>
+      <div class="atas-head" onclick="toggleAtasPainel()"><span class="atas-ico">${ph('clipboard-text')}</span><span class="atas-t">Atas de reunião</span><span class="atas-count">${atas.length}</span><span class="atas-chev">${ph(atasPainelAberto?'caret-down':'caret-right')}</span></div>
       ${atasPainelAberto?`<div class="atas-body">${vazio}${itens}${addBtn}</div>`:''}
     </div>`;
   // As células da tabela nascem na altura mínima: sem esta passada o texto some.
@@ -3147,11 +3624,12 @@ window.copiarLink = function() {
   const url = window.location.href.split('?')[0];
   navigator.clipboard.writeText(url).then(() => {
     const btn = document.getElementById('btn-copiar');
-    if (btn) { btn.textContent = '✓ Link copiado!'; btn.classList.add('copied'); }
+    const sp = btn && btn.querySelector('span');
+    if (sp) { sp.textContent = 'Link copiado!'; btn.classList.add('copied'); }
     showToast('Link copiado! Envie para o cliente preencher.');
     setTimeout(() => {
-      const b = document.getElementById('btn-copiar');
-      if (b) { b.textContent = '📋 Copiar link para o cliente'; b.classList.remove('copied'); }
+      const b = document.getElementById('btn-copiar'), t = b && b.querySelector('span');
+      if (t) { t.textContent = 'Link de redirecionamento'; b.classList.remove('copied'); }
     }, 2500);
   });
 };
@@ -3251,9 +3729,9 @@ function filtroBarHTML(){
   }).join('');
   return `<div class="filtro-bar">
     <div class="busca-wrap">
-      <span class="busca-ico">🔎</span>
+      <span class="busca-ico">${ph('magnifying-glass')}</span>
       <input type="search" class="busca-inp" id="busca-copy" placeholder="Buscar por título, pilar ou formato…" value="${esc(buscaFiltro)}" oninput="setBuscaFiltro(this.value)">
-      ${buscaFiltro?`<button class="busca-x" title="Limpar" onclick="setBuscaFiltro('')">✕</button>`:''}
+      ${buscaFiltro?`<button class="busca-x" title="Limpar" aria-label="Limpar a busca" onclick="setBuscaFiltro('')">${ph('x')}</button>`:''}
     </div>
     <div class="st-fchips">${chips}</div>
   </div>`;
@@ -3602,7 +4080,7 @@ function avisarCicloNaoCarregado() {
   if (!falhas.length) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'ciclo-erro'; el.className = 'base-erro'; avisosTopo().appendChild(el); }
   const lista = falhas.length > 1 ? falhas.slice(0, -1).join(', ') + ' e ' + falhas[falhas.length - 1] : falhas[0];
-  el.innerHTML = `<span>⚠ <strong>Não consegui ler ${lista} deste ciclo.</strong> Para não apagar o que está salvo, essas alterações NÃO estão sendo gravadas.</span>
+  el.innerHTML = `<span>${ph('warning')} <strong>Não consegui ler ${lista} deste ciclo.</strong> Para não apagar o que está salvo, essas alterações NÃO estão sendo gravadas.</span>
     <button onclick="location.reload()">Recarregar</button>`;
   el.style.display = 'flex';
 }
@@ -3632,6 +4110,78 @@ function gravacaoBloqueada(oque) {
 // diferentes ao mesmo tempo não se apagarem: a mescla e a gravação são por campo.
 // Ícones: Phosphor (regular, licença MIT), embutidos para não depender de rede.
 const PH = {
+  'pen-nib':'M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z',
+  'chart-bar':'M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z',
+  'folders':'M224,64H154.67L126.93,43.2a16.12,16.12,0,0,0-9.6-3.2H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H192.89A15.13,15.13,0,0,0,208,200.89V184h16.89A15.13,15.13,0,0,0,240,168.89V80A16,16,0,0,0,224,64ZM192,200H40V88H85.33l29.87,22.4A8,8,0,0,0,120,112h72Zm32-32H208V112a16,16,0,0,0-16-16H122.67L94.93,75.2a16.12,16.12,0,0,0-9.6-3.2H72V56h45.33L147.2,78.4A8,8,0,0,0,152,80h72Z',
+  'chat-circle':'M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z',
+  'arrow-up-right':'M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z',
+  'paperclip':'M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z',
+  'book-open':'M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z',
+  'note-pencil':'M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z',
+  'target':'M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z',
+  'users':'M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z',
+  'clipboard-text':'M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z',
+  'package':'M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z',
+  'wrench':'M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z',
+  'compass':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z',
+  'flag-checkered':'M227.32,48.75A8,8,0,0,0,218.76,50c-28,24.22-51.72,12.48-79.21-1.13C111.07,34.76,78.78,18.79,42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,28.49,14.09,60.77,30.06,96.79-1.13a8,8,0,0,0,2.76-6V56A8,8,0,0,0,227.32,48.75ZM216,71.6v40.65c-14,11.06-27,13.22-40,10.88V79.34A60.05,60.05,0,0,0,216,71.6Zm-56,3.76v43c-6.66-2.67-13.43-6-20.45-9.48-8.82-4.37-18-8.91-27.55-12.18v-43c6.66,2.66,13.43,6,20.45,9.48C141.27,67.55,150.46,72.09,160,75.36ZM96,48.91V92.69a60.06,60.06,0,0,0-40,7.75V59.78C70,48.72,83,46.57,96,48.91ZM86.58,152A60.06,60.06,0,0,0,56,160.43V119.78c14-11.06,27-13.22,40-10.88v43.8A65.61,65.61,0,0,0,86.58,152ZM112,156.67v-43c6.66,2.66,13.43,6,20.45,9.48,8.82,4.37,18,8.9,27.55,12.17v43c-6.66-2.67-13.43-6-20.45-9.48C130.73,164.47,121.54,159.94,112,156.67Zm64,26.45v-43.8a65.61,65.61,0,0,0,9.42.72A60.11,60.11,0,0,0,216,131.57v40.68C202,183.31,189,185.46,176,183.12Z',
+  'trophy':'M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z',
+  'star':'M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z',
+  'film-slate':'M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z',
+  'download-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
+  'upload-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z',
+  'map-pin':'M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z',
+  'map-trifold':'M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z',
+  'megaphone':'M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z',
+  'buildings':'M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z',
+  'magnifying-glass':'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',
+  'hand-pointing':'M196,88a27.86,27.86,0,0,0-13.35,3.39A28,28,0,0,0,144,74.7V44a28,28,0,0,0-56,0v80l-3.82-6.13A28,28,0,0,0,35.73,146l4.67,8.23C74.81,214.89,89.05,240,136,240a88.1,88.1,0,0,0,88-88V116A28,28,0,0,0,196,88Zm12,64a72.08,72.08,0,0,1-72,72c-37.63,0-47.84-18-81.68-77.68l-4.69-8.27,0-.05A12,12,0,0,1,54,121.61a11.88,11.88,0,0,1,6-1.6,12,12,0,0,1,10.41,6,1.76,1.76,0,0,0,.14.23l18.67,30A8,8,0,0,0,104,152V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V100a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0Z',
+  'trend-up':'M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z',
+  'play':'M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z',
+  'list':'M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z',
+  'lifebuoy':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z',
+  'briefcase':'M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z',
+  'globe':'M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z',
+  'instagram-logo':'M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z',
+  'facebook-logo':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z',
+  'linkedin-logo':'M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z',
+  'tiktok-logo':'M224,72a48.05,48.05,0,0,1-48-48,8,8,0,0,0-8-8H128a8,8,0,0,0-8,8V156a20,20,0,1,1-28.57-18.08A8,8,0,0,0,96,130.69V88a8,8,0,0,0-9.4-7.88C50.91,86.48,24,119.1,24,156a76,76,0,0,0,152,0V116.29A103.25,103.25,0,0,0,224,128a8,8,0,0,0,8-8V80A8,8,0,0,0,224,72Zm-8,39.64a87.19,87.19,0,0,1-43.33-16.15A8,8,0,0,0,160,102v54a60,60,0,0,1-120,0c0-25.9,16.64-49.13,40-57.6v27.67A36,36,0,1,0,136,156V32h24.5A64.14,64.14,0,0,0,216,87.5Z',
+  'youtube-logo':'M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z',
+  'article':'M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z',
+  'barbell':'M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z',
+  'lightbulb':'M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z',
+  'brain':'M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z',
+  'thumbs-up':'M234,80.12A24,24,0,0,0,216,72H160V56a40,40,0,0,0-40-40,8,8,0,0,0-7.16,4.42L75.06,96H32a16,16,0,0,0-16,16v88a16,16,0,0,0,16,16H204a24,24,0,0,0,23.82-21l12-96A24,24,0,0,0,234,80.12ZM32,112H72v88H32ZM223.94,97l-12,96a8,8,0,0,1-7.94,7H88V105.89l36.71-73.43A24,24,0,0,1,144,56V80a8,8,0,0,0,8,8h64a8,8,0,0,1,7.94,9Z',
+  'broadcast':'M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Zm73.71,7.14a80,80,0,0,1-14.08,22.2,8,8,0,0,1-11.92-10.67,63.95,63.95,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67,80.08,80.08,0,0,1,14.08,84.47ZM69,103.09a64,64,0,0,0,11.26,67.58,8,8,0,0,1-11.92,10.67,79.93,79.93,0,0,1,0-106.67A8,8,0,1,1,80.29,85.34,63.77,63.77,0,0,0,69,103.09ZM248,128a119.58,119.58,0,0,1-34.29,84,8,8,0,1,1-11.42-11.2,103.9,103.9,0,0,0,0-145.56A8,8,0,1,1,213.71,44,119.58,119.58,0,0,1,248,128ZM53.71,200.78A8,8,0,1,1,42.29,212a119.87,119.87,0,0,1,0-168,8,8,0,1,1,11.42,11.2,103.9,103.9,0,0,0,0,145.56Z',
+  'pause':'M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z',
+  'note':'M88,96a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,96Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16Zm32,16H96a8,8,0,0,0,0,16h32a8,8,0,0,0,0-16ZM224,48V156.69A15.86,15.86,0,0,1,219.31,168L168,219.31A15.86,15.86,0,0,1,156.69,224H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H152V160a8,8,0,0,1,8-8h48V48H48Zm120-40v28.7L196.69,168Z',
+  'arrow-left':'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z',
+  'x':'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',
+  'caret-right':'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',
+  'caret-down':'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
+  'caret-up':'M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z',
+  'squares-four':'M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z',
+  'stack':'M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z',
+  'arrows-clockwise':'M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z',
+  'robot':'M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z',
+  'paper-plane-right':'M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z',
+  'hash':'M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z',
+  'push-pin':'M235.32,81.37,174.63,20.69a16,16,0,0,0-22.63,0L98.37,74.49c-10.66-3.34-35-7.37-60.4,13.14a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33c19.64-26.1,17.75-47.32,13.19-60L235.33,104A16,16,0,0,0,235.32,81.37ZM224,92.69h0l-57.27,57.46a8,8,0,0,0-1.49,9.22c9.46,18.93-1.8,38.59-9.34,48.62L48,100.08c12.08-9.74,23.64-12.31,32.48-12.31A40.13,40.13,0,0,1,96.81,91a8,8,0,0,0,9.25-1.51L163.32,32,224,92.68Z',
+  'chats-circle':'M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86ZM62,159.5a8.28,8.28,0,0,0-2.26.32L32,168l8.17-27.76a8,8,0,0,0-.63-6,64,64,0,1,1,26.26,26.26A8,8,0,0,0,62,159.5Zm153.79,28.73L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z',
+  'microphone-stage':'M168,16A72.07,72.07,0,0,0,96,88a73.29,73.29,0,0,0,.63,9.42L27.12,192.22A15.93,15.93,0,0,0,28.71,213L43,227.29a15.93,15.93,0,0,0,20.78,1.59l94.81-69.53A73.29,73.29,0,0,0,168,160a72,72,0,1,0,0-144Zm56,72a55.72,55.72,0,0,1-11.16,33.52L134.49,43.16A56,56,0,0,1,224,88ZM54.32,216,40,201.68,102.14,117A72.37,72.37,0,0,0,139,153.86ZM112,88a55.67,55.67,0,0,1,11.16-33.51l78.34,78.34A56,56,0,0,1,112,88Zm-2.35,58.34a8,8,0,0,1,0,11.31l-8,8a8,8,0,1,1-11.31-11.31l8-8A8,8,0,0,1,109.67,146.33Z',
+  'arrow-right':'M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z',
+  'arrow-bend-down-right':'M229.66,157.66l-48,48a8,8,0,0,1-11.32-11.32L204.69,160H128A104.11,104.11,0,0,1,24,56a8,8,0,0,1,16,0,88.1,88.1,0,0,0,88,88h76.69l-34.35-34.34a8,8,0,0,1,11.32-11.32l48,48A8,8,0,0,1,229.66,157.66Z',
+  'arrow-u-up-left':'M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z',
+  'table':'M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z',
+  'columns':'M104,32H64A16,16,0,0,0,48,48V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32Zm0,176H64V48h40ZM192,32H152a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,192,32Zm0,176H152V48h40Z',
+  'smiley':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z',
+  'file-text':'M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z',
+  'flag':'M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z',
+  'trash':'M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z',
+  'link':'M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z',
+  'sign-out':'M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z',
+  'folder-open':'M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z',
+  'gear-six':'M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z',
   'arrows-left-right':'M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z',
   'bell-ringing':'M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z',
   'calendar-blank':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
@@ -3657,6 +4207,19 @@ const PH = {
   'warning':'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
 };
 function ph(nome){ return `<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="${PH[nome] || ''}"/></svg>`; }
+// ── Um modo só (regra de abertura, todas as abas) ─────────────────────────────
+// Ciclos abrem por um link discreto, igual para todos; o Vitor tem, ao lado, a
+// engrenagem que abre direto na edição. Com o ciclo aberto, a mesma engrenagem liga
+// e desliga a edição — não existe mais a dupla de botões Visualizar / Editar.
+function abrirLinkHTML(abrir, editar){
+  return `<div class="abrir-row"><button type="button" class="abrir-link" onclick="${abrir}">${ph('folder-open')}<span>Clique aqui para abrir</span></button>`
+    + (editar ? `<span class="so-vitor">só você vê</span><button type="button" class="abrir-eng toque" onclick="${editar}" title="Abrir na edição" aria-label="Abrir na edição">${ph('gear-six')}</button>` : '')
+    + `</div>`;
+}
+function engrenagemHTML(ativo, acao){
+  return `<button type="button" class="modo-eng${ativo ? ' on' : ''}" onclick="${acao}" aria-pressed="${ativo}"
+    title="${ativo ? 'Sair da edição' : 'Abrir a edição'}">${ph('gear-six')}<span>${ativo ? 'Editando' : 'Editar'}</span></button>`;
+}
 let planEstados = {};          // estados.{id} do planejamento do ciclo aberto
 let planLido = false;          // o documento do planejamento foi lido nesta sessão
 let planUnsub = null;
@@ -3782,7 +4345,7 @@ function trilhaMenuHTML(id, n){
   const al = desDe(id)['alerta' + n];
   h += `<div class="tm-sep"></div>`;
   if (al) {
-    h += `<div class="tm-al"><strong>⚠ Problema sinalizado</strong> por ${esc(al.quem || '')}${al.em ? ', ' + dataCurta(al.em) : ''}${al.texto ? `<br>${esc(al.texto)}` : ''}</div>
+    h += `<div class="tm-al"><strong>${ph('warning')} Problema sinalizado</strong> por ${esc(al.quem || '')}${al.em ? ', ' + dataCurta(al.em) : ''}${al.texto ? `<br>${esc(al.texto)}` : ''}</div>
       <button type="button" class="tm-op" onclick="trilhaResolver(${+id},${n})"><span class="tr-box ok">${ph('check')}</span>Marcar como resolvido</button>`;
   } else {
     h += `<div id="tm-al-area"><button type="button" class="tm-op" onclick="trilhaAbrirAlerta(${+id},${n})"><span class="tr-box trava">${ph('exclamation-mark')}</span>Sinalizar um problema</button></div>`;
@@ -3992,21 +4555,10 @@ function buildCopyCiclos() {
     cont.innerHTML = anoBarHTML() + `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo em ${anoAtivo}. Adicione um ciclo na aba Planejamento.</p>`;
     return;
   }
-  cont.innerHTML = anoBarHTML() + lista.map(({ p }) => {
+  cont.innerHTML = anoBarHTML() + `<div class="ciclos-grade">` + lista.map(({ p }) => {
     const docId = cicloDocId(p);
-    const btns = (ROLE === 'editor')
-      ? `<button class="plan-link plan-vitor" onclick="abrirCicloCopy('${esc(docId)}','edit')">✏ Editar</button>
-         <button class="plan-link plan-gabi" onclick="abrirCicloCopy('${esc(docId)}','valida')">👁 ${ehCliente()?'Validar':'Visualizar'}</button>`
-      : `<button class="plan-link plan-gabi" onclick="abrirCicloCopy('${esc(docId)}','valida')" style="grid-column:1/-1">👁 ${ehCliente()?'Visualizar / Validar':'Visualizar'}</button>`;
-    return `
-    <div class="plan-card">
-      <div class="plan-card-head">
-        <div class="plan-period">${esc(p.periodo)}</div>
-        <div class="plan-cycle">${esc(p.ciclo||'')}</div>
-      </div>
-      <div class="plan-links">${btns}</div>
-    </div>`;
-  }).join('');
+    return cicloCardHTML(p, 'copy', `abrirCicloCopy('${esc(docId)}','valida')`, ROLE === 'editor' ? `abrirCicloCopy('${esc(docId)}','edit')` : '');
+  }).join('') + `</div>`;
 }
 
 // ── Render da aba (ciclo aberto) ───────────────────────────────────────────────
@@ -4015,22 +4567,17 @@ function buildCopyTab() {
   if (!cont) return;
   const plist = estado.planejamentos || [];
   const cur = plist.find(p => cicloDocId(p) === copyCiclo) || plist[0] || {};
-  const modoLbl = copyMode === 'edit' ? '✏ Edição' : (ehCliente() ? '👁 Validação' : '👁 Visualização');
   const impBtn = (copyMode === 'edit' && ROLE === 'editor')
-    ? `<button class="copy-imp-btn" onclick="abrirImportCopy()">⬆ Importar copy (JSON)</button>` : '';
+    ? `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button>` : '';
   const avisarBtn = (copyMode === 'edit' && ROLE === 'editor')
-    ? `<button class="avisar-btn" onclick="avisarCopyCiclo()">🔔 Avisar a Gabi das novidades</button>` : '';
+    ? `<button class="avisar-btn" onclick="avisarCopyCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>` : '';
   const bar = `<div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarCiclosCopy()">← Voltar aos ciclos</button>
-      <div class="cycle-open-info">
-        <span class="cycle-open-nome">${esc(cur.periodo||'')}</span>
-        <span class="cycle-open-modo">${modoLbl}</span>
-      </div>
+      <button class="back-ciclos" onclick="voltarCiclosCopy()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
       ${impBtn}${avisarBtn}
     </div>`;
   const hint = (copyMode === 'valida' && podeValidarCopy())
     ? `<div class="copy-hint howto">
-        <div class="howto-t">✍️ Como pedir uma alteração — é igual ao Google Docs</div>
+        <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
         <div class="howto-steps">
           <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: toque e segure a palavra</span></div></div>
           <div class="howto-step"><span class="howto-n">2</span><div><strong>Escreva</strong> na caixinha que aparece o que deve ficar no lugar</div></div>
@@ -4039,14 +4586,20 @@ function buildCopyTab() {
         <div class="howto-foot">Depois marque a <strong>decisão</strong> de cada material (aprovar / ajustar). Tudo salva sozinho — não existe botão de salvar.</div>
       </div>`
     : (copyMode === 'valida')
-    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">👁 Visualização — somente leitura. Toque num conteúdo para abrir.</div>`
+    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('eye')} Visualização — somente leitura. Toque num conteúdo para abrir.</div>`
     : '';
   const fmtbar = (copyMode === 'edit') ? copyFmtbarHTML() : '';
   copyExpanded.clear();
   zerarFiltros();
   cont.innerHTML = `${bar}${hint}${fmtbar}${mesBarHTML()}${filtroBarHTML()}<div id="copy-cards"></div>`;
   renderCopyCards();
+  pintarCabecalho();
 }
+window.trocarModoCopy = function() {
+  if (ROLE !== 'editor' || copyMode === null) return;
+  copyMode = copyMode === 'edit' ? 'valida' : 'edit';
+  buildCopyTab(); navegou();
+};
 // Copy: avisa a Gabi de uma vez sobre os textos novos (com conteúdo, não aprovados
 // e ainda não avisados). Uma notificação só.
 window.avisarCopyCiclo = function() {
@@ -4280,10 +4833,10 @@ function fmtbarHTML(escopo, chave, dica, inline){
     <button class="fmtb" title="Sublinhado (funciona ao colar no Instagram/LinkedIn) — Ctrl+U" onmousedown="fmtCopy(event,'underline'${s})"><u>S</u></button>
     <button class="fmtb" title="Marcador (•)" onmousedown="fmtCopy(event,'bullet'${s})">•</button>
     <button class="fmtb" title="Linha separadora (entre título e texto)" onmousedown="fmtCopy(event,'linha'${s})">―</button>
-    ${escopo==='copy' ? `<button class="fmtb" title="Colunas para a arte — ícone, título, subtítulo e texto de apoio (só no texto da arte)" onmousedown="fmtColunas(event${s})">▥</button>` : ''}
+    ${escopo==='copy' ? `<button class="fmtb" title="Colunas para a arte — ícone, título, subtítulo e texto de apoio (só no texto da arte)" onmousedown="fmtColunas(event${s})">${ph('columns')}</button>` : ''}
     <button class="fmtb" title="${dicaTab}" onmousedown="fmtTabela(event${s})">⊞</button>
-    <button class="fmtb" title="${dicaImg}" onmousedown="fmtImagem(event${s})">🖼</button>
-    <button class="fmtb" title="Inserir link (como texto)" onmousedown="fmtCopy(event,'link'${s})">🔗</button>
+    <button class="fmtb" title="${dicaImg}" onmousedown="fmtImagem(event${s})">${ph('image')}</button>
+    <button class="fmtb" title="Inserir link (como texto)" onmousedown="fmtCopy(event,'link'${s})">${ph('link')}</button>
     <button class="fmtb" title="Emojis" onmousedown="fmtEmojiToggle(event,'${eid}'${s})">😀</button>
     <span class="fmt-hint">${dica||'selecione o texto e clique em N / I / S'}</span>
     <div class="fmt-emojis" id="${eid}" style="display:none">
@@ -4336,9 +4889,9 @@ function ajustesAbertos(c) {
 // nas métricas. Grava por transação: lê a grade mais recente do banco, troca só a
 // data e grava de uma vez, para não engolir o que o planejador gravou noutra aba.
 function dataDoCardHTML(it){
-  if (ROLE !== 'editor') return `<div class="cc-date">📅 ${esc(it.data||'--')}</div>`;
+  if (ROLE !== 'editor') return `<div class="cc-date">${ph('calendar-blank')}${esc(it.data||'--')}</div>`;
   return `<button type="button" class="cc-date cc-date-ed" title="Mudar a data (vale em todas as abas)"
-    onclick="event.stopPropagation();abrirData(${+it.id})">📅 ${esc(it.data||'--')} <span aria-hidden="true">✎</span></button>`;
+    onclick="event.stopPropagation();abrirData(${+it.id})">${ph('calendar-blank')}${esc(it.data||'--')} <span aria-hidden="true">${ph('pencil-simple')}</span></button>`;
 }
 function normData(s){
   const m = String(s||'').trim().match(/^(\d{1,2})\s*[\/.-]\s*(\d{1,2})$/);
@@ -4433,7 +4986,7 @@ function cardInnerHTML(it, c) {
   // lista, quais conteúdos têm pedido de alteração esperando.
   const n = ajustesAbertos(c);
   const selo = n
-    ? `<span class="cc-ajustes" title="${n} trecho(s) com ajuste pedido pela Gabi">✏ ${n} ajuste${n>1?'s':''}</span>`
+    ? `<span class="cc-ajustes" title="${n} trecho(s) com ajuste pedido pela Gabi">${ph('pencil-simple')}${n} ajuste${n>1?'s':''}</span>`
     : '';
   return `<div class="cc-head cc-toggle" onclick="toggleCopyCard(${it.id})" role="button" tabindex="0">
       <div class="cc-meta">
@@ -4451,7 +5004,7 @@ function cardInnerHTML(it, c) {
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
 function openHint(txt) {
-  return `<span class="cc-openhint"><span class="oh-open">${txt}</span><span class="oh-close">Fechar</span><span class="cc-chevron">▾</span></span>`;
+  return `<span class="cc-openhint"><span class="oh-open">${txt}</span><span class="oh-close">Fechar</span><span class="cc-chevron">${ph('caret-down')}</span></span>`;
 }
 window.toggleCopyCard = function(id) {
   if (copyExpanded.has(id)) copyExpanded.delete(id); else copyExpanded.add(id);
@@ -4522,7 +5075,7 @@ function rtWidgetTabela(id, ti, t, editavel, escopo){
   return `<div class="rt-w rt-w-tab" contenteditable="false" data-marca="tabela" data-n="${ti+1}">${corpo}</div>`;
 }
 function rtWidgetImagem(id, ii, im, editavel){
-  const del = editavel ? `<button class="rt-w-x" title="Tirar do texto" onmousedown="rtRemoverWidget(event,${id},'imagem',${ii+1})">✕</button>` : '';
+  const del = editavel ? `<button class="rt-w-x" title="Tirar do texto" aria-label="Tirar do texto" onmousedown="rtRemoverWidget(event,${id},'imagem',${ii+1})">${ph('x')}</button>` : '';
   const cap = im.legenda ? `<span class="rt-img-cap">${esc(im.legenda)}</span>` : '';
   return `<div class="rt-w rt-w-img" contenteditable="false" data-marca="imagem" data-n="${ii+1}">${del}<img src="${esc(im.url)}" alt="${esc(im.legenda||('imagem '+(ii+1)))}">${cap}</div>`;
 }
@@ -4839,7 +5392,7 @@ function slidesHTML(id, c) {
   return c.slides.map((s, i) => `
     <div class="slide-card">
       <div class="slide-head"><span class="slide-num">Slide ${i+1}</span>
-        ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">✕ remover</button>`:''}</div>
+        ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">${ph('x')}remover</button>`:''}</div>
       ${rtEditorHTML(id, c, 'slide:'+i, s.texto, 'Texto do slide '+(i+1)+'…')}
       ${commentListHTML(id, c, 'slide:'+i)}
     </div>`).join('');
@@ -4857,7 +5410,7 @@ function cardEdit(it, c) {
         <div id="slides-${it.id}">${slidesHTML(it.id, c)}</div>
         <button class="add-btn" onclick="addSlide(${it.id})">+ Adicionar slide</button></div>`;
   return `
-    <div class="vid-toggle-row"><div class="vid-toggle${c.isVideo?' on':''}" onclick="toggleVideo(${it.id})">🎬 ${c.isVideo?'Vídeo (Reels)':'Marcar como Vídeo (Reels)?'}</div></div>
+    <div class="vid-toggle-row"><div class="vid-toggle${c.isVideo?' on':''}" onclick="toggleVideo(${it.id})">${ph('film-slate')}${c.isVideo?'Vídeo (Reels)':'Marcar como Vídeo (Reels)?'}</div></div>
     <div class="cf"><label class="cf-lbl">Direcionamento / Referência</label>
       <input type="text" value="${esc(c.direcionamento)}" placeholder="TAG, referência visual, link..." oninput="updateCopyField(${it.id},'direcionamento',this)"></div>
     <div class="cf"><label class="cf-lbl">Materiais (link do Drive)</label>
@@ -4952,11 +5505,11 @@ function commentListHTML(id, c, block) {
       <div class="cmt-ir" role="button" tabindex="0" title="${orfao ? 'Esse trecho foi reescrito desde o comentário' : 'Ir para o trecho no texto'}"
            onclick="irParaTrecho('${cm.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();irParaTrecho('${cm.id}')}">
         <div class="cmt-quote">“${esc(cm.quote)}”</div>
-        ${orfao ? '<div class="cmt-mudou">✎ Esse trecho mudou desde o comentário — compare com a citação.</div>' : ''}
+        ${orfao ? `<div class="cmt-mudou">${ph('pencil-simple')} Esse trecho mudou desde o comentário — compare com a citação.</div>` : ''}
         <div class="cmt-texto">${esc(cm.texto)}</div>
       </div>
       <div class="cmt-foot"><span class="cmt-meta">— ${esc(cm.autor||'Gabi')}</span>
-        ${ehVisualizador() ? '' : `<button class="cmt-resolve" onclick="resolverComentario(${id},'${cm.id}')">✓ Resolver</button>`}</div>
+        ${ehVisualizador() ? '' : `<button class="cmt-resolve" onclick="resolverComentario(${id},'${cm.id}')">${ph('check')}Resolver</button>`}</div>
     </div>`; }).join('')}</div>`;
 }
 function renderComentado(text, comments) {
@@ -4999,7 +5552,7 @@ function showCmtPopover(itemId, block, a, b, x, y) {
   pendingSel = { itemId, block, a, b };
   let pop = document.getElementById('cmt-pop');
   if (!pop) { pop = document.createElement('div'); pop.id = 'cmt-pop'; pop.className = 'cmt-pop'; document.body.appendChild(pop); }
-  pop.innerHTML = `<div class="cmt-pop-t">✍️ Escreva o ajuste deste trecho</div>
+  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Escreva o ajuste deste trecho</div>
     <textarea id="cmt-pop-ta" rows="3" placeholder="Ex.: trocar por “crianças pequenas”"></textarea>
     <div class="pop-actions"><button class="pop-cancel" onclick="cancelCmt()">Cancelar</button><button class="pop-save" onclick="salvarCmt()">Comentar</button></div>`;
   pop.style.display = 'block';
@@ -5100,11 +5653,19 @@ window.removeSlide = function(id, i) {
 
 // ── Imagens do copy (galeria + referência dentro do texto de blog) ─────────────
 const podeSubirImgCopy = () => ROLE === 'editor';
+// Botão "esperando": enquanto algo grava ou envia, ele gira no lugar e não muda de tamanho
+// (o texto fica invisível, mas continua ocupando o espaço). Devolve o botão para desligar depois.
+function emEspera(el, on){
+  const b = el && el.closest ? el.closest('.dz-btn, button') : null;
+  if (b) { b.classList.toggle('esperando', !!on); if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); }
+  return b;
+}
 window.onCopyImgFiles = async function(id, input){
   const files=[...input.files]; input.value='';
   if(!files.length) return;
   if(!CLOUDINARY_CLOUD || !CLOUDINARY_PRESET){ showToast('Upload ainda não configurado (Cloudinary).'); return; }
   ensureCopy(id); const prog=document.getElementById('ci-prog-'+id); let ok=0; let erro='';
+  const botao=emEspera(input, true);
   for(const f of files){
     const barra=barrarPorTamanho(f);
     if(barra){ erro=barra; continue; }
@@ -5115,6 +5676,7 @@ window.onCopyImgFiles = async function(id, input){
     catch(e){ console.error(e); erro=`Não deu para enviar “${f.name}”: ${e.message}`; }
   }
   if(prog) prog.textContent='';
+  emEspera(botao, false);
   if(erro) showToast(erro);
   agendarSaveCopy(); renderOneCard(id);
   if(ok) showToast(`✓ ${ok} imagem(ns) adicionada(s)`);
@@ -5162,17 +5724,17 @@ function copyImagensHTML(id, c){
   if(!imgs.length && !pode) return '';
   const thumbs=imgs.map(({im,i})=>`
     <div class="ci-item">
-      <div class="ci-thumb"><img src="${esc(im.url)}" alt="imagem ${i+1}">${pode?`<button class="dz-del" onclick="removeCopyImg(${id},${i})" title="Remover">✕</button>`:''}<span class="ci-num">imagem ${i+1}</span></div>
+      <div class="ci-thumb"><img src="${esc(im.url)}" alt="imagem ${i+1}">${pode?`<button class="dz-del" onclick="removeCopyImg(${id},${i})" title="Remover" aria-label="Remover">${ph('x')}</button>`:''}<span class="ci-num">imagem ${i+1}</span></div>
       ${pode
         ? `<input type="text" class="ci-leg" value="${esc(im.legenda||'')}" placeholder="Legenda (opcional)" oninput="updateCopyImgLegenda(${id},${i},this)">
-           <button class="ci-ins" onclick="inserirImgNoTexto(${id},${i})">↳ Inserir no texto</button>`
+           <button class="ci-ins" onclick="inserirImgNoTexto(${id},${i})">${ph('arrow-bend-down-right')}Inserir no texto</button>`
         : (im.legenda?`<div class="ci-leg-ro">${esc(im.legenda)}</div>`:'')}
     </div>`).join('');
   const up = pode
-    ? `<label class="dz-btn">🖼 Adicionar imagem<input type="file" accept="image/*" multiple style="display:none" onchange="onCopyImgFiles(${id},this)"></label><span class="dz-progress" id="ci-prog-${id}"></span>`
+    ? `<label class="dz-btn">${ph('image')}Adicionar imagem<input type="file" accept="image/*" multiple style="display:none" onchange="onCopyImgFiles(${id},this)"></label><span class="dz-progress" id="ci-prog-${id}"></span>`
     : '';
-  const dica = pode ? `<div class="dz-ordhint">Suba aqui e depois use o botão <strong>🖼</strong> da barra de formatação para colocá-la no ponto do texto da arte. Limite de ${mbs(UPLOAD_MAX)} por arquivo.</div>` : '';
-  const lbl = pode ? '🖼 Imagens do conteúdo' : '🖼 Imagens sem posição no texto';
+  const dica = pode ? `<div class="dz-ordhint">Suba aqui e depois use o botão <strong>${ph('image')}</strong> da barra de formatação para colocá-la no ponto do texto da arte. Limite de ${mbs(UPLOAD_MAX)} por arquivo.</div>` : '';
+  const lbl = ph('image') + (pode ? 'Imagens do conteúdo' : 'Imagens sem posição no texto');
   return `<div class="cf"><label class="cf-lbl">${lbl}</label>
     <div class="ci-grid">${thumbs}</div>${up}${dica}</div>`;
 }
@@ -5253,14 +5815,14 @@ function tabelaEditorHTML(id, t, ti, escopo){
   const g = tabGrade(t);
   const nc = t.cols.length;
   // alças de coluna: aparecem no hover, para remover a coluna
-  const alcas = t.cols.map((_,ci)=>`<td class="tb-alca"><button class="tb-x" title="Remover coluna" onclick="removeTabCol(${id},${ti},${ci}${e})">✕</button></td>`).join('');
+  const alcas = t.cols.map((_,ci)=>`<td class="tb-alca"><button class="tb-x" title="Remover coluna" aria-label="Remover coluna" onclick="removeTabCol(${id},${ti},${ci}${e})">${ph('x')}</button></td>`).join('');
   const linhas = g.map((linha, r) => `<tr>${
     t.cols.map((_,c)=>`<td><textarea rows="1" data-r="${r}" data-c="${c}"
         oninput="updateTabCelula(${id},${ti},${r},${c},this${e})"
         onfocus="autoGrow(this)"
         onkeydown="tbKey(event,${id},${ti}${e})"
         onpaste="tbPaste(event,${id},${ti},${r},${c}${e})">${esc(linha[c]||'')}</textarea></td>`).join('')
-    }<td class="tb-alca"><button class="tb-x" title="Remover linha" onclick="removeTabLinha(${id},${ti},${r}${e})">✕</button></td></tr>`).join('');
+    }<td class="tb-alca"><button class="tb-x" title="Remover linha" aria-label="Remover linha" onclick="removeTabLinha(${id},${ti},${r}${e})">${ph('x')}</button></td></tr>`).join('');
   // Cada coluna precisa de ~160px para o texto respirar. Com muitas colunas a
   // tabela passa da largura do card e rola de lado, em vez de espremer tudo.
   const minW = Math.max(280, nc * 160);
@@ -5269,7 +5831,7 @@ function tabelaEditorHTML(id, t, ti, escopo){
     <div class="tb-acts">
       <button class="tb-btn" onclick="addTabLinha(${id},${ti}${e})">+ linha</button>
       <button class="tb-btn" onclick="addTabCol(${id},${ti}${e})">+ coluna</button>
-      <button class="tb-btn tb-del-btn" onclick="removeTabela(${id},${ti}${e})">✕ tabela</button>
+      <button class="tb-btn tb-del-btn" onclick="removeTabela(${id},${ti}${e})">${ph('x')}tabela</button>
     </div>
   </div>`;
 }
@@ -5351,14 +5913,14 @@ function colunasEditorHTML(id, b, bi, escopo){
   return `<div class="col-card" data-bi="${bi}">
     <div class="col-grid" style="--n:${n || 1}">${itens.map((col, ci) => `
       <div class="col-col">
-        <div class="col-num">Coluna ${ci+1}${n > 1 ? `<button type="button" class="col-x" title="Remover a coluna ${ci+1}" onclick="removeColuna(${id},${bi},${ci}${e})">✕</button>` : ''}</div>
+        <div class="col-num">Coluna ${ci+1}${n > 1 ? `<button type="button" class="col-x" title="Remover a coluna ${ci+1}" aria-label="Remover a coluna ${ci+1}" onclick="removeColuna(${id},${bi},${ci}${e})">${ph('x')}</button>` : ''}</div>
         ${COL_CAMPOS.map(([k, lbl, ph]) => `<label class="col-lbl">${lbl}
           <textarea rows="1" placeholder="${esc(ph)}" oninput="updateColuna(${id},${bi},${ci},'${k}',this${e})" onfocus="autoGrow(this)">${esc(col[k]||'')}</textarea></label>`).join('')}
       </div>`).join('')}
     </div>
     <div class="tb-acts">
       ${n < 4 ? `<button type="button" class="tb-btn" onclick="addColuna(${id},${bi}${e})">+ coluna</button>` : ''}
-      <button type="button" class="tb-btn tb-del-btn" onclick="removeColunas(${id},${bi}${e})">✕ bloco de colunas</button>
+      <button type="button" class="tb-btn tb-del-btn" onclick="removeColunas(${id},${bi}${e})">${ph('x')}bloco de colunas</button>
     </div>
   </div>`;
 }
@@ -5636,24 +6198,14 @@ function buildDesignCiclos(){
     return;
   }
   const feed = `<button type="button" class="feed-abrir" onclick="abrirFeed()">
-      <span class="feed-abrir-ico">▦</span>
+      <span class="feed-abrir-ico">${ph('squares-four')}</span>
       <span><b>Ver como feed do Instagram</b><span>As capas de ${anoAtivo} em grade, da mais recente para a mais antiga — para ver a identidade e pegar peças parecidas lado a lado.</span></span>
     </button>`;
-  cont.innerHTML=anoBarHTML()+feed+lista.map(({p})=>{
+  cont.innerHTML=anoBarHTML()+feed+`<div class="ciclos-grade">`+lista.map(({p})=>{
     const docId=cicloDocId(p);
-    const btns=[];
-    if(podeSubirDesign())   btns.push(`<button class="plan-link plan-vitor" onclick="abrirCicloDesign('${esc(docId)}','edit')">✏ Subir / Editar</button>`);
-    if(podeValidarDesign()) btns.push(`<button class="plan-link plan-gabi" onclick="abrirCicloDesign('${esc(docId)}','valida')">👁 ${ehCliente()?'Visualizar / Validar':'Visualizar'}</button>`);
-    const links = btns.length===1 ? btns[0].replace('class="plan-link','style="grid-column:1/-1" class="plan-link') : btns.join('');
-    return `
-    <div class="plan-card">
-      <div class="plan-card-head">
-        <div class="plan-period">${esc(p.periodo)}</div>
-        <div class="plan-cycle">${esc(p.ciclo||'')}</div>
-      </div>
-      <div class="plan-links">${links}</div>
-    </div>`;
-  }).join('');
+    // Um modo só: quem sobe arte, sobe; quem valida, valida — no mesmo card.
+    return cicloCardHTML(p, 'design', `abrirCicloDesign('${esc(docId)}','ciclo')`, '');
+  }).join('')+`</div>`;
 }
 
 // ── Feed do Instagram ──────────────────────────────────────────────────────────
@@ -5684,8 +6236,7 @@ window.feedAbrirPeca = function(docId, id){
 function renderFeed(){
   const cont = document.getElementById('tab-content'); if (!cont) return;
   const barra = `<div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="fecharFeed()">← Voltar aos ciclos</button>
-      <div class="cycle-open-info"><span class="cycle-open-modo">▦ Feed do Instagram</span></div>
+      <button class="back-ciclos" onclick="fecharFeed()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
     </div>`;
   if (!asstCache.carregado) { cont.innerHTML = anoBarHTML() + barra + `<p class="feed-legenda">Carregando as artes de todos os ciclos…</p>`; return; }
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
@@ -5701,8 +6252,8 @@ function renderFeed(){
     const titulo = p.it.titulo || '(sem título)';
     const st = (p.c.design[p.it.id] || {}).statusDesign;
     const dica = `${p.it.data || 'sem data'} · ${titulo}${futuro ? ' · agendado' : ''}${st ? ' · ' + designLabel(st) : ''}`;
-    const marca = p.capa && p.capa.type === 'video' ? '<span class="feed-ico" aria-label="vídeo">▶</span>'
-                : (p.n > 1 ? '<span class="feed-ico" aria-label="carrossel">❐</span>' : '');
+    const marca = p.capa && p.capa.type === 'video' ? `<span class="feed-ico" aria-label="vídeo">${ph('play')}</span>`
+                : (p.n > 1 ? `<span class="feed-ico" aria-label="carrossel">${ph('stack')}</span>` : '');
     const corpo = p.capa
       ? `<img loading="lazy" src="${esc(feedThumb(p.capa))}" alt="${esc(titulo)}">`
       : `<span class="feed-sem"><b>${esc(titulo)}</b><em>sem arte</em></span>`;
@@ -5715,7 +6266,7 @@ function renderFeed(){
   const grade = pecas.map(tile).join('');
   const semArte = pecas.filter(p => !p.capa).length;
   cont.innerHTML = anoBarHTML() + barra + (pecas.length
-    ? `<p class="feed-legenda">${pecas.length} peças de ${anoAtivo}${semArte ? ` · ${semArte} ainda sem arte` : ''} · da mais recente para a mais antiga · story não aparece no grid · ❐ carrossel · ▶ vídeo · toque numa peça para abri-la</p>
+    ? `<p class="feed-legenda">${pecas.length} peças de ${anoAtivo}${semArte ? ` · ${semArte} ainda sem arte` : ''} · da mais recente para a mais antiga · story não aparece no grid · ${ph('stack')} carrossel · ${ph('play')} vídeo · toque numa peça para abri-la</p>
        <div class="feed-grid">${grade}</div>`
     : `<p class="feed-legenda">Nenhuma peça de feed em ${anoAtivo} ainda.</p>`);
 }
@@ -5725,24 +6276,21 @@ function buildDesignTab(){
   const cont=document.getElementById('tab-content'); if(!cont) return;
   const plist=estado.planejamentos||[];
   const cur=plist.find(p=>cicloDocId(p)===copyCiclo)||plist[0]||{};
-  const modoLbl = designMode==='edit' ? '✏ Subir / Editar' : (ehCliente()?'👁 Validação':'👁 Visualização');
-  const avisarBtn = (designMode==='edit' && podeSubirDesign())
-    ? `<button class="avisar-btn" onclick="enviarDesignCiclo()">🔔 Avisar a Gabi das novidades</button>` : '';
+  const avisarBtn = podeSubirDesign()
+    ? `<button class="avisar-btn" onclick="enviarDesignCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>` : '';
   const bar = `<div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarCiclosDesign()">← Voltar aos ciclos</button>
-      <div class="cycle-open-info">
-        <span class="cycle-open-nome">${esc(cur.periodo||'')}</span>
-        <span class="cycle-open-modo">${modoLbl}</span>
-      </div>
+      <button class="back-ciclos" onclick="voltarCiclosDesign()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
       ${avisarBtn}
     </div>`;
-  const hint = designMode==='edit'
-    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">📎 <strong>Toque num conteúdo</strong> para abrir e subir as artes (salvam sozinhas). Ao terminar, clique <strong>🔔 Avisar a Gabi das novidades</strong> uma vez — ela recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`
-    : `<div class="copy-hint"><strong>Toque num conteúdo</strong> para abrir, ver a arte e validar.</div>`;
+  const sobe = podeSubirDesign(), valida = podeValidarDesign();
+  const hint = sobe
+    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('paperclip')} <strong>Toque num conteúdo</strong> para abrir e subir as artes (salvam sozinhas)${valida ? ' — e validar no mesmo lugar' : ''}. Ao terminar, clique <strong>${ph('bell-ringing')} Avisar a Gabi das novidades</strong> uma vez — ela recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`
+    : `<div class="copy-hint"><strong>Toque num conteúdo</strong> para abrir${valida ? ', ver a arte e validar' : ' e ver a arte'}.</div>`;
   designExpanded.clear();
   zerarFiltros();
   cont.innerHTML=`${bar}${hint}${mesBarHTML()}${filtroBarHTML()}<div id="design-cards"></div>`;
   renderDesignCards();
+  pintarCabecalho();
 }
 function renderDesignCards(){
   const cont=document.getElementById('design-cards'); if(!cont) return;
@@ -5760,17 +6308,17 @@ function uploadAreaHTML(id,d){
   const m=desMidias(d);
   const thumbs=m.map((md,i)=>{
     const inner = md.type==='video'
-      ? `<video src="${esc(md.url)}" muted></video><span class="dz-vtag">▶ vídeo</span>`
+      ? `<video src="${esc(md.url)}" muted></video><span class="dz-vtag">${ph('play')}vídeo</span>`
       : `<img src="${esc(md.url)}">`;
     const mover = m.length>1
       ? `<div class="dz-move"><button onclick="moveDesignMidia(${id},${i},-1)" title="Mover para trás" ${i===0?'disabled':''}>‹</button><span class="dz-pos">${i+1}</span><button onclick="moveDesignMidia(${id},${i},1)" title="Mover para frente" ${i===m.length-1?'disabled':''}>›</button></div>`
       : '';
-    return `<div class="dz-thumb${md.type==='video'?' dz-video':''}">${inner}<button class="dz-del" onclick="removeDesignMidia(${id},${i})" title="Remover">✕</button>${mover}</div>`;
+    return `<div class="dz-thumb${md.type==='video'?' dz-video':''}">${inner}<button class="dz-del" onclick="removeDesignMidia(${id},${i})" title="Remover" aria-label="Remover">${ph('x')}</button>${mover}</div>`;
   }).join('');
   const dica = m.length>1 ? `<div class="dz-ordhint">A ordem acima é a ordem dos slides no carrossel. Reels só quando houver um único vídeo, sozinho.</div>` : '';
   return `<div class="dz-area">
     <div class="dz-thumbs">${thumbs}</div>
-    <label class="dz-btn">📎 Subir arte / vídeo<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="onDesignFiles(${id},this)"></label>
+    <label class="dz-btn">${ph('upload-simple')}Subir arte / vídeo<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="onDesignFiles(${id},this)"></label>
     <span class="dz-progress" id="dz-prog-${id}"></span>
     <div class="dz-erro" id="dz-erro-${id}" style="display:none"></div>
     <div class="dz-ordhint">Limite de ${mbs(UPLOAD_MAX)} por arquivo.</div>
@@ -5782,7 +6330,7 @@ function uploadAreaHTML(id,d){
 function mostrarErroUpload(id, msg){
   const el=document.getElementById('dz-erro-'+id);
   if(!el){ showToast(msg); return; }
-  el.innerHTML=`<span class="dz-erro-ico">⚠</span><span>${esc(msg)}</span><button class="dz-erro-x" onclick="this.parentNode.style.display='none'">✕</button>`;
+  el.innerHTML=`<span class="dz-erro-ico">${ph('warning')}</span><span>${esc(msg)}</span><button class="dz-erro-x" aria-label="Fechar" onclick="this.parentNode.style.display='none'">${ph('x')}</button>`;
   el.style.display='flex';
 }
 // O status da arte agora é a caixinha "Val. arte" da trilha; aqui fica o comentário.
@@ -5807,7 +6355,7 @@ function carouselHTML(id,plat,d){
     ? `<div class="car-foot"><div class="car-dots">${imgs.map((_,i)=>`<span class="car-dot${i===0?' on':''}"></span>`).join('')}</div><span class="car-counter">1/${imgs.length}</span></div>`
     : '';
   const n = imgs.length;
-  const label = n ? `🖼 Arte${n>1?`s — ${n} peças`:''}` : '🖼 Arte';
+  const label = ph('image') + (n ? `Arte${n>1?`s — ${n} peças`:''}` : 'Arte');
   return `<div class="car-block">
     <div class="car-label">${label}</div>
     <div class="car-frame ${plat==='ig'?'frame-ig':'frame-li'}" id="car-${id}-${plat}">${head}<div class="car-stage">${body}</div>${foot}</div>
@@ -5833,17 +6381,14 @@ function designCardInner(it,d){
   // espaço e nenhuma das duas dava para ver direito. Com uma só, ela cabe maior.
   const previews=`<div class="prev-grid um">${carouselHTML(it.id,'ig',d)}</div>`;
   const baixar=baixarAreaHTML(it.id,d);
-  let corpo;
-  if(designMode==='edit'){
-    const upload=uploadAreaHTML(it.id,d);
-    const enviar = d.enviadoEm ? `<div class="enviar-row"><span class="enviado-tag">✓ enviado para validação</span></div>` : '';
-    corpo = upload+previews+baixar+enviar;
-  } else {
-    const validacao=podeValidarDesign()
-      ? `<div class="cf-lbl" style="margin-top:.7rem">Comentário para o design</div>${designStatusRow(it.id,d)}`
-      : (d.comentarioDesign?`<div class="cf"><div class="cf-lbl">Comentário do validador</div><div style="font-size:12px;color:var(--z-text-sec)">${esc(d.comentarioDesign)}</div></div>`:'');
-    corpo = previews+baixar+validacao;
-  }
+  // Um modo só: subir (Bonina e Vitor) e validar (Gabi e Vitor) no mesmo card. O status
+  // da validação é a caixinha "Val. arte" da trilha; aqui fica o comentário, num box só.
+  const upload = podeSubirDesign() ? uploadAreaHTML(it.id,d) : '';
+  const enviar = (podeSubirDesign() && d.enviadoEm) ? `<div class="enviar-row"><span class="enviado-tag">${ph('check')}enviado para validação</span></div>` : '';
+  const validacao = podeValidarDesign()
+    ? `<div class="val-box"><div class="cf-lbl">Comentário para o design</div>${designStatusRow(it.id,d)}</div>`
+    : (d.comentarioDesign ? `<div class="val-box"><div class="cf-lbl">Comentário do validador</div><div style="font-size:12px;color:var(--z-text-sec)">${esc(d.comentarioDesign)}</div></div>` : '');
+  const corpo = upload+previews+baixar+enviar+validacao;
   return header+`<div class="cc-body">${corpo}</div>`;
 }
 // Baixar os arquivos direto do HUB — sem pedir o material de volta ao design.
@@ -5854,12 +6399,12 @@ function baixarAreaHTML(id,d){
   if(!m.length) return '';
   const um = m.map((md,i)=>{
     const nome=nomeDaMidia(id,i,m.length);
-    const rot = m.length>1 ? `${md.type==='video'?'🎬':'🖼'} ${i+1}` : (md.type==='video'?'🎬 Vídeo':'🖼 Arte');
-    return `<a class="bx-btn" href="${esc(urlDownload(md.url,nome))}" rel="noopener" title="Baixar ${esc(nome)}">⬇ ${rot}</a>`;
+    const rot = ph(md.type==='video'?'film-slate':'image') + (m.length>1 ? `${i+1}` : (md.type==='video'?'Vídeo':'Arte'));
+    return `<a class="bx-btn" href="${esc(urlDownload(md.url,nome))}" rel="noopener" title="Baixar ${esc(nome)}">${ph('download-simple')}${rot}</a>`;
   }).join('');
   const todos = m.length>1
-    ? `<button class="bx-btn bx-todos" onclick="baixarTodasMidias(${id})">⬇ Baixar tudo (${m.length})</button>` : '';
-  return `<div class="cf"><label class="cf-lbl">⬇ Baixar arquivos</label>
+    ? `<button class="bx-btn bx-todos" onclick="baixarTodasMidias(${id})">${ph('download-simple')}Baixar tudo (${m.length})</button>` : '';
+  return `<div class="cf"><label class="cf-lbl">${ph('download-simple')}Baixar arquivos</label>
     <div class="bx-row">${todos}${um}</div></div>`;
 }
 
@@ -5931,13 +6476,16 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
 }
 
 // ── Upload / validação / envio ────────────────────────────────────────────────
-window.abrirCicloDesign=function(docId,mode){ copyCiclo=docId; designMode=mode; renderTabContent(); navegou(); window.scrollTo(0,0); };
+// O modo que vier (de links antigos, do assistente, das pendências) não importa mais:
+// o ciclo de Conteúdos tem um modo só.
+window.abrirCicloDesign=function(docId,mode){ copyCiclo=docId; designMode='ciclo'; renderTabContent(); navegou(); window.scrollTo(0,0); };
 window.voltarCiclosDesign=function(){ designMode=null; if(designUnsub){designUnsub();designUnsub=null;} renderTabContent(); navegou(); window.scrollTo(0,0); };
 window.onDesignFiles=async function(id,input){
   const files=[...input.files]; input.value='';
   if(!files.length) return;
   if(!CLOUDINARY_CLOUD || !CLOUDINARY_PRESET){ showToast('Upload ainda não configurado (Cloudinary).'); return; }
   const prog=document.getElementById('dz-prog-'+id); ensureDesign(id); let ok=0; let erro='';
+  const botao=emEspera(input, true);   // só aparência: o botão gira sem mudar de tamanho
   for(let n=0; n<files.length; n++){
     const f=files[n];
     const barra=barrarPorTamanho(f);
@@ -5954,6 +6502,7 @@ window.onDesignFiles=async function(id,input){
     }catch(e){ console.error(e); erro=`Não deu para enviar “${f.name}”: ${e.message}`; }
   }
   if(prog) prog.textContent='';
+  emEspera(botao, false);
   agendarSaveDesign(); renderDesignCard(id);
   if(erro) mostrarErroUpload(id, erro);
   if(ok){
@@ -6240,7 +6789,7 @@ function deltaHTML(cur, prev, fmt){
   if(fmt==='text'||prev==null||prev===''||cur==null||cur==='') return '';
   const c=Number(cur), p=Number(prev); if(isNaN(c)||isNaN(p)||p===0) return '';
   const pct=(c-p)/p*100; const up=c>=p;
-  return `<span class="mx-delta ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(pct).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span>`;
+  return `<span class="mx-delta ${up?'up':'down'}">${ph(up?'caret-up':'caret-down')}${Math.abs(pct).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span>`;
 }
 function metricaChartKey(plat){ return metricaChart[plat] || METRICAS_CONFIG[plat].campos[0].k; }
 
@@ -6285,7 +6834,7 @@ function tabelaDados(plat){
   const rows=snaps.map(s=>`<tr>
       <td><input type="month" value="${esc(s.mesRef||'')}" onchange="updateMesRef('${s.id}',this.value)"></td>
       ${cfg.campos.map(f=>`<td><input type="${f.fmt==='text'?'text':'number'}" step="any" value="${esc((s[plat]&&s[plat][f.k])??'')}" oninput="updateMetrica('${s.id}','${plat}','${f.k}',this.value)"></td>`).join('')}
-      <td><button class="mx-del" onclick="removeSnapshot('${s.id}')" title="Remover mês">✕</button></td>
+      <td><button class="mx-del" onclick="removeSnapshot('${s.id}')" title="Remover mês" aria-label="Remover mês">${ph('x')}</button></td>
     </tr>`).join('');
   return `<div class="mx-hint">Preencha os números de cada mês para <strong>${cfg.nome}</strong>. Os campos das outras plataformas ficam nas respectivas abas.</div>
     <div class="mx-table-wrap"><table class="mx-table">${header}${rows}</table></div>
@@ -6294,14 +6843,14 @@ function tabelaDados(plat){
 function buildMetricasTab(){
   const cont=document.getElementById('tab-content'); if(!cont) return;
   const gran=`<div class="mx-granbar">
-    <button class="mx-gbtn${metricaGranularity==='resumo'?' on':''}" onclick="setGran('resumo')">📊 Resumo do ciclo</button>
-    <button class="mx-gbtn${metricaGranularity==='posts'?' on':''}" onclick="setGran('posts')">📄 Por conteúdo</button></div>`;
+    <button class="mx-gbtn${metricaGranularity==='resumo'?' on':''}" onclick="setGran('resumo')">${ph('chart-bar')}Resumo do ciclo</button>
+    <button class="mx-gbtn${metricaGranularity==='posts'?' on':''}" onclick="setGran('posts')">${ph('file-text')}Por conteúdo</button></div>`;
   // Os dois modos são por ciclo — garante um ciclo do ano ativo carregado.
   const lista=ciclosDoAno();
   if(lista.length && !lista.some(({p})=>cicloDocId(p)===copyCiclo)){
     const docId=cicloDocId(lista[0].p);
     carregarCiclo(docId).then(()=>{ if(tabAtivo==='metricas') buildMetricasTab(); });
-    cont.innerHTML=`${anoBarHTML()}${gran}<div id="metricas-body"><p style="font-size:13px;color:var(--z-text-sec)">Carregando ${anoAtivo}…</p></div>`;
+    cont.innerHTML=`${anoBarHTML()}${gran}<div id="metricas-body">${esqueletoHTML('Carregando ' + anoAtivo + '…', 'metricas')}</div>`;
     return;
   }
   const body = (metricaGranularity==='posts') ? postsMetricasHTML() : resumoCicloHTML();
@@ -6345,7 +6894,7 @@ function resumoChartHTML(items, posts, engMedio){
   // cada conteúdo ganha uma fatia fixa e o gráfico rola de lado.
   const ehCel = window.innerWidth < 620;
   const W = ehCel ? Math.max(330, n*58 + mL + mR) : 760;
-  const pw=W-mL-mR, ph=H-mT-mB, x0=mL, y0=H-mB;
+  const pw=W-mL-mR, plotH=H-mT-mB, x0=mL, y0=H-mB;
   const maxA=Math.max(1,...data.map(d=>d.a)), maxI=Math.max(1,...data.map(d=>d.i));
   const maxE=Math.max(1,...data.map(d=>d.eng), engMedio||0)*1.12;
   const slot=pw/n, gW=Math.min(34,slot*0.62), bW=Math.max(1.5,gW/2);
@@ -6355,14 +6904,14 @@ function resumoChartHTML(items, posts, engMedio){
   const teal='#11808C', terra='#D9814E', roxo='#7F77DD';
   let bars='', xlab=''; const pts=[];
   data.forEach((d,idx)=>{
-    const cx=x0+slot*idx+slot/2, hA=d.a/maxA*ph, hI=d.i/maxI*ph, hE=d.eng/maxE*ph;
+    const cx=x0+slot*idx+slot/2, hA=d.a/maxA*plotH, hI=d.i/maxI*plotH, hE=d.eng/maxE*plotH;
     const tt=`${esc(d.it.data||'')} ${esc((d.it.titulo||'').slice(0,40))}`;
     // data-tip: no celular não existe hover, então o toque abre a mesma informação.
     // O separador "|" divide título e números na hora de montar o balão.
     const tip=esc(`${d.it.data||''} — ${d.it.titulo||''}`)+'|'+
       `Alcance/Views: ${fmtMetric(d.a,'int')} · Interações: ${fmtMetric(d.i,'int')} · Engajamento: ${fmtMetric(d.eng,'pct')}`;
     // faixa invisível do tamanho da fatia: alvo de toque generoso no celular
-    bars+=`<rect class="mx-hit" x="${(cx-slot/2).toFixed(1)}" y="${mT}" width="${slot.toFixed(1)}" height="${ph.toFixed(1)}" fill="transparent" data-tip="${tip}"></rect>`;
+    bars+=`<rect class="mx-hit" x="${(cx-slot/2).toFixed(1)}" y="${mT}" width="${slot.toFixed(1)}" height="${plotH.toFixed(1)}" fill="transparent" data-tip="${tip}"></rect>`;
     bars+=`<rect x="${(cx-bW).toFixed(1)}" y="${(y0-hA).toFixed(1)}" width="${bW.toFixed(1)}" height="${hA.toFixed(1)}" fill="${teal}" rx="1" data-tip="${tip}"><title>${tt}\nAlcance/Views: ${fmtMetric(d.a,'int')}</title></rect>`;
     bars+=`<rect x="${cx.toFixed(1)}" y="${(y0-hI).toFixed(1)}" width="${bW.toFixed(1)}" height="${hI.toFixed(1)}" fill="${terra}" rx="1" data-tip="${tip}"><title>${tt}\nInterações: ${fmtMetric(d.i,'int')}</title></rect>`;
     pts.push([cx, y0-hE, d]);
@@ -6371,7 +6920,7 @@ function resumoChartHTML(items, posts, engMedio){
   const path=pts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
   const rDot=Math.max(1.8, Math.min(3, slot/16));
   const dots=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rDot.toFixed(1)}" fill="${roxo}"><title>${esc(p[2].it.data||'')} — Engajamento: ${fmtMetric(p[2].eng,'pct')}</title></circle>`).join('');
-  const yAvg=(engMedio!=null)?(y0-(engMedio/maxE*ph)):null;
+  const yAvg=(engMedio!=null)?(y0-(engMedio/maxE*plotH)):null;
   const avgTxt=`média ${fmtMetric(engMedio,'pct')}`;
   const chipW=Math.round(avgTxt.length*5.4+8);
   const chipY=(yAvg!=null)?((yAvg-14<mT+2)?(yAvg+2):(yAvg-14)):0; // fundinho acima da linha; se estiver muito no topo, abaixo
@@ -6381,7 +6930,7 @@ function resumoChartHTML(items, posts, engMedio){
   const legend=`<div class="mx-legend2"><span><i style="background:${teal}"></i>Alcance/Views</span><span><i style="background:${terra}"></i>Interações</span><span><i class="ln" style="background:${roxo}"></i>Engajamento</span></div>`;
   const comoVer = ehCel ? 'Toque numa barra para ver os números do conteúdo; arraste de lado para ver o resto.'
                         : 'Passe o mouse (ou clique) numa barra para os valores exatos.';
-  return `<div class="rc-chart" onclick="mxTip(event,this)"><div class="rc-chart-title">📊 Desempenho por conteúdo <span class="rc-chart-n">${n} conteúdo${n>1?'s':''}</span></div>${legend}<div class="rc-chart-scroll">${svg}</div><div class="mx-tip" style="display:none"></div><div class="rc-chart-note">Barras: alcance (escala à esquerda) e interações (escala à direita) — cada métrica na sua própria escala. Linha roxa: engajamento de cada conteúdo; tracejado: média do ciclo. ${comoVer}</div></div>`;
+  return `<div class="rc-chart" onclick="mxTip(event,this)"><div class="rc-chart-title">${ph('chart-bar')}Desempenho por conteúdo <span class="rc-chart-n">${n} conteúdo${n>1?'s':''}</span></div>${legend}<div class="rc-chart-scroll">${svg}</div><div class="mx-tip" style="display:none"></div><div class="rc-chart-note">Barras: alcance (escala à esquerda) e interações (escala à direita) — cada métrica na sua própria escala. Linha roxa: engajamento de cada conteúdo; tracejado: média do ciclo. ${comoVer}</div></div>`;
 }
 // Balão de informações do gráfico. No computador o <title> do SVG já resolve no
 // hover; no celular não existe hover, então o toque na fatia abre este balão.
@@ -6433,7 +6982,7 @@ function resumoCicloHTML(){
     +card('Engajamento médio',ag.engMedio==null?'—':fmtMetric(ag.engMedio,'pct'))
     +card('Conteúdos com dados',String(ag.n));
   const best=ag.top.length
-    ? `<div class="rc-best"><div class="rc-best-lbl">🏆 Top ${ag.top.length} — melhor engajamento</div>`
+    ? `<div class="rc-best"><div class="rc-best-lbl">${ph('trophy')}Top ${ag.top.length} — melhor engajamento</div>`
       + ag.top.map((b,i)=>`<div class="rc-rank-item"><span class="rc-rank">${i+1}</span><div class="rc-best-body"><strong>${esc(b.it.data||'')} — ${esc(b.it.titulo||'(sem título)')}</strong><span>${fmtMetric(b.eng,'pct')} · ${fmtMetric(b.alcance,'int')} alcance · ${fmtMetric(b.inter,'int')} interações</span></div></div>`).join('')
       + `</div>`
     : '';
@@ -6447,13 +6996,13 @@ function resumoCicloHTML(){
     <div class="mx-cards">${cards}</div>
     ${best}
     ${resumoChartHTML(gradeItems, postsData.itens, ag.engMedio)}
-    <div class="rc-manual"><div class="rc-manual-title">👥 Seguidores</div><div class="rc-grid">${segField('seguidoresGanhos','Ganhos no ciclo','ex.: 120')}${segField('seguidoresTotal','Total no fim do ciclo','ex.: 1.320')}</div></div>`;
+    <div class="rc-manual"><div class="rc-manual-title">${ph('users')}Seguidores</div><div class="rc-grid">${segField('seguidoresGanhos','Ganhos no ciclo','ex.: 120')}${segField('seguidoresTotal','Total no fim do ciclo','ex.: 1.320')}</div></div>`;
 }
 window.updateCicloMetrica=function(k,el){ if(!postsData.ciclo) postsData.ciclo={}; const v=el.value; postsData.ciclo[k]=(v===''?'':Number(v)); agendarSavePosts(); };
 function postMetricaCard(it,p){
   const tipo=tipoPost(it); const campos=POST_METRICAS[tipo];
   const cabec=`<div class="cc-head"><div class="cc-meta">
-      <div class="cc-date">📅 ${esc(it.data||'--')}</div>
+      <div class="cc-date">${ph('calendar-blank')}${esc(it.data||'--')}</div>
       <div class="cc-title">${esc(it.titulo||'(sem título)')}</div>
       <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div>
     </div><div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div></div>`;
@@ -6567,6 +7116,8 @@ async function carregarTudoAssistente(){
   asstCache={ carregado:true, cycles };
   if (document.getElementById('sprint-wrap')) renderSprint();
   if (tabAtivo === 'plan' && !planOpen && (!planView || planView.startsWith('campanha:'))) renderTabContent();
+  // listas de ciclos de Copy e Conteúdos: os cartões ganham a contagem de conteúdos
+  else if ((tabAtivo === 'copy' && copyMode === null) || (tabAtivo === 'design' && designMode === null && designView !== 'feed')) renderTabContent();
   if(document.getElementById('za-menu')) zaRenderMenu();
 }
 
@@ -6742,7 +7293,7 @@ function zaRender(){
   const body=document.getElementById('za-body'); if(!body) return;
   body.innerHTML=asstMsgs.map(m=>{
     let h=`<div class="za-msg ${m.from}">${m.html}`;
-    if(m.acts) h+=`<div class="za-acts">${m.acts.map(a=>`<button class="za-act${a.primary?' primary':''}" onclick="zaAction('${a.act}')">${esc(a.lbl)}</button>`).join('')}</div>`;
+    if(m.acts) h+=`<div class="za-acts">${m.acts.map(a=>`<button class="za-act${a.primary?' primary':''}" onclick="zaAction('${a.act}')">${zaRotulo(esc(a.lbl))}</button>`).join('')}</div>`;
     return h+'</div>';
   }).join('');
   body.scrollTop=body.scrollHeight;
@@ -6750,13 +7301,13 @@ function zaRender(){
 function montarAssistente(){
   const fab0=document.getElementById('za-fab'); if(fab0) fab0.style.display='flex';
   if(asstMontado) return; asstMontado=true;
-  const fab=document.createElement('button'); fab.className='za-fab'; fab.id='za-fab'; fab.title='Assistente do Hub'; fab.innerHTML='💬'; fab.onclick=window.zaToggle;
+  const fab=document.createElement('button'); fab.className='za-fab'; fab.id='za-fab'; fab.title='Assistente do Hub'; fab.innerHTML=ph('chats-circle'); fab.setAttribute('aria-label','Assistente do Hub'); fab.onclick=window.zaToggle;
   const panel=document.createElement('div'); panel.className='za-panel'; panel.id='za-panel';
   panel.innerHTML=`
-    <div class="za-head"><span class="za-head-ico">🤖</span><div style="flex:1"><div class="za-head-t">Assistente do Hub</div><div class="za-head-s">Pergunte, navegue e marque status</div></div><button class="za-close" onclick="zaToggle()">✕</button></div>
+    <div class="za-head"><span class="za-head-ico">${ph('robot')}</span><div style="flex:1"><div class="za-head-t">Assistente do Hub</div><div class="za-head-s">Pergunte, navegue e marque status</div></div><button class="za-close" aria-label="Fechar o assistente" onclick="zaToggle()">${ph('x')}</button></div>
     <div class="za-body" id="za-body"></div>
     <div class="za-menu" id="za-menu"></div>
-    <div class="za-foot"><textarea class="za-inp" id="za-inp" rows="1" placeholder="Ou escreva sua pergunta…"></textarea><button class="za-send" onclick="zaEnviar()" title="Enviar">➤</button></div>`;
+    <div class="za-foot"><textarea class="za-inp" id="za-inp" rows="1" placeholder="Ou escreva sua pergunta…"></textarea><button class="za-send" onclick="zaEnviar()" title="Enviar" aria-label="Enviar">${ph('paper-plane-right')}</button></div>`;
   document.body.appendChild(fab); document.body.appendChild(panel);
   panel.querySelector('#za-inp').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); zaEnviar(); } });
   zaRenderMenu();
@@ -6778,12 +7329,23 @@ window.zaChip = function(txt){ zaResponder(txt); };
 // ── MENU GUIADO (perguntas e ações frequentes por aba/ciclo) ────────────────────
 let zaTela='main', zaCicloFoco=null;
 const _podeValidar = () => ROLE==='editor' || ROLE==='cliente';
-function zaMb(t,c,cls){ return `<button class="za-mbtn${cls?' '+cls:''}" onclick="zaMenu('${c}')">${t}</button>`; }
+function zaMb(t,c,cls){ return `<button class="za-mbtn${cls?' '+cls:''}" onclick="zaMenu('${c}')">${zaRotulo(t)}</button>`; }
+// Botões do assistente: o emoji do começo do rótulo vira o ícone Phosphor correspondente
+// (as mensagens da conversa continuam com emoji, que ali é tom de conversa).
+const ZA_ICO = { '📅':'calendar-blank','🗓️':'calendar-blank','✍️':'pen-nib','🎨':'palette','📊':'chart-bar','🗂️':'folders','📦':'package','❓':'question','🆘':'lifebuoy',
+  '📋':'clipboard-text','📝':'note-pencil','⏳':'hourglass-simple','✅':'check-circle','💬':'chat-circle','👍':'thumbs-up','🔄':'arrows-clockwise','🧭':'compass','📍':'map-pin',
+  '🏁':'flag-checkered','👥':'users','🎯':'target','🗣️':'microphone-stage','🚫':'prohibit','📎':'paperclip','🏢':'buildings','⭐':'star','↗':'arrow-up-right','🗺️':'map-trifold',
+  '🔢':'hash','📖':'book-open','🖼️':'image','✏️':'pencil-simple','🏆':'trophy','✓':'check','«':'arrow-left' };
+function zaRotulo(t){
+  const s = String(t);
+  for (const e in ZA_ICO) if (s.startsWith(e + ' ')) return ph(ZA_ICO[e]) + s.slice(e.length + 1);
+  return s;
+}
 function zaBc(){
-  if(zaTela==='main') return `<div class="za-menu-bc"><span>Escolha uma opção 👇</span></div>`;
+  if(zaTela==='main') return `<div class="za-menu-bc"><span>Escolha uma opção</span></div>`;
   const nomes={ dados:'🗂️ Base de Dados', plan:'📅 Planejamento', copy:'✍️ Textos (Copy)', design:'🎨 Artes (Conteúdos)', metricas:'📊 Métricas', ciclos:'📦 Escolher ciclo', ajuda:'❓ Ajuda', ciclo:'📦 '+(zaCicloFoco?zaCicloFoco.periodo:'Ciclo') };
   const volta = (zaTela==='ciclo') ? 'tela:ciclos' : 'tela:main';
-  return `<div class="za-menu-bc"><button onclick="zaMenu('${volta}')">‹ Voltar</button><span>${esc(nomes[zaTela]||'')}</span><button onclick="zaMenu('tela:main')">☰ Início</button></div>`;
+  return `<div class="za-menu-bc"><button onclick="zaMenu('${volta}')">${ph('arrow-left')}Voltar</button><span>${zaRotulo(esc(nomes[zaTela]||''))}</span><button onclick="zaMenu('tela:main')">${ph('list')}Início</button></div>`;
 }
 function zaRenderMenu(){
   const el=document.getElementById('za-menu'); if(!el) return;
@@ -6999,7 +7561,7 @@ function mostrarLogin(msgHTML, semAcesso) {
   document.getElementById('auth-screen').style.display = 'flex';
   const _fab=document.getElementById('za-fab'); if(_fab) _fab.style.display='none';
   const _pan=document.getElementById('za-panel'); if(_pan) _pan.classList.remove('open'); asstAberto=false;
-  document.getElementById('auth-msg').innerHTML = msgHTML || 'Entre com sua conta Google para acessar o HUB.';
+  document.getElementById('auth-msg').innerHTML = msgHTML || 'Planejamento, textos, artes e resultados, do rascunho ao post publicado.';
   document.getElementById('auth-google').style.display = semAcesso ? 'none' : '';
   document.getElementById('auth-signout').style.display = semAcesso ? '' : 'none';
 }
