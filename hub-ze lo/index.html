@@ -1261,6 +1261,54 @@ button,input,select,textarea{font-family:inherit}
   .nav-item.active{background:var(--acao-suave)}
   .main-title{font-weight:720}
 }
+
+/* ════ TRILHA DE ETAPAS ═══════════════════════════════════════════════════════
+   As caixinhas do cabeçalho de cada card. Cor = situação (tracejado vazio, ocre em
+   curso, azul vez de alguém, terra travado/ajuste, verde feito); o ícone diz o status. */
+.ph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em}
+.trilha{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tr-cx{display:flex;flex-direction:column;align-items:center;gap:3px;width:46px;padding:0;margin:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--texto-2)}
+span.tr-cx{cursor:default}
+.tr-box{position:relative;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;border:1.5px solid var(--linha-2);background:var(--sup);color:var(--texto-3);transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease)}
+button.tr-cx:hover .tr-box{transform:translateY(-1px);box-shadow:var(--s-1)}
+button.tr-cx:focus-visible{outline:none}
+button.tr-cx:focus-visible .tr-box{outline:2px solid var(--acao);outline-offset:2px}
+.tr-box.vazio{border-style:dashed;background:transparent}
+.tr-box.curso{background:var(--ocre-50);border-color:var(--ocre-400);color:var(--ocre-700)}
+.tr-box.vez{background:var(--azul-50);border-color:var(--azul-500);color:var(--azul-700)}
+.tr-box.trava{background:var(--terra-50);border-color:var(--terra-400);color:var(--terra-700)}
+.tr-box.ok{background:var(--verde-50);border-color:var(--verde-600);color:var(--verde-700)}
+.tr-box.fora{background:var(--papel-2);border-color:var(--linha-2);color:var(--texto-3)}
+.tr-lbl{font-size:10px;line-height:1.1;font-weight:600;white-space:nowrap}
+.tr-alerta{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--terra-600);color:#fff;font-size:11px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--sup)}
+.tr-cancel{align-self:center;display:inline-flex;align-items:center;gap:4px;margin-left:4px;font:inherit;font-size:11px;font-weight:600;padding:5px 10px;border-radius:var(--r-full);border:1.5px solid var(--linha);background:var(--sup);color:var(--texto-2);cursor:pointer}
+button.tr-cancel:hover{border-color:var(--terra-400);color:var(--terra-700)}
+.tr-cancel.on{background:var(--terra-50);border-color:var(--terra-400);color:var(--terra-700)}
+span.tr-cancel{cursor:default}
+.copy-card:has(.trilha.is-cancelado) .cc-meta,.trilha.is-cancelado .tr-cx{opacity:.55}
+.tr-menu{position:fixed;z-index:9000;width:min(290px,calc(100vw - 16px));background:var(--sup);border-radius:var(--r-2);box-shadow:var(--s-3);padding:6px;font-size:13px;color:var(--texto)}
+.tm-h{display:flex;align-items:center;gap:6px;padding:6px 8px 2px;font-size:12px;color:var(--texto-2)}
+.tm-atual{display:flex;align-items:center;gap:8px;padding:4px 8px 8px;border-bottom:1px solid var(--linha);margin-bottom:4px;flex-wrap:wrap}
+.tm-quem{color:var(--texto-3);font-size:11.5px}
+.tm-op{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border:0;background:none;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;color:var(--texto);text-align:left}
+.tm-op:hover,.tm-op:focus-visible{background:var(--papel-2);outline:none}
+.tm-op.on{font-weight:650}
+.tm-op .tm-ok{margin-left:auto;color:var(--verde-700);font-size:15px}
+.tm-op .tr-box,.tm-atual .tr-box{width:24px;height:24px;font-size:14px;border-radius:7px}
+.tm-nota{padding:4px 8px 6px;font-size:11.5px;color:var(--texto-3);line-height:1.4}
+.tm-sep{height:1px;background:var(--linha);margin:4px 0}
+.tm-al{margin:2px 4px 6px;padding:8px 10px;border-radius:8px;background:var(--terra-50);color:var(--terra-800);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.tm-form{padding:2px 4px}
+.tm-form textarea{width:100%;box-sizing:border-box;min-height:58px;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--linha-2);resize:vertical}
+.tm-btns{display:flex;gap:6px;justify-content:flex-end;padding:6px 4px 2px}
+.tm-btn{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);color:var(--texto);cursor:pointer}
+.tm-btn.pri{background:var(--terra-600);border-color:var(--terra-600);color:#fff}
+/* o título não se espreme: sem espaço, a trilha desce para a linha de baixo */
+.cc-head:has(.trilha){flex-wrap:wrap;row-gap:10px}
+.cc-head:has(.trilha) .cc-meta{flex:1 1 260px}
+.cc-head:has(.trilha) .cc-head-right{flex-shrink:1;min-width:0}
+@media(max-width:620px){ .tr-cx{width:44px} .tr-box{width:34px;height:34px}
+  .cc-head:has(.trilha) .cc-meta{flex:none} }   /* no celular o cabeçalho é coluna */
 </style>
 </head>
 <body>
@@ -3253,10 +3301,22 @@ async function carregarCiclo(docId) {
   copyCiclo = docId;
   gradeItems = [];
   copyData = { itens:{} };
+  planEstados = {}; planLido = false;
   try {
     const gsnap = await getDoc(doc(db, 'planejamentos', docId));
     if (gsnap.exists() && Array.isArray(gsnap.data().items)) gradeItems = gsnap.data().items;
+    if (gsnap.exists()) planEstados = gsnap.data().estados || {};
+    planLido = true;
   } catch(e){ console.warn('Falha ao carregar grade do planejamento', e); }
+  // Só os estados (etapa 1 da trilha): a grade em si continua vindo da leitura acima.
+  if (planUnsub) { planUnsub(); planUnsub = null; }
+  planUnsub = onSnapshot(doc(db, 'planejamentos', docId), (snap) => {
+    if (copyCiclo !== docId) return;
+    planLido = true;
+    if (!snap.exists()) return;
+    planEstados = snap.data().estados || {};
+    atualizarTrilhas();
+  }, (err)=>console.warn('Planejamento listener:', err.code));
   // Leitura que falha NÃO pode virar ciclo vazio: a parte que não foi lida fica com a
   // gravação travada (ver gravarPecas) até o listener conseguir ou a página recarregar.
   copyFalhou = designFalhou = postsFalhou = false;
@@ -3295,6 +3355,7 @@ async function carregarCiclo(docId) {
       const ae = document.activeElement;
       if (!ae || !ae.closest || !ae.closest('#copy-cards')) renderCopyCards();
     }
+    atualizarTrilhas();   // as outras abas também mostram as etapas da copy
   }, (err)=>console.warn('Copy listener:', err.code));
   if (designUnsub) { designUnsub(); designUnsub = null; }
   designUnsub = onSnapshot(designRef(docId), (snap) => {
@@ -3310,6 +3371,7 @@ async function carregarCiclo(docId) {
       const ae = document.activeElement;
       if (!ae || !ae.closest || !ae.closest('#design-cards')) renderDesignCards();
     }
+    atualizarTrilhas();
   }, (err)=>console.warn('Design listener:', err.code));
   if (postsUnsub) { postsUnsub(); postsUnsub = null; }
   postsUnsub = onSnapshot(postsRef(docId), (snap) => {
@@ -3501,10 +3563,10 @@ async function gravarPecas(ref, itens, base, extras) {
 // importada_do_time · gabi_aprovou · gabi_pediu_ajuste · arte_enviada ·
 // arte_aprovada · arte_ajuste.
 const RODADAS_INCLUSAS = 2;   // contrato atual: duas rodadas de ajuste por peça
-function registrarHistorico(onde, id, acao){
+function registrarHistorico(onde, id, acao, extra){
   if (!copyCiclo || !acao) return;
   const peca = onde === 'design' ? ensureDesign(id) : ensureCopy(id);
-  const ev = { em: new Date().toISOString(), por: USER_EMAIL || ROLE, acao };
+  const ev = { ...(extra || {}), em: new Date().toISOString(), por: USER_EMAIL || ROLE, acao };
   if (!Array.isArray(peca.historico)) peca.historico = [];
   peca.historico.push(ev);   // na tela já; o banco devolve o mesmo pelo listener
   if ((onde === 'design' ? designFalhou : copyFalhou) || bloqueiaGravacaoLocal()) return;
@@ -3550,6 +3612,301 @@ function gravacaoBloqueada(oque) {
   const el = document.getElementById('save-status');
   if (el) { el.textContent = '⚠ não salvo'; el.classList.remove('saving'); }
 }
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TRILHA DE ETAPAS
+// ══════════════════════════════════════════════════════════════════════════════
+// Cada card mostra as etapas do conteúdo como caixinhas, e a caixinha é o botão:
+// clicar abre só as opções daquela pessoa naquela etapa (clicar de novo no status
+// atual desmarca, como os botões antigos). Os status são os mesmos de sempre, nos
+// mesmos campos — estados.{id} do planejamento, statusCopy e statusGabi da copy,
+// statusDesign do design —, e a trilha só os desenha: pendências, sprint, filtros e
+// assistente continuam lendo igual. Campos novos, todos na peça de DESIGN e gravados
+// campo a campo pelo salvamento de sempre (gravarPecas):
+//   producaoArte  '' | 'producao' | 'preciso'   (Bonina; "arte enviada" é automático)
+//   publicado     '' | 'agendado' | 'publicado' (Vitor, à mão até o robô do Instagram)
+//   alerta1…6     { quem, por, em, texto }      o "!" que qualquer pessoa marca
+// E, na peça de COPY, statusAntesDeCancelar: a decisão que havia antes do "Cancelar",
+// devolvida quando o cancelamento é desfeito.
+// Um campo por etapa (e não um mapa `alertas`) para duas pessoas marcando etapas
+// diferentes ao mesmo tempo não se apagarem: a mescla e a gravação são por campo.
+// Ícones: Phosphor (regular, licença MIT), embutidos para não depender de rede.
+const PH = {
+  'arrows-left-right':'M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z',
+  'bell-ringing':'M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z',
+  'calendar-blank':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+  'calendar-check':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z',
+  'check-circle':'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+  'check':'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+  'clock':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z',
+  'exclamation-mark':'M144,200a16,16,0,1,1-16-16A16,16,0,0,1,144,200Zm-16-40a8,8,0,0,0,8-8V48a8,8,0,0,0-16,0V152A8,8,0,0,0,128,160Z',
+  'eye':'M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z',
+  'hourglass-simple':'M211.18,196.56,139.57,128l71.61-68.56a1.59,1.59,0,0,1,.13-.13A16,16,0,0,0,200,32H56A16,16,0,0,0,44.7,59.31l.12.13L116.43,128,44.82,196.56l-.12.13A16,16,0,0,0,56,224H200a16,16,0,0,0,11.32-27.31A1.59,1.59,0,0,1,211.18,196.56ZM56,48h0v0Zm144,0-72,68.92L56,48ZM56,208l72-68.92L200,208Z',
+  'image':'M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z',
+  'lock':'M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z',
+  'paint-brush':'M232,32a8,8,0,0,0-8-8c-44.08,0-89.31,49.71-114.43,82.63A60,60,0,0,0,32,164c0,30.88-19.54,44.73-20.47,45.37A8,8,0,0,0,16,224H92a60,60,0,0,0,57.37-77.57C182.3,121.31,232,76.08,232,32ZM92,208H34.63C41.38,198.41,48,183.92,48,164a44,44,0,1,1,44,44Zm32.42-94.45q5.14-6.66,10.09-12.55A76.23,76.23,0,0,1,155,121.49q-5.9,4.94-12.55,10.09A60.54,60.54,0,0,0,124.42,113.55Zm42.7-2.68a92.57,92.57,0,0,0-22-22c31.78-34.53,55.75-45,69.9-47.91C212.17,55.12,201.65,79.09,167.12,110.87Z',
+  'palette':'M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z',
+  'paper-plane-tilt':'M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z',
+  'pencil-line':'M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM136,75.31,152.69,92,68,176.69,51.31,160ZM48,208V179.31L76.69,208Zm48-3.31L79.32,188,164,103.31,180.69,120Zm96-96L147.32,64l24-24L216,84.69Z',
+  'pencil-simple':'M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z',
+  'prohibit':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z',
+  'question':'M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+  'rocket-launch':'M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z',
+  'seal-check':'M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z',
+  'sliders-horizontal':'M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z',
+  'warning':'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
+};
+function ph(nome){ return `<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="${PH[nome] || ''}"/></svg>`; }
+let planEstados = {};          // estados.{id} do planejamento do ciclo aberto
+let planLido = false;          // o documento do planejamento foi lido nesta sessão
+let planUnsub = null;
+const quemSou = () => ROLE === 'editor' ? 'Vitor' : (ehCliente() ? 'Gabi' : 'Bonina');
+const copyDe = (id) => (copyData.itens || {})[id] || {};
+const desDe  = (id) => (designData.itens || {})[id] || {};
+// opcoes: valor → [rótulo, ícone, cor, automático?]. A chave '' é o vazio.
+const ETAPA = {
+  1: { nome:'Planejamento', curto:'Plano', onde:'design', quem:'a Gabi (ou o Vitor)',
+       pode: () => ROLE === 'editor' || ehCliente(),
+       valor: (id) => planEstados[id] || '',
+       opcoes: { '':['Pendente','calendar-blank','vazio'], aprovado:['Aprovado','calendar-check','ok'],
+                 ajuste:['Ajuste','sliders-horizontal','curso'], bloqueado:['Bloqueado','lock','trava'],
+                 redirecionado:['Redirecionado','arrows-left-right','vez'] },
+       marcar: (id, v) => marcarPlano(id, v) },
+  2: { nome:'Copy', curto:'Copy', onde:'copy', quem:'o Vitor',
+       pode: () => ROLE === 'editor',
+       valor: (id) => copyDe(id).statusCopy || '',
+       opcoes: { '':['Não começada','pencil-simple','vazio'], andamento:['Em andamento','pencil-line','curso'],
+                 finalizado:['Finalizada','seal-check','ok'], bloqueado:['Bloqueada','lock','trava'] },
+       marcar: (id, v) => setCopyStatus(id, 'statusCopy', v) },
+  3: { nome:'Validação da copy', curto:'Val. copy', onde:'copy', quem:'a Gabi (ou o Vitor)',
+       pode: podeValidarCopy,
+       valor: (id) => copyDe(id).statusGabi || '',
+       opcoes: { '':['Aguardando','hourglass-simple','vazio'], validacao_necessaria:['Validação necessária','bell-ringing','vez'],
+                 em_validacao:['Em validação','eye','vez'], revisao_necessaria:['Revisão necessária','warning','trava'],
+                 aprovado:['Aprovada','check-circle','ok'], cancelado:['Cancelado','prohibit','fora',true] },
+       marcar: (id, v) => setGabiStatus(id, v) },
+  4: { nome:'Arte', curto:'Arte', onde:'design', quem:'a Bonina',
+       pode: podeSubirDesign,
+       valor: (id) => { const d = desDe(id);
+         if (d.producaoArte === 'preciso') return 'preciso';
+         if (desMidias(d).length) return 'enviada';
+         return d.producaoArte === 'producao' ? 'producao' : ''; },
+       opcoes: { '':['Sem arte','palette','vazio'], producao:['Em produção','paint-brush','curso'],
+                 preciso:['Preciso de algo','question','trava'], enviada:['Arte enviada','image','ok',true] },
+       marcar: (id, v) => marcarArte(id, v) },
+  5: { nome:'Validação da arte', curto:'Val. arte', onde:'design', quem:'a Gabi (ou o Vitor)',
+       pode: podeValidarDesign,
+       valor: (id) => desDe(id).statusDesign || '',
+       opcoes: { '':['Aguardando','hourglass-simple','vazio'], em_analise:['Em análise','eye','vez'],
+                 ajustes_necessarios:['Ajustes necessários','warning','trava'], aprovado:['Aprovada','check-circle','ok'] },
+       marcar: (id, v) => setDesignStatus(id, v) },
+  6: { nome:'Publicado', curto:'Publicado', onde:'design', quem:'o Vitor',
+       pode: () => ROLE === 'editor',
+       valor: (id) => desDe(id).publicado || '',
+       opcoes: { '':['Não publicado','paper-plane-tilt','vazio'], agendado:['Agendado','clock','vez'],
+                 publicado:['Publicado','rocket-launch','ok'] },
+       marcar: (id, v) => marcarPublicado(id, v) },
+};
+const ETAPAS_COPY = [1, 2, 3], ETAPAS_TODAS = [1, 2, 3, 4, 5, 6];
+const dataCurta = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' }); };
+// Quem marcou o status atual e quando — do histórico da peça, quando a marcação foi
+// feita pela trilha (marcações antigas não guardavam isso: aparece só o status).
+function autoriaEtapa(id, n, v){
+  if (!v) return '';
+  const E = ETAPA[n];
+  const hist = ((E.onde === 'copy' ? copyDe(id) : desDe(id)).historico) || [];
+  for (let i = hist.length - 1; i >= 0; i--) {
+    const h = hist[i];
+    if (h.acao === 'trilha' && +h.etapa === n) return h.valor === v ? `${h.quem || ''}${h.quem ? ', ' : ''}${dataCurta(h.em)}` : '';
+  }
+  return '';
+}
+function caixaEtapa(id, n, ro){
+  const E = ETAPA[n], v = E.valor(id), op = E.opcoes[v] || E.opcoes[''];
+  const al = desDe(id)['alerta' + n];
+  const nArtes = n === 4 ? desMidias(desDe(id)).length : 0;
+  const quem = autoriaEtapa(id, n, v);
+  const tit = `${E.nome}: ${op[0]}${nArtes > 1 ? ` (${nArtes} arquivos)` : ''}${quem ? ' · ' + quem : ''}`
+            + (al ? ` — ⚠ problema sinalizado por ${al.quem || ''}${al.texto ? ': ' + al.texto : ''}` : '');
+  const dentro = `<span class="tr-box ${op[2]}">${ph(op[1])}${al ? '<span class="tr-alerta">!</span>' : ''}</span><span class="tr-lbl">${E.curto}</span>`;
+  return ro
+    ? `<span class="tr-cx" title="${esc(tit)}" role="img" aria-label="${esc(tit)}">${dentro}</span>`
+    : `<button type="button" class="tr-cx" title="${esc(tit)}" aria-label="${esc(tit)}" aria-haspopup="menu" onclick="abrirTrilhaMenu(event,${+id},${n})">${dentro}</button>`;
+}
+// ro: só leitura (Métricas). O "Cancelar" fica à parte, ao lado da trilha.
+function trilhaHTML(id, etapas, ro){
+  const cancelado = copyDe(id).statusGabi === 'cancelado';
+  let cancel = '';
+  if (!ro && podeValidarCopy()) {
+    cancel = `<button type="button" class="tr-cancel${cancelado ? ' on' : ''}" onclick="trilhaCancelar(${+id})"
+      title="${cancelado ? 'Conteúdo cancelado — clique para desfazer' : 'Cancelar este conteúdo'}">${ph('prohibit')}<span>${cancelado ? 'Cancelado' : 'Cancelar'}</span></button>`;
+  } else if (cancelado) {
+    cancel = `<span class="tr-cancel on">${ph('prohibit')}<span>Cancelado</span></span>`;
+  }
+  return `<div class="trilha${cancelado ? ' is-cancelado' : ''}" data-trilha="${+id}" data-etapas="${etapas.join(',')}"${ro ? ' data-ro="1"' : ''}
+    onclick="event.stopPropagation()">${etapas.map(n => caixaEtapa(id, n, ro)).join('')}${cancel}</div>`;
+}
+// Redesenha só as trilhas (de um conteúdo ou todas) — sem refazer o card, para não
+// perder o que está aberto ou sendo digitado.
+function atualizarTrilhas(id){
+  const sel = id == null ? '[data-trilha]' : `[data-trilha="${+id}"]`;
+  document.querySelectorAll(sel).forEach(el => {
+    el.outerHTML = trilhaHTML(+el.dataset.trilha, el.dataset.etapas.split(',').map(Number), el.dataset.ro === '1');
+  });
+  // O menu aberto acompanha — salvo se alguém está escrevendo o "!": não apaga o texto.
+  const m = document.getElementById('trilha-menu');
+  if (m && (id == null || +m.dataset.id === +id) && !m.querySelector('#tm-al-txt')) redesenharTrilhaMenu();
+}
+window.redesenharTrilhaMenu = function(){
+  const m = document.getElementById('trilha-menu');
+  if (m) m.innerHTML = trilhaMenuHTML(+m.dataset.id, +m.dataset.n);
+};
+
+// ── Menu da caixinha ──────────────────────────────────────────────────────────
+function trilhaMenuHTML(id, n){
+  const E = ETAPA[n], v = E.valor(id), op = E.opcoes[v] || E.opcoes[''];
+  const quem = autoriaEtapa(id, n, v);
+  let h = `<div class="tm-h">Etapa ${n} · <strong>${E.nome}</strong></div>
+    <div class="tm-atual"><span class="tr-box ${op[2]}">${ph(op[1])}</span><span>${op[0]}</span>${quem ? `<span class="tm-quem">${esc(quem)}</span>` : ''}</div>`;
+  if (E.pode()) {
+    h += Object.entries(E.opcoes).filter(([k, o]) => k && !o[3]).map(([k, o]) =>
+      `<button type="button" role="menuitemradio" aria-checked="${k === v}" class="tm-op${k === v ? ' on' : ''}" onclick="trilhaMarcar(${+id},${n},'${k}')"
+        ${k === v ? 'aria-description="clique de novo para desmarcar"' : ''}><span class="tr-box ${o[2]}">${ph(o[1])}</span>${o[0]}${k === v ? `<span class="tm-ok">${ph('check')}</span>` : ''}</button>`).join('');
+    if (n === 4) h += `<div class="tm-nota">“Arte enviada” marca sozinha quando a arte sobe.</div>`;
+    if (n === 3) h += `<div class="tm-nota">Cancelar o conteúdo é o botão ao lado da trilha.</div>`;
+    if (n === 1) h += `<div class="tm-nota">O motivo de ajuste, bloqueio ou redirecionamento se escreve no planejamento.
+      <a href="#" onclick="abrirPlanDoCiclo();return false">Abrir o planejamento</a></div>`;
+  } else {
+    h += `<div class="tm-nota">Quem marca esta etapa é ${E.quem}.</div>`;
+  }
+  const al = desDe(id)['alerta' + n];
+  h += `<div class="tm-sep"></div>`;
+  if (al) {
+    h += `<div class="tm-al"><strong>⚠ Problema sinalizado</strong> por ${esc(al.quem || '')}${al.em ? ', ' + dataCurta(al.em) : ''}${al.texto ? `<br>${esc(al.texto)}` : ''}</div>
+      <button type="button" class="tm-op" onclick="trilhaResolver(${+id},${n})"><span class="tr-box ok">${ph('check')}</span>Marcar como resolvido</button>`;
+  } else {
+    h += `<div id="tm-al-area"><button type="button" class="tm-op" onclick="trilhaAbrirAlerta(${+id},${n})"><span class="tr-box trava">${ph('exclamation-mark')}</span>Sinalizar um problema</button></div>`;
+  }
+  return h;
+}
+window.abrirTrilhaMenu = function(ev, id, n){
+  ev.stopPropagation();
+  const aberto = document.getElementById('trilha-menu');
+  const mesmo = aberto && +aberto.dataset.id === +id && +aberto.dataset.n === +n;
+  fecharTrilhaMenu();
+  if (mesmo) return;                       // clicar de novo na mesma caixinha fecha
+  const alvo = ev.currentTarget;
+  const m = document.createElement('div');
+  m.id = 'trilha-menu'; m.className = 'tr-menu'; m.setAttribute('role', 'menu');
+  m.dataset.id = id; m.dataset.n = n;
+  m.innerHTML = trilhaMenuHTML(id, n);
+  m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharTrilhaMenu(); alvo.focus(); } });
+  document.body.appendChild(m);
+  const r = alvo.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  const left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
+  const top = (r.bottom + 6 + mh > window.innerHeight && r.top - 6 - mh > 8) ? r.top - 6 - mh : r.bottom + 6;
+  m.style.left = left + 'px'; m.style.top = top + 'px';
+  const primeiro = m.querySelector('button'); if (primeiro) primeiro.focus({ preventScroll: true });
+  setTimeout(() => {
+    document.addEventListener('pointerdown', fecharTrilhaFora, true);
+    window.addEventListener('scroll', fecharTrilhaRolagem, true);
+    window.addEventListener('resize', fecharTrilhaMenu);
+  }, 0);
+};
+function fecharTrilhaFora(e){ const m = document.getElementById('trilha-menu'); if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('[data-trilha]'))) fecharTrilhaMenu(); }
+function fecharTrilhaRolagem(e){ const m = document.getElementById('trilha-menu'); if (m && !m.contains(e.target)) fecharTrilhaMenu(); }
+window.fecharTrilhaMenu = function(){
+  const m = document.getElementById('trilha-menu'); if (m) m.remove();
+  document.removeEventListener('pointerdown', fecharTrilhaFora, true);
+  window.removeEventListener('scroll', fecharTrilhaRolagem, true);
+  window.removeEventListener('resize', fecharTrilhaMenu);
+};
+window.trilhaMarcar = function(id, n, k){
+  const E = ETAPA[n]; if (!E || !E.pode() || !(k in E.opcoes)) return;
+  E.marcar(id, k);
+  registrarHistorico(E.onde, id, 'trilha', { etapa: n, valor: E.valor(id), quem: quemSou() });
+  atualizarTrilhas(id);
+};
+window.trilhaCancelar = function(id){
+  if (!podeValidarCopy()) return;
+  const cancelado = copyDe(id).statusGabi === 'cancelado';
+  if (!cancelado && !confirm('Cancelar este conteúdo? Dá para desfazer depois, no mesmo botão.')) return;
+  const c = ensureCopy(id);
+  if (!cancelado) {
+    // Guarda a decisão que havia (ex.: aprovada) para o "desfazer" devolvê-la.
+    c.statusAntesDeCancelar = c.statusGabi || '';
+    setGabiStatus(id, 'cancelado');
+  } else {
+    c.statusGabi = c.statusAntesDeCancelar || '';
+    delete c.statusAntesDeCancelar;
+    registrarAtividadeGabi('copy', id, 'desfez o cancelamento');
+    agendarSaveCopy(); renderOneCard(id);
+  }
+  registrarHistorico('copy', id, 'trilha', { etapa: 3, valor: copyDe(id).statusGabi || '', quem: quemSou() });
+  fecharTrilhaMenu(); atualizarTrilhas(id);
+};
+window.trilhaAbrirAlerta = function(id, n){
+  const a = document.getElementById('tm-al-area'); if (!a) return;
+  a.innerHTML = `<div class="tm-form"><textarea id="tm-al-txt" maxlength="300" placeholder="O que está errado? (opcional)"></textarea>
+    <div class="tm-btns"><button type="button" class="tm-btn" onclick="redesenharTrilhaMenu()">Voltar</button>
+    <button type="button" class="tm-btn pri" onclick="trilhaSinalizar(${+id},${n})">Sinalizar</button></div></div>`;
+  document.getElementById('tm-al-txt').focus();
+};
+// Quem precisa saber do "!" e do "preciso de algo": as filas de aviso de sempre (a
+// da Gabi vai ao Vitor — e à Bonina, se for arte —; a da Bonina vai ao Vitor). Cada
+// fila só aceita a própria pessoa, então chamar as duas é seguro.
+function avisarDaTrilha(id, n, frase){
+  registrarAtividadeGabi(n === 1 ? 'plan' : (n <= 3 ? 'copy' : 'design'), id, frase);
+  registrarAtividadeBonina(id, frase);
+}
+window.trilhaSinalizar = function(id, n){
+  const txt = ((document.getElementById('tm-al-txt') || {}).value || '').trim().slice(0, 300);
+  const d = ensureDesign(id);
+  d['alerta' + n] = { quem: quemSou(), por: USER_EMAIL || ROLE, em: new Date().toISOString(), texto: txt };
+  avisarDaTrilha(id, n, `sinalizou um problema em ${ETAPA[n].nome}${txt ? ': ' + txt.slice(0, 60) : ''}`);
+  registrarHistorico('design', id, 'alerta', { etapa: n, quem: quemSou() });
+  agendarSaveDesign();
+  const m = document.getElementById('trilha-menu'); if (m) m.innerHTML = '';   // libera o redesenho
+  atualizarTrilhas(id); redesenharTrilhaMenu();
+};
+window.trilhaResolver = function(id, n){
+  const d = ensureDesign(id);
+  delete d['alerta' + n];
+  avisarDaTrilha(id, n, `resolveu o problema em ${ETAPA[n].nome}`);
+  registrarHistorico('design', id, 'alerta_resolvido', { etapa: n, quem: quemSou() });
+  agendarSaveDesign(); atualizarTrilhas(id);
+};
+// Etapa 1 grava SÓ estados.{id} no documento do planejamento — o mesmo caminho do
+// planejador (gravarStatus), nunca o documento inteiro.
+const LBL_PLANO = { aprovado:'aprovou', ajuste:'pediu ajuste', bloqueado:'bloqueou', redirecionado:'redirecionou' };
+async function marcarPlano(id, k){
+  const novo = (planEstados[id] || '') === k ? '' : k;
+  planEstados = { ...planEstados, [id]: novo };
+  registrarAtividadeGabi('plan', id, novo ? `${LBL_PLANO[novo] || 'marcou'} no planejamento` : 'tirou a marcação no planejamento');
+  if (['ajuste', 'bloqueado', 'redirecionado'].includes(novo)) showToast('Escreva o motivo no planejamento do ciclo.');
+  if (!planLido) { gravacaoBloqueada('o planejamento'); return; }
+  if (bloqueiaGravacaoLocal()) return;
+  try {
+    await updateDoc(doc(db, 'planejamentos', copyCiclo), new FieldPath('estados', String(id)), novo, 'updatedAt', new Date().toISOString());
+  } catch (e) { console.error(e); showToast('Não consegui salvar o status do planejamento. Verifique a conexão.'); }
+}
+function marcarArte(id, k){
+  const d = ensureDesign(id);
+  d.producaoArte = (d.producaoArte === k ? '' : k);
+  if (d.producaoArte === 'preciso') registrarAtividadeBonina(id, 'precisa de algo para fazer a arte');
+  agendarSaveDesign();
+}
+function marcarPublicado(id, k){
+  const d = ensureDesign(id);
+  d.publicado = (d.publicado === k ? '' : k);
+  agendarSaveDesign();
+}
+window.abrirPlanDoCiclo = function(){
+  const idx = (estado.planejamentos || []).findIndex(p => cicloDocId(p) === copyCiclo);
+  fecharTrilhaMenu();
+  if (idx < 0) { showToast('Não achei o planejamento deste ciclo.'); return; }
+  setTab('plan'); abrirPlan(idx, ROLE === 'editor' ? 'edit' : 'valida');
+};
 
 // ── Salvamento (doc de copies) ────────────────────────────────────────────────
 function agendarSaveCopy() {
@@ -4088,19 +4445,13 @@ function cardInnerHTML(it, c) {
         </div>
         ${rodadaHTML(c, RODADA_COPY)}
       </div>
-      <div class="cc-head-right">${selo}${miniStatus(c)}${openHint('Ler conteúdo completo')}</div>
+      <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${openHint('Ler conteúdo completo')}</div>
     </div>
     <div class="cc-body">${body}</div>`;
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
 function openHint(txt) {
   return `<span class="cc-openhint"><span class="oh-open">${txt}</span><span class="oh-close">Fechar</span><span class="cc-chevron">▾</span></span>`;
-}
-// Selo compacto (visível com o card fechado): mostra a decisão da Gabi ou o status do copy.
-function miniStatus(c) {
-  if (c.statusGabi) return `<span class="gd-chip on ${c.statusGabi} cc-mini">${gabiLabel(c.statusGabi)}</span>`;
-  const m = { andamento:['Em andamento','andamento'], finalizado:['Finalizado','finalizado'], bloqueado:['Bloqueado','bloqueado'] }[c.statusCopy];
-  return m ? `<span class="st-chip on ${m[1]} cc-mini">${m[0]}</span>` : '';
 }
 window.toggleCopyCard = function(id) {
   if (copyExpanded.has(id)) copyExpanded.delete(id); else copyExpanded.add(id);
@@ -4111,20 +4462,6 @@ window.toggleCopyCard = function(id) {
   }
 };
 
-// ── Modo edição (Vitor) ───────────────────────────────────────────────────────
-function statusRowEdit(it, c) {
-  const chip = (which, val, lbl, cls) => `<button class="st-chip ${cls}${c[which]===val?' on':''}" onclick="setCopyStatus(${it.id},'${which}','${val}')">${lbl}</button>`;
-  const gabi = c.statusGabi
-    ? `<div class="st-group"><span class="st-lbl">Gabi</span><span class="gd-chip on ${c.statusGabi}" style="cursor:default">${gabiLabel(c.statusGabi)}</span></div>`
-    : '';
-  return `<div class="cc-status">
-    <div class="st-group"><span class="st-lbl">Copy</span>
-      ${chip('statusCopy','andamento','Em andamento','andamento')}
-      ${chip('statusCopy','finalizado','Finalizado','finalizado')}
-      ${chip('statusCopy','bloqueado','Bloqueado','bloqueado')}</div>
-    ${gabi}
-  </div>`;
-}
 // ══════════════════════════════════════════════════════════════════════════════
 // EDITOR RICO — o texto é um documento só
 // ══════════════════════════════════════════════════════════════════════════════
@@ -4521,7 +4858,6 @@ function cardEdit(it, c) {
         <button class="add-btn" onclick="addSlide(${it.id})">+ Adicionar slide</button></div>`;
   return `
     <div class="vid-toggle-row"><div class="vid-toggle${c.isVideo?' on':''}" onclick="toggleVideo(${it.id})">🎬 ${c.isVideo?'Vídeo (Reels)':'Marcar como Vídeo (Reels)?'}</div></div>
-    ${statusRowEdit(it, c)}
     <div class="cf"><label class="cf-lbl">Direcionamento / Referência</label>
       <input type="text" value="${esc(c.direcionamento)}" placeholder="TAG, referência visual, link..." oninput="updateCopyField(${it.id},'direcionamento',this)"></div>
     <div class="cf"><label class="cf-lbl">Materiais (link do Drive)</label>
@@ -4538,30 +4874,6 @@ function cardEdit(it, c) {
 }
 
 // ── Modo validação (Gabi) ─────────────────────────────────────────────────────
-function statusSummaryRO(c) {
-  const map = { andamento:['Em andamento','andamento'], finalizado:['Finalizado','finalizado'], bloqueado:['Bloqueado','bloqueado'] };
-  const badge = (v) => v && map[v]
-    ? `<span class="st-chip on ${map[v][1]}" style="cursor:default">${map[v][0]}</span>`
-    : `<span class="st-chip" style="cursor:default;opacity:.55">não iniciado</span>`;
-  return `<div class="cc-status">
-    <div class="st-group"><span class="st-lbl">Copy</span>${badge(c.statusCopy)}</div>
-  </div>`;
-}
-function gabiDecisionRow(it, c) {
-  const chip = (val, lbl) => `<button class="gd-chip ${val}${c.statusGabi===val?' on':''}" onclick="setGabiStatus(${it.id},'${val}')">${lbl}</button>`;
-  return `<div class="gabi-dec">
-    ${chip('validacao_necessaria','⏳ Validação necessária')}
-    ${chip('em_validacao','🔍 Em validação')}
-    ${chip('revisao_necessaria','✏ Revisão necessária')}
-    ${chip('aprovado','👍 Aprovado')}
-    ${chip('cancelado','✕ Cancelado')}
-  </div>`;
-}
-// Selo de decisão somente leitura (visualizador / equipe de design)
-function decisionBadgeRO(c) {
-  if (!c.statusGabi) return '';
-  return `<div class="gabi-dec"><span class="gd-chip on ${c.statusGabi}" style="cursor:default">${gabiLabel(c.statusGabi)}</span></div>`;
-}
 // Na validação, [imagem N] vira a imagem e a tabela em texto vira tabela de verdade.
 // O texto-fonte fica num span escondido de propósito: offsetInBlock percorre os nós
 // de texto para posicionar os comentários da Gabi, então ele não pode sumir.
@@ -4620,9 +4932,7 @@ function cardValidacao(it, c) {
   }
   blocks.push(vblockHTML(it.id, c, 'legenda', 'Texto da legenda', c.legenda));
   if (c.blog) blocks.push(vblockHTML(it.id, c, 'blog', 'Texto de blog', c.blog));
-  const decisao = podeValidarCopy() ? gabiDecisionRow(it, c) : decisionBadgeRO(c);
-  return `${statusSummaryRO(c)}${decisao}
-    ${c.direcionamento?`<div class="cf"><label class="cf-lbl">Direcionamento</label><div style="font-size:12px;color:var(--z-text-sec)">${esc(c.direcionamento)}</div></div>`:''}
+  return `${c.direcionamento?`<div class="cf"><label class="cf-lbl">Direcionamento</label><div style="font-size:12px;color:var(--z-text-sec)">${esc(c.direcionamento)}</div></div>`:''}
     ${blocks.join('')}
     ${copyImagensHTML(it.id, c)}
 `;
@@ -5446,10 +5756,6 @@ function renderDesignCard(id){
   const it=gradeItems.find(x=>x.id===id); const el=document.getElementById('design-card-'+id);
   if(it&&el){ el.innerHTML=designCardInner(it,getDesign(id)); el.classList.toggle('open', designExpanded.has(id)); updateCarousel(id,'ig'); updateCarousel(id,'li'); }
 }
-function statusDesignBadge(d){
-  if(!d.statusDesign) return '';
-  return `<span class="gd-chip on ${d.statusDesign}" style="cursor:default;align-self:flex-start;white-space:nowrap">${designLabel(d.statusDesign)}</span>`;
-}
 function uploadAreaHTML(id,d){
   const m=desMidias(d);
   const thumbs=m.map((md,i)=>{
@@ -5479,14 +5785,9 @@ function mostrarErroUpload(id, msg){
   el.innerHTML=`<span class="dz-erro-ico">⚠</span><span>${esc(msg)}</span><button class="dz-erro-x" onclick="this.parentNode.style.display='none'">✕</button>`;
   el.style.display='flex';
 }
+// O status da arte agora é a caixinha "Val. arte" da trilha; aqui fica o comentário.
 function designStatusRow(id,d){
-  const chip=(val,lbl)=>`<button class="gd-chip ${val}${d.statusDesign===val?' on':''}" onclick="setDesignStatus(${id},'${val}')">${lbl}</button>`;
-  return `<div class="gabi-dec">
-    ${chip('em_analise','🔍 Em análise')}
-    ${chip('ajustes_necessarios','✏ Ajustes necessários')}
-    ${chip('aprovado','👍 Aprovado')}
-  </div>
-  <div class="cf"><textarea rows="2" placeholder="Comentário para o design (opcional)..." oninput="updateDesignComment(${id},this)">${esc(d.comentarioDesign||'')}</textarea></div>`;
+  return `<div class="cf"><textarea rows="2" placeholder="Comentário para o design (opcional)..." oninput="updateDesignComment(${id},this)">${esc(d.comentarioDesign||'')}</textarea></div>`;
 }
 function carouselHTML(id,plat,d){
   const imgs=desMidias(d);
@@ -5512,14 +5813,6 @@ function carouselHTML(id,plat,d){
     <div class="car-frame ${plat==='ig'?'frame-ig':'frame-li'}" id="car-${id}-${plat}">${head}<div class="car-stage">${body}</div>${foot}</div>
   </div>`;
 }
-// Legenda compacta do card fechado: status do design, ou nº de arquivos / "sem arte".
-function miniDesignStatus(d){
-  if(d.statusDesign) return `<span class="gd-chip on ${d.statusDesign} cc-mini">${designLabel(d.statusDesign)}</span>`;
-  const n=desMidias(d).length;
-  return n
-    ? `<span class="cc-mini" style="background:var(--z-teal-light);color:var(--z-teal)">${n} arquivo${n>1?'s':''}</span>`
-    : `<span class="cc-mini" style="background:var(--z-bg);color:var(--z-text-sec)">sem arte ainda</span>`;
-}
 window.toggleDesignCard = function(id){
   if(designExpanded.has(id)) designExpanded.delete(id); else designExpanded.add(id);
   const el=document.getElementById('design-card-'+id);
@@ -5533,7 +5826,7 @@ function designCardInner(it,d){
         <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div>
         ${rodadaHTML(d, RODADA_DESIGN)}
       </div>
-      <div class="cc-head-right">${miniDesignStatus(d)}${openHint('Ver a arte')}</div>
+      <div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS)}${openHint('Ver a arte')}</div>
     </div>`;
   // Um preview só. Antes havia Instagram e LinkedIn lado a lado, mas a arte é a
   // mesma nos dois — eram duas cópias do mesmo arquivo ocupando o dobro do
@@ -5547,7 +5840,7 @@ function designCardInner(it,d){
     corpo = upload+previews+baixar+enviar;
   } else {
     const validacao=podeValidarDesign()
-      ? `<div class="cf-lbl" style="margin-top:.7rem">Validação do design</div>${designStatusRow(it.id,d)}`
+      ? `<div class="cf-lbl" style="margin-top:.7rem">Comentário para o design</div>${designStatusRow(it.id,d)}`
       : (d.comentarioDesign?`<div class="cf"><div class="cf-lbl">Comentário do validador</div><div style="font-size:12px;color:var(--z-text-sec)">${esc(d.comentarioDesign)}</div></div>`:'');
     corpo = previews+baixar+validacao;
   }
@@ -5595,6 +5888,16 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
   // Alterna edição/validação sem recarregar o ciclo (o Firestore local nega leitura)
   window.__setCopyMode = (m) => { copyMode = m; buildCopyTab(); return copyMode; };
   window.__copyTxt = (id, block) => blockText(getCopy(id), block);
+  // O que o próximo salvamento gravaria, campo a campo (itens.{id}.{campo}) — para
+  // conferir em teste sem gravar nada. Mesma conta de gravarPecas.
+  const __dif = (itens, base) => pecasMudadas(itens, base).mud.map(id => {
+    const novo = semAcrescimos(itens[id]) || {}, antes = base[id] ? JSON.parse(base[id]) : {};
+    return id + ': ' + [...new Set([...Object.keys(novo), ...Object.keys(antes)])]
+      .filter(k => estavel(novo[k]) !== estavel(antes[k])).map(k => k + '=' + (k in novo ? JSON.stringify(novo[k]) : '(apaga)')).join(' · ');
+  });
+  window.__difDesign = () => __dif(designData.itens, designBase);
+  window.__difCopy = () => __dif(copyData.itens, copyBase);
+  window.__planEstados = () => ({ ...planEstados });
   window.__copyHist = (id) => (((copyData.itens || {})[id] || {}).historico || []).map(h => h.acao);
   // Simula um pedido de ajuste da Gabi, para conferir o grifo na edição e o
   // selo no card sem precisar selecionar texto na mão.
@@ -6153,7 +6456,7 @@ function postMetricaCard(it,p){
       <div class="cc-date">📅 ${esc(it.data||'--')}</div>
       <div class="cc-title">${esc(it.titulo||'(sem título)')}</div>
       <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div>
-    </div></div>`;
+    </div><div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div></div>`;
   const inputs=campos.map(f=>{
     const val=(p[f.k]===undefined)?'':p[f.k];
     return `<div class="pm-field"><label>${f.lbl}</label>${
