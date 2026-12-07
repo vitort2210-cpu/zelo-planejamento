@@ -173,6 +173,31 @@ button.sbtn.is-redirecionado span{color:#5C2A0D !important}
 .item-edit-row input,.item-edit-row select{font-size:12px;padding:6px 8px;border:0.5px solid var(--z-border);border-radius:6px;background:#fff;color:var(--z-text);font-family:inherit;width:100%;margin-top:4px}
 .item-row-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .item-row-title{font-size:12px;font-weight:600;color:var(--z-teal)}
+/* edição: cada conteúdo recolhe; o cabeçalho mostra data e título */
+.item-edit-row .item-row-top{gap:10px;margin:-10px;padding:10px;border-radius:8px;cursor:pointer;user-select:none}
+.item-edit-row .item-row-top:hover{background:#FAFAF8}
+.item-edit-row .item-row-top:focus-visible{outline:2px solid var(--z-teal);outline-offset:-2px}
+.item-edit-row .item-row-title{flex:none}
+.item-row-resumo{flex:1;min-width:0;display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--z-text)}
+.irs-data{flex:none;font-size:11px;font-weight:700;color:var(--z-terra);font-variant-numeric:tabular-nums}
+.irs-tit{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.item-row-acts{flex:none;display:flex;gap:6px}
+.item-row-chev{flex:none;display:inline-grid;place-items:center;line-height:0;color:#8A8378;transition:transform .18s ease}
+.item-row-chev .ph{width:14px;height:14px;margin:0}
+.item-edit-row.open .item-row-chev{transform:rotate(180deg)}
+.item-row-corpo{display:none;padding-top:12px}
+.item-edit-row.open .item-row-corpo{display:block}
+.item-edit-row.open .item-row-top{margin-bottom:0}
+@media(max-width:620px){ .item-edit-row .item-row-top{flex-wrap:wrap} .item-row-resumo{order:3;flex-basis:100%} }
+.sl-com-acao{justify-content:space-between}
+.edit-todos{display:inline-flex;gap:4px}
+.edit-todos[hidden]{display:none}
+.edit-todos button{border:0;background:none;padding:2px 6px;border-radius:6px;font:inherit;font-size:11px;font-weight:600;color:var(--z-teal);cursor:pointer;text-transform:none;letter-spacing:0}
+.edit-todos button:hover{background:#EEF6F7}
+/* as caixas de texto crescem com o texto (onde o navegador sabe; nos outros, o JS ajusta) */
+textarea{field-sizing:content;min-height:3.2em}
+.edit-field textarea,.obs-area textarea{overflow:hidden}
+.imp-box textarea{field-sizing:fixed;min-height:0}
 .del-btn{font-size:11px;color:var(--z-terra);background:none;border:none;cursor:pointer;font-family:inherit;padding:2px 6px}
 .item-row-acts{display:flex;align-items:center;gap:2px}
 .dup-btn{font-size:11px;color:#5A5A5A;background:none;border:none;cursor:pointer;font-family:inherit;padding:2px 6px}
@@ -192,6 +217,8 @@ button.sbtn.is-redirecionado span{color:#5C2A0D !important}
 .imp-box textarea{width:100%;height:150px;font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--z-border);border-radius:8px;padding:8px;resize:vertical}
 .imp-file{display:block;font-size:12px;margin:8px 0 12px}
 /* Seleção rápida por mês */
+.pisca{animation:pisca 1.7s ease}
+@keyframes pisca{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 3px #127E8A}}
 .mes-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .mes-lbl{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8A8378;margin-right:2px}
 .mes-chip{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:12px;font-weight:600;color:#5A5A5A;background:#fff;border:1px solid #E0DACE;border-radius:20px;padding:5px 12px;cursor:pointer;transition:all .15s}
@@ -336,7 +363,8 @@ button.tr-cx:focus-visible .tr-box{outline:2px solid #127E8A;outline-offset:2px}
   </div>
 
   <div class="section">
-    <div class="section-label">Grade de conteúdos</div>
+    <div class="section-label sl-com-acao">Grade de conteúdos
+      <span class="edit-todos" id="edit-todos" hidden><button type="button" onclick="abrirTodosEdit(true)">Abrir todos</button><button type="button" onclick="abrirTodosEdit(false)">Fechar todos</button></span></div>
     <div id="mes-bar-edit"></div>
     <div id="items-list"></div>
     <button class="add-item-btn" onclick="addItem()">+ Adicionar conteúdo</button>
@@ -553,6 +581,7 @@ async function carregarDoFirebase() {
     document.getElementById('screen-doc').classList.add('active');
   } else {
     renderEditItems();
+    crescerTudo(document.getElementById('screen-edit'));
   }
 }
 
@@ -627,6 +656,7 @@ onSnapshot(DOC_REF, (snap) => {
       atualizarStats();
     }
   }
+  avisarItensHub();
 }, (e) => console.warn('Listener da grade parou:', e));
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
@@ -661,6 +691,64 @@ let planMesFiltro = null;   // null = todos | 1..12
 const MES_ABR = {1:'Jan',2:'Fev',3:'Mar',4:'Abr',5:'Mai',6:'Jun',7:'Jul',8:'Ago',9:'Set',10:'Out',11:'Nov',12:'Dez'};
 // Conteúdo ainda sem data aparece em qualquer mês — senão um "+ Adicionar
 // conteúdo" com o filtro ligado criaria uma linha invisível.
+// ─── FILTROS DO PAINEL DO HUB (06/12) ─────────────────────────────────────────
+// Dentro do HUB, o painel do ciclo (busca, formato, campanha, etapa e mês) filtra estas
+// telas por mensagem, e a barra de meses daqui some — o painel já tem o Mês. Aberto
+// direto (nova aba), o planejador continua como antes. Só filtra o que aparece: nada
+// aqui muda `items` nem grava.
+const EMBUTIDO = window.parent !== window;
+let filtroHub = null;              // { formato:[], campanha:[], etapa:[], mes:[], busca:'' }
+const sempreVisiveis = new Set();  // conteúdo novo, ou pedido pelo painel, não some atrás do filtro
+const normP = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function passaHub(it){
+  if (!filtroHub || sempreVisiveis.has(it.id)) return true;
+  const f = filtroHub, tem = (l, v) => !l || !l.length || l.includes(v);
+  if (!tem(f.formato, String(it.formato || '').trim() || 'Sem formato')) return false;
+  if (!tem(f.campanha, it.campanha || '-')) return false;
+  if (!tem(f.etapa, estados[it.id] || 'pendente')) return false;
+  const d = parseDate(it.data || '');
+  if (f.mes && f.mes.length && d && d.mes && !f.mes.includes(d.mes)) return false;   // sem data passa
+  const q = normP(f.busca).trim();
+  if (q) {
+    const t = normP([it.titulo, it.pilar, it.formato, it.data, it.descricao, it.camada].join(' '));
+    if (!q.split(/\s+/).every(x => t.includes(x))) return false;
+  }
+  return true;
+}
+function filtroHubLigado(){
+  const f = filtroHub;
+  return !!f && (['formato','campanha','etapa','mes'].some(k => (f[k] || []).length) || !!String(f.busca || '').trim());
+}
+// Conta ao HUB quais conteúdos existem (a árvore e as contagens do painel usam).
+let avisoItensT = null;
+function avisarItensHub(){
+  if (!EMBUTIDO) return;
+  clearTimeout(avisoItensT);
+  avisoItensT = setTimeout(() => {
+    try {
+      window.parent.postMessage({ tipo:'zelo:itens', docId: DOC_ID, itens: items.map(it => ({ id: it.id, data: it.data || '', titulo: it.titulo || '',
+        formato: it.formato || '', pilar: it.pilar || '', campanha: it.campanha || '', etapa: estados[it.id] || '' })) }, window.location.origin);
+    } catch (e) { /* sem parent acessível */ }
+  }, 120);
+}
+function telaDocAtiva(){ const d = document.getElementById('screen-doc'); return !!d && d.classList.contains('active'); }
+function irParaItem(id){
+  const it = items.find(x => +x.id === +id); if (!it) return;
+  sempreVisiveis.add(it.id);
+  const doc = telaDocAtiva();
+  if (doc) { planExpandido.add(it.id); renderCards(); } else { editAbertos.add(it.id); renderEditItems(); }
+  const el = document.getElementById((doc ? 'cc-' : 'er-') + it.id);
+  if (el) { el.scrollIntoView({ behavior:'smooth', block:'start' }); el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 1700); }
+}
+window.addEventListener('message', (e) => {
+  if (e.origin !== window.location.origin || e.source !== window.parent) return;
+  const d = e.data || {};
+  if (d.tipo === 'zelo:filtro') {
+    filtroHub = { formato: d.formato || [], campanha: d.campanha || [], etapa: d.etapa || [], mes: (d.mes || []).map(Number), busca: String(d.busca || '') };
+    sempreVisiveis.clear();
+    if (telaDocAtiva()) renderCards(); else renderEditItems();
+  } else if (d.tipo === 'zelo:ir-para') irParaItem(d.id);
+});
 function itemsDoMes() {
   if (!planMesFiltro) return items;
   return items.filter(it => { const d = parseDate(it.data || ''); return !d || d.mes === planMesFiltro; });
@@ -673,7 +761,7 @@ function ajustarMesInicial() {
 }
 function renderMesBars() {
   const ms = getMeses();
-  const html = ms.length < 2 ? '' : `<div class="mes-bar"><span class="mes-lbl">Ir para</span>${
+  const html = (ms.length < 2 || EMBUTIDO) ? '' : `<div class="mes-bar"><span class="mes-lbl">Ir para</span>${
     [[0,'Todos',items.length]].concat(ms.map(m => [m, MES_ABR[m], items.filter(it => { const d=parseDate(it.data||''); return d && d.mes===m; }).length]))
       .map(([m,lbl,n]) => `<button type="button" class="mes-chip${(m===0?!planMesFiltro:planMesFiltro===m)?' on':''}" onclick="setPlanMes(${m})">${lbl}<span class="mes-n">${n}</span></button>`).join('')
   }</div>`;
@@ -690,19 +778,44 @@ function diasNoMes(mes, ano) { return new Date(ano, mes, 0).getDate(); }
 function primeiroDia(mes, ano) { return new Date(ano, mes-1, 1).getDay(); }
 
 // ─── TELA DE EDIÇÃO ───────────────────────────────────────────────────────────
+// Cada conteúdo recolhe na edição (06/12): com 20 conteúdos abertos a grade vira uma
+// parede, e achar o que se quer escrever cansava. O cabeçalho mostra data e título;
+// abre só o que vai ser escrito. Quem está aberto fica guardado entre redesenhos.
+let editAbertos = new Set();
+function resumoEditRow(it){
+  return `<span class="irs-data">${esc(it.data) || '--/--'}</span><span class="irs-tit">${esc(it.titulo) || '(sem título)'}</span>`;
+}
+window.toggleEditRow = function(id){
+  if (editAbertos.has(id)) editAbertos.delete(id); else editAbertos.add(id);
+  const el = document.getElementById('er-' + id);
+  if (!el) return;
+  const aberto = editAbertos.has(id);
+  el.classList.toggle('open', aberto);
+  const cab = el.querySelector('.item-row-top'); if (cab) cab.setAttribute('aria-expanded', String(aberto));
+  if (aberto) crescerTudo(el);
+};
+window.abrirTodosEdit = function(abrir){
+  editAbertos = abrir ? new Set(items.map(it => it.id)) : new Set();
+  renderEditItems();
+};
 window.renderEditItems = function() {
   let html = '';
-  const lista = itemsDoMes();
+  const lista = itemsDoMes().filter(passaHub);
   lista.forEach((it) => {
     const i = items.indexOf(it);
-    html += `<div class="item-edit-row" id="er-${it.id}">
-      <div class="item-row-top">
+    const aberto = editAbertos.has(it.id);
+    html += `<div class="item-edit-row${aberto ? ' open' : ''}" id="er-${it.id}">
+      <div class="item-row-top" role="button" tabindex="0" aria-expanded="${aberto}" onclick="toggleEditRow(${it.id})"
+           onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();toggleEditRow(${it.id})}">
         <div class="item-row-title">Conteúdo ${i+1}</div>
-        <div class="item-row-acts">
+        <div class="item-row-resumo" id="irs-${it.id}">${resumoEditRow(it)}</div>
+        <div class="item-row-acts" onclick="event.stopPropagation()">
           <button class="dup-btn" title="Duplicar este conteúdo" onclick="dupItem(${it.id})">⧉ duplicar</button>
           <button class="del-btn" onclick="delItem(${it.id})">${ph('x')}remover</button>
         </div>
+        <span class="item-row-chev">${ph('caret-down')}</span>
       </div>
+      <div class="item-row-corpo">
       <div class="edit-field" style="margin-bottom:6px">
         <label class="edit-label">Título</label>
         <input type="text" value="${esc(it.titulo)}" onchange="updateItem(${it.id},'titulo',this.value)" placeholder="Título do conteúdo">
@@ -735,23 +848,45 @@ window.renderEditItems = function() {
       </div>
       <div class="edit-field" style="margin-top:6px;margin-bottom:0">
         <label class="edit-label">Descrição / ideia do conteúdo</label>
-        <textarea rows="2" onchange="updateItem(${it.id},'descricao',this.value)" placeholder="Explique a ideia deste conteúdo para a cliente — ângulo, referências, o que precisa transmitir...">${esc(it.descricao||'')}</textarea>
+        <textarea rows="2" class="cresce" onchange="updateItem(${it.id},'descricao',this.value)" placeholder="Explique a ideia deste conteúdo para a cliente — ângulo, referências, o que precisa transmitir...">${esc(it.descricao||'')}</textarea>
+      </div>
       </div>
     </div>`;
   });
   if (!lista.length && items.length) {
-    html = `<div style="font-size:13px;color:#5A5A5A;padding:10px 2px">Nenhum conteúdo em ${MES_ABR[planMesFiltro]||''}. <a href="#" onclick="setPlanMes(0);return false">Ver todos</a>.</div>`;
+    html = filtroHubLigado()
+      ? `<div style="font-size:13px;color:#5A5A5A;padding:10px 2px">Nenhum conteúdo com os filtros do painel ao lado.</div>`
+      : `<div style="font-size:13px;color:#5A5A5A;padding:10px 2px">Nenhum conteúdo em ${MES_ABR[planMesFiltro]||''}. <a href="#" onclick="setPlanMes(0);return false">Ver todos</a>.</div>`;
   }
   document.getElementById('items-list').innerHTML = html;
   document.getElementById('e-total').value = items.length;
+  const tg = document.getElementById('edit-todos');
+  if (tg) tg.hidden = !items.length;
   renderMesBars();
+  crescerTudo(document.getElementById('items-list'));
+  avisarItensHub();
 }
 
 window.updateItem = function(id, field, val) {
   const it = items.find(x => x.id === id);
   if (it) it[field] = val;
   document.getElementById('e-total').value = items.length;
+  if (it && (field === 'titulo' || field === 'data')) { const r = document.getElementById('irs-' + id); if (r) r.innerHTML = resumoEditRow(it); }
+  avisarItensHub();
 }
+
+// ─── CAMPOS QUE CRESCEM COM O TEXTO ───────────────────────────────────────────
+// A caixa acompanha o texto em vez de cortar (06/12: "vou escrevendo e ele vai
+// cortando"). Onde o navegador já sabe fazer sozinho (field-sizing), o CSS resolve;
+// nos outros (Safari, Firefox) a altura é ajustada a cada digitação.
+const CRESCE_NATIVO = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+function crescer(el){
+  if (CRESCE_NATIVO || !el || el.tagName !== 'TEXTAREA' || !el.offsetParent) return;
+  el.style.height = 'auto';
+  el.style.height = (el.scrollHeight + 2) + 'px';
+}
+function crescerTudo(raiz){ if (!CRESCE_NATIVO && raiz) raiz.querySelectorAll('textarea').forEach(crescer); }
+document.addEventListener('input', (e) => { if (e.target && e.target.tagName === 'TEXTAREA') crescer(e.target); });
 
 // Adiciona uma nova tag de pilar (fica salva no ciclo via pilaresCustom).
 window.addPilar = function(id) {
@@ -859,7 +994,10 @@ window.importarJSON = async function() {
 }
 
 window.addItem = function() {
-  items.push({id: nextId++, data:"", titulo:"", pilar:"#FormaçãoZelo", formato:"Carrossel", camada:"autoridade", descricao:""});
+  const novo = {id: nextId++, data:"", titulo:"", pilar:"#FormaçãoZelo", formato:"Carrossel", camada:"autoridade", descricao:""};
+  items.push(novo);
+  editAbertos.add(novo.id);   // o conteúdo novo já abre para escrever
+  sempreVisiveis.add(novo.id);
   renderEditItems();
   document.getElementById('e-total').value = items.length;
 }
@@ -879,6 +1017,8 @@ window.dupItem = function(id) {
   if (i < 0) return;
   const copia = { ...items[i], id: nextId++, data: '', titulo: (items[i].titulo || '') + ' (cópia)' };
   items.splice(i + 1, 0, copia);
+  editAbertos.add(copia.id);
+  sempreVisiveis.add(copia.id);
   renderEditItems();
   document.getElementById('e-total').value = items.length;
   agendarSalvamento();
@@ -1101,6 +1241,7 @@ window.togglePlanCard = function(id){
   if(planExpandido.has(id)) planExpandido.delete(id); else planExpandido.add(id);
   const el = document.getElementById('cc-' + id);
   if(el) el.classList.toggle('open', planExpandido.has(id));
+  if(el && planExpandido.has(id)) crescerTudo(el);
 };
 function renderCards() {
   const meses = getMeses();
@@ -1108,8 +1249,9 @@ function renderCards() {
   const mesesItems = planMesFiltro ? [planMesFiltro] : (meses.length > 0 ? meses : [5,6]);
   let hc = '';
   mesesItems.forEach(m => {
+    const its = items.filter(it => { const p=parseDate(it.data); return p&&p.mes===m; }).filter(passaHub);
+    if (!its.length && filtroHubLigado()) return;   // mês sem nada no filtro do painel: some
     hc += `<div class="msep">${nomeMes[m]||''}</div>`;
-    const its = items.filter(it => { const p=parseDate(it.data); return p&&p.mes===m; });
     its.forEach(it => {
       const s = estados[it.id] || '';
       const gf = gabiEdits[it.id] || {};
@@ -1175,8 +1317,11 @@ function renderCards() {
       hc += `</div>`; // /cc
     });
   });
+  if (!hc && filtroHubLigado()) hc = `<div style="font-size:13px;color:#5A5A5A;padding:14px 2px">Nenhum conteúdo com os filtros do painel ao lado.</div>`;
   document.getElementById('d-cards').innerHTML = hc;
   renderMesBars();
+  crescerTudo(document.getElementById('d-cards'));
+  avisarItensHub();
 }
 
 function atualizarCardsValidacao() {
@@ -1192,6 +1337,7 @@ function atualizarCardsValidacao() {
     if (ta && observacoes[it.id] !== undefined) ta.value = observacoes[it.id];
   });
   atualizarStats();
+  avisarItensHub();   // a etapa mudou: o painel do HUB reconta os filtros
 }
 
 // ─── AVISO AO HUB ─────────────────────────────────────────────────────────────

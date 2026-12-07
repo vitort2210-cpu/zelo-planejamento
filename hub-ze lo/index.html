@@ -1455,6 +1455,30 @@ span.tr-cancel{cursor:default}
 .ciclo-campo img{position:relative;width:64px;height:64px;filter:drop-shadow(0 12px 14px rgba(33,30,24,.22));transition:scale var(--d-4) var(--mola)}
 .ciclo-campo img:nth-of-type(2){margin:0 -10px;width:78px;height:78px;z-index:1}
 .ciclo-campo img:nth-of-type(1){rotate:-10deg} .ciclo-campo img:nth-of-type(3){rotate:9deg}
+.ciclo-desenho{display:contents}
+/* ícone do tema do ciclo: um só, maior, no lugar dos três formatos */
+.ciclo-campo.com-tema .ciclo-ico-tema{display:contents}
+.ciclo-campo.com-tema img,.ciclo-campo.com-tema img:nth-of-type(1){width:96px;height:96px;margin:0;rotate:-4deg}
+.ciclo-trocar-ico{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:11px;
+  background:color-mix(in oklch, var(--sup) 82%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--s-1);color:var(--texto-2);cursor:pointer;
+  opacity:.85;transition:opacity var(--d-1),background var(--d-1)}
+.ciclo-trocar-ico:hover,.ciclo-trocar-ico:focus-visible{opacity:1;background:var(--sup);color:var(--texto)}
+.ciclo-trocar-ico .ph{width:18px;height:18px}
+/* seletor de ícone do ciclo */
+.ico-pop{position:fixed;z-index:9500;width:min(372px, calc(100vw - 16px));padding:14px;border-radius:var(--r-3);background:var(--sup);box-shadow:var(--s-3);animation:avEntra var(--d-3) var(--ease) both}
+.ico-pop h3{margin:0 0 2px;font-size:14px;font-weight:650;color:var(--texto)}
+.ico-pop p{margin:0 0 10px;font-size:12.5px;color:var(--texto-3)}
+.ico-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ico-op{display:grid;place-items:center;aspect-ratio:1;padding:0;border:1px solid transparent;border-radius:12px;background:var(--sup-2);cursor:pointer;transition:background var(--d-1),border-color var(--d-1),scale var(--d-2) var(--mola)}
+.ico-op img{width:30px;height:30px}
+.ico-op:hover,.ico-op:focus-visible{background:var(--sup);border-color:var(--linha-2);outline:none}
+.ico-op:active{scale:.94}
+.ico-op[aria-pressed="true"]{background:var(--acao-suave);border-color:var(--acao)}
+.ico-op.padrao{grid-column:span 7;aspect-ratio:auto;height:38px;display:flex;gap:8px;justify-content:center;font:inherit;font-size:12.5px;font-weight:560;color:var(--texto-2)}
+.ico-op.padrao img{width:22px;height:22px}
+.acf-ico{margin:4px 0 10px}
+.acf-ico .acf-ico-lbl{display:block;margin-bottom:6px;font-size:12.5px;font-weight:560;color:var(--texto-2)}
+.acf-ico .ico-grade{max-width:372px}
 .ciclo-corpo{display:flex;flex-direction:column;flex:1;padding:14px 18px 6px}
 .ciclo-sup{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ciclo-quando{font-size:12.5px;color:var(--texto-3);font-variant-numeric:tabular-nums}
@@ -1473,6 +1497,193 @@ span.tr-cancel{cursor:default}
 .ciclo-pe .abrir-link,.so-vitor{white-space:nowrap}
 @container (max-width:310px){ .ciclo-pe .so-vitor{display:none} .ciclo-pe .abrir-eng{margin-left:auto} }
 @media(max-width:620px){ .ciclos-grade{grid-template-columns:minmax(0,1fr);gap:12px} .ciclo-campo{height:108px} }
+/* ── painel do ciclo (prévia 2, seção 2): busca, árvore anos → ciclos → conteúdos e filtros ── */
+.com-painel .container{max-width:1480px}
+.painel-ciclo{width:272px;flex:none;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:22px;padding:2px 4px 24px 2px;scrollbar-width:thin}
+.painel-ciclo[hidden],.painel-veu{display:none}
+.painel-tit{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin:0 6px 6px;font-size:12.5px;font-weight:620;color:var(--texto-2)}
+.limpar{border:0;background:none;padding:4px 6px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:560;color:var(--acao);cursor:pointer}
+.limpar:hover{background:var(--acao-suave)}
+.limpar[hidden]{display:none}
+.painel-nada{margin:0 6px;font-size:12.5px;line-height:1.45;color:var(--texto-3)}
+.busca-p{position:relative}
+.busca-p > .ph{position:absolute;left:13px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--texto-3);pointer-events:none}
+.busca-p input{width:100%;height:44px;padding:0 40px;border-radius:var(--r-2);border:1px solid var(--linha);background:var(--sup);font:inherit;font-size:14px;color:var(--texto);
+  transition:border-color var(--d-1),box-shadow var(--d-1)}
+.busca-p input::placeholder{color:var(--texto-3)}
+.busca-p input:hover{border-color:var(--linha-2)}
+.busca-p input:focus{outline:none;border-color:var(--acao);box-shadow:0 0 0 3px color-mix(in oklch, var(--acao) 20%, transparent)}
+.busca-p kbd{position:absolute;right:10px;top:50%;translate:0 -50%;padding:3px 7px;border:1px solid var(--linha);border-radius:6px;background:var(--sup-2);font:500 11px/1 var(--f-ui);color:var(--texto-3)}
+.busca-p input:focus ~ kbd{display:none}
+.lista-sug{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:340px;overflow:auto;border-radius:var(--r-3);background:var(--sup);box-shadow:var(--s-2)}
+.lista-sug[hidden]{display:none}
+.lista-sug li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer}
+.lista-sug li > :first-child{grid-row:span 2;width:22px;height:22px}
+.lista-sug .sug-ic{display:grid;place-items:center;color:var(--texto-3)} .lista-sug .sug-ic .ph{width:18px;height:18px}
+.lista-sug li span{font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista-sug li small{font-size:12px;color:var(--texto-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista-sug li[aria-selected="true"],.lista-sug li:hover{background:var(--sup-2)}
+.lista-sug li.sem{display:block;color:var(--texto-3);font-size:13px;cursor:default}
+.lista-sug mark{background:var(--ocre-100);color:inherit;border-radius:3px}
+/* árvore (File Tree, Magic UI) */
+.arvore,.arvore ul{list-style:none;margin:0;padding:0}
+.arvore ul[role="group"]{margin-left:15px;padding-left:6px;border-left:1px solid var(--linha)}
+.arvore li{outline:none}
+.arvore .no{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px;border-radius:10px;font-size:13.5px;color:var(--texto-2);cursor:pointer;user-select:none;
+  transition:background var(--d-1),color var(--d-1)}
+.arvore .no:hover{background:var(--sup-2);color:var(--texto)}
+.arvore li:focus-visible > .no{outline:2px solid var(--acao);outline-offset:1px}
+.arvore li[aria-selected="true"] > .no{background:var(--sup);box-shadow:var(--s-1);color:var(--texto);font-weight:580}
+.arvore .t{min-width:0;flex:1;line-height:1.3;overflow-wrap:anywhere}   /* quebra a linha em vez de cortar */
+.arvore .seta{display:grid;place-items:center;flex:none;width:16px;height:16px;color:var(--texto-3);transition:rotate var(--d-2) var(--ease)}
+.arvore .seta .ph{width:13px;height:13px}
+.arvore li:not([aria-expanded]) > .no .seta{visibility:hidden}
+.arvore li[aria-expanded="true"] > .no .seta{rotate:90deg}
+.arvore .pasta{display:grid;place-items:center;flex:none;width:18px;height:18px;color:var(--texto-3)}
+.arvore .pasta .ph{width:16px;height:16px}
+.arvore .pasta img{width:18px;height:18px}
+.arvore li[aria-expanded="true"] > .no .pasta-f,.arvore li:not([aria-expanded="true"]) > .no .pasta-a{display:none}
+.arvore .qtd{margin-left:auto;padding-left:6px;font-size:11.5px;color:var(--texto-3);font-variant-numeric:tabular-nums}
+.arvore .folha > .no{gap:8px;align-items:flex-start;padding-top:7px;padding-bottom:7px;font-size:12.5px;line-height:1.35}
+.arvore .folha time{flex:none;margin-top:1px;font-size:11.5px;color:var(--texto-3);font-variant-numeric:tabular-nums}
+/* os conteúdos do ciclo rolam dentro da árvore: com 20 deles, os filtros sumiam lá embaixo */
+.arvore li[data-tipo="ciclo"] > .ramo > ul{max-height:min(42vh, 360px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.arvore .no-vazio{padding:6px 10px;font-size:12.5px;color:var(--texto-3)}
+.arvore .ramo{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--d-3) var(--ease)}
+.arvore li[aria-expanded="false"] > .ramo{grid-template-rows:0fr}
+.arvore .ramo > ul{min-height:0;overflow:hidden}
+/* filtros recolhíveis */
+.filtro{border-top:1px solid var(--linha)}
+.filtro:last-child{border-bottom:1px solid var(--linha)}
+.filtro summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:560;color:var(--texto);border-radius:10px}
+.filtro summary::-webkit-details-marker{display:none}
+.filtro summary:hover{color:var(--acao)}
+.filtro summary > .ph{margin-left:auto;width:16px;height:16px;color:var(--texto-3);transition:rotate var(--d-2) var(--ease)}
+.filtro[open] summary > .ph{rotate:180deg}
+.qtd-f{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-full);background:var(--texto);color:var(--sup);font-size:11px;font-weight:620}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--r-full);border:1px solid var(--linha);background:var(--sup);
+  font:inherit;font-size:13px;color:var(--texto-2);cursor:pointer;transition:background var(--d-1),border-color var(--d-1),color var(--d-1),scale var(--d-3) var(--mola)}
+.chip:hover{border-color:var(--linha-2);color:var(--texto)}
+.chip:active{scale:.96}
+.chip .num{font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+/* barra da grade: contagem, filtros ligados, ações do ciclo e Grade/Lista */
+.ferr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.contagem{font-size:13.5px;color:var(--texto-2);white-space:nowrap}
+.contagem b{font-weight:640;color:var(--texto);font-variant-numeric:tabular-nums}
+.ativos{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.ativo-pill{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 4px 0 11px;border-radius:var(--r-full);background:var(--sup);box-shadow:var(--s-1);font-size:12.5px;color:var(--texto)}
+.ativo-pill button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--texto-3);cursor:pointer}
+.ativo-pill button:hover{background:var(--sup-2);color:var(--texto)}
+.ativo-pill .ph{width:13px;height:13px}
+.ferr-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.ferr-acoes .avisar-btn,.ferr-acoes .copy-imp-btn{margin-left:0;display:inline-flex;align-items:center;gap:6px}
+.seg{display:inline-flex;padding:3px;border-radius:13px;background:var(--sup-2);box-shadow:inset 0 0 0 1px var(--linha)}
+.seg button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13px;font-weight:540;color:var(--texto-2);cursor:pointer;
+  transition:background var(--d-2),color var(--d-2),box-shadow var(--d-2)}
+.seg button:hover{color:var(--texto)}
+.seg button[aria-pressed="true"]{background:var(--sup);color:var(--texto);box-shadow:var(--s-1)}
+.seg .ph{width:16px;height:16px}
+.so-estreito{display:none!important}
+.abre-painel{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);
+  font:inherit;font-size:13px;font-weight:560;color:var(--texto);cursor:pointer}
+.abre-painel .ph{width:16px;height:16px;color:var(--texto-2)}
+.abre-painel-pt{width:8px;height:8px;border-radius:50%;background:var(--acao)}
+.painel-topo{width:100%;align-items:center;justify-content:space-between;margin:-2px 0 -8px;padding-left:6px;font-size:15px}
+.painel-fechar{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--sup-2);color:var(--texto-2);cursor:pointer}
+.painel-fechar .ph{width:18px;height:18px}
+.plan-bar .abre-painel{margin-right:auto}
+/* cards de conteúdo com capa (topo colorido, como no blog do Claude) */
+.grade-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card);background:var(--sup);box-shadow:var(--s-1);cursor:pointer;
+  transition:box-shadow var(--d-3) var(--ease),translate var(--d-4) var(--mola)}
+@media (hover:hover){ .card:hover{box-shadow:var(--s-2);translate:0 -3px} .card:hover .card-campo > img{transform:scale(1.07) rotate(-4deg)} .card:hover .card-arte{scale:1.04} }
+.card:focus-visible{outline:2px solid var(--acao);outline-offset:3px}
+.card.cancelado{opacity:.62}
+.card-campo{position:relative;display:grid;place-items:center;aspect-ratio:16/10;overflow:hidden;background:var(--campo, var(--sup-2))}
+.card-campo > img{width:84px;height:84px;translate:0 -2px;filter:drop-shadow(0 12px 14px rgba(33,30,24,.2));transition:transform var(--d-4) var(--mola)}
+.card-campo .card-arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;translate:none;filter:none;transition:scale var(--d-4) var(--ease)}
+.card-campo .selo{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;
+  background:color-mix(in oklch, var(--sup) 82%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--s-1)}
+.card-campo .selo img{width:22px;height:22px}
+.card-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(33,30,24,.5);color:#fff}
+.card-play .ph{width:20px;height:20px}
+.paginas{position:absolute;top:14px;right:12px;padding:3px 8px;border-radius:var(--r-full);background:rgba(33,30,24,.55);color:#fff;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.card-corpo{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
+.card-data{font-size:12.5px;color:var(--texto-3);font-variant-numeric:tabular-nums}
+.card-tit{margin:0;font-size:15.5px;font-weight:620;letter-spacing:-.008em;line-height:1.3;color:var(--texto);min-height:2.6em;text-wrap:pretty}
+.card-pe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.etiqueta{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;color:var(--texto-2)}
+.etiqueta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.etiqueta .ph{width:15px;height:15px;color:var(--texto-3)}
+.card-aj{display:inline-flex;align-items:center;gap:3px;flex:none;padding:2px 7px;border-radius:var(--r-full);background:var(--terra-50);color:var(--terra-700);font-size:11.5px;font-weight:620}
+.card-aj .ph{width:12px;height:12px}
+.mini{display:inline-flex;gap:3px;flex:none;margin-left:auto}
+.mini i{width:9px;height:9px;border-radius:3px;background:var(--linha)}
+.mini i.f{background:var(--feito)} .mini i.a{background:var(--terra-500)} .mini i.c{background:var(--sup);box-shadow:inset 0 0 0 1.5px var(--acao)} .mini i.x{background:var(--linha-2)}
+.lista-cards{display:flex;flex-direction:column;gap:8px}
+.lista-cards .card{display:grid;grid-template-columns:52px 104px minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:8px 18px 8px 8px;border-radius:var(--r-3)}
+@media (hover:hover){ .lista-cards .card:hover{translate:0 -1px} }
+.lista-cards .card-corpo{display:contents}
+.lista-cards .card-campo{width:52px;aspect-ratio:1;border-radius:14px}
+.lista-cards .card-campo > img{width:32px;height:32px}
+.lista-cards .card-campo .selo,.lista-cards .paginas,.lista-cards .card-play{display:none}
+.lista-cards .card-tit{min-height:0;font-size:14.5px}
+.lista-cards .card-pe{margin:0;padding:0;gap:18px}
+.lista-cards .card-pe .etiqueta{max-width:170px}
+::view-transition-group(*){animation-duration:var(--d-4);animation-timing-function:var(--ease)}
+.vazio-estado{position:relative;grid-column:1/-1;display:grid;place-items:center;min-height:340px;padding:32px;border-radius:var(--r-card);overflow:hidden;text-align:center;background:var(--sup-2)}
+.vazio-estado::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(33,30,24,.2) 1px, transparent 1.5px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 70%);mask-image:radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 70%)}
+.vazio-estado .dentro{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;translate:0 -6%}
+.vazio-estado h3{margin:6px 0 0;font-size:1.25rem;font-weight:650;letter-spacing:-.012em;color:var(--texto)}
+.vazio-estado p{margin:0;color:var(--texto-2);max-width:40ch}
+.btn-sec{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:var(--r-full);border:1px solid var(--linha-2);background:var(--sup);font:inherit;font-size:13.5px;font-weight:560;color:var(--texto);cursor:pointer}
+.btn-sec:hover{border-color:var(--texto-3)}
+/* a peça aberta no lugar da grade: voltar, posição e anterior/próximo */
+.peca-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.peca-voltar{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 10px;border:0;border-radius:var(--r-full);background:transparent;font:inherit;font-size:13.5px;font-weight:560;color:var(--acao);cursor:pointer}
+.peca-voltar:hover{background:var(--acao-suave)}
+.peca-voltar .ph{width:17px;height:17px}
+.peca-pos{margin-left:auto;font-size:13px;color:var(--texto-3);font-variant-numeric:tabular-nums}
+.peca-setas{display:inline-flex;gap:6px}
+.peca-seta{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--linha-2);border-radius:50%;background:var(--sup);color:var(--texto);cursor:pointer;
+  transition:border-color var(--d-1),background var(--d-1),scale var(--d-3) var(--mola)}
+.peca-seta:hover:not(:disabled){border-color:var(--texto-3)}
+.peca-seta:active:not(:disabled){scale:.94}
+.peca-seta:disabled{opacity:.4;cursor:default}
+.peca-seta .ph{width:17px;height:17px}
+.peca-vista .copy-card{margin-bottom:0}
+.copy-card.peca-aberta .cc-title{margin:2px 0 0;font-size:clamp(1.25rem, .9vw + 1rem, 1.6rem);font-weight:670;letter-spacing:-.016em;line-height:1.2}
+.migalhas .mig-peca{max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1100px){
+  .com-painel .container{max-width:1140px}
+  .painel-ciclo{position:fixed;left:0;top:0;bottom:0;z-index:1200;width:min(320px, 88vw);max-height:none;padding:16px 14px 28px;background:var(--fundo);box-shadow:var(--s-3);
+    border-radius:0 var(--r-card) var(--r-card) 0;translate:-105% 0;visibility:hidden;transition:translate var(--d-4) var(--ease),visibility 0s linear var(--d-4)}
+  body.painel-aberto .painel-ciclo{translate:0 0;visibility:visible;transition:translate var(--d-4) var(--ease)}
+  body.painel-aberto .painel-veu{display:block;position:fixed;inset:0;z-index:1150;background:rgba(33,30,24,.28);animation:fadeUp var(--d-3) var(--ease) both}
+  .so-estreito{display:inline-flex!important}
+  .painel-topo.so-estreito{display:flex!important}
+}
+@media (max-width:620px){
+  .painel-ciclo{top:auto;left:0;right:0;width:auto;max-height:86vh;border-radius:var(--r-card) var(--r-card) 0 0;padding-bottom:calc(28px + env(safe-area-inset-bottom));translate:0 105%}
+  body.painel-aberto .painel-ciclo{translate:0 0}
+  .grade-cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .card-campo > img{width:64px;height:64px}
+  .card-corpo{padding:12px 13px 14px}
+  .card-tit{font-size:14.5px}
+  .lista-cards .card{grid-template-columns:44px minmax(0,1fr) auto;padding-right:12px}
+  .lista-cards .card-campo{width:44px}
+  .lista-cards .card-data,.lista-cards .card-pe .etiqueta{display:none}
+  .contagem{order:1}
+  .ferr .seg{order:2;margin-left:auto}
+  .ativos{order:3;flex-basis:100%}
+  .ferr-acoes{order:4;flex-basis:100%}
+  .peca-pos{display:none}
+  .peca-setas{margin-left:auto}
+}
 /* ── peças de base (prévia 2, seção 7) ── */
 /* sombra diz o que a coisa é: nível 1 = dá para mexer (cards); 2 = apareceu agora (hover,
    menus); 3 = por cima de tudo. Some a borda cinza em volta; ficam só as faixas de cor
@@ -1494,6 +1705,7 @@ span.tr-cancel{cursor:default}
 /* etiqueta = só informa: sem borda, parada */
 .cc-tag,.doc-pill,.mac-cyc-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:var(--r-full);background:var(--sup-2);color:var(--texto-2);font-size:12px;font-weight:540;line-height:1.2}
 .cc-tag.fmt{background:var(--ocre-50);color:var(--ocre-700)}
+.cc-tag.camp{gap:5px} .cc-tag.camp .ph{width:13px;height:13px;flex:none;color:var(--texto-3)}
 .doc-pill.terra{background:var(--terra-50);color:var(--terra-700)}
 /* seletor de ano: controle segmentado */
 .ano-bar{display:inline-flex;gap:0;padding:3px;margin:0 0 1.1rem;border:0;border-radius:13px;background:var(--sup-2);box-shadow:inset 0 0 0 1px var(--linha)}
@@ -2193,6 +2405,7 @@ function renderSecM() {
         <div class="acf-title">Novo ciclo em ${anoAtivo}</div>
         <input id="acf-periodo" class="acf-inp" type="text" placeholder="Período — ex: Julho — Agosto ${anoAtivo}">
         <input id="acf-ciclo" class="acf-inp" type="text" placeholder="Rótulo — ex: Ciclo 4 · Quem cuida de quem cuida">
+        <div class="acf-ico"><span class="acf-ico-lbl">Ícone do ciclo (opcional — combina com o tema)</span>${icoGradeHTML(novoCicloIcone, 'escolherIconeNovo')}</div>
         <div class="acf-actions">
           <button class="acf-cancel" onclick="cancelarAddCiclo()">Cancelar</button>
           <button class="acf-save" onclick="salvarNovoCiclo()">Adicionar ciclo</button>
@@ -2233,6 +2446,7 @@ window.campanhaAbrirPeca = function(docId, id){
   const c = (asstCache.cycles || []).find(x => x.docId === docId);
   zaSincAno(c);
   setTab('copy'); abrirCicloCopy(docId, ROLE === 'cliente' ? 'valida' : 'edit');
+  pecaPendente = +id;   // abre a peça direto, no lugar da grade
   setTimeout(() => zaDestacar('copy-card-' + id), 950);
 };
 function renderCampanha(id){
@@ -2273,9 +2487,12 @@ function renderPlanIframe() {
     + '&ano=' + anoCiclo(p);
   // ro=1: a Bonina vê a caixinha do planejamento, mas não marca (o planejador não sabe quem é quem)
   const src = planOpen.mode === 'edit' ? base : (base + '&view=validacao' + (ehVisualizador() ? '&ro=1' : ''));
+  // "Voltar aos ciclos" saiu (06/12): a migalha "Planejamento", no alto, volta à lista, e a
+  // árvore do painel troca de ciclo direto. Um planejador novo precisa receber os filtros.
+  planFiltroEnviado = false;
   cont.innerHTML = `
-    <div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarPlan()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
+    <div class="cycle-open-bar plan-bar">
+      ${botaoPainelHTML()}
       ${planOpen.mode === 'edit' ? `<button class="avisar-btn" onclick="avisarPlanCiclo(${planOpen.idx})">${ph('bell-ringing')}Avisar a Gabi</button>` : ''}
       <a class="plan-newtab" href="${esc(src)}" target="_blank" title="Abrir em nova aba" aria-label="Abrir em nova aba">${ph('arrow-up-right')}</a>
     </div>
@@ -2292,7 +2509,7 @@ window.avisarPlanCiclo = function(idx) {
   notificarNovidades('Planejamento', ['Grade do ciclo pronta para validação'], p.periodo || '', { destinos: AVISAR_GABI });
   showToast('🔔 A Gabi foi avisada sobre o planejamento deste ciclo.');
 };
-window.abrirPlan = function(idx, mode) { planOpen = { idx, mode }; renderTabContent(); navegou(); window.scrollTo(0, 0); };
+window.abrirPlan = function(idx, mode) { zerarFiltros(); planOpen = { idx, mode }; renderTabContent(); navegou(); window.scrollTo(0, 0); };
 window.voltarPlan = function() { planOpen = null; renderTabContent(); navegou(); window.scrollTo(0, 0); };
 
 // ── VISÃO MACRO 2027 ──────────────────────────────────────────────────────────
@@ -2389,8 +2606,58 @@ function slugCiclo(s) {
   return (s || '').toLowerCase().normalize('NFD').replace(/[^\x00-\x7f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('ciclo-' + Date.now());
 }
-window.abrirAddCiclo = function() { addCicloOpen = true; renderSecM(); const el = document.getElementById('acf-periodo'); if (el) el.focus(); };
+window.abrirAddCiclo = function() { addCicloOpen = true; novoCicloIcone = ''; renderSecM(); const el = document.getElementById('acf-periodo'); if (el) el.focus(); };
 window.cancelarAddCiclo = function() { addCicloOpen = false; renderSecM(); };
+// ── Ícone do ciclo: seletor ───────────────────────────────────────────────────
+let novoCicloIcone = '';
+function icoGradeHTML(atual, acao){
+  return `<div class="ico-grade" role="group" aria-label="Ícones do ciclo">
+    <button type="button" class="ico-op padrao" data-ico="" aria-pressed="${!atual}" onclick="${acao}('')">${img3d('carrossel', 22)}${img3d('post', 22)}${img3d('reels', 22)}Padrão: os formatos</button>
+    ${ICONES_CICLO.map(([k, nome]) => `<button type="button" class="ico-op" data-ico="${k}" aria-pressed="${atual === k}" title="${esc(nome)}" aria-label="${esc(nome)}" onclick="${acao}('${k}')">${img3d('ic-' + k, 30)}</button>`).join('')}
+  </div>`;
+}
+window.escolherIconeNovo = function(k){
+  novoCicloIcone = iconeCicloValido(k) ? k : '';
+  document.querySelectorAll('.acf-ico .ico-op').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.ico || '') === novoCicloIcone)));
+};
+let icoCicloAlvo = null;
+function foraIco(e){ if (!e.target.closest('#ico-pop,.ciclo-trocar-ico')) fecharIconeCiclo(); }
+function escIco(e){ if (e.key === 'Escape') fecharIconeCiclo(true); }
+window.fecharIconeCiclo = function(focar){
+  const pop = document.getElementById('ico-pop'); if (pop) pop.remove();
+  document.removeEventListener('pointerdown', foraIco, true);
+  document.removeEventListener('keydown', escIco, true);
+  if (focar && icoCicloAlvo) { const b = document.querySelector(`.ciclo-trocar-ico[data-doc="${icoCicloAlvo}"]`); if (b) b.focus(); }
+};
+window.abrirIconeCiclo = function(ev, docId){
+  ev.stopPropagation();
+  const jaAberto = document.getElementById('ico-pop') && icoCicloAlvo === docId;
+  fecharIconeCiclo();
+  if (jaAberto) return;
+  const p = (estado.planejamentos || []).find(x => cicloDocId(x) === docId); if (!p) return;
+  icoCicloAlvo = docId;
+  const pop = document.createElement('div');
+  pop.id = 'ico-pop'; pop.className = 'ico-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Ícone do ciclo');
+  pop.innerHTML = `<h3>Ícone do ciclo</h3><p>${esc(p.ciclo || p.periodo || '')}</p>${icoGradeHTML(iconeCicloValido(p.icone) ? p.icone : '', 'escolherIconeCiclo')}`;
+  document.body.appendChild(pop);
+  const r = ev.currentTarget.getBoundingClientRect(), W = pop.offsetWidth, H = pop.offsetHeight;
+  let x = r.right - W, y = r.bottom + 8;
+  if (y + H > innerHeight - 8) y = Math.max(8, r.top - H - 8);
+  pop.style.left = Math.max(8, Math.min(x, innerWidth - W - 8)) + 'px';
+  pop.style.top = Math.max(8, y) + 'px';
+  document.addEventListener('pointerdown', foraIco, true);
+  document.addEventListener('keydown', escIco, true);
+  const sel = pop.querySelector('.ico-op[aria-pressed="true"]') || pop.querySelector('.ico-op'); if (sel) sel.focus();
+};
+window.escolherIconeCiclo = function(k){
+  const p = (estado.planejamentos || []).find(x => cicloDocId(x) === icoCicloAlvo);
+  fecharIconeCiclo();
+  if (!p) return;
+  if (iconeCicloValido(k)) p.icone = k; else delete p.icone;
+  agendarSalvamento();
+  renderTabContent();
+  showToast(k ? 'Ícone do ciclo trocado ✓' : 'O ciclo voltou ao ícone padrão ✓');
+};
 window.salvarNovoCiclo = function() {
   const per = (document.getElementById('acf-periodo')?.value || '').trim();
   const cic = (document.getElementById('acf-ciclo')?.value || '').trim();
@@ -2399,7 +2666,10 @@ window.salvarNovoCiclo = function() {
   let base = slugCiclo(per), docId = base, n = 2;
   while (usados.includes(docId)) { docId = base + '-' + n; n++; }
   estado.planejamentos = estado.planejamentos || [];
-  estado.planejamentos.push({ periodo: per, ciclo: cic, docId, ano: anoAtivo, status: 'em andamento' });
+  const novo = { periodo: per, ciclo: cic, docId, ano: anoAtivo, status: 'em andamento' };
+  if (iconeCicloValido(novoCicloIcone)) novo.icone = novoCicloIcone;
+  estado.planejamentos.push(novo);
+  novoCicloIcone = '';
   agendarSalvamento();
   addCicloOpen = false;
   renderSecM();
@@ -2487,11 +2757,18 @@ window.setAno = function(a) {
 let navPronto = false;
 function snapNav(){
   return { tabAtivo, subMode, planOpen, planView, copyMode, designMode, designView,
-           copyCiclo, anoAtivo, metricaGranularity, mesFiltro, statusFiltro, buscaFiltro };
+           copyCiclo, anoAtivo, metricaGranularity, buscaFiltro, pecaAberta,
+           filtros: Object.fromEntries(Object.entries(fCiclo).map(([k, v]) => [k, [...v]])) };
 }
 function navegou(){
   if(!navPronto) return;
   try { history.pushState({ z: snapNav() }, ''); } catch(e){}
+}
+// Mudança que não merece um passo próprio no "voltar" (filtro, anterior/próximo): só
+// atualiza o passo atual, para o voltar devolver a tela como estava.
+function navTrocou(){
+  if(!navPronto) return;
+  try { history.replaceState({ z: snapNav() }, ''); } catch(e){}
 }
 function aplicarNav(s){
   if(!s) return;
@@ -2500,9 +2777,9 @@ function aplicarNav(s){
   copyMode = s.copyMode; designMode = s.designMode; designView = s.designView || null;
   copyCiclo = s.copyCiclo; anoAtivo = s.anoAtivo;
   if(s.metricaGranularity) metricaGranularity = s.metricaGranularity;
-  mesFiltro = s.mesFiltro ?? null;
-  statusFiltro = s.statusFiltro || 'todos';
   buscaFiltro = s.buscaFiltro || '';
+  pecaAberta = s.pecaAberta ?? null;
+  Object.entries(fCiclo).forEach(([k, set]) => { set.clear(); (((s.filtros || {})[k]) || []).forEach(v => set.add(v)); });
   buildHub();
   window.scrollTo(0, 0);
 }
@@ -2543,6 +2820,27 @@ const F3D_EXTRA = {
   ampulheta:'Hourglass not done/3D/hourglass_not_done_3d.png', lupa:'Magnifying glass tilted right/3D/magnifying_glass_tilted_right_3d.png',
   bell:'Bell/3D/bell_3d.png', megafone:'Megaphone/3D/megaphone_3d.png', sparkles:'Sparkles/3D/sparkles_3d.png'
 };
+// Ícone do ciclo, ligado ao tema (06/12): o Vitor escolhe ao criar o ciclo ou depois, no
+// card do Planejamento. Fica em estado.planejamentos[i].icone; sem escolha, o card
+// mostra os ícones dos formatos, como antes.
+const ICONES_CICLO = [
+  ['broto','Broto','Seedling/3D/seedling_3d.png'], ['nascer','Nascer do sol','Sunrise/3D/sunrise_3d.png'],
+  ['escuta','Escuta','Ear/Default/3D/ear_3d_default.png'], ['pipa','Pipa','Kite/3D/kite_3d.png'],
+  ['ursinho','Ursinho','Teddy bear/3D/teddy_bear_3d.png'], ['escorregador','Escorregador','Playground slide/3D/playground_slide_3d.png'],
+  ['presente','Presente','Wrapped gift/3D/wrapped_gift_3d.png'], ['arco-iris','Arco-íris','Rainbow/3D/rainbow_3d.png'],
+  ['cuidado','Mãos em coração','Heart hands/Default/3D/heart_hands_3d_default.png'], ['abraco','Abraço','People hugging/3D/people_hugging_3d.png'],
+  ['bebe','Bebê','Baby/Default/3D/baby_3d_default.png'], ['crianca','Criança','Child/Default/3D/child_3d_default.png'],
+  ['livros','Livros','Books/3D/books_3d.png'], ['quebra-cabeca','Quebra-cabeça','Puzzle piece/3D/puzzle_piece_3d.png'],
+  ['balao','Balão','Balloon/3D/balloon_3d.png'], ['estrela','Estrela','Star/3D/star_3d.png'],
+  ['sol','Sol','Sun/3D/sun_3d.png'], ['ideia','Ideia','Light bulb/3D/light_bulb_3d.png'],
+  ['escola','Escola','School/3D/school_3d.png'], ['coracao','Coração','Yellow heart/3D/yellow_heart_3d.png'],
+  ['conversa','Conversa','Speech balloon/3D/speech_balloon_3d.png'], ['natal','Árvore de Natal','Christmas tree/3D/christmas_tree_3d.png'],
+  ['festa','Festa','Party popper/3D/party_popper_3d.png'], ['mochila','Mochila','Backpack/3D/backpack_3d.png'],
+  ['giz','Giz de cera','Crayon/3D/crayon_3d.png'], ['pegadas','Pegadas','Footprints/3D/footprints_3d.png'],
+  ['formatura','Formatura','Graduation cap/3D/graduation_cap_3d.png'], ['mundo','Mundo','Globe showing americas/3D/globe_showing_americas_3d.png'],
+];
+ICONES_CICLO.forEach(([k, , cam]) => { F3D_EXTRA['ic-' + k] = cam; });
+const iconeCicloValido = (k) => ICONES_CICLO.some(x => x[0] === k);
 function img3d(k, t) {
   const cam = (TAB_META[k] && TAB_META[k].f3d) || F3D_EXTRA[k];
   return `<img src="${F3D_BASE + cam.split('/').map(encodeURIComponent).join('/')}" alt="" width="${t}" height="${t}" decoding="async" onerror="this.remove()">`;
@@ -2564,9 +2862,13 @@ function cicloCardHTML(p, area, abrir, editar, extra) {
     meta = `<span>${ph('file-text')}<b>${n}</b> ${n === 1 ? 'conteúdo' : 'conteúdos'}</span>`
          + (camps ? `<span>${ph('flag')}${camps} ${camps === 1 ? 'campanha' : 'campanhas'}</span>` : '');
   }
+  const icone = iconeCicloValido(p.icone) ? p.icone : '';
+  const desenho = icone ? `<span class="ciclo-ico-tema">${img3d('ic-' + icone, 96)}</span>` : `${img3d('carrossel', 64)}${img3d('post', 78)}${img3d('reels', 64)}`;
+  const trocar = (area === 'plan' && ROLE === 'editor')
+    ? `<button type="button" class="ciclo-trocar-ico toque" data-doc="${esc(docId)}" onclick="abrirIconeCiclo(event,'${esc(docId)}')" aria-haspopup="dialog" title="Trocar o ícone do ciclo" aria-label="Trocar o ícone do ciclo">${ph('smiley')}</button>` : '';
   return `
     <article class="ciclo-card">
-      <div class="ciclo-campo" style="--campo:${CAMPO_AREA[area] || CAMPO_AREA.plan}" aria-hidden="true"><span class="grao"></span>${img3d('carrossel', 64)}${img3d('post', 78)}${img3d('reels', 64)}</div>
+      <div class="ciclo-campo${icone ? ' com-tema' : ''}" style="--campo:${CAMPO_AREA[area] || CAMPO_AREA.plan}"><span class="grao" aria-hidden="true"></span><span class="ciclo-desenho" aria-hidden="true">${desenho}</span>${trocar}</div>
       <div class="ciclo-corpo">
         <div class="ciclo-sup"><span class="ciclo-quando">${rot ? esc(rot) + ' · ' : ''}${esc(p.periodo || '')}</span>${extra || ''}</div>
         <h3 class="ciclo-tit">${esc(tema || p.periodo || '')}</h3>
@@ -2627,6 +2929,8 @@ function buildHub() {
           <button type="button" class="avatar-btn toque" id="avatar-btn" onclick="abrirAvatar(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta (${esc(USER_EMAIL || '')})">${esc(inicial)}</button>
         </div>
       </aside>
+      <aside class="painel-ciclo" id="painel-ciclo" aria-label="Ciclos, busca e filtros" hidden></aside>
+      <div class="painel-veu" onclick="painelAberto(false,true)" aria-hidden="true"></div>
       <main class="main">
         <div class="main-head">
           <span class="area-tile" style="--tile:${m.tile}" aria-hidden="true">${icoNav(tabAtivo, 46)}</span>
@@ -2676,6 +2980,7 @@ function renderTabContent() {
   const cont = document.getElementById('tab-content');
   if (!cont) return;
   pintarCabecalho();
+  pintarPainel();
   if (tabAtivo === 'plan') {
     if (planView === 'macro') { renderMacroView(); return; }
     if (planView && planView.startsWith('campanha:')) { renderCampanha(planView.slice(9)); return; }
@@ -2690,7 +2995,8 @@ function renderTabContent() {
       cont.innerHTML = `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo de planejamento disponível. Adicione um planejamento primeiro na aba Planejamento.</p>`;
       return;
     }
-    carregarCiclo(docId).then(() => { if (tabAtivo === 'copy' && copyMode !== null) buildCopyTab(); });
+    gradePronta = null;
+    carregarCiclo(docId).then(() => { gradePronta = docId; if (tabAtivo === 'copy' && copyMode !== null && copyCiclo === docId) buildCopyTab(); });
   } else if (tabAtivo === 'design') {
     if (designMode === null) { if (designView === 'feed') renderFeed(); else buildDesignCiclos(); return; }
     cont.innerHTML = esqueletoHTML('Carregando as artes do ciclo…');
@@ -2699,7 +3005,8 @@ function renderTabContent() {
       cont.innerHTML = `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum ciclo de planejamento disponível. Adicione um planejamento primeiro na aba Planejamento.</p>`;
       return;
     }
-    carregarCiclo(docId).then(() => { if (tabAtivo === 'design' && designMode !== null) buildDesignTab(); });
+    gradePronta = null;
+    carregarCiclo(docId).then(() => { gradePronta = docId; if (tabAtivo === 'design' && designMode !== null && copyCiclo === docId) buildDesignTab(); });
   } else if (tabAtivo === 'metricas') {
     cont.innerHTML = esqueletoHTML('Carregando as métricas…', 'metricas');
     carregarMetricas().then(() => { if (tabAtivo === 'metricas') buildMetricasTab(); });
@@ -2724,6 +3031,7 @@ function renderSubContent() {
     buildDocView();
   } else {
     buildEditSections();
+    autoGrowScope(document.getElementById('sub-content'));
   }
 }
 
@@ -2821,6 +3129,12 @@ function atualizadoHTML(ev) {
   const quando = quandoRelativo(ev.em), nome = nomeDeQuem(ev.por);
   return `<span class="hh-ult">Atualizado ${quando}${nome ? ' por ' + esc(nome) : ''}</span>`;
 }
+// Título da peça aberta no lugar da grade (para a migalha), ou null.
+function pecaNoCabecalho() {
+  if (pecaAberta == null) return null;
+  const it = (gradeItems || []).find(x => +x.id === +pecaAberta);
+  return it ? (it.titulo || '(sem título)') : null;
+}
 // Em que lugar da área a pessoa está: null = na lista de ciclos.
 function lugarNaArea() {
   const plist = estado.planejamentos || [];
@@ -2837,10 +3151,10 @@ function lugarNaArea() {
                gear: ROLE === 'editor' ? engrenagemHTML(planOpen.mode === 'edit', 'trocarModoPlan()') : '' };
     }
   } else if (tabAtivo === 'copy' && copyMode !== null) {
-    return { periodo: doCiclo().periodo, voltar: 'voltarCiclosCopy()', dados: copyData,
+    return { periodo: doCiclo().periodo, voltar: 'voltarCiclosCopy()', dados: copyData, peca: pecaNoCabecalho(),
              gear: ROLE === 'editor' ? engrenagemHTML(copyMode === 'edit', 'trocarModoCopy()') : '' };
   } else if (tabAtivo === 'design') {
-    if (designMode !== null) return { periodo: doCiclo().periodo, voltar: 'voltarCiclosDesign()', dados: designData };
+    if (designMode !== null) return { periodo: doCiclo().periodo, voltar: 'voltarCiclosDesign()', dados: designData, peca: pecaNoCabecalho() };
     if (designView === 'feed') return { onde: 'Feed do Instagram', titulo: 'Feed do <span class="acento">Instagram</span>', voltar: 'fecharFeed()' };
   }
   return null;
@@ -2863,7 +3177,9 @@ function pintarCabecalho() {
     : l.titulo;
   if (mig) {
     mig.hidden = false;
-    mig.innerHTML = `<button type="button" onclick="${l.voltar}">${esc(m.title)}</button>${ph('caret-right')}<span aria-current="page">${esc(onde)}</span>`;
+    mig.innerHTML = `<button type="button" onclick="${l.voltar}">${esc(m.title)}</button>${ph('caret-right')}`
+      + (l.peca ? `<button type="button" onclick="fecharPeca()">${esc(onde)}</button>${ph('caret-right')}<span aria-current="page" class="mig-peca" title="${esc(l.peca)}">${esc(l.peca)}</span>`
+                : `<span aria-current="page">${esc(onde)}</span>`);
   }
   if (acoes) acoes.innerHTML = (l.dados ? atualizadoHTML(ultimoDoHistorico(l.dados)) : '') + (l.gear || '');
 }
@@ -3331,6 +3647,7 @@ window.irPend = function(i){
   const idx=plist.findIndex(x=>cicloDocId(x)===l.docId);
   if(idx>=0) anoAtivo=anoCiclo(plist[idx]);
   filtroPendente = l.filtro;
+  zerarFiltros();   // aplica o filtroPendente (a etapa pedida) no painel do ciclo
   planOpen=null; planView=null; copyMode=null; designMode=null; designView=null;
   if(l.area==='plan'){ tabAtivo='plan'; planOpen={ idx, mode: ehCliente()?'valida':'edit' }; }
   else if(l.area==='copy'){ tabAtivo='copy'; copyCiclo=l.docId; copyMode = ehCliente()?'valida':'edit'; }
@@ -3637,6 +3954,7 @@ window.setTab = function(t) {
   tabAtivo = t;
   // toda aba abre na lista de ciclos
   planOpen = null; planView = null; copyMode = null; designMode = null; designView = null;
+  zerarFiltros();
   buildHub(); navegou();
   window.scrollTo(0, 0);
 };
@@ -3650,61 +3968,49 @@ window.setSubMode = function(m) {
 // ABA COPY — edição (Vitor) + validação (Gabi) com marcação por palavra
 // ══════════════════════════════════════════════════════════════════════════════
 
-// ── Seleção rápida por mês (Copy / Conteúdos) ─────────────────────────────────
-// Um ciclo tem 2–3 meses. Abrir sempre no primeiro é pouco prático quando já se
-// está no fim do bimestre — então filtra pelo mês e, ao abrir, já cai no mês de
-// hoje se ele estiver no ciclo.
-let mesFiltro = null;   // null = todos | 1..12
-function mesDoItem(it) { const m = String((it && it.data) || '').match(/^(\d{1,2})\/(\d{1,2})/); return m ? +m[2] : 0; }
-function mesesDoCiclo() {
-  const s = new Set();
-  (gradeItems || []).forEach(it => { const m = mesDoItem(it); if (m >= 1 && m <= 12) s.add(m); });
-  return [...s].sort((a, b) => a - b);
-}
-// Conteúdo sem data entra em qualquer mês — assim nada some do filtro.
-function itensDoMes() {
-  if (!mesFiltro) return gradeItems || [];
-  return (gradeItems || []).filter(it => { const m = mesDoItem(it); return !m || m === mesFiltro; });
-}
-// Ao abrir um ciclo, começa SEMPRE no ciclo inteiro. Abrir já filtrado no mês de
-// hoje escondia metade do bimestre sem avisar: a Gabi validava setembro inteiro,
-// via a lista acabar e não tinha como desconfiar que outubro existia. Filtrar é
-// escolha de quem está olhando — os chips estão ali para isso.
-function zerarFiltros() {
-  mesFiltro = null;
-  statusFiltro = 'todos';
-  buscaFiltro = '';
-  // Vindo do painel de pendências: mostra o ciclo inteiro já na gaveta pedida.
-  if (filtroPendente) { statusFiltro = filtroPendente; filtroPendente = null; }
-}
-function mesBarHTML() {
-  const ms = mesesDoCiclo();
-  if (ms.length < 2) return '';
-  const total = (gradeItems || []).length;
-  const chip = (m, lbl, n, on) => `<button class="mes-chip${on ? ' on' : ''}" onclick="setMesFiltro(${m})">${lbl}<span class="mes-n">${n}</span></button>`;
-  return `<div class="mes-bar"><span class="mes-lbl">Ir para</span>${
-    chip(0, 'Todos', total, !mesFiltro)
-  }${ms.map(m => chip(m, MESES_ABR[m - 1], (gradeItems || []).filter(it => mesDoItem(it) === m).length, mesFiltro === m)).join('')}</div>`;
-}
-window.setMesFiltro = function(m) {
-  mesFiltro = (m === 0 || m === mesFiltro) ? null : m;
-  redesenharFiltros();
-};
+// ══════════════════════════════════════════════════════════════════════════════
+// PAINEL DO CICLO (prévia 2, seção 2) — Copy, Conteúdos e Planejamento
+// ══════════════════════════════════════════════════════════════════════════════
+// Com um ciclo aberto, a coluna da esquerda junta a busca (que procura também dentro dos
+// textos), a árvore anos → ciclos → conteúdos (troca de ciclo sem voltar à lista) e os
+// filtros — formato, campanha, etapa e mês —, que se somam. Os conteúdos aparecem em grade
+// ou lista, com capa: o ícone 3D do formato até a arte subir; depois, a própria arte.
+// Clicar abre a peça no lugar da grade, com anterior e próximo. Nada aqui grava no banco.
+// No Planejamento, quem desenha os conteúdos é o planejador (iframe): o painel manda os
+// filtros por mensagem e recebe de volta a lista de conteúdos.
 
-// ── Busca por título + filtro por status (Copy / Conteúdos) ───────────────────
+// Mês do conteúdo ("23/11" → 11). Conteúdo sem data passa em qualquer filtro de mês —
+// assim nada some sem aviso.
+function mesDoItem(it) { const m = String((it && it.data) || '').match(/^(\d{1,2})\/(\d{1,2})/); return m ? +m[2] : 0; }
 let buscaFiltro = '';
-let statusFiltro = 'todos';
-function normTxt(s){ return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
-// Situação de um conteúdo em cada aba, reduzida às 4 gavetas que interessam na
-// hora de trabalhar: falta escrever/subir, esperando a Gabi, com ajuste, aprovado.
+const fCiclo = { formato:new Set(), campanha:new Set(), etapa:new Set(), mes:new Set() };
+let filtrosAbertos = new Set(['formato']);   // grupos de filtro abertos no painel
+let pecaAberta = null;     // id do conteúdo aberto no lugar da grade (Copy / Conteúdos)
+let pecaPendente = null;   // link direto (campanha, feed, assistente): abre esta peça quando o ciclo montar
+let gradePronta = null;    // docId cuja grade já chegou do banco (antes disso a árvore diz "Carregando…")
+let vistaCiclo = (() => { try { return localStorage.getItem('zelo:vista') === 'lista' ? 'lista' : 'grade'; } catch (e) { return 'grade'; } })();
+let planItens = [], planItensDoc = null, planFiltroEnviado = false;   // o que o planejador (iframe) informou
+const arvAbertos = new Set(), arvFechados = new Set();               // ramos da árvore mexidos à mão
+// Ao abrir um ciclo, começa SEMPRE no ciclo inteiro. Abrir já filtrado no mês de hoje
+// escondia metade do bimestre sem avisar: a Gabi validava setembro inteiro, via a lista
+// acabar e não tinha como desconfiar que outubro existia. Filtrar é escolha de quem está
+// olhando. A exceção é o painel "O que está esperando você": ele abre o ciclo já na etapa pedida.
+function zerarFiltros() {
+  Object.values(fCiclo).forEach(s => s.clear());
+  buscaFiltro = ''; pecaAberta = null;
+  if (filtroPendente) { fCiclo.etapa.add(filtroPendente); filtrosAbertos.add('etapa'); filtroPendente = null; }
+}
+function normTxt(s){ return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+// Situação de um conteúdo em cada aba, reduzida às gavetas que interessam na hora de
+// trabalhar: falta escrever/subir, esperando a Gabi, com ajuste, aprovado (e cancelado).
 function situacaoCopy(it){
   const c=(copyData.itens||{})[it.id];
   const temTexto = c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some(s=>s.texto)));
+  const g=(c&&c.statusGabi)||'';
+  if(g==='cancelado') return 'cancelado';
   if(!temTexto) return 'semtexto';
-  const g=c.statusGabi||'';
   if(g==='aprovado') return 'aprovado';
   if(g==='revisao_necessaria') return 'ajustes';
-  if(g==='cancelado') return 'cancelado';
   return 'pendente';
 }
 function situacaoDesign(it){
@@ -3716,63 +4022,509 @@ function situacaoDesign(it){
   return 'pendente';
 }
 function situacaoDoItem(it){ return tabAtivo==='design' ? situacaoDesign(it) : situacaoCopy(it); }
-const STATUS_OPCOES = () => tabAtivo==='design'
-  ? [['todos','Tudo'],['semtexto','Sem arte'],['pendente','Aguardando a Gabi'],['ajustes','Com ajustes'],['aprovado','Aprovados']]
-  : [['todos','Tudo'],['semtexto','Sem texto'],['pendente','Aguardando a Gabi'],['ajustes','Com ajustes'],['aprovado','Aprovados']];
-function filtroBarHTML(){
-  const base=itensDoMes();
-  const cont=(k)=> k==='todos' ? base.length : base.filter(it=>situacaoDoItem(it)===k).length;
-  const chips=STATUS_OPCOES().map(([k,lbl])=>{
-    const n=cont(k);
-    if(k!=='todos' && !n && statusFiltro!==k) return '';   // gaveta vazia some, salvo a ativa
-    return `<button class="st-fchip${statusFiltro===k?' on':''}" onclick="setStatusFiltro('${k}')">${lbl}<span class="mes-n">${n}</span></button>`;
-  }).join('');
-  return `<div class="filtro-bar">
-    <div class="busca-wrap">
-      <span class="busca-ico">${ph('magnifying-glass')}</span>
-      <input type="search" class="busca-inp" id="busca-copy" placeholder="Buscar por título, pilar ou formato…" value="${esc(buscaFiltro)}" oninput="setBuscaFiltro(this.value)">
-      ${buscaFiltro?`<button class="busca-x" title="Limpar" aria-label="Limpar a busca" onclick="setBuscaFiltro('')">${ph('x')}</button>`:''}
-    </div>
-    <div class="st-fchips">${chips}</div>
-  </div>`;
-}
-window.setStatusFiltro = function(k){ statusFiltro = (k===statusFiltro && k!=='todos') ? 'todos' : k; redesenharFiltros(); };
-let buscaTimer=null;
-window.setBuscaFiltro = function(v){
-  buscaFiltro = v;
-  clearTimeout(buscaTimer);
-  buscaTimer = setTimeout(()=>{
-    redesenharFiltros();
-    const inp=document.getElementById('busca-copy');
-    if(inp && v){ inp.focus(); inp.setSelectionRange(v.length, v.length); }
-  }, 220);
+const ROT_ETAPA = {
+  copy:   [['semtexto','Sem texto'],['pendente','Esperando a Gabi'],['ajustes','Com ajuste'],['aprovado','Aprovados'],['cancelado','Cancelados']],
+  design: [['semtexto','Sem arte'],['pendente','Esperando a Gabi'],['ajustes','Com ajuste'],['aprovado','Aprovadas']],
+  plan:   [['pendente','Esperando a Gabi'],['aprovado','Aprovados'],['ajuste','Com ajuste'],['bloqueado','Bloqueados'],['redirecionado','Redirecionados']],
 };
-// Aplica mês + busca + status, nessa ordem.
-function itensVisiveis(){
-  let lista=itensDoMes();
-  if(statusFiltro!=='todos') lista=lista.filter(it=>situacaoDoItem(it)===statusFiltro);
-  const q=normTxt(buscaFiltro).trim();
-  if(q){
-    const termos=q.split(/\s+/).filter(Boolean);
-    lista=lista.filter(it=>{
-      const hay=normTxt([it.titulo,it.pilar,it.formato,it.data].join(' '));
-      return termos.every(t=>hay.includes(t));
-    });
+// Formato → ícone 3D e cor da capa (prévia 2): carrossel teal, post terra, reels azul,
+// story ocre, blog areia.
+function fmtInfo(formato){
+  const f = normTxt(formato);
+  if (/carross/.test(f)) return { k:'carrossel', campo:'var(--campo-teal)' };
+  if (/reel|video/.test(f)) return { k:'reels', campo:'var(--campo-azul)' };
+  if (/stor/.test(f)) return { k:'story', campo:'var(--campo-ocre)' };
+  if (/blog|artigo/.test(f)) return { k:'blog', campo:'var(--campo-areia)' };
+  return { k:'post', campo:'var(--campo-terra)' };
+}
+const ORDEM_FMT = ['carrossel','post','reels','story','blog'];
+function nomeCampanha(id){ const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === id); return (k && k.nome) || String(id || ''); }
+const capitalizar = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+// Em que ciclo o painel está (null = esta tela não tem painel).
+function ctxPainel(){
+  const plist = estado.planejamentos || [];
+  if (tabAtivo === 'plan') {
+    if (!planOpen || planView) return null;
+    const p = plist[planOpen.idx]; return p ? { area:'plan', docId: cicloDocId(p), p } : null;
   }
-  return lista;
+  if ((tabAtivo === 'copy' && copyMode !== null) || (tabAtivo === 'design' && designMode !== null)) {
+    const p = plist.find(x => cicloDocId(x) === copyCiclo) || plist[0];
+    return p ? { area: tabAtivo, docId: cicloDocId(p), p } : null;
+  }
+  return null;
 }
-function redesenharFiltros(){
-  const mb=document.querySelector('.mes-bar'); if(mb) mb.outerHTML=mesBarHTML();
-  const fb=document.querySelector('.filtro-bar'); if(fb) fb.outerHTML=filtroBarHTML();
-  if (tabAtivo === 'copy') renderCopyCards();
-  else if (tabAtivo === 'design') renderDesignCards();
+function itensBase(){
+  const c = ctxPainel(); if (!c) return [];
+  if (c.area === 'plan') return planItensDoc === c.docId ? planItens : [];
+  return gradePronta === c.docId ? (gradeItems || []) : [];
 }
-function vazioHTML(){
-  const temFiltro = mesFiltro || statusFiltro!=='todos' || buscaFiltro.trim();
-  return `<p style="font-size:13px;color:var(--z-text-sec)">Nenhum conteúdo com esses filtros.${
-    temFiltro?` <a href="#" onclick="limparFiltros();return false">Limpar filtros</a>.`:''}</p>`;
+function etapaDe(it){ return tabAtivo === 'plan' ? (it.etapa || 'pendente') : situacaoDoItem(it); }
+const GRUPOS_F = [
+  { k:'formato', nome:'Formato', de: it => String(it.formato || '').trim() || 'Sem formato', rot: v => v,
+    ordem: (a, b) => (ORDEM_FMT.indexOf(fmtInfo(a).k) - ORDEM_FMT.indexOf(fmtInfo(b).k)) || a.localeCompare(b, 'pt') },
+  { k:'campanha', nome:'Campanha', de: it => it.campanha || '-', rot: v => v === '-' ? 'Sem campanha' : nomeCampanha(v),
+    ordem: (a, b) => ((a === '-') - (b === '-')) || nomeCampanha(a).localeCompare(nomeCampanha(b), 'pt') },
+  { k:'etapa', nome:'Etapa', de: it => etapaDe(it), rot: v => ((ROT_ETAPA[tabAtivo] || []).find(x => x[0] === v) || [v, v])[1],
+    ordem: (a, b) => { const l = (ROT_ETAPA[tabAtivo] || []).map(x => x[0]); return l.indexOf(a) - l.indexOf(b); } },
+  { k:'mes', nome:'Mês', de: it => String(mesDoItem(it)), rot: v => capitalizar(MESES_NOMES[+v - 1] || v), ordem: (a, b) => +a - +b },
+];
+function passaGrupos(it){
+  return GRUPOS_F.every(g => !fCiclo[g.k].size || (g.k === 'mes' && !mesDoItem(it)) || fCiclo[g.k].has(g.de(it)));
 }
-window.limparFiltros = function(){ mesFiltro=null; statusFiltro='todos'; buscaFiltro=''; redesenharFiltros(); };
+// O que a busca enxerga: título, pilar, formato, data e, na Copy e em Conteúdos, os textos
+// (slides, legenda, roteiro, blog, direcionamento) — sem as letras negritas do Unicode.
+function textoDaPeca(it){
+  const partes = [it.titulo, it.pilar, it.formato, it.data, it.descricao];
+  if (tabAtivo !== 'plan') {
+    const c = (copyData.itens || {})[it.id] || {};
+    partes.push(c.legenda, c.reels, c.blog, c.direcionamento);
+    (Array.isArray(c.slides) ? c.slides : []).forEach(s => partes.push(s && s.texto));
+  }
+  return normTxt(_unstyleStr(partes.filter(Boolean).join(' '))).replace(/\[(tabela|imagem|colunas) \d+\]/g, ' ');
+}
+function casaBusca(it, q){ const termos = q.split(/\s+/).filter(Boolean); if (!termos.length) return true; const t = textoDaPeca(it); return termos.every(x => t.includes(x)); }
+function itensVisiveis(){
+  const q = normTxt(buscaFiltro).trim();
+  return itensBase().filter(it => passaGrupos(it) && (!q || casaBusca(it, q)));
+}
+function temFiltro(){ return !!buscaFiltro.trim() || Object.values(fCiclo).some(s => s.size); }
+
+// ── Painel: busca, árvore e filtros ──────────────────────────────────────────────
+function rotuloCiclo(p){ return capitalizar(periodoFrase(p.periodo)) || p.ciclo || 'Ciclo'; }
+function arvoreHTML(c){
+  const plist = estado.planejamentos || [];
+  const anos = [...new Set(plist.map(anoCiclo))].sort((a, b) => a - b);
+  const anoSel = anoCiclo(c.p);
+  const aberto = (k, padrao) => arvFechados.has(k) ? false : (arvAbertos.has(k) || padrao);
+  const pecas = itensBase();
+  const seta = `<span class="seta">${ph('caret-right')}</span>`;
+  const pasta = `<span class="pasta pasta-a">${ph('folder-open')}</span><span class="pasta pasta-f">${ph('folder')}</span>`;
+  return anos.map(ano => {
+    const ciclos = plist.map((p, i) => ({ p, i })).filter(x => anoCiclo(x.p) === ano);
+    const kA = 'a:' + ano, abA = aberto(kA, ano === anoSel);
+    return `<li role="treeitem" aria-level="1" aria-expanded="${abA}" data-tipo="ano" data-foco="${kA}" tabindex="-1">
+      <div class="no">${seta}${pasta}<span class="t">${ano}</span><span class="qtd">${ciclos.length}</span></div>
+      <div class="ramo"><ul role="group">${ciclos.map(({ p, i }) => {
+        const d = cicloDocId(p), eh = d === c.docId, kC = 'c:' + d, abC = eh && aberto(kC, true);
+        const cache = asstCache.carregado ? (asstCache.cycles || []).find(x => x.docId === d) : null;
+        const n = eh ? (cicloPronto(c) ? pecas.length : null) : (cache ? (cache.items || []).length : null);
+        const ico = iconeCicloValido(p.icone) ? `<span class="pasta ico-tema">${img3d('ic-' + p.icone, 18)}</span>` : pasta;
+        const folhas = !eh ? '' : `<div class="ramo"><ul role="group">${pecas.length ? pecas.map(it => `
+            <li role="treeitem" aria-level="3" aria-selected="${c.area !== 'plan' && +it.id === +pecaAberta}" data-tipo="peca" data-peca="${+it.id}" data-foco="p:${+it.id}" tabindex="-1" class="folha">
+              <div class="no"><time>${esc(it.data || '--/--')}</time><span class="t">${esc(it.titulo || '(sem título)')}</span></div></li>`).join('')
+            : `<li class="no-vazio" role="none">${cicloPronto(c) ? 'Sem conteúdos ainda' : 'Carregando…'}</li>`}</ul></div>`;
+        return `<li role="treeitem" aria-level="2"${eh ? ` aria-expanded="${abC}"` : ''} aria-selected="${eh}" data-tipo="ciclo" data-doc="${esc(d)}" data-idx="${i}" data-foco="${esc(kC)}" tabindex="-1" title="${esc([p.ciclo, p.periodo].filter(Boolean).join(' — '))}">
+          <div class="no">${seta}${ico}<span class="t">${esc(rotuloCiclo(p))}</span>${n != null ? `<span class="qtd">${n}</span>` : ''}</div>${folhas}
+        </li>`;
+      }).join('')}</ul></div>
+    </li>`;
+  }).join('');
+}
+// os conteúdos do ciclo do painel já chegaram (vazio de verdade ≠ ainda carregando)
+function cicloPronto(c){ return c.area === 'plan' ? planItensDoc === c.docId : gradePronta === c.docId; }
+function filtrosHTML(c){
+  const base = itensBase();
+  const html = GRUPOS_F.map(g => {
+    const cont = new Map();
+    base.forEach(it => { if (g.k === 'mes' && !mesDoItem(it)) return; const v = g.de(it); cont.set(v, (cont.get(v) || 0) + 1); });
+    fCiclo[g.k].forEach(v => { if (!cont.has(v)) cont.set(v, 0); });
+    if (g.k === 'campanha' && ![...cont.keys()].some(v => v !== '-')) return '';   // ciclo sem campanha: o filtro não ajuda
+    if (g.k === 'mes' && cont.size < 2) return '';                                   // nem num ciclo de um mês só
+    if (!cont.size) return '';
+    const n = fCiclo[g.k].size;
+    return `<details class="filtro" data-g="${g.k}"${filtrosAbertos.has(g.k) ? ' open' : ''} ontoggle="lembrarFiltro(this)">
+      <summary><span>${g.nome}</span>${n ? `<span class="qtd-f">${n}</span>` : ''}${ph('caret-down')}</summary>
+      <div class="chips">${[...cont.keys()].sort(g.ordem).map(v => `<button type="button" class="chip toque" aria-pressed="${fCiclo[g.k].has(v)}" data-g="${g.k}" data-v="${esc(v)}" data-foco="f:${g.k}:${esc(v)}" onclick="alternarFiltro(this)">${esc(g.rot(v))}<span class="num">${cont.get(v)}</span></button>`).join('')}</div>
+    </details>`;
+  }).join('');
+  return html || `<p class="painel-nada">${base.length ? 'Nada para filtrar neste ciclo.' : cicloPronto(c) ? 'Sem conteúdos para filtrar.' : 'Os filtros aparecem quando os conteúdos carregarem.'}</p>`;
+}
+function pintarPainel(){
+  const asd = document.getElementById('painel-ciclo'); if (!asd) return;
+  const c = ctxPainel();
+  document.body.classList.toggle('com-painel', !!c);
+  if (!c) { if (!asd.hidden) { asd.hidden = true; asd.innerHTML = ''; asd.dataset.ctx = ''; painelAberto(false); } return; }
+  asd.hidden = false;
+  const chave = c.area + '|' + c.docId;
+  if (asd.dataset.ctx !== chave || !document.getElementById('busca-p')) {
+    asd.dataset.ctx = chave;
+    asd.innerHTML = `
+      <div class="painel-topo so-estreito"><b>Ciclos e filtros</b><button type="button" class="painel-fechar toque" onclick="painelAberto(false,true)" aria-label="Fechar o painel">${ph('x')}</button></div>
+      <div class="busca-p">
+        <label class="vh" for="busca-p">Buscar conteúdos</label>
+        ${ph('magnifying-glass')}
+        <input id="busca-p" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-sug"
+          placeholder="${c.area === 'plan' ? 'Buscar no planejamento' : 'Buscar, até dentro dos textos'}" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+        <ul class="lista-sug" id="busca-sug" role="listbox" aria-label="Sugestões" hidden></ul>
+      </div>
+      <div class="painel-bloco"><div class="painel-tit">Ciclos</div><ul class="arvore" id="arvore" role="tree" aria-label="Ciclos"></ul></div>
+      <div class="painel-bloco"><div class="painel-tit">Filtros <button type="button" class="limpar" id="limpar-f" onclick="limparFiltros()" hidden>Limpar tudo</button></div><div id="filtros-p"></div></div>`;
+  }
+  const inp = document.getElementById('busca-p');
+  if (inp && document.activeElement !== inp && inp.value !== buscaFiltro) inp.value = buscaFiltro;
+  // redesenhar tira o foco do teclado: devolve ao mesmo nó da árvore ou ao mesmo chip
+  const ae = document.activeElement, foco = ae && asd.contains(ae) && ae.dataset ? ae.dataset.foco : null;
+  const listaDe = () => document.querySelector('#arvore li[data-tipo="ciclo"][aria-selected="true"] > .ramo > ul');
+  const rolou = listaDe() ? listaDe().scrollTop : 0;   // a lista de conteúdos rola sozinha: guarda onde estava
+  document.getElementById('arvore').innerHTML = arvoreHTML(c);
+  document.getElementById('filtros-p').innerHTML = filtrosHTML(c);
+  document.getElementById('limpar-f').hidden = !temFiltro();
+  const arv = document.getElementById('arvore');
+  const sel = arv.querySelector('li[data-tipo="peca"][aria-selected="true"]') || arv.querySelector('li[data-tipo="ciclo"][aria-selected="true"]') || arv.querySelector('li[role="treeitem"]');
+  if (sel) sel.tabIndex = 0;
+  const ul = listaDe();
+  if (ul) {
+    ul.scrollTop = rolou;
+    const folha = ul.querySelector('li[aria-selected="true"]');   // a peça aberta fica à vista na lista
+    if (folha) { const t = folha.offsetTop - ul.offsetTop; if (t < ul.scrollTop || t + folha.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = Math.max(0, t - ul.clientHeight / 3); }
+  }
+  if (foco) { const alvo = [...asd.querySelectorAll('[data-foco]')].find(e => e.dataset.foco === foco); if (alvo) { if (alvo.matches('li')) { arv.querySelectorAll('li[role="treeitem"]').forEach(x => x.tabIndex = -1); alvo.tabIndex = 0; } alvo.focus({ preventScroll:true }); } }
+}
+window.lembrarFiltro = function(d){ if (d.open) filtrosAbertos.add(d.dataset.g); else filtrosAbertos.delete(d.dataset.g); };
+window.alternarFiltro = function(b){
+  const s = fCiclo[b.dataset.g]; if (!s) return;
+  const v = b.dataset.v; if (s.has(v)) s.delete(v); else s.add(v);
+  aplicarFiltros();
+};
+window.tirarFiltro = function(b){
+  if (b.dataset.g === 'busca') { buscaFiltro = ''; const i = document.getElementById('busca-p'); if (i) i.value = ''; }
+  else if (fCiclo[b.dataset.g]) fCiclo[b.dataset.g].delete(b.dataset.v);
+  aplicarFiltros();
+  const f = document.querySelector('.ativo-pill button') || document.getElementById('busca-p'); if (f) f.focus({ preventScroll:true });
+};
+window.limparFiltros = function(){ Object.values(fCiclo).forEach(s => s.clear()); buscaFiltro = ''; const i = document.getElementById('busca-p'); if (i) i.value = ''; aplicarFiltros(); };
+// Qualquer filtro mexido: painel, barra e grade (ou o planejador) acompanham. Com uma peça
+// aberta, volta para a grade — é lá que o filtro aparece.
+function aplicarFiltros(){
+  const c = ctxPainel();
+  pintarPainel();
+  if (!c) return;
+  if (c.area === 'plan') enviarFiltroPlan();
+  else if (pecaAberta != null) { pecaAberta = null; desenharCiclo(); }
+  else { const f = document.getElementById('ferr'); if (f) f.innerHTML = ferrHTML(); desenharGrade(); }
+  navTrocou();
+}
+// Gaveta (≤1100px) e folha de baixo (celular): o painel sai do caminho e volta pelo botão
+// "Ciclos e filtros".
+window.painelAberto = function(abrir, devolverFoco){
+  const asd = document.getElementById('painel-ciclo');
+  const on = !!abrir && !!asd && !asd.hidden;
+  const era = document.body.classList.contains('painel-aberto');
+  document.body.classList.toggle('painel-aberto', on);
+  document.querySelectorAll('.abre-painel').forEach(b => b.setAttribute('aria-expanded', String(on)));
+  if (on) setTimeout(() => { const f = asd.querySelector('.painel-fechar'); if (f) f.focus(); }, 60);
+  else if (era && devolverFoco) { const b = document.querySelector('.abre-painel'); if (b) b.focus(); }
+};
+function botaoPainelHTML(){
+  return `<button type="button" class="abre-painel so-estreito toque" onclick="painelAberto(true)" aria-expanded="false" aria-controls="painel-ciclo">${ph('funnel')}<span>Ciclos e filtros</span>${temFiltro() ? '<span class="abre-painel-pt" aria-label="(com filtro)"></span>' : ''}</button>`;
+}
+
+// Árvore (padrão de tree view do WAI-ARIA): setas sobem e descem, → abre, ← fecha,
+// Enter escolhe. Ano abre e fecha; ciclo troca o ciclo aberto; conteúdo abre a peça.
+function focarNo(li){ document.querySelectorAll('#arvore li[role="treeitem"]').forEach(x => x.tabIndex = -1); li.tabIndex = 0; li.focus({ preventScroll:false }); }
+function alternarNo(li, abrir){
+  if (!li.hasAttribute('aria-expanded')) return;
+  const v = abrir ?? li.getAttribute('aria-expanded') !== 'true';
+  li.setAttribute('aria-expanded', String(v));
+  const k = li.dataset.foco; if (v) { arvAbertos.add(k); arvFechados.delete(k); } else { arvFechados.add(k); arvAbertos.delete(k); }
+}
+function ativarNo(li){
+  const t = li.dataset.tipo;
+  if (t === 'ano') alternarNo(li);
+  else if (t === 'ciclo') { if (li.getAttribute('aria-selected') === 'true') alternarNo(li); else trocarCicloPainel(li.dataset.doc, +li.dataset.idx); }
+  else if (t === 'peca') { if (tabAtivo === 'plan') irParaPlan(+li.dataset.peca); else abrirPeca(+li.dataset.peca); }
+}
+document.addEventListener('click', (e) => {
+  const no = e.target.closest && e.target.closest('#arvore .no'); if (!no) return;
+  const li = no.parentElement; focarNo(li);
+  if (e.target.closest('.seta') && li.hasAttribute('aria-expanded') && li.dataset.tipo !== 'peca') { alternarNo(li); return; }
+  ativarNo(li);
+});
+document.addEventListener('keydown', (e) => {
+  const li = e.target.closest && e.target.closest('#arvore li[role="treeitem"]');
+  if (!li || e.target !== li) return;
+  const vis = [...document.querySelectorAll('#arvore li[role="treeitem"]')].filter(x => !x.parentElement.closest('li[aria-expanded="false"]'));
+  const i = vis.indexOf(li), exp = li.getAttribute('aria-expanded');
+  switch (e.key) {
+    case 'ArrowDown': if (vis[i + 1]) focarNo(vis[i + 1]); break;
+    case 'ArrowUp': if (vis[i - 1]) focarNo(vis[i - 1]); break;
+    case 'ArrowRight': if (exp === 'false') alternarNo(li, true); else if (exp === 'true') { const f = li.querySelector('li[role="treeitem"]'); if (f) focarNo(f); } break;
+    case 'ArrowLeft': if (exp === 'true') alternarNo(li, false); else { const p = li.parentElement.closest('li[role="treeitem"]'); if (p) focarNo(p); } break;
+    case 'Home': focarNo(vis[0]); break;
+    case 'End': focarNo(vis[vis.length - 1]); break;
+    case 'Enter': case ' ': ativarNo(li); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+window.trocarCicloPainel = function(docId, idx){
+  const p = (estado.planejamentos || [])[idx]; if (!p) return;
+  painelAberto(false);
+  zerarFiltros();
+  anoAtivo = anoCiclo(p);
+  if (tabAtivo === 'plan') { planOpen = { idx, mode: planOpen ? planOpen.mode : 'valida' }; planItens = []; planItensDoc = null; }
+  else copyCiclo = docId;
+  renderTabContent(); navegou(); window.scrollTo(0, 0);
+};
+
+// Busca (combobox com sugestões): conteúdos pelo título — e, se faltar, pelo texto —,
+// campanhas e formatos (estes dois viram filtro). Enquanto digita, a grade já filtra.
+let sugOpcoes = [], sugAtivo = -1, buscaT = null;
+function realce(txt, q){
+  const i = normTxt(txt).indexOf(normTxt(q)); if (!q || i < 0) return esc(txt);
+  return esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length));
+}
+function fecharSug(){
+  const sug = document.getElementById('busca-sug'), inp = document.getElementById('busca-p');
+  if (sug) sug.hidden = true;
+  if (inp) { inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
+  sugAtivo = -1;
+}
+function montarSug(){
+  const inp = document.getElementById('busca-p'), sug = document.getElementById('busca-sug'); if (!inp || !sug) return;
+  const bruto = inp.value.trim(), q = normTxt(bruto);
+  if (!q) { fecharSug(); return; }
+  const base = itensBase(); sugOpcoes = [];
+  const porTitulo = base.filter(it => normTxt(it.titulo).includes(q));
+  porTitulo.slice(0, 6).forEach(it => sugOpcoes.push({ tipo:'peca', it }));
+  if (sugOpcoes.length < 6) base.filter(it => !porTitulo.includes(it) && casaBusca(it, q)).slice(0, 6 - sugOpcoes.length).forEach(it => sugOpcoes.push({ tipo:'peca', it, noTexto:true }));
+  const vistos = new Set();
+  base.forEach(it => { if (it.campanha && !vistos.has('c' + it.campanha) && normTxt(nomeCampanha(it.campanha)).includes(q)) { vistos.add('c' + it.campanha); sugOpcoes.push({ tipo:'campanha', v: it.campanha, rot: nomeCampanha(it.campanha) }); } });
+  base.forEach(it => { const f = String(it.formato || '').trim(); if (f && !vistos.has('f' + f) && normTxt(f).includes(q)) { vistos.add('f' + f); sugOpcoes.push({ tipo:'formato', v: f, rot: f }); } });
+  sugAtivo = -1;
+  sug.innerHTML = sugOpcoes.length ? sugOpcoes.map((o, i) => `<li role="option" id="sug-${i}" aria-selected="false" data-i="${i}">
+      ${o.tipo === 'peca' ? img3d(fmtInfo(o.it.formato).k, 22) : `<span class="sug-ic">${ph(o.tipo === 'campanha' ? 'flag' : 'funnel')}</span>`}
+      <span>${realce(o.tipo === 'peca' ? (o.it.titulo || '(sem título)') : o.rot, bruto)}</span>
+      <small>${o.tipo === 'peca' ? `${esc(o.it.formato || '')} · ${esc(o.it.data || 'sem data')}${o.noTexto ? ' · achado no texto' : ''}` : o.tipo === 'campanha' ? 'Filtrar pela campanha' : 'Filtrar pelo formato'}</small></li>`).join('')
+    : `<li class="sem" role="option" aria-disabled="true">Nada encontrado para “${esc(bruto)}”.</li>`;
+  sug.hidden = false; inp.setAttribute('aria-expanded', 'true');
+}
+function moverSug(d){
+  const sug = document.getElementById('busca-sug'), inp = document.getElementById('busca-p');
+  if (!sug || sug.hidden || !sugOpcoes.length) return;
+  sugAtivo = (sugAtivo + d + sugOpcoes.length) % sugOpcoes.length;
+  sug.querySelectorAll('li[role="option"]').forEach((li, i) => li.setAttribute('aria-selected', String(i === sugAtivo)));
+  inp.setAttribute('aria-activedescendant', 'sug-' + sugAtivo);
+  const a = document.getElementById('sug-' + sugAtivo); if (a) a.scrollIntoView({ block:'nearest' });
+}
+function escolherSug(i){
+  const o = sugOpcoes[i]; if (!o) return;
+  const inp = document.getElementById('busca-p'); if (inp) inp.value = '';
+  clearTimeout(buscaT); buscaFiltro = ''; fecharSug();
+  if (o.tipo === 'peca') {
+    if (tabAtivo === 'plan') { aplicarFiltros(); irParaPlan(+o.it.id); }
+    else abrirPeca(+o.it.id);
+  } else { fCiclo[o.tipo].add(o.v); filtrosAbertos.add(o.tipo); aplicarFiltros(); }
+}
+document.addEventListener('input', (e) => {
+  if (!e.target || e.target.id !== 'busca-p') return;
+  montarSug();
+  clearTimeout(buscaT);
+  buscaT = setTimeout(() => { buscaFiltro = e.target.value; aplicarFiltros(); }, 220);
+});
+document.addEventListener('keydown', (e) => {
+  const inp = e.target;
+  if (inp && inp.id === 'busca-p') {
+    const sug = document.getElementById('busca-sug');
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (sug.hidden) montarSug(); moverSug(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moverSug(-1); }
+    else if (e.key === 'Enter') { if (!sug.hidden && sugAtivo >= 0) { e.preventDefault(); escolherSug(sugAtivo); } }
+    else if (e.key === 'Escape') { if (!sug.hidden) fecharSug(); else if (inp.value) { inp.value = ''; clearTimeout(buscaT); buscaFiltro = ''; aplicarFiltros(); } else painelAberto(false, true); }
+    return;
+  }
+  if (e.key === 'Escape' && document.body.classList.contains('painel-aberto') && e.target.closest && e.target.closest('#painel-ciclo')) { painelAberto(false, true); return; }
+  // "/" leva à busca do painel (fora de campo de texto)
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const a = document.activeElement;
+    if (a && (/^(input|textarea|select)$/i.test(a.tagName) || a.isContentEditable)) return;
+    const b = document.getElementById('busca-p'); if (!b || b.offsetParent === null) return;
+    e.preventDefault(); b.focus();
+  }
+});
+document.addEventListener('focusout', (e) => { if (e.target && e.target.id === 'busca-p') setTimeout(fecharSug, 150); });
+document.addEventListener('mousedown', (e) => {
+  const li = e.target.closest && e.target.closest('#busca-sug li[data-i]'); if (!li) return;
+  e.preventDefault(); escolherSug(+li.dataset.i);
+});
+
+// ── Barra, grade e lista ─────────────────────────────────────────────────────────
+function ferrHTML(){
+  const lista = itensVisiveis(), n = lista.length;
+  const ativos = [...GRUPOS_F.flatMap(g => [...fCiclo[g.k]].map(v => ({ g:g.k, v, rot:g.rot(v) }))),
+                  ...(buscaFiltro.trim() ? [{ g:'busca', v:'', rot:`“${buscaFiltro.trim()}”` }] : [])];
+  const pills = ativos.map(a => `<span class="ativo-pill">${esc(a.rot)}<button type="button" class="toque" data-g="${a.g}" data-v="${esc(a.v)}" onclick="tirarFiltro(this)" aria-label="Tirar o filtro ${esc(a.rot)}">${ph('x')}</button></span>`).join('');
+  let acoes = '';
+  if (tabAtivo === 'copy' && copyMode === 'edit' && ROLE === 'editor')
+    acoes = `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button><button class="avisar-btn" onclick="avisarCopyCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>`;
+  else if (tabAtivo === 'design' && podeSubirDesign())
+    acoes = `<button class="avisar-btn" onclick="enviarDesignCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>`;
+  const seg = (v, ic, rot) => `<button type="button" data-v="${v}" aria-pressed="${vistaCiclo === v}" onclick="setVista('${v}')">${ph(ic)}<span>${rot}</span></button>`;
+  return `${botaoPainelHTML()}
+    <span class="contagem" aria-live="polite"><b>${n}</b> ${n === 1 ? 'conteúdo' : 'conteúdos'}</span>
+    <div class="ativos">${pills}</div>
+    ${acoes ? `<div class="ferr-acoes">${acoes}</div>` : ''}
+    <div class="seg" role="group" aria-label="Ver como">${seg('grade', 'squares-four', 'Grade')}${seg('lista', 'list', 'Lista')}</div>`;
+}
+window.setVista = function(v){
+  vistaCiclo = v === 'lista' ? 'lista' : 'grade';
+  try { localStorage.setItem('zelo:vista', vistaCiclo); } catch (e) {}
+  document.querySelectorAll('#ferr .seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === vistaCiclo)));
+  if (document.startViewTransition && !semMovimento.matches) document.startViewTransition(desenharGrade); else desenharGrade();
+};
+// Miniatura da capa no próprio Cloudinary (16:10 — a arte cheia tem ~1 MB). Vídeo: o 1º quadro.
+function capaThumb(m){
+  let u = String((m && m.url) || ''); const at = u.indexOf('/upload/');
+  if (at < 0) return u;
+  const tr = m.type === 'video' ? 'so_0,c_fill,w_480,h_300,q_auto' : 'c_fill,g_auto,w_480,h_300,q_auto,f_auto';
+  u = u.slice(0, at + 8) + tr + '/' + u.slice(at + 8);
+  return m.type === 'video' ? u.replace(/\.[a-z0-9]+(\?.*)?$/i, '.jpg') : u;
+}
+const DIAS_SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+function diaSemana(it){
+  const c = ctxPainel(); const d = dataDoItem(it.data, c ? anoCiclo(c.p) : anoAtivo);
+  return d ? DIAS_SEM[d.getDay()] : '';
+}
+// Andamento em seis pontinhos (as seis etapas da trilha): verde feito, laranja com ajuste
+// ou problema, contorno em andamento.
+function miniTrilhaHTML(id){
+  const ks = ETAPAS_TODAS.map(n => {
+    const E = ETAPA[n], op = E.opcoes[E.valor(id)] || E.opcoes[''];
+    if (desDe(id)['alerta' + n] || op[2] === 'trava') return 'a';
+    return op[2] === 'ok' ? 'f' : (op[2] === 'curso' || op[2] === 'vez') ? 'c' : op[2] === 'fora' ? 'x' : '';
+  });
+  const feitas = ks.filter(k => k === 'f').length, aj = ks.indexOf('a');
+  const rot = `Andamento: ${feitas} de ${ks.length} etapas` + (aj >= 0 ? `; atenção em ${ETAPA[ETAPAS_TODAS[aj]].nome.toLowerCase()}` : '');
+  return `<span class="mini" role="img" aria-label="${rot}" title="${rot}">${ks.map(k => `<i${k ? ` class="${k}"` : ''}></i>`).join('')}</span>`;
+}
+function cardCicloHTML(it){
+  const id = +it.id, f = fmtInfo(it.formato), area = tabAtivo === 'design' ? 'design' : 'copy';
+  const mid = desMidias(desDe(id)), capa = mid[0];
+  const titulo = it.titulo || '(sem título)';
+  const c = copyDe(id), nAj = area === 'copy' ? ajustesAbertos(c) : 0;
+  const cancel = c.statusGabi === 'cancelado';
+  const campo = capa
+    ? `<div class="card-campo com-arte"><img class="card-arte" loading="lazy" decoding="async" src="${esc(capaThumb(capa))}" alt="">${capa.type === 'video' ? `<span class="card-play" aria-hidden="true">${ph('play')}</span>` : ''}<span class="selo" title="${esc(it.formato || '')}">${img3d(f.k, 22)}</span>${mid.length > 1 ? `<span class="paginas">1/${mid.length}</span>` : ''}</div>`
+    : `<div class="card-campo" style="--campo:${f.campo}"><span class="grao" aria-hidden="true"></span>${img3d(f.k, 84)}</div>`;
+  const etq = it.campanha ? `${ph('flag')}<span title="Campanha: ${esc(nomeCampanha(it.campanha))}">${esc(nomeCampanha(it.campanha))}</span>` : `${ph('file-text')}<span>${esc(it.formato || 'Sem formato')}</span>`;
+  const dia = diaSemana(it);
+  return `<article class="card${cancel ? ' cancelado' : ''}" id="${area}-card-${id}" data-id="${id}" tabindex="0" role="button"
+      aria-label="${esc(titulo)}${it.formato ? ', ' + esc(it.formato) : ''}, ${esc(it.data || 'sem data')}${cancel ? ', cancelado' : ''}" onclick="abrirPeca(${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirPeca(${id})}">
+    ${campo}
+    <div class="card-corpo">
+      <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}</span>
+      <h3 class="card-tit">${esc(titulo)}</h3>
+      <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${nAj} trecho(s) com ajuste pedido pela Gabi">${ph('pencil-simple')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
+    </div>
+  </article>`;
+}
+function vazioEstadoHTML(vazio){
+  return `<div class="vazio-estado"><div class="dentro">${img3d(vazio ? 'ampulheta' : 'lupa', 72)}
+    <h3>${vazio ? 'Este ciclo ainda está vazio' : 'Nada com esses filtros'}</h3>
+    <p>${vazio ? 'A grade deste ciclo ainda não tem conteúdos. Eles entram pelo Planejamento.' : 'Tire um filtro ou mude a busca.'}</p>
+    ${vazio ? '' : `<button type="button" class="btn-sec" onclick="limparFiltros()">Limpar filtros</button>`}</div></div>`;
+}
+function desenharGrade(){
+  const box = document.getElementById(tabAtivo === 'design' ? 'design-cards' : 'copy-cards');
+  if (!box || pecaAberta != null) return;
+  const lista = itensVisiveis();
+  box.className = vistaCiclo === 'lista' ? 'lista-cards' : 'grade-cards';
+  box.innerHTML = lista.length ? lista.map(cardCicloHTML).join('') : vazioEstadoHTML(!(gradeItems || []).length);
+}
+
+// ── A peça aberta, no lugar da grade ─────────────────────────────────────────────
+// Anterior e próximo seguem a ordem filtrada (se a peça estiver fora do filtro, o ciclo inteiro).
+function listaNav(){ const l = itensVisiveis(); return l.some(x => +x.id === +pecaAberta) ? l : (gradeItems || []); }
+function copyDicaHTML(){
+  if (copyMode === 'valida' && podeValidarCopy()) return `<div class="copy-hint howto">
+        <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
+        <div class="howto-steps">
+          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: toque e segure a palavra</span></div></div>
+          <div class="howto-step"><span class="howto-n">2</span><div><strong>Escreva</strong> na caixinha que aparece o que deve ficar no lugar</div></div>
+          <div class="howto-step"><span class="howto-n">3</span><div><strong>Comentar</strong> — o trecho fica <span class="howto-mark">marcado em laranja</span> e o Vitor recebe o ajuste</div></div>
+        </div>
+        <div class="howto-foot">Depois marque a <strong>decisão</strong> de cada material (aprovar / ajustar). Tudo salva sozinho — não existe botão de salvar.</div>
+      </div>`;
+  if (copyMode === 'valida') return `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('eye')} Visualização — somente leitura.</div>`;
+  return '';
+}
+function designDicaHTML(){
+  if (!podeSubirDesign()) return '';
+  return `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('paperclip')} As artes sobem e <strong>salvam sozinhas</strong>${podeValidarDesign() ? ' — e a validação fica no mesmo lugar' : ''}. Ao terminar, volte para <strong>Todos os conteúdos</strong> e clique <strong>${ph('bell-ringing')} Avisar a Gabi das novidades</strong> uma vez — ela recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`;
+}
+function pecaVistaHTML(it){
+  const area = tabAtivo === 'design' ? 'design' : 'copy', id = +it.id;
+  const lista = listaNav(), i = lista.findIndex(x => +x.id === id);
+  const ant = i > 0 ? lista[i - 1] : null, prox = (i >= 0 && i < lista.length - 1) ? lista[i + 1] : null;
+  const seta = (x, dir) => {
+    const qual = dir < 0 ? 'Conteúdo anterior' : 'Próximo conteúdo';
+    return x ? `<button type="button" class="peca-seta toque" onclick="abrirPeca(${+x.id},${dir})" title="${qual}: ${esc(x.titulo || '(sem título)')}" aria-label="${qual}: ${esc(x.titulo || '(sem título)')}">${ph(dir < 0 ? 'caret-left' : 'caret-right')}</button>`
+             : `<button type="button" class="peca-seta" disabled aria-label="${dir < 0 ? 'Não há conteúdo anterior' : 'Não há próximo conteúdo'}">${ph(dir < 0 ? 'caret-left' : 'caret-right')}</button>`;
+  };
+  const nav = `<div class="peca-nav">
+      <button type="button" class="peca-voltar" onclick="fecharPeca()">${ph('arrow-left')}<span>Todos os conteúdos</span></button>
+      ${botaoPainelHTML()}
+      <span class="peca-pos">${i >= 0 ? `${i + 1} de ${lista.length}` : ''}</span>
+      <span class="peca-setas">${seta(ant, -1)}${seta(prox, 1)}</span>
+    </div>`;
+  const extra = area === 'copy' ? copyDicaHTML() + (copyMode === 'edit' ? copyFmtbarHTML() : '') : designDicaHTML();
+  let card;
+  if (area === 'design') card = `<div class="copy-card open peca-aberta" id="design-card-${id}">${designCardInner(it, getDesign(id))}</div>`;
+  else { const c = getCopy(id); card = `<div class="copy-card open peca-aberta${ajustesAbertos(c) ? ' tem-ajuste' : ''}" id="copy-card-${id}">${cardInnerHTML(it, c)}</div>`; }
+  return nav + extra + `<div id="${area}-cards" class="peca-vista">${card}</div>`;
+}
+// Desenha o ciclo aberto (Copy ou Conteúdos): a peça, se houver uma aberta, ou barra + grade.
+function desenharCiclo(){
+  const cont = document.getElementById('tab-content'); if (!cont) return;
+  const area = tabAtivo === 'design' ? 'design' : 'copy';
+  const it = pecaAberta != null ? (gradeItems || []).find(x => +x.id === +pecaAberta) : null;
+  if (!it) pecaAberta = null;
+  copyExpanded.clear(); designExpanded.clear();
+  if (it) {
+    (area === 'design' ? designExpanded : copyExpanded).add(+it.id);
+    cont.innerHTML = pecaVistaHTML(it);
+    if (area === 'design') { updateCarousel(+it.id, 'ig'); updateCarousel(+it.id, 'li'); }
+    autoGrowScope(document.getElementById(area + '-cards'));
+  } else {
+    cont.innerHTML = `<div class="ferr" id="ferr">${ferrHTML()}</div><div id="${area}-cards"></div>`;
+    desenharGrade();
+  }
+  pintarCabecalho(); pintarPainel();
+}
+window.abrirPeca = function(id, trocando){
+  if (!(gradeItems || []).some(x => +x.id === +id)) return;
+  if (typeof fecharTrilhaMenu === 'function') fecharTrilhaMenu();
+  pecaAberta = +id;
+  painelAberto(false);
+  desenharCiclo();
+  if (trocando) navTrocou(); else navegou();
+  window.scrollTo(0, 0);
+  // anterior/próximo pelo teclado: o foco fica na mesma seta (ou na outra, se esta acabou)
+  if (trocando) { const bs = document.querySelectorAll('.peca-setas button'); const b = bs[trocando < 0 ? 0 : 1]; const alvo = (b && !b.disabled) ? b : [...bs].find(x => !x.disabled); if (alvo) alvo.focus({ preventScroll:true }); }
+};
+window.fecharPeca = function(){
+  const id = pecaAberta; pecaAberta = null;
+  if (typeof fecharTrilhaMenu === 'function') fecharTrilhaMenu();
+  desenharCiclo(); navegou();
+  const el = document.getElementById((tabAtivo === 'design' ? 'design' : 'copy') + '-card-' + id);
+  if (el) { el.scrollIntoView({ block:'center' }); el.focus({ preventScroll:true }); } else window.scrollTo(0, 0);
+};
+
+// ── Planejamento: o painel conversa com o planejador (iframe) ──────────────────────
+function planIframe(){ return document.querySelector('.plan-iframe'); }
+function enviarFiltroPlan(){
+  const f = planIframe(); if (!f || !f.contentWindow) return;
+  try {
+    f.contentWindow.postMessage({ tipo:'zelo:filtro', formato:[...fCiclo.formato], campanha:[...fCiclo.campanha], etapa:[...fCiclo.etapa],
+      mes:[...fCiclo.mes].map(Number), busca: buscaFiltro }, location.origin);
+    planFiltroEnviado = true;
+  } catch (e) {}
+}
+window.irParaPlan = function(id){
+  painelAberto(false);
+  const f = planIframe(); if (!f || !f.contentWindow) return;
+  try { f.contentWindow.postMessage({ tipo:'zelo:ir-para', id:+id }, location.origin); } catch (e) {}
+};
 
 // ── Carregamento cross-doc + tempo real ───────────────────────────────────────
 async function carregarCiclo(docId) {
@@ -4157,6 +4909,9 @@ const PH = {
   'note':'M88,96a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,96Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16Zm32,16H96a8,8,0,0,0,0,16h32a8,8,0,0,0,0-16ZM224,48V156.69A15.86,15.86,0,0,1,219.31,168L168,219.31A15.86,15.86,0,0,1,156.69,224H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H152V160a8,8,0,0,1,8-8h48V48H48Zm120-40v28.7L196.69,168Z',
   'arrow-left':'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z',
   'x':'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',
+  'caret-left':'M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z',
+  'folder':'M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z',
+  'funnel':'M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z',
   'caret-right':'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',
   'caret-down':'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
   'caret-up':'M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z',
@@ -4563,37 +5318,11 @@ function buildCopyCiclos() {
 
 // ── Render da aba (ciclo aberto) ───────────────────────────────────────────────
 function buildCopyTab() {
-  const cont = document.getElementById('tab-content');
-  if (!cont) return;
-  const plist = estado.planejamentos || [];
-  const cur = plist.find(p => cicloDocId(p) === copyCiclo) || plist[0] || {};
-  const impBtn = (copyMode === 'edit' && ROLE === 'editor')
-    ? `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button>` : '';
-  const avisarBtn = (copyMode === 'edit' && ROLE === 'editor')
-    ? `<button class="avisar-btn" onclick="avisarCopyCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>` : '';
-  const bar = `<div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarCiclosCopy()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
-      ${impBtn}${avisarBtn}
-    </div>`;
-  const hint = (copyMode === 'valida' && podeValidarCopy())
-    ? `<div class="copy-hint howto">
-        <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
-        <div class="howto-steps">
-          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: toque e segure a palavra</span></div></div>
-          <div class="howto-step"><span class="howto-n">2</span><div><strong>Escreva</strong> na caixinha que aparece o que deve ficar no lugar</div></div>
-          <div class="howto-step"><span class="howto-n">3</span><div><strong>Comentar</strong> — o trecho fica <span class="howto-mark">marcado em laranja</span> e o Vitor recebe o ajuste</div></div>
-        </div>
-        <div class="howto-foot">Depois marque a <strong>decisão</strong> de cada material (aprovar / ajustar). Tudo salva sozinho — não existe botão de salvar.</div>
-      </div>`
-    : (copyMode === 'valida')
-    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('eye')} Visualização — somente leitura. Toque num conteúdo para abrir.</div>`
-    : '';
-  const fmtbar = (copyMode === 'edit') ? copyFmtbarHTML() : '';
-  copyExpanded.clear();
-  zerarFiltros();
-  cont.innerHTML = `${bar}${hint}${fmtbar}${mesBarHTML()}${filtroBarHTML()}<div id="copy-cards"></div>`;
-  renderCopyCards();
-  pintarCabecalho();
+  if (!document.getElementById('tab-content')) return;
+  // a barra de cima (Importar, Avisar), a dica da Gabi e a barra de formatação moraram
+  // aqui até o painel do ciclo (06/12): agora estão na barra da grade e na peça aberta
+  if (pecaPendente != null) { pecaAberta = pecaPendente; pecaPendente = null; }
+  desenharCiclo();
 }
 window.trocarModoCopy = function() {
   if (ROLE !== 'editor' || copyMode === null) return;
@@ -4851,33 +5580,23 @@ function fmtbarHTML(escopo, chave, dica, inline){
 function copyFmtbarHTML(){ return fmtbarHTML('copy', 'copy'); }
 
 function renderCopyCards() {
-  const cont = document.getElementById('copy-cards');
-  if (!cont) return;
-  if (!gradeItems.length) {
-    cont.innerHTML = `<p style="font-size:13px;color:var(--z-text-sec)">A grade deste ciclo ainda não tem conteúdos. Adicione conteúdos na ferramenta de Planejamento.</p>`;
-    return;
-  }
-  const lista = itensVisiveis();
-  if (!lista.length) { cont.innerHTML = vazioHTML(); return; }
-  cont.innerHTML = lista.map(it => {
-    const c = getCopy(it.id);
-    const cls = (copyExpanded.has(it.id)?' open':'') + (ajustesAbertos(c)?' tem-ajuste':'');
-    return `<div class="copy-card${cls}" id="copy-card-${it.id}">${cardInnerHTML(it, c)}</div>`;
-  }).join('');
-  // Sem isto, o redesenho vindo do listener do Firestore recria as celulas da
-  // tabela na altura minima e o texto some atras do overflow.
-  autoGrowScope(cont);
+  if (!document.getElementById('copy-cards')) return;
+  if (pecaAberta != null) { renderOneCard(pecaAberta); return; }
+  const f = document.getElementById('ferr'); if (f) f.innerHTML = ferrHTML();
+  desenharGrade();
+  pintarPainel();
 }
+// Redesenha um conteúdo: na grade, o card com capa; aberto, a peça inteira.
 function renderOneCard(id) {
   const it = gradeItems.find(x => x.id === id);
   const el = document.getElementById('copy-card-' + id);
-  if (it && el) {
-    const c = getCopy(id);
-    el.innerHTML = cardInnerHTML(it, c);
-    el.classList.toggle('open', copyExpanded.has(id));
-    el.classList.toggle('tem-ajuste', ajustesAbertos(c) > 0);
-    if (copyExpanded.has(id)) autoGrowScope(el);
-  }
+  if (!it || !el) return;
+  if (el.classList.contains('card')) { el.outerHTML = cardCicloHTML(it); return; }
+  const c = getCopy(id);
+  el.innerHTML = cardInnerHTML(it, c);
+  el.classList.toggle('open', copyExpanded.has(id) || +pecaAberta === +id);
+  el.classList.toggle('tem-ajuste', ajustesAbertos(c) > 0);
+  if (el.classList.contains('open')) autoGrowScope(el);
 }
 // Quantos ajustes em aberto a Gabi deixou neste conteúdo (todos os blocos).
 function ajustesAbertos(c) {
@@ -4988,17 +5707,19 @@ function cardInnerHTML(it, c) {
   const selo = n
     ? `<span class="cc-ajustes" title="${n} trecho(s) com ajuste pedido pela Gabi">${ph('pencil-simple')}${n} ajuste${n>1?'s':''}</span>`
     : '';
-  return `<div class="cc-head cc-toggle" onclick="toggleCopyCard(${it.id})" role="button" tabindex="0">
+  const emPeca = +pecaAberta === +it.id;   // aberta no lugar da grade: o cabeçalho não recolhe
+  return `<div class="cc-head${emPeca ? '' : ' cc-toggle'}"${emPeca ? '' : ` onclick="toggleCopyCard(${it.id})" role="button" tabindex="0"`}>
       <div class="cc-meta">
         ${dataDoCardHTML(it)}
-        <div class="cc-title">${esc(it.titulo||'(sem título)')}</div>
+        <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo||'(sem título)')}</${emPeca ? 'h2' : 'div'}>
         <div class="cc-tags">
           ${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}
           ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}
+          ${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}
         </div>
         ${rodadaHTML(c, RODADA_COPY)}
       </div>
-      <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${openHint('Ler conteúdo completo')}</div>
+      <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${emPeca ? '' : openHint('Ler conteúdo completo')}</div>
     </div>
     <div class="cc-body">${body}</div>`;
 }
@@ -5565,6 +6286,7 @@ function hideCmtPopover() { const p = document.getElementById('cmt-pop'); if (p)
 // ── Window handlers da aba Copy ───────────────────────────────────────────────
 window.abrirCicloCopy = function(docId, mode) {
   copyCiclo = docId; copyMode = mode;
+  zerarFiltros();
   renderTabContent(); navegou();
   window.scrollTo(0, 0);
 };
@@ -5605,6 +6327,9 @@ function autoGrowScope(root){
   requestAnimationFrame(passa);
   setTimeout(passa, 60);
 }
+// Toda caixa de texto do HUB cresce com o texto (06/12: "aplicar em todo o HUB"),
+// não só as da Copy: Base de Dados, comentário da arte, observações.
+document.addEventListener('input', (e) => { if (e.target && e.target.tagName === 'TEXTAREA') autoGrow(e.target); });
 // Mudou a largura da tela (girar o celular, teclado abrindo, barra do navegador
 // sumindo), o texto da célula re-quebra e precisa de outra altura. Sem isto, a
 // altura fica com o valor antigo e o texto some.
@@ -6231,6 +6956,7 @@ window.fecharFeed = function(){ designView = null; renderTabContent(); navegou()
 window.feedAbrirPeca = function(docId, id){
   const mode = ROLE === 'cliente' ? 'valida' : (podeSubirDesign() ? 'edit' : 'valida');
   setTab('design'); abrirCicloDesign(docId, mode);
+  pecaPendente = +id;
   setTimeout(() => zaDestacar('design-card-' + id), 950);
 };
 function renderFeed(){
@@ -6273,36 +6999,22 @@ function renderFeed(){
 
 // ── Render da aba (ciclo aberto) ───────────────────────────────────────────────
 function buildDesignTab(){
-  const cont=document.getElementById('tab-content'); if(!cont) return;
-  const plist=estado.planejamentos||[];
-  const cur=plist.find(p=>cicloDocId(p)===copyCiclo)||plist[0]||{};
-  const avisarBtn = podeSubirDesign()
-    ? `<button class="avisar-btn" onclick="enviarDesignCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>` : '';
-  const bar = `<div class="cycle-open-bar">
-      <button class="back-ciclos" onclick="voltarCiclosDesign()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button>
-      ${avisarBtn}
-    </div>`;
-  const sobe = podeSubirDesign(), valida = podeValidarDesign();
-  const hint = sobe
-    ? `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('paperclip')} <strong>Toque num conteúdo</strong> para abrir e subir as artes (salvam sozinhas)${valida ? ' — e validar no mesmo lugar' : ''}. Ao terminar, clique <strong>${ph('bell-ringing')} Avisar a Gabi das novidades</strong> uma vez — ela recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`
-    : `<div class="copy-hint"><strong>Toque num conteúdo</strong> para abrir${valida ? ', ver a arte e validar' : ' e ver a arte'}.</div>`;
-  designExpanded.clear();
-  zerarFiltros();
-  cont.innerHTML=`${bar}${hint}${mesBarHTML()}${filtroBarHTML()}<div id="design-cards"></div>`;
-  renderDesignCards();
-  pintarCabecalho();
+  if(!document.getElementById('tab-content')) return;
+  if (pecaPendente != null) { pecaAberta = pecaPendente; pecaPendente = null; }
+  desenharCiclo();
 }
 function renderDesignCards(){
-  const cont=document.getElementById('design-cards'); if(!cont) return;
-  if(!gradeItems.length){ cont.innerHTML=`<p style="font-size:13px;color:var(--z-text-sec)">A grade deste ciclo ainda não tem conteúdos.</p>`; return; }
-  const lista=itensVisiveis();
-  if(!lista.length){ cont.innerHTML=vazioHTML(); return; }
-  cont.innerHTML=lista.map(it=>`<div class="copy-card${designExpanded.has(it.id)?' open':''}" id="design-card-${it.id}">${designCardInner(it,getDesign(it.id))}</div>`).join('');
-  lista.forEach(it=>{ updateCarousel(it.id,'ig'); updateCarousel(it.id,'li'); });
+  if(!document.getElementById('design-cards')) return;
+  if (pecaAberta != null) { renderDesignCard(pecaAberta); return; }
+  const f = document.getElementById('ferr'); if (f) f.innerHTML = ferrHTML();
+  desenharGrade();
+  pintarPainel();
 }
 function renderDesignCard(id){
   const it=gradeItems.find(x=>x.id===id); const el=document.getElementById('design-card-'+id);
-  if(it&&el){ el.innerHTML=designCardInner(it,getDesign(id)); el.classList.toggle('open', designExpanded.has(id)); updateCarousel(id,'ig'); updateCarousel(id,'li'); }
+  if(!it||!el) return;
+  if(el.classList.contains('card')){ el.outerHTML=cardCicloHTML(it); return; }
+  el.innerHTML=designCardInner(it,getDesign(id)); el.classList.toggle('open', designExpanded.has(id) || +pecaAberta === +id); updateCarousel(id,'ig'); updateCarousel(id,'li');
 }
 function uploadAreaHTML(id,d){
   const m=desMidias(d);
@@ -6365,16 +7077,18 @@ window.toggleDesignCard = function(id){
   if(designExpanded.has(id)) designExpanded.delete(id); else designExpanded.add(id);
   const el=document.getElementById('design-card-'+id);
   if(el) el.classList.toggle('open', designExpanded.has(id));
+  if(el && designExpanded.has(id)) autoGrowScope(el);
 };
 function designCardInner(it,d){
-  const header=`<div class="cc-head cc-toggle" onclick="toggleDesignCard(${it.id})" role="button" tabindex="0">
+  const emPeca = +pecaAberta === +it.id;
+  const header=`<div class="cc-head${emPeca ? '' : ' cc-toggle'}"${emPeca ? '' : ` onclick="toggleDesignCard(${it.id})" role="button" tabindex="0"`}>
       <div class="cc-meta">
         ${dataDoCardHTML(it)}
-        <div class="cc-title">${esc(it.titulo||'(sem título)')}</div>
-        <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div>
+        <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo||'(sem título)')}</${emPeca ? 'h2' : 'div'}>
+        <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}</div>
         ${rodadaHTML(d, RODADA_DESIGN)}
       </div>
-      <div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS)}${openHint('Ver a arte')}</div>
+      <div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS)}${emPeca ? '' : openHint('Ver a arte')}</div>
     </div>`;
   // Um preview só. Antes havia Instagram e LinkedIn lado a lado, mas a arte é a
   // mesma nos dois — eram duas cópias do mesmo arquivo ocupando o dobro do
@@ -6478,7 +7192,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
 // ── Upload / validação / envio ────────────────────────────────────────────────
 // O modo que vier (de links antigos, do assistente, das pendências) não importa mais:
 // o ciclo de Conteúdos tem um modo só.
-window.abrirCicloDesign=function(docId,mode){ copyCiclo=docId; designMode='ciclo'; renderTabContent(); navegou(); window.scrollTo(0,0); };
+window.abrirCicloDesign=function(docId,mode){ copyCiclo=docId; designMode='ciclo'; zerarFiltros(); renderTabContent(); navegou(); window.scrollTo(0,0); };
 window.voltarCiclosDesign=function(){ designMode=null; if(designUnsub){designUnsub();designUnsub=null;} renderTabContent(); navegou(); window.scrollTo(0,0); };
 window.onDesignFiles=async function(id,input){
   const files=[...input.files]; input.value='';
@@ -6716,6 +7430,19 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 window.addEventListener('message', (ev)=>{
   if(ev.origin !== location.origin) return;                    // só o nosso iframe
   const m = ev.data;
+  // O planejador conta quais conteúdos tem (a árvore e os filtros do painel usam). O
+  // primeiro recado de cada planejador aberto recebe de volta os filtros ligados.
+  if(m && m.tipo === 'zelo:itens'){
+    const f = planIframe(), c = ctxPainel();
+    if(!f || ev.source !== f.contentWindow || !c || c.area !== 'plan' || m.docId !== c.docId) return;
+    planItens = (Array.isArray(m.itens) ? m.itens : []).map(x => ({ id:+x.id, data:String(x.data||''), titulo:String(x.titulo||''),
+      formato:String(x.formato||''), pilar:String(x.pilar||''), campanha: x.campanha ? String(x.campanha) : '', etapa:String(x.etapa||'') }));
+    planItensDoc = c.docId;
+    pintarPainel();
+    if(!planFiltroEnviado && temFiltro()) enviarFiltroPlan();
+    planFiltroEnviado = true;
+    return;
+  }
   if(!m || m.tipo !== 'zelo:atividade-gabi') return;
   registrarAtividadeGabi('plan', m.id, String(m.oque||'mexeu no planejamento').slice(0,80), m.docId);
 });
@@ -7241,8 +7968,8 @@ function zaIrPara(area,c,it){
   zaSincAno(c);
   if(area==='plan'){ setTab('plan'); abrirPlan(c.idx, ROLE==='editor'?'edit':'valida'); return; }
   const mode = ROLE==='cliente' ? 'valida' : (area==='design' ? (podeSubirDesign()?'edit':'valida') : 'edit');
-  if(area==='copy'){ setTab('copy'); abrirCicloCopy(c.docId, mode); }
-  else if(area==='design'){ setTab('design'); abrirCicloDesign(c.docId, mode); }
+  if(area==='copy'){ setTab('copy'); abrirCicloCopy(c.docId, mode); pecaPendente = +it.id; }
+  else if(area==='design'){ setTab('design'); abrirCicloDesign(c.docId, mode); pecaPendente = +it.id; }
   setTimeout(()=>zaDestacar((area==='copy'?'copy-card-':'design-card-')+it.id), 950);
 }
 function zaDestacar(id){ const el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('za-flash'); setTimeout(()=>el.classList.remove('za-flash'),1700); } }
