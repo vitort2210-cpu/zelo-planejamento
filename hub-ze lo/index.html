@@ -1599,7 +1599,7 @@ span.tr-cancel{cursor:default}
 .grade-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:18px}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card);background:var(--sup);box-shadow:var(--s-1);cursor:pointer;
   transition:box-shadow var(--d-3) var(--ease),translate var(--d-4) var(--mola)}
-@media (hover:hover){ .card:hover{box-shadow:var(--s-2);translate:0 -3px} .card:hover .card-campo > img{transform:scale(1.07) rotate(-4deg)} .card:hover .card-arte{scale:1.04} }
+@media (hover:hover){ .card:hover{box-shadow:var(--s-2);translate:0 -3px} .card:hover .card-campo > img:not(.card-arte){transform:scale(1.07) rotate(-4deg)} .card:hover .card-arte{scale:1.04} }
 .card:focus-visible{outline:2px solid var(--acao);outline-offset:3px}
 .card.cancelado{opacity:.62}
 .card-campo{position:relative;display:grid;place-items:center;aspect-ratio:16/10;overflow:hidden;background:var(--campo, var(--sup-2))}
@@ -1628,7 +1628,7 @@ span.tr-cancel{cursor:default}
 @media (hover:hover){ .lista-cards .card:hover{translate:0 -1px} }
 .lista-cards .card-corpo{display:contents}
 .lista-cards .card-campo{width:52px;aspect-ratio:1;border-radius:14px}
-.lista-cards .card-campo > img{width:32px;height:32px}
+.lista-cards .card-campo > img:not(.card-arte){width:32px;height:32px}
 .lista-cards .card-campo .selo,.lista-cards .paginas,.lista-cards .card-play{display:none}
 .lista-cards .card-tit{min-height:0;font-size:14.5px}
 .lista-cards .card-pe{margin:0;padding:0;gap:18px}
@@ -1916,6 +1916,82 @@ span.tr-cancel{cursor:default}
   /* tabela estreita: alarga e rola para o lado, em vez de partir as palavras */
   .q-tab table,.quadro-host .ProseMirror table{table-layout:auto}
   .q-tab th,.q-tab td,.quadro-host .ProseMirror th,.quadro-host .ProseMirror td{overflow-wrap:break-word;min-width:110px}
+}
+/* ── Balões da copy (2b-2): coluna ao lado do texto, cor de quem escreveu ── */
+:root{--azul-200:#B5E4FE;--gabi:var(--ocre-800);--gabi-borda:var(--ocre-400);--vitor:var(--azul-700);--vitor-borda:var(--azul-500);--bonina:var(--terra-700);--bonina-borda:var(--terra-400)}
+.cc-body{container-type:inline-size}
+.peca-doc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.peca-texto{min-width:0}
+.baloes{position:relative;min-width:0}
+.balao{position:absolute;left:0;right:0;padding:12px 14px 12px 16px;border-radius:16px;background:var(--sup);box-shadow:var(--s-1);font-size:13.5px;line-height:1.45;color:var(--texto);cursor:pointer;
+  transition:top var(--d-3) var(--ease),box-shadow var(--d-2),translate var(--d-3) var(--mola)}
+.balao::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--cor)}
+.balao.gabi{--cor:var(--gabi-borda)} .balao.vitor{--cor:var(--vitor-borda)} .balao.bonina{--cor:var(--bonina-borda)}
+.balao.geral{background:color-mix(in oklch, var(--azul-50) 70%, var(--sup));cursor:default}
+.balao:hover,.balao.ativo{box-shadow:var(--s-2)}
+.balao.ativo{translate:-8px 0}
+.balao .quem{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:12px;font-weight:620}
+.balao .quem .ph{width:15px;height:15px;flex:none}
+.balao .b-onde{margin-left:auto;font-weight:500;color:var(--texto-3);white-space:nowrap}
+.balao.gabi .quem{color:var(--gabi)} .balao.vitor .quem{color:var(--vitor)} .balao.bonina .quem{color:var(--bonina)}
+.balao del{color:var(--texto-3);text-decoration-color:var(--terra-500)}
+.balao ins{text-decoration:none;font-weight:560;color:var(--verde-700)}
+.b-troca{margin:0 0 4px;overflow-wrap:anywhere;white-space:pre-wrap}
+.b-texto{white-space:pre-wrap;overflow-wrap:anywhere}
+.b-texto a{color:var(--azul-700)}
+.b-link{display:inline-flex;align-items:center;gap:5px;margin-top:4px;max-width:100%;font-weight:560;color:var(--azul-700);text-decoration:none}
+.b-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-link:hover{text-decoration:underline}
+.b-link .ph{width:15px;height:15px;flex:none}
+.b-cit{margin-bottom:4px;font-size:12.5px;font-style:italic;color:var(--texto-3);overflow-wrap:anywhere}
+.b-mudou{display:flex;align-items:flex-start;gap:5px;margin-bottom:4px;font-size:12px;color:var(--terra-700)}
+.b-mudou .ph{width:14px;height:14px;flex:none;margin-top:2px}
+.b-resp{margin-top:8px;padding-top:8px;border-top:1px solid var(--linha);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b-resp b{font-weight:620} .b-resp.gabi b{color:var(--gabi)} .b-resp.vitor b{color:var(--vitor)} .b-resp.bonina b{color:var(--bonina)}
+.balao .acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.balao .btn-mini{height:30px;padding:0 11px;font-size:12.5px}
+.balao .btn-mini .ph{width:14px;height:14px}
+.balao .btn-mini:disabled{opacity:.5;cursor:not-allowed}
+.b-form{margin-top:8px}
+.b-form[hidden]{display:none}
+.b-form textarea,.b-campo{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.45;padding:7px 9px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);color:var(--texto);resize:vertical}
+.b-form textarea:focus,.b-campo:focus{outline:none;border-color:var(--azul-500)}
+.b-feito{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:560;color:var(--verde-700)}
+.b-feito .ph{width:14px;height:14px}
+.balao.resolvido{position:relative;top:auto!important;margin-bottom:10px;opacity:.85}
+.b-topo{margin-bottom:10px}
+.b-ver{display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:560;color:var(--texto-2);cursor:pointer}
+.b-ver:hover{color:var(--texto)}
+.b-ver .ph{width:15px;height:15px}
+.b-vazio{position:absolute;left:0;right:0;margin:0;font-size:12.5px;line-height:1.5;color:var(--texto-3)}
+/* grifo no texto, com a cor de quem abriu o balão */
+mark.cmt.gabi,mark.cmt.vitor,mark.cmt.bonina{border-bottom:0;border-radius:4px;padding:0 1px;transition:background var(--d-2)}
+mark.cmt.gabi{background:color-mix(in oklch, var(--ocre-200) 55%, transparent);box-shadow:inset 0 -2px 0 var(--gabi-borda)}
+mark.cmt.vitor{background:color-mix(in oklch, var(--azul-200) 50%, transparent);box-shadow:inset 0 -2px 0 var(--vitor-borda)}
+mark.cmt.bonina{background:color-mix(in oklch, var(--terra-200) 50%, transparent);box-shadow:inset 0 -2px 0 var(--bonina-borda)}
+mark.cmt.gabi:hover,mark.cmt.gabi.ativo{background:var(--ocre-200)}
+mark.cmt.vitor:hover,mark.cmt.vitor.ativo{background:var(--azul-200)}
+mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
+.ProseMirror mark.cmt{cursor:text}
+.vb-cmt{cursor:text}
+/* a caixinha de criar balão */
+.cmt-pop{width:290px}
+.cmt-pop-t{color:var(--texto-2)}
+.bp-tipos{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.bp-tipo{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px!important;border:1px solid var(--linha)!important;border-radius:var(--r-full)!important;background:var(--sup);font-size:12px!important;font-weight:560;color:var(--texto-2)}
+.bp-tipo .ph{width:14px;height:14px}
+.bp-tipo[aria-checked="true"]{background:var(--texto);border-color:var(--texto)!important;color:var(--sup)}
+.cmt-pop [data-so]{display:none}
+.cmt-pop[data-tipo="sugestao"] [data-so="sugestao"],.cmt-pop[data-tipo="referencia"] [data-so="referencia"]{display:block}
+.bp-rot{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;color:var(--texto-2)}
+.cmt-pop input#bp-link{width:100%;box-sizing:border-box;font-size:12px;padding:6px 8px;border:0.5px solid var(--z-border);border-radius:6px;font-family:inherit;margin-bottom:6px;color:var(--z-text)}
+.cmt-pop textarea{box-sizing:border-box}
+/* coluna estreita (celular, painel apertado): os balões vão para baixo do texto */
+@container (max-width: 720px){
+  .peca-doc{grid-template-columns:minmax(0,1fr);gap:8px}
+  .baloes{min-height:0!important;padding-top:12px;border-top:1px solid var(--linha)}
+  .balao,.b-vazio{position:relative;top:auto!important;margin-bottom:10px}
+  .balao.ativo{translate:0 0}
 }
 </style>
 </head>
@@ -4529,7 +4605,7 @@ function cardCicloHTML(it){
     <div class="card-corpo">
       <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}</span>
       <h3 class="card-tit">${esc(titulo)}</h3>
-      <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${nAj} trecho(s) com ajuste pedido pela Gabi">${ph('pencil-simple')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
+      <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${nAj} pedido(s) em aberto nos textos">${ph('pencil-simple')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
     </div>
   </article>`;
 }
@@ -4555,8 +4631,8 @@ function copyDicaHTML(){
         <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
         <div class="howto-steps">
           <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: toque e segure a palavra</span></div></div>
-          <div class="howto-step"><span class="howto-n">2</span><div><strong>Escreva</strong> na caixinha que aparece o que deve ficar no lugar</div></div>
-          <div class="howto-step"><span class="howto-n">3</span><div><strong>Comentar</strong> — o trecho fica <span class="howto-mark">marcado em laranja</span> e o Vitor recebe o ajuste</div></div>
+          <div class="howto-step"><span class="howto-n">2</span><div><strong>Comente</strong> na caixinha — ou escolha <strong>Sugestão</strong> e escreva como o trecho deve ficar</div></div>
+          <div class="howto-step"><span class="howto-n">3</span><div>O trecho fica <span class="howto-mark">grifado</span> e o balão aparece ao lado; o Vitor recebe o aviso</div></div>
         </div>
         <div class="howto-foot">Depois marque a <strong>decisão</strong> de cada material (aprovar / ajustar). Tudo salva sozinho — não existe botão de salvar.</div>
       </div>`;
@@ -4835,7 +4911,8 @@ function estavel(v) {   // JSON com chaves em ordem: mudar a ordem não conta co
 // Campos que só crescem e são gravados à parte, com arrayUnion (o histórico da peça).
 // O salvamento da peça não os compara nem os grava: duas pessoas acrescentando ao
 // mesmo tempo nunca se apagam. Na peça local, esses campos vêm sempre do banco.
-const CAMPOS_SO_ACRESCENTA = ['historico'];
+// Os balões da copy (baloes) também: cada um é gravado no caminho dele (gravarNoBalao).
+const CAMPOS_SO_ACRESCENTA = ['historico', 'baloes'];
 function semAcrescimos(it) {
   if (!it || typeof it !== 'object') return it;
   const o = { ...it }; CAMPOS_SO_ACRESCENTA.forEach(k => { delete o[k]; }); return o;
@@ -5075,6 +5152,12 @@ const PH = {
   'seal-check':'M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z',
   'sliders-horizontal':'M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z',
   'warning':'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
+  // balões da copy (2b-2)
+  'chat-circle-text':'M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z',
+  'swap':'M224,48V152a16,16,0,0,1-16,16H99.31l10.35,10.34a8,8,0,0,1-11.32,11.32l-24-24a8,8,0,0,1,0-11.32l24-24a8,8,0,0,1,11.32,11.32L99.31,152H208V48H96v8a8,8,0,0,1-16,0V48A16,16,0,0,1,96,32H208A16,16,0,0,1,224,48ZM168,192a8,8,0,0,0-8,8v8H48V104H156.69l-10.35,10.34a8,8,0,0,0,11.32,11.32l24-24a8,8,0,0,0,0-11.32l-24-24a8,8,0,0,0-11.32,11.32L156.69,88H48a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16H160a16,16,0,0,0,16-16v-8A8,8,0,0,0,168,192Z',
+  'arrow-bend-up-left':'M232,200a8,8,0,0,1-16,0,88.1,88.1,0,0,0-88-88H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,61.66L51.31,96H128A104.11,104.11,0,0,1,232,200Z',
+  'folder-simple':'M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z',
+  'arrow-square-out':'M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z',
   // barra do editor de texto (2b)
   'arrow-counter-clockwise':'M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z',
   'arrow-clockwise':'M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z',
@@ -5434,8 +5517,9 @@ window.importarCopyJSON = async function() {
     : `Importar ${n} conteúdo(s) de copy para este ciclo?`;
   if (!confirm(msg)) return;
   Object.values(itens).forEach(it => { if (it && typeof it === 'object') normalizeCopy(it); });
-  // O histórico não vem no JSON e não pode sumir: fica o que a peça já tinha.
-  Object.keys(itens).forEach(id => { const h = ((copyData.itens || {})[id] || {}).historico; if (h && itens[id]) itens[id].historico = h; });
+  // O histórico e os balões não vêm no JSON e não podem sumir: fica o que a peça já tinha.
+  Object.keys(itens).forEach(id => { const ant = (copyData.itens || {})[id] || {}; if (!itens[id]) return;
+    if (ant.historico) itens[id].historico = ant.historico; if (ant.baloes) itens[id].baloes = ant.baloes; });
   copyData = { itens: { ...(copyData.itens || {}), ...itens } };
   Object.keys(itens).forEach(id => registrarHistorico('copy', id, 'importada_do_time'));
   await salvarCopy();
@@ -5741,9 +5825,10 @@ function renderOneCard(id) {
   el.classList.toggle('tem-ajuste', ajustesAbertos(c) > 0);
   if (el.classList.contains('open')) autoGrowScope(el);
 }
-// Quantos ajustes em aberto a Gabi deixou neste conteúdo (todos os blocos).
+// Quantos pedidos em aberto há neste conteúdo (todos os blocos): comentários e sugestões
+// da Gabi e da Bonina. Os balões do Vitor são orientação para a arte, não pedido.
 function ajustesAbertos(c) {
-  return (c && Array.isArray(c.comentarios)) ? c.comentarios.filter(x => !x.resolvido).length : 0;
+  return baloesDe(c).filter(b => !b.resolvido && (b.tipo === 'comentario' || b.tipo === 'sugestao') && b.autor !== 'Vitor').length;
 }
 // ── Data do conteúdo, editável em Copy e em Conteúdos ─────────────────────────
 // A data mora num lugar só — `items` da grade do ciclo, em planejamentos/{docId} — e
@@ -5848,7 +5933,7 @@ function cardInnerHTML(it, c) {
   // lista, quais conteúdos têm pedido de alteração esperando.
   const n = ajustesAbertos(c);
   const selo = n
-    ? `<span class="cc-ajustes" title="${n} trecho(s) com ajuste pedido pela Gabi">${ph('pencil-simple')}${n} ajuste${n>1?'s':''}</span>`
+    ? `<span class="cc-ajustes" title="${n} pedido(s) em aberto nos textos">${ph('pencil-simple')}${n} ajuste${n>1?'s':''}</span>`
     : '';
   const emPeca = +pecaAberta === +it.id;   // aberta no lugar da grade: o cabeçalho não recolhe
   return `<div class="cc-head${emPeca ? '' : ' cc-toggle'}"${emPeca ? '' : ` onclick="toggleCopyCard(${it.id})" role="button" tabindex="0"`}>
@@ -5864,7 +5949,8 @@ function cardInnerHTML(it, c) {
       </div>
       <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${emPeca ? '' : openHint('Ler conteúdo completo')}</div>
     </div>
-    <div class="cc-body">${body}</div>`;
+    <div class="cc-body"><div class="peca-doc"><div class="peca-texto">${body}</div>
+      <aside class="baloes" id="baloes-${it.id}" data-item="${it.id}" aria-label="Comentários e orientações">${baloesHTML(it.id, c)}</aside></div></div>`;
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
 function openHint(txt) {
@@ -5984,11 +6070,9 @@ function rtHTML(id, c, texto, escopo, grifos){
   escreve(last, txt.length);
   return out;
 }
-// Comentários abertos da Gabi num bloco de texto.
+// Balões abertos num bloco de texto (os novos e os comentários antigos da Gabi).
 function grifosDoBloco(c, block){
-  return (c && Array.isArray(c.comentarios))
-    ? c.comentarios.filter(x => x.block === block && !x.resolvido)
-    : [];
+  return baloesDe(c).filter(x => x.block === block && !x.resolvido);
 }
 
 // ── Âncora dos comentários ────────────────────────────────────────────────────
@@ -6021,8 +6105,11 @@ function ancoraDoComentario(texto, cm) {
 // encosta nele é re-encontrado pela citação. Manter o start em dia é o que desempata
 // citações repetidas ("criança" aparece dez vezes num carrossel).
 function reancorarComentarios(c, block, antigo, novo) {
-  if (antigo === novo || !Array.isArray(c.comentarios)) return;
-  const cms = c.comentarios.filter(x => x.block === block && !x.resolvido);
+  if (antigo === novo) return;
+  // os balões novos andam só na memória (desempate de citação repetida); no banco, cada
+  // um guarda a citação e o contexto, que é o que os re-encontra
+  const cms = [...(Array.isArray(c.comentarios) ? c.comentarios : []), ...Object.values(c.baloes || {})]
+    .filter(x => x && x.block === block && !x.resolvido);
   if (!cms.length) return;
   let p = 0; const max = Math.min(antigo.length, novo.length);
   while (p < max && antigo[p] === novo[p]) p++;
@@ -6354,7 +6441,7 @@ function andarQuadro(doc, cb){
   const nada = () => {};
   const txt = cb.txt || nada, src = cb.src || nada, abre = cb.abre || nada, fecha = cb.fecha || nada;
   const inline = (no, pos) => {
-    if (no.type === 'text') { const s = no.text || ''; txt(s, pos, no.marks || []); return s.length; }
+    if (no.type === 'text') { const s = no.text || ''; txt(s, pos, no.marks || [], no); return s.length; }
     if (no.type === 'hardBreak') { src('\n', no); return 1; }
     return 1;
   };
@@ -6482,7 +6569,7 @@ function leituraHTML(doc, grifos){
         const a = off + i, g = gs.find(x => x.ini <= a && a < x.fim);
         const prox = g ? g.fim : gs.reduce((m, x) => (x.ini > a ? Math.min(m, x.ini) : m), Infinity);
         const j = Math.min(s.length, prox - off), pedaco = ab + esc(s.slice(i, j)) + fe;
-        html += g ? `<mark class="cmt" data-cid="${esc(g.cid)}" title="${esc(g.dica || '')}" onclick="focarComentario('${esc(g.cid)}')">${pedaco}</mark>` : pedaco;
+        html += g ? `<mark class="cmt ${g.cls || 'gabi'}" data-cid="${esc(g.cid)}" title="${esc(g.dica || '')}" onclick="focarComentario('${esc(g.cid)}')">${pedaco}</mark>` : pedaco;
         i = j;
       }
       off += s.length;
@@ -6513,7 +6600,8 @@ function leituraHTML(doc, grifos){
 // Comentários abertos de um bloco → trechos a grifar (re-ancorados pela citação).
 function grifosDoTexto(cms, texto){
   return (cms || []).map(g => { const a = ancoraDoComentario(texto, g);
-    return (a && a.start < a.end) ? { ini: a.start, fim: a.end, cid: g.id, dica: (g.autor || 'Gabi') + ': ' + (g.texto || '') } : null; }).filter(Boolean);
+    return (a && a.start < a.end) ? { ini: a.start, fim: a.end, cid: g.id, cls: corDoAutor(g.autor || 'Gabi'),
+      dica: (g.autor || 'Gabi') + ': ' + (g.tipo === 'sugestao' ? '→ ' + (g.novo || '(apagar)') + (g.texto ? ' — ' + g.texto : '') : (g.texto || g.link || '')) } : null; }).filter(Boolean);
 }
 
 // ── Fontes: quem lê e grava cada campo ────────────────────────────────────────
@@ -6649,7 +6737,7 @@ function qExtGrifos(tt, q){
       const segs = segmentosDoQuadro(json), decos = [];
       for (const g of gs) for (const s of segs) {
         const a = Math.max(g.ini, s.off), b = Math.min(g.fim, s.off + s.len);
-        if (b > a) decos.push(tt.Decoration.inline(s.pos + a - s.off, s.pos + b - s.off, { nodeName: 'mark', class: 'cmt rt-cmt', 'data-cid': g.cid, title: g.dica }));
+        if (b > a) decos.push(tt.Decoration.inline(s.pos + a - s.off, s.pos + b - s.off, { nodeName: 'mark', class: 'cmt rt-cmt ' + (g.cls || 'gabi'), 'data-cid': g.cid, title: g.dica }));
       }
       return tt.DecorationSet.create(state.doc, decos);
     } },
@@ -6732,7 +6820,9 @@ function barraEdHTML(alcance){
         B('recuar', 'text-outdent', 'Recuar para a esquerda'), B('avancar', 'text-indent', 'Recuar para a direita')) +
       G(M('cor', `${ph('text-a-underline')}<span class="cor-barra"></span>`, 'Cor da fonte'), M('grifo', `${ph('highlighter')}<span class="cor-barra vazia"></span>`, 'Grifar')) +
       G(M('link', ph('link'), 'Link'), B('imagem', 'image', 'Imagem'), B('video', 'video-camera', 'Vídeo'), B('pdf', 'file-pdf', 'PDF'),
-        B('tabela', 'table', 'Tabela'), M('emoji', ph('smiley'), 'Emoji'))
+        B('tabela', 'table', 'Tabela'), M('emoji', ph('smiley'), 'Emoji')) +
+      (alcance === '#copy-cards' ? G(B('balao-comentario', 'chat-circle-text', 'Comentar o trecho selecionado'),
+        B('balao-direcionamento', 'flag', 'Direcionamento para o trecho selecionado'), B('balao-referencia', 'arrow-square-out', 'Referência para o trecho selecionado')) : '')
     }</div>
     <div class="barra-tabela" role="toolbar" aria-label="Tabela" hidden><span class="rot-tab">${ph('table')}Tabela</span>${
       BT('lin-cima', 'rows-plus-top', 'Linha acima') + BT('lin-baixo', 'rows-plus-bottom', 'Linha abaixo') + BT('col-esq', 'columns-plus-left', 'Coluna à esquerda')
@@ -6765,6 +6855,7 @@ const Q_DE_MIDIA = new Set(['imagem', 'video', 'pdf', 'tabela']);
 function qRodar(q, f){ f(q.ed.chain().focus()).run(); }
 function qPode(q, cmd){
   if (!q) return false;
+  if (String(cmd).startsWith('balao-')) return q.fonte === 'copy' && !!q.ed && !q.ed.state.selection.empty;
   if (q.simples) return Q_SO_LEGENDA.has(cmd);
   if (Q_DE_MIDIA.has(cmd)) return q.midia;
   return true;
@@ -6827,6 +6918,7 @@ document.addEventListener('click', e => {
   const cmd = bt.dataset.cmd;
   if (cmd === 'recuar' || cmd === 'avancar') { const d = cmd === 'avancar' ? 1 : -1; qRodar(q, c => q.ed.isActive('listItem') ? (d > 0 ? c.sinkListItem('listItem') : c.liftListItem('listItem')) : c.recuo(d)); return; }
   if (cmd === 'imagem' || cmd === 'video' || cmd === 'pdf') { qInserirArquivo(q, cmd); return; }
+  if (cmd.startsWith('balao-')) { qAbrirBalao(q, cmd.slice(6)); return; }
   if (Q_CMD[cmd]) qRodar(q, Q_CMD[cmd]);
 });
 
@@ -7004,7 +7096,6 @@ function slidesHTML(id, c) {
       <div class="slide-head"><span class="slide-num">Slide ${i+1}</span>
         ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">${ph('x')}remover</button>`:''}</div>
       ${quadroHTML('copy', id, 'slide:'+i, 'Texto do slide '+(i+1)+'…', 'Texto do slide '+(i+1))}
-      ${commentListHTML(id, c, 'slide:'+i)}
     </div>`).join('');
 }
 function renderSlides(id) {
@@ -7015,23 +7106,19 @@ function cardEdit(it, c) {
   const arte = c.isVideo
     ? `<div class="cf"><label class="cf-lbl">Texto da arte — Reels</label>
         ${quadroHTML('copy', it.id, 'reels', 'Roteiro / texto da arte do reels…', 'Texto da arte do reels')}
-        ${commentListHTML(it.id, c, 'reels')}</div>`
+</div>`
     : `<div class="cf"><label class="cf-lbl">Texto da arte — Slides do carrossel</label>
         <div id="slides-${it.id}">${slidesHTML(it.id, c)}</div>
         <button class="add-btn" onclick="addSlide(${it.id})">+ Adicionar slide</button></div>`;
   return `
     <div class="vid-toggle-row"><div class="vid-toggle${c.isVideo?' on':''}" onclick="toggleVideo(${it.id})">${ph('film-slate')}${c.isVideo?'Vídeo (Reels)':'Marcar como Vídeo (Reels)?'}</div></div>
-    <div class="cf"><label class="cf-lbl">Direcionamento / Referência</label>
-      <input type="text" value="${esc(c.direcionamento)}" placeholder="TAG, referência visual, link..." oninput="updateCopyField(${it.id},'direcionamento',this)"></div>
-    <div class="cf"><label class="cf-lbl">Materiais (link do Drive)</label>
-      <input type="text" value="${esc(c.materiais)}" placeholder="https://drive.google.com/..." oninput="updateCopyField(${it.id},'materiais',this)"></div>
     ${arte}
     <div class="cf"><label class="cf-lbl">Texto da legenda</label>
       ${quadroHTML('copy', it.id, 'legenda', 'Legenda do post, com hashtags…', 'Legenda do Instagram')}
-      ${commentListHTML(it.id, c, 'legenda')}</div>
+</div>
     <div class="cf"><label class="cf-lbl">Texto de blog (opcional)</label>
       ${quadroHTML('copy', it.id, 'blog', 'Texto do blog, se houver…', 'Texto de blog')}
-      ${commentListHTML(it.id, c, 'blog')}</div>
+</div>
     ${copyImagensHTML(it.id, c)}
 `;
 }
@@ -7071,16 +7158,13 @@ function inlineTabelasRef(html, c){
   });
 }
 function vblockHTML(id, c, block, label, text) {
-  const comments = (c.comentarios||[]).filter(x => x.block === block && !x.resolvido);
   // O texto formatado (ou, sem ele, o texto puro) — com tabela, imagem e grifos no lugar.
   const doc = block === 'legenda' ? quadroSimplesDoTexto(text) : docDoBloco(c, block, text);
-  const corpo = text ? `<div class="q-leitura">${leituraHTML(doc, grifosDoTexto(comments, text))}</div>` : '<span class="vblock-empty">— sem texto —</span>';
-  // Só quem valida (Gabi/Vitor) seleciona para comentar — a equipe de design só lê.
-  const podeCmt = ehCliente();
+  const corpo = text ? `<div class="q-leitura">${leituraHTML(doc, grifosDoTexto(grifosDoBloco(c, block), text))}</div>` : '<span class="vblock-empty">— sem texto —</span>';
+  // Todos selecionam um trecho para abrir um balão (Vitor, Gabi e Bonina).
   return `<div class="cf">
-    ${label?`<label class="cf-lbl">${label}${podeCmt?'<span class="cf-cmt-dica">selecione o trecho para pedir alteração</span>':''}</label>`:''}
-    <div class="vblock${podeCmt?' vb-cmt':''}" data-item="${id}" data-block="${block}"${podeCmt?' title="Selecione o trecho que quer alterar e escreva o ajuste"':''}>${corpo}</div>
-    ${commentListHTML(id, c, block)}
+    ${label?`<label class="cf-lbl">${label}</label>`:''}
+    <div class="vblock vb-cmt" data-item="${id}" data-block="${block}">${corpo}</div>
   </div>`;
 }
 function cardValidacao(it, c) {
@@ -7088,13 +7172,11 @@ function cardValidacao(it, c) {
   if (c.isVideo) {
     blocks.push(vblockHTML(it.id, c, 'reels', 'Texto da arte — Reels', c.reels));
   } else {
-    const dicaSlide = ehCliente() ? '<span class="cf-cmt-dica">selecione o trecho para pedir alteração</span>' : '';
-    c.slides.forEach((s, i) => blocks.push(`<div class="vslide-num">Slide ${i+1}${dicaSlide}</div>` + vblockHTML(it.id, c, 'slide:'+i, null, s.texto)));
+    c.slides.forEach((s, i) => blocks.push(`<div class="vslide-num">Slide ${i+1}</div>` + vblockHTML(it.id, c, 'slide:'+i, null, s.texto)));
   }
   blocks.push(vblockHTML(it.id, c, 'legenda', 'Texto da legenda', c.legenda));
   if (c.blog) blocks.push(vblockHTML(it.id, c, 'blog', 'Texto de blog', c.blog));
-  return `${c.direcionamento?`<div class="cf"><label class="cf-lbl">Direcionamento</label><div style="font-size:12px;color:var(--z-text-sec)">${esc(c.direcionamento)}</div></div>`:''}
-    ${blocks.join('')}
+  return `${blocks.join('')}
     ${copyImagensHTML(it.id, c)}
 `;
 }
@@ -7156,18 +7238,43 @@ function offsetInBlock(block, node, nodeOffset) {
   }
   return offset;
 }
-function showCmtPopover(itemId, block, a, b, x, y) {
-  pendingSel = { itemId, block, a, b };
+// O balão novo: comentário e sugestão de troca para todos; direcionamento e referência,
+// só o Vitor. opts.quote/antes/depois vêm do editor (o texto dele pode estar à frente do
+// gravado); na leitura, saem do texto gravado.
+const BP_TEXTOS = { comentario: ['Escreva o comentário…', 'Comentar'], sugestao: ['Por quê? (opcional)', 'Sugerir'],
+  direcionamento: ['O que fazer com este trecho na arte…', 'Direcionar'], referencia: ['O que olhar nesta referência (opcional)', 'Salvar'] };
+const tiposDoPapel = () => ROLE === 'editor' ? ['comentario', 'sugestao', 'direcionamento', 'referencia'] : ['comentario', 'sugestao'];
+function showCmtPopover(itemId, block, a, b, x, y, opts) {
+  opts = opts || {};
+  const tipos = (opts.tipos || tiposDoPapel()).filter(t => tiposDoPapel().includes(t));
+  const tipo = tipos.includes(opts.tipo) ? opts.tipo : tipos[0];
+  const canon = blockText(getCopy(itemId), block);
+  pendingSel = { itemId, block, a, b, tipos,
+    quote: opts.quote ?? canon.slice(a, b), antes: opts.antes ?? canon.slice(Math.max(0, a - 24), a), depois: opts.depois ?? canon.slice(b, b + 24) };
   let pop = document.getElementById('cmt-pop');
   if (!pop) { pop = document.createElement('div'); pop.id = 'cmt-pop'; pop.className = 'cmt-pop'; document.body.appendChild(pop); }
-  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Escreva o ajuste deste trecho</div>
-    <textarea id="cmt-pop-ta" rows="3" placeholder="Ex.: trocar por “crianças pequenas”"></textarea>
-    <div class="pop-actions"><button class="pop-cancel" onclick="cancelCmt()">Cancelar</button><button class="pop-save" onclick="salvarCmt()">Comentar</button></div>`;
+  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Sobre o trecho selecionado</div>
+    ${tipos.length > 1 ? `<div class="bp-tipos" role="radiogroup" aria-label="Tipo de balão">${tipos.map(t =>
+      `<button type="button" class="bp-tipo" role="radio" data-tipo="${t}" aria-checked="false" onclick="escolherTipoBalao('${t}')">${ph(B_TIPOS[t].ic)}${B_TIPOS[t].nome}</button>`).join('')}</div>` : ''}
+    <div data-so="sugestao"><label class="bp-rot" for="bp-novo">Trocar por</label><textarea id="bp-novo" rows="2">${esc(pendingSel.quote)}</textarea></div>
+    <div data-so="referencia"><label class="bp-rot" for="bp-link">Link</label><input id="bp-link" type="url" placeholder="https://…" autocomplete="off"></div>
+    <textarea id="cmt-pop-ta" rows="3" aria-label="Texto do balão"></textarea>
+    <div class="pop-actions"><button class="pop-cancel" onclick="cancelCmt()">Cancelar</button><button class="pop-save" id="bp-salvar" onclick="salvarCmt()">Comentar</button></div>`;
   pop.style.display = 'block';
-  pop.style.left = Math.max(8, Math.min(x, window.innerWidth - 256)) + 'px';
+  pop.style.left = Math.max(8 + scrollX, Math.min(x, scrollX + window.innerWidth - pop.offsetWidth - 8)) + 'px';
   pop.style.top  = (y + 8) + 'px';
-  const ta = document.getElementById('cmt-pop-ta'); if (ta) ta.focus();
+  escolherTipoBalao(tipo);
 }
+window.escolherTipoBalao = function(t){
+  const pop = document.getElementById('cmt-pop'); if (!pop || !BP_TEXTOS[t]) return;
+  pop.dataset.tipo = t;
+  pop.querySelectorAll('.bp-tipo').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tipo === t)));
+  const ta = document.getElementById('cmt-pop-ta'); ta.placeholder = BP_TEXTOS[t][0];
+  document.getElementById('bp-salvar').textContent = BP_TEXTOS[t][1];
+  const foco = t === 'sugestao' ? document.getElementById('bp-novo') : t === 'referencia' ? document.getElementById('bp-link') : ta;
+  foco.focus({ preventScroll: true });
+  if (t === 'sugestao') foco.select();
+};
 function hideCmtPopover() { const p = document.getElementById('cmt-pop'); if (p) p.style.display = 'none'; }
 
 // ── Window handlers da aba Copy ───────────────────────────────────────────────
@@ -7259,6 +7366,12 @@ window.removeSlide = function(id, i) {
     if (!m) return;
     const n = +m[1];
     cm.block = 'slide:' + (n === i ? Math.min(i, ultimo) : (n > i ? n - 1 : n));
+  });
+  Object.values(c.baloes || {}).forEach(b => {
+    const m = /^slide:(\d+)$/.exec((b && b.block) || '');
+    if (!m) return;
+    const n = +m[1], novo = 'slide:' + (n === i ? Math.min(i, ultimo) : (n > i ? n - 1 : n));
+    if (novo !== b.block) { b.block = novo; gravarNoBalao(id, b.id, { block: novo }); }
   });
   agendarSaveCopy(); renderOneCard(id);
 };
@@ -7602,10 +7715,6 @@ window.resolverComentario = function(id, cid) {
   registrarAtividadeGabi('copy', id, 'resolveu um comentário');
   agendarSaveCopy(); renderOneCard(id);
 };
-window.focarComentario = function(cid) {
-  const el = document.getElementById('cmt-' + cid);
-  if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('cmt-flash'); setTimeout(() => el.classList.remove('cmt-flash'), 1500); }
-};
 // O caminho de volta: do comentário ao trecho. Vale na edição e na validação, porque
 // os dois desenham o grifo com data-cid. Na edição, deixa o cursor no fim do trecho,
 // pronto para ajustar.
@@ -7625,38 +7734,37 @@ window.irParaTrecho = function(cid) {
 window.cancelCmt = function() { hideCmtPopover(); window.getSelection().removeAllRanges(); pendingSel = null; };
 window.salvarCmt = function() {
   if (!pendingSel) { hideCmtPopover(); return; }
-  const ta = document.getElementById('cmt-pop-ta');
-  const txt = (ta ? ta.value : '').trim();
-  if (!txt) { hideCmtPopover(); return; }
-  const c = ensureCopy(pendingSel.itemId);
-  const canon = blockText(c, pendingSel.block);
-  c.comentarios.push({
-    id: 'c' + Date.now() + Math.floor(Math.random()*1000),
-    block: pendingSel.block, start: pendingSel.a, end: pendingSel.b,
-    quote: canon.slice(pendingSel.a, pendingSel.b),
-    // o que vem em volta desempata quando a citação aparece mais de uma vez no texto
-    antes: canon.slice(Math.max(0, pendingSel.a - 24), pendingSel.a),
-    depois: canon.slice(pendingSel.b, pendingSel.b + 24),
-    texto: txt, autor: 'Gabi', resolvido: false, ts: Date.now()
-  });
-  const id = pendingSel.itemId;
-  registrarAtividadeGabi('copy', id, 'pediu ajuste num trecho');
-  agendarSaveCopy();
+  const pop = document.getElementById('cmt-pop'), val = (k) => { const e = document.getElementById(k); return e ? e.value : ''; };
+  const tipo = pendingSel.tipos.includes(pop && pop.dataset.tipo) ? pop.dataset.tipo : 'comentario';
+  const txt = val('cmt-pop-ta').trim(), novo = val('bp-novo').replace(/\r/g, ''), link = val('bp-link').trim();
+  const foco = (k, msg) => { if (msg) showToast(msg); const e = document.getElementById(k); if (e) e.focus(); };
+  if (tipo === 'sugestao' && novo === pendingSel.quote) return foco('bp-novo', 'Escreva em “Trocar por” como o trecho deve ficar.');
+  if ((tipo === 'comentario' || tipo === 'direcionamento') && !txt) return foco('cmt-pop-ta');
+  if (tipo === 'referencia' && !link && !txt) return foco('bp-link', 'Cole o link da referência.');
+  if (tipo === 'referencia' && link && !/^https?:\/\/\S+$/i.test(link)) return foco('bp-link', 'O link precisa começar com http:// ou https://');
+  // o que vem em volta (antes/depois) desempata quando a citação aparece mais de uma vez
+  const { itemId, block, a, b, quote, antes, depois } = pendingSel;
+  const dados = { tipo, block, start: a, end: b, quote, antes, depois, texto: txt };
+  if (tipo === 'sugestao') dados.novo = novo;
+  if (tipo === 'referencia' && link) dados.link = link;
   hideCmtPopover();
   window.getSelection().removeAllRanges();
   pendingSel = null;
-  renderOneCard(id);
+  criarBalao(itemId, dados);
 };
 
-// Seleção de texto → popover de comentário (apenas modo validação).
-// Vale para mouse e para toque: no celular a Gabi segura a palavra e solta.
+// Seleção de texto na leitura → popover do balão (todos os papéis). Vale para mouse e
+// para toque: no celular segura-se a palavra e solta. Na edição do Vitor, os balões
+// saem dos botões da barra (qAbrirBalao).
 function onSelecaoValidacao(e) {
-  if (!ehCliente()) return;
   if (e.target.closest && e.target.closest('#cmt-pop')) return;
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed) return;
-  const block = e.target.closest && e.target.closest('.vblock');
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const alvo = e.target.closest && e.target.closest('.vblock, .quadro-host.q-ro[data-qf="copy"]');
+  if (!alvo) return;
+  const block = alvo.classList.contains('vblock') ? alvo : alvo.querySelector('.q-leitura');
   if (!block) return;
+  const itemId = +(alvo.dataset.item || alvo.dataset.qid), bloco = alvo.dataset.block || alvo.dataset.qb;
   const range = sel.getRangeAt(0);
   if (!block.contains(range.startContainer) || !block.contains(range.endContainer)) return;
   // Dentro da tabela/imagem renderizada não dá para mapear a posição no texto-fonte.
@@ -7674,7 +7782,7 @@ function onSelecaoValidacao(e) {
     const r = range.getBoundingClientRect();
     px = r.left + window.scrollX; py = r.bottom + window.scrollY;
   }
-  showCmtPopover(+block.dataset.item, block.dataset.block, a, b, px, py);
+  showCmtPopover(itemId, bloco, a, b, px, py);
 }
 document.addEventListener('mouseup', onSelecaoValidacao);
 // touchend dispara logo ao soltar, antes de o navegador fechar a seleção; o
@@ -7682,8 +7790,336 @@ document.addEventListener('mouseup', onSelecaoValidacao);
 document.addEventListener('touchend', (e) => { setTimeout(() => onSelecaoValidacao(e), 120); });
 document.addEventListener('mousedown', (e) => {
   const p = document.getElementById('cmt-pop');
-  if (p && p.style.display === 'block' && !e.target.closest('#cmt-pop') && !e.target.closest('.vblock')) hideCmtPopover();
+  if (p && p.style.display === 'block' && !e.target.closest('#cmt-pop') && !e.target.closest('.vblock, .quadro-host.q-ro')) hideCmtPopover();
 });
+
+// ══════════════════════════════════════════════════════════════════════════════
+// BALÕES DA COPY (Bloco 2b-2) — comentário, sugestão de troca, direcionamento e
+// referência presos a um trecho, numa coluna ao lado do texto (como o Google Docs).
+// ══════════════════════════════════════════════════════════════════════════════
+// Cada balão mora em itens.{id}.baloes.{bid} e é gravado sozinho (updateDoc no caminho
+// dele): dois comentando ao mesmo tempo nunca se apagam. As respostas entram com
+// arrayUnion. O salvamento da peça não toca nos balões (CAMPOS_SO_ACRESCENTA).
+// Os comentários antigos da Gabi (c.comentarios) aparecem como balões dela e continuam
+// resolvidos no campo deles. Os campos Direcionamento e Materiais do topo viram os
+// balões gerais da peça (o dado continua no mesmo campo: a importação do time segue igual).
+// Quem faz o quê: comentar e sugerir troca, todos; direcionamento e referência, só o
+// Vitor; aceitar sugestão, Vitor e Gabi; resolver, Vitor e Gabi (a Bonina, só os dela).
+const B_TIPOS = {
+  comentario:     { nome: 'Comentário',     ic: 'chat-circle-text' },
+  sugestao:       { nome: 'Sugestão',       ic: 'swap' },
+  direcionamento: { nome: 'Direcionamento', ic: 'flag' },
+  referencia:     { nome: 'Referência',     ic: 'link' },
+};
+const corDoAutor = (a) => a === 'Vitor' ? 'vitor' : a === 'Bonina' ? 'bonina' : 'gabi';
+const podeAceitarB = () => ROLE === 'editor' || ROLE === 'cliente';
+const podeResolverB = (b) => ROLE === 'editor' || ROLE === 'cliente' || (ROLE === 'visualizador' && b.autor === 'Bonina' && !b.legado);
+const verResolvidos = new Set();       // peças com "Ver resolvidos" ligado
+
+// Todos os balões da peça: os novos e os comentários antigos.
+function baloesDe(c){
+  const out = [];
+  Object.values((c && c.baloes) || {}).forEach(b => { if (b && b.id && B_TIPOS[b.tipo]) out.push(b); });
+  ((c && c.comentarios) || []).forEach(cm => { if (cm) out.push({ ...cm, tipo: 'comentario', autor: cm.autor || 'Gabi', legado: true }); });
+  return out;
+}
+// Ordem da coluna: na ordem dos blocos da peça (reels/slides, legenda, blog) e do texto.
+function ordemDoBloco(block){
+  const m = /^slide:(\d+)$/.exec(block || '');
+  return m ? 1 + (+m[1]) / 1000 : ({ reels: 1, legenda: 2, blog: 3 }[block] ?? 4);
+}
+function rotuloDoBloco(block){
+  const m = /^slide:(\d+)$/.exec(block || '');
+  return m ? 'Slide ' + (+m[1] + 1) : ({ reels: 'Reels', legenda: 'Legenda', blog: 'Blog' }[block] || '');
+}
+const bCurto = (s, n = 90) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+// Texto do balão: escapado, com link clicável (só http/https).
+const bTexto = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+
+// ── Gravação: cada balão no caminho dele ───────────────────────────────────────
+async function gravarNoBalao(id, bid, campos, resposta){
+  if (!copyCiclo || copyFalhou || bloqueiaGravacaoLocal()) return;
+  const ref = copyRef(copyCiclo), agora = new Date().toISOString(), args = [];
+  const caminho = (...k) => new FieldPath('itens', String(id), 'baloes', String(bid), ...k);
+  if (campos && campos.__novo) args.push(caminho(), campos.__novo);
+  else for (const k in (campos || {})) args.push(caminho(k), campos[k]);
+  if (resposta) args.push(caminho('respostas'), arrayUnion(resposta));
+  if (!args.length) return;
+  try {
+    await updateDoc(ref, ...args, 'updatedAt', agora);
+  } catch (e) {
+    if (e && e.code === 'not-found' && campos && campos.__novo) {   // ciclo novo: o doc ainda não existe
+      await setDoc(ref, { itens: { [String(id)]: { baloes: { [bid]: campos.__novo } } }, updatedAt: agora }, { merge: true }).catch(x => console.warn(x));
+      return;
+    }
+    console.warn('Balão não gravou:', e && e.code);
+    showToast('Não consegui gravar o balão. Confira a internet e tente de novo.');
+  }
+}
+// Firestore não aceita undefined: o objeto vai limpo.
+const bLimpo = (o) => JSON.parse(JSON.stringify(o));
+
+// ── Avisos: Gabi → fila dela (Vitor); Bonina → Vitor e Gabi ────────────────────
+function avisarDoBalao(id, oque){
+  if (ehCliente()) registrarAtividadeGabi('copy', id, oque);
+  else if (ehVisualizador()) registrarBoninaCopy(id, oque);
+}
+let bonCopyFila = new Map();
+let timerBonCopy = null;
+function registrarBoninaCopy(id, oque){
+  if (!ehVisualizador()) return;
+  const chave = id + '#' + (copyCiclo || '');
+  let reg = bonCopyFila.get(chave);
+  if (!reg) { reg = { rotulo: rotuloDoItem('copy', id, copyCiclo), oque: new Set() }; bonCopyFila.set(chave, reg); }
+  reg.oque.add(oque);
+  clearTimeout(timerBonCopy);
+  timerBonCopy = setTimeout(() => despacharBoninaCopy(false), AVISO_ESPERA_MS);
+}
+function despacharBoninaCopy(fechando){
+  clearTimeout(timerBonCopy);
+  if (!bonCopyFila.size) return;
+  const regs = [...bonCopyFila.values()]; bonCopyFila.clear();
+  const lista = regs.map(r => `${r.rotulo} — ${[...r.oque].join('; ')}`);
+  const n = lista.length;
+  notificarNovidades('Copy', lista, null, {
+    destinos: [...new Set([...EDITOR_EMAILS, ...CLIENTE_EMAILS])],
+    titulo: 'A Bonina comentou nos textos',
+    resumo: `${n} conteúdo${n > 1 ? 's' : ''} com comentário ou sugestão da Bonina.`,
+    beacon: !!fechando,
+  });
+  if (!fechando) showToast(`🔔 Vitor e Gabi avisados (${n} conteúdo${n > 1 ? 's' : ''}).`);
+}
+window.addEventListener('pagehide', () => despacharBoninaCopy(true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') despacharBoninaCopy(true); });
+
+// ── Criar, responder, resolver, aceitar ────────────────────────────────────────
+function criarBalao(id, dados){
+  const c = ensureCopy(id);
+  const b = bLimpo({ id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), autor: quemSou(),
+                     por: USER_EMAIL || ROLE, ts: Date.now(), resolvido: false, respostas: [], ...dados });
+  if (!c.baloes || typeof c.baloes !== 'object') c.baloes = {};
+  c.baloes[b.id] = b;
+  gravarNoBalao(id, b.id, { __novo: b });
+  avisarDoBalao(id, b.tipo === 'sugestao' ? 'sugeriu uma troca de texto' : b.tipo === 'comentario' ? 'comentou um trecho' : 'deixou um ' + B_TIPOS[b.tipo].nome.toLowerCase());
+  redesenharBaloes(id, b.id);
+}
+window.alternarResolvidos = function(id){
+  id = +id; if (verResolvidos.has(id)) verResolvidos.delete(id); else verResolvidos.add(id);
+  redesenharBaloes(id);
+};
+window.abrirResposta = function(id, bid){
+  const el = document.getElementById('balao-' + bid); if (!el) return;
+  const f = el.querySelector('.b-form'); if (!f) return;
+  f.hidden = !f.hidden;
+  if (!f.hidden) f.querySelector('textarea').focus();
+  agendarPosicaoBaloes();
+};
+window.enviarResposta = function(id, bid){
+  const el = document.getElementById('balao-' + bid), ta = el && el.querySelector('.b-form textarea');
+  const txt = (ta ? ta.value : '').trim(); if (!txt) { if (ta) ta.focus(); return; }
+  const b = (ensureCopy(id).baloes || {})[bid]; if (!b) return;
+  const r = { autor: quemSou(), texto: txt, ts: Date.now() };
+  b.respostas = [...(b.respostas || []), r];
+  gravarNoBalao(id, bid, null, r);
+  avisarDoBalao(id, 'respondeu um balão');
+  redesenharBaloes(id, bid);
+};
+window.resolverBalao = function(id, bid){
+  const c = ensureCopy(id), b = (c.baloes || {})[bid];
+  if (!b) { if (podeResolverB({ legado: true })) resolverComentario(id, bid); return; }   // comentário antigo: no campo dele
+  if (!podeResolverB(b)) return;
+  const campos = { resolvido: true, resolvidoPor: quemSou(), resolvidoEm: new Date().toISOString() };
+  Object.assign(b, campos);
+  gravarNoBalao(id, bid, campos);
+  avisarDoBalao(id, 'resolveu um balão');
+  redesenharBaloes(id);
+};
+// Aceitar = trocar o trecho no texto (e na versão formatada, se ela vale) e fechar o balão.
+window.aceitarSugestao = function(id, bid){
+  if (!podeAceitarB()) return;
+  const c = ensureCopy(id), b = (c.baloes || {})[bid];
+  if (!b || b.tipo !== 'sugestao' || b.resolvido) return;
+  const canon = blockText(c, b.block), a = ancoraDoComentario(canon, b);
+  if (!a) { showToast('Esse trecho mudou desde a sugestão. Faça a troca à mão e resolva o balão.'); return; }
+  const novo = String(b.novo ?? '');
+  const novoTxt = canon.slice(0, a.start) + novo + canon.slice(a.end);
+  if (b.block !== 'legenda') {
+    const f = fmtDoBloco(c, b.block);
+    let doc = null;
+    try { const j = f ? JSON.parse(f) : null; if (j && j.type === 'doc' && qNorm(textoDoQuadro(j)) === qNorm(canon)) doc = j; } catch (e) {}
+    if (doc) {   // só mexe na formatada se ela vale; senão ela é refeita do texto, como sempre
+      const nd = trocarNoQuadro(doc, a.start, a.end, novo);
+      gravarFmt(c, b.block, nd && textoDoQuadro(nd) === novoTxt ? JSON.stringify(nd) : '');
+    }
+  }
+  rtGravarTexto(id, b.block, novoTxt);
+  agendarSaveCopy();
+  const campos = { resolvido: true, aceito: true, resolvidoPor: quemSou(), resolvidoEm: new Date().toISOString() };
+  Object.assign(b, campos);
+  gravarNoBalao(id, bid, campos);
+  avisarDoBalao(id, 'aceitou uma sugestão de troca');
+  renderOneCard(id);   // o texto mudou: redesenha tudo (os editores montam de novo com o texto novo)
+  showToast('Troca aplicada no texto.');
+};
+// Troca [ini, fim) do texto puro dentro do documento formatado, mantendo a formatação.
+// Só quando o trecho fica dentro de texto corrido (sem atravessar quebra de linha,
+// célula ou lista); senão devolve null e a formatada é refeita do texto.
+function trocarNoQuadro(doc, ini, fim, novo){
+  const d = JSON.parse(JSON.stringify(doc)), nos = [];
+  let off = 0;
+  andarQuadro(d, { txt: (s, pos, marks, no) => { nos.push({ no, off, len: s.length }); off += s.length; }, src: (s) => { off += s.length; } });
+  const toca = nos.filter(x => x.no && x.off < fim && x.off + x.len > ini);
+  if (!toca.length) return null;
+  const pri = toca[0], ult = toca[toca.length - 1];
+  if (pri.off > ini || ult.off + ult.len < fim) return null;
+  for (let k = 1; k < toca.length; k++) if (toca[k].off !== toca[k - 1].off + toca[k - 1].len) return null;
+  const resto = ult.no.text.slice(fim - ult.off);
+  pri.no.text = pri.no.text.slice(0, ini - pri.off) + novo + (toca.length === 1 ? resto : '');
+  for (let k = 1; k < toca.length; k++) toca[k].no.text = k === toca.length - 1 ? resto : '';
+  const limpa = (n) => { if (!Array.isArray(n.content)) return; n.content = n.content.filter(f => f.type !== 'text' || f.text); n.content.forEach(limpa); if (!n.content.length && n.type !== 'doc') delete n.content; };
+  limpa(d);
+  return d;
+}
+
+// ── Desenho da coluna ──────────────────────────────────────────────────────────
+function baloesHTML(id, c){
+  const todos = baloesDe(c), abertos = todos.filter(b => !b.resolvido), resolv = todos.filter(b => b.resolvido);
+  const vendo = verResolvidos.has(+id) && resolv.length > 0;
+  const ordena = (l) => l.sort((x, y) => ordemDoBloco(x.block) - ordemDoBloco(y.block) || (x.start | 0) - (y.start | 0) || (x.ts || 0) - (y.ts || 0));
+  const topo = resolv.length
+    ? `<div class="b-topo"><button type="button" class="b-ver" onclick="alternarResolvidos(${+id})">${vendo ? `${ph('arrow-bend-up-left')}Voltar aos abertos` : `${ph('check-circle')}Ver resolvidos (${resolv.length})`}</button></div>` : '';
+  if (vendo) return topo + ordena(resolv).map(b => balaoHTML(id, c, b)).join('');
+  const gerais = geraisHTML(id, c);
+  const lista = ordena(abertos).map(b => balaoHTML(id, c, b)).join('');
+  const vazio = !lista ? `<p class="b-vazio">${ROLE === 'editor' && copyMode === 'edit'
+      ? 'Selecione um trecho e use os botões de balão da barra para comentar, direcionar ou dar uma referência.'
+      : 'Selecione um trecho do texto para comentar ou sugerir uma troca.'}</p>` : '';
+  return topo + gerais + vazio + lista;
+}
+// Direcionamento e Materiais (Drive) do topo: os balões gerais, presos ao título.
+function geraisHTML(id, c){
+  const edita = ROLE === 'editor' && copyMode === 'edit';
+  const g = (campo, ic, nome, ph0) => {
+    const v = String(c[campo] || '');
+    if (!edita && !v.trim()) return '';
+    const corpo = edita
+      ? `<textarea class="b-campo" rows="2" placeholder="${ph0}" aria-label="${nome}" oninput="updateCopyField(${+id},'${campo}',this);agendarPosicaoBaloes()">${esc(v)}</textarea>`
+      : `<div class="b-texto">${bTexto(v)}</div>`;
+    return `<div class="balao vitor geral" data-geral="${campo}"><div class="quem">${ph(ic)}${nome}</div>${corpo}</div>`;
+  };
+  return g('direcionamento', 'push-pin', 'Direcionamento geral · Vitor', 'TAG, referência visual, o que vale para a peça inteira…')
+       + g('materiais', 'folder-simple', 'Materiais (Drive)', 'https://drive.google.com/…');
+}
+function balaoHTML(id, c, b){
+  const T = B_TIPOS[b.tipo] || B_TIPOS.comentario, bid = esc(b.id);
+  const orfao = !b.resolvido && !ancoraDoComentario(blockText(c, b.block), b);
+  const troca = b.tipo === 'sugestao'
+    ? `<p class="b-troca"><del>${esc(bCurto(b.quote, 160))}</del> → <ins>${b.novo ? esc(b.novo) : '<em>(apagar o trecho)</em>'}</ins></p>` : '';
+  const cit = b.tipo !== 'sugestao' && (orfao || b.resolvido) && b.quote ? `<div class="b-cit">“${esc(bCurto(b.quote))}”</div>` : '';
+  const mudou = orfao ? `<div class="b-mudou">${ph('pencil-simple')}<span>Esse trecho mudou desde o balão — compare com a citação.</span></div>` : '';
+  const link = b.link && /^https?:\/\//i.test(b.link)
+    ? `<a class="b-link" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${ph('arrow-square-out')}<span>${esc(bCurto(b.link.replace(/^https?:\/\/(www\.)?/i, ''), 48))}</span></a>` : '';
+  const resp = (b.respostas || []).map(r => `<div class="b-resp ${corDoAutor(r.autor)}"><b>${esc(r.autor || '')}</b> ${bTexto(r.texto)}</div>`).join('');
+  const pare = 'event.stopPropagation();';
+  const acoes = b.resolvido
+    ? `<div class="b-feito">${ph('check')}${b.aceito ? 'Troca aceita' : 'Resolvido'}${b.resolvidoPor ? ' por ' + esc(b.resolvidoPor) : ''}</div>`
+    : `<div class="acoes">
+        ${b.tipo === 'sugestao' && podeAceitarB() ? `<button type="button" class="btn-mini ok" ${orfao ? 'disabled title="O trecho mudou: faça a troca à mão"' : ''} onclick="${pare}aceitarSugestao(${+id},'${bid}')">${ph('check')}Aceitar</button>` : ''}
+        ${!b.legado ? `<button type="button" class="btn-mini" onclick="${pare}abrirResposta(${+id},'${bid}')">${ph('arrow-bend-up-left')}Responder</button>` : ''}
+        ${podeResolverB(b) ? `<button type="button" class="btn-mini" onclick="${pare}resolverBalao(${+id},'${bid}')">${ph('check-circle')}Resolver</button>` : ''}
+      </div>
+      ${!b.legado ? `<div class="b-form" hidden onclick="${pare}"><textarea rows="2" placeholder="Responder…" aria-label="Resposta"></textarea>
+        <div class="acoes"><button type="button" class="btn-mini" onclick="abrirResposta(${+id},'${bid}')">Cancelar</button><button type="button" class="btn-mini ok" onclick="enviarResposta(${+id},'${bid}')">${ph('paper-plane-right')}Enviar</button></div></div>` : ''}`;
+  return `<div class="balao ${corDoAutor(b.autor)}${orfao ? ' orfao' : ''}${b.resolvido ? ' resolvido' : ''}" id="balao-${bid}" data-bid="${bid}" data-block="${esc(b.block || '')}" onclick="focarBalao(${+id},'${bid}')">
+    <div class="quem">${ph(T.ic)}<span>${T.nome} · ${esc(b.autor || '')}</span><span class="b-onde">${rotuloDoBloco(b.block)}</span></div>${troca}${cit}${mudou}${b.texto ? `<div class="b-texto">${bTexto(b.texto)}</div>` : ''}${link}${resp}${acoes}</div>`;
+}
+// Depois de criar/resolver/responder: com editor aberto, só a coluna e os grifos dele
+// (refazer o card tiraria o cursor do lugar); sem editor, o card inteiro.
+function redesenharBaloes(id, ativo){
+  id = +id;
+  const eds = [...quadros.values()].filter(q => q.fonte === 'copy' && q.id === id && q.ed && document.contains(q.host));
+  const col = document.getElementById('baloes-' + id);
+  if (eds.length && col) {
+    eds.forEach(q => q.ed.view.dispatch(q.ed.state.tr.setMeta('grifosGabi', true)));
+    col.innerHTML = baloesHTML(id, getCopy(id));
+    const card = document.getElementById('copy-card-' + id); if (card) card.classList.toggle('tem-ajuste', ajustesAbertos(getCopy(id)) > 0);
+  } else renderOneCard(id);
+  if (ativo) requestAnimationFrame(() => focarBalao(id, ativo));
+  agendarPosicaoBaloes();
+}
+
+// ── Posição: cada balão na altura do trecho dele, sem se sobrepor ──────────────
+let bPosAgendada = false;
+function agendarPosicaoBaloes(){
+  if (bPosAgendada) return; bPosAgendada = true;
+  requestAnimationFrame(() => { bPosAgendada = false; document.querySelectorAll('.baloes[data-item]').forEach(posicionarBaloes); });
+}
+const bObservados = new WeakSet();
+const bRO = typeof ResizeObserver === 'function' ? new ResizeObserver(() => agendarPosicaoBaloes()) : null;
+function posicionarBaloes(col){
+  const card = col.closest('.copy-card') || document, texto = card.querySelector('.peca-texto');
+  if (bRO && texto && !bObservados.has(texto)) { bObservados.add(texto); bRO.observe(texto); bRO.observe(col); }
+  const els = [...col.querySelectorAll(':scope > .balao')], vz = col.querySelector(':scope > .b-vazio');
+  const amostra = els[0] || vz;
+  const lista = !amostra || getComputedStyle(amostra).position !== 'absolute';   // celular / ver resolvidos: em fila
+  if (lista) { [...els, vz].forEach(el => { if (el) el.style.top = ''; }); col.style.minHeight = ''; return; }
+  const base = col.getBoundingClientRect().top;
+  let y = 0;
+  col.querySelectorAll(':scope > .b-topo').forEach(el => { y = Math.max(y, el.offsetTop + el.offsetHeight + 10); });
+  const alvo = els.map((el, k) => {
+    let d = 0;
+    if (!el.classList.contains('geral') && texto) {
+      const m = texto.querySelector(`mark[data-cid="${CSS.escape(el.dataset.bid)}"]`);
+      const blk = el.dataset.block;
+      const ref = m || (blk && texto.querySelector(`.vblock[data-block="${CSS.escape(blk)}"], .quadro-host[data-qb="${CSS.escape(blk)}"]`));
+      d = ref ? ref.getBoundingClientRect().top - base : 0;
+    }
+    return { el, d, k };
+  }).sort((a, b) => a.d - b.d || a.k - b.k);
+  for (const a of alvo) { const t = Math.max(Math.round(a.d), y); a.el.style.top = t + 'px'; y = t + a.el.offsetHeight + 10; }
+  if (vz) { vz.style.top = y + 'px'; y += vz.offsetHeight + 10; }   // a dica de como abrir um balão, depois dos gerais
+  col.style.minHeight = y + 'px';
+}
+new MutationObserver(agendarPosicaoBaloes).observe(document.documentElement, { childList: true, subtree: true });
+window.addEventListener('resize', agendarPosicaoBaloes);
+
+// Clique no balão → grifa o trecho; clique no trecho → acende o balão.
+window.focarBalao = function(id, bid){
+  document.querySelectorAll('.balao.ativo, mark.cmt.ativo').forEach(e => e.classList.remove('ativo'));
+  const el = document.getElementById('balao-' + bid); if (el) el.classList.add('ativo');
+  const ms = document.querySelectorAll(`mark[data-cid="${CSS.escape(bid)}"]`);
+  ms.forEach(m => m.classList.add('ativo'));
+  if (ms[0]) { const r = ms[0].getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 40) ms[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  agendarPosicaoBaloes();
+};
+window.focarComentario = function(cid){
+  const el = document.getElementById('balao-' + cid);
+  if (!el) return;
+  const col = el.closest('.baloes'); focarBalao(col ? +col.dataset.item : 0, cid);
+  const r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 20) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+// No editor, o grifo é decoração (sem onclick próprio).
+document.addEventListener('click', e => {
+  const m = e.target.closest && e.target.closest('.ProseMirror mark.cmt[data-cid]');
+  if (m) focarComentario(m.dataset.cid);
+});
+
+// ── Criar pelo editor (Vitor, na edição): botões de balão na barra ─────────────
+function qOffsetDoPos(json, pos){
+  for (const s of segmentosDoQuadro(json)) { if (pos < s.pos) return s.off; if (pos <= s.pos + s.len) return s.off + (pos - s.pos); }
+  return textoDoQuadro(json).length;
+}
+function qAbrirBalao(q, tipo){
+  const ed = q.ed, { from, to } = ed.state.selection;
+  if (from === to) { showToast('Selecione o trecho primeiro.'); return; }
+  const json = ed.getJSON(), texto = textoDoQuadro(json);
+  const a = qOffsetDoPos(json, from), b = qOffsetDoPos(json, to);
+  if (b <= a) { showToast('Selecione um trecho de texto.'); return; }
+  const co = ed.view.coordsAtPos(to);
+  showCmtPopover(q.id, q.block, a, b, co.left + scrollX, co.bottom + scrollY,
+    { quote: texto.slice(a, b), antes: texto.slice(Math.max(0, a - 24), a), depois: texto.slice(b, b + 24),
+      tipos: ['comentario', 'direcionamento', 'referencia'], tipo });
+}
 
 // ══════════════════════════════════════════════════════════════════════════════
 // ABA DESIGN — upload (Cloudinary) + preview IG/LinkedIn + validação + notificação
@@ -8062,6 +8498,9 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
     renderOneCard(id);
     return c.comentarios.length;
   };
+  // Balões sem selecionar texto: __balao.criar(id, {tipo, block, start, end, texto, novo, link})
+  window.__balao = { criar: (id, d) => { const t = blockText(getCopy(id), d.block); criarBalao(id, { quote: t.slice(d.start, d.end), antes: t.slice(Math.max(0, d.start - 24), d.start), depois: t.slice(d.end, d.end + 24), texto: '', ...d }); return Object.keys(getCopy(id).baloes || {}).length; },
+    de: (id) => baloesDe(getCopy(id)), fila: () => [...bonCopyFila.values()].map(r => r.rotulo + ': ' + [...r.oque].join('; ')), despachar: () => despacharBoninaCopy(false), troca: trocarNoQuadro };
   // Monta um cache de ciclos qualquer, para conferir a janela do painel.
   window.__seedCiclos = (lista) => { asstCache = { carregado:true, cycles:lista }; renderPendencias(); renderSprint(); return ciclosDoPainel().map(c=>c.periodo); };
   window.__seedCampanhas = (d) => { campanhasDoc = d; renderTabContent(); };
@@ -9073,7 +9512,7 @@ function zaQuery(id){
   if(id==='db-referencias'){ const r=(E.referencias||[]).filter(x=>x.nome); return zaBot(r.length?'⭐ **Referências de marca:**\n'+r.map(x=>`• ${x.nome}${x.oQueGosta?` — ${x.oQueGosta}`:''}${x.link?` (${x.link})`:''}`).join('\n'):'Nenhuma referência de marca cadastrada.'); }
   if(id==='met-glossario') return zaBot('📖 **Glossário de métricas:**\n• **Alcance** — pessoas diferentes que viram o conteúdo.\n• **Impressões** — quantas vezes apareceu (a mesma pessoa conta mais de uma vez).\n• **Interações** — curtidas + comentários + salvamentos + compartilhamentos.\n• **Taxa de engajamento** — interações ÷ alcance (%). Mostra o quanto quem viu se envolveu.\n• **Seguidores** — contas que seguem o perfil.\n• **Visitantes / Sessões** — pessoas e visitas ao site.');
   if(id==='copy-ler'){ const p=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const cp=c.copy[it.id]; if(cp&&(cp.legenda||cp.reels||(cp.slides&&cp.slides.some(s=>s.texto)))) p.push({c,it}); })); return zaBot(p.length?'📖 Escolha o texto para abrir:':'Nenhum texto de copy preenchido ainda.', p.length?p.slice(0,14).map(m=>({lbl:`${m.it.data||''} · ${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':copy'})):null); }
-  if(id==='copy-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const n=((c.copy[it.id]||{}).comentarios||[]).filter(x=>!x.resolvido).length; if(n) out.push({c,it,n}); })); return zaBot(out.length?'💬 Textos com comentário seu — toque para abrir:':'💬 Você não tem comentários abertos nos textos.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.n})`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':copy'})):null); }
+  if(id==='copy-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const n=baloesDe(c.copy[it.id]||{}).filter(x=>!x.resolvido&&x.autor===quemSou()).length; if(n) out.push({c,it,n}); })); return zaBot(out.length?'💬 Textos com comentário seu — toque para abrir:':'💬 Você não tem comentários abertos nos textos.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.n})`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':copy'})):null); }
   if(id==='des-ver'){ const p=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const d=c.design[it.id]; if(d&&(desMidias(d).length||d.enviadoEm)) p.push({c,it}); })); return zaBot(p.length?'📖 Escolha a arte para ver:':'Nenhuma arte enviada ainda.', p.length?p.slice(0,14).map(m=>({lbl:`${m.it.data||''} · ${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':design'})):null); }
   if(id==='des-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const cm=((c.design[it.id]||{}).comentarioDesign||'').trim(); if(cm) out.push({c,it}); })); return zaBot(out.length?'💬 Artes com comentário seu — toque para abrir:':'💬 Você não deixou comentários nas artes.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':design'})):null); }
   if(id==='db-posicionamento') return zaBot(`📍 **Posicionamento**\n${v(E.identidade.posicionamento)}`);
@@ -9112,7 +9551,7 @@ function zaQuery(id){
     if(id==='ciclo-falta'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign!=='aprovado'); return zaBot(p.length?`⏳ Falta aprovar em **${esc(f.periodo)}** (${p.length}):\n`+p.map(it=>`• ${it.data||''} ${it.titulo}`).join('\n'):`✅ Tudo aprovado em ${esc(f.periodo)}!`); }
     if(id==='ciclo-aprovados'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign==='aprovado'); return zaBot(p.length?`✅ Já aprovados em **${esc(f.periodo)}** (${p.length}):\n`+p.map(it=>`• ${it.data||''} ${it.titulo}`).join('\n'):`Nenhum conteúdo aprovado ainda em ${esc(f.periodo)}.`); }
     if(id==='ciclo-agenda'){ const ord=its.slice().sort((a,b)=>{ const pa=String(a.data||'').split('/'),pb=String(b.data||'').split('/'); return ((+pa[1]||0)*100+(+pa[0]||0))-((+pb[1]||0)*100+(+pb[0]||0)); }); return zaBot(ord.length?`🗓️ **Agenda — ${esc(f.periodo)}:**\n`+ord.map(it=>`• ${it.data||'--'} — ${it.titulo} (${it.formato||''})`).join('\n'):'Sem conteúdos neste ciclo.'); }
-    if(id==='ciclo-comentarios'){ const out=[]; its.forEach(it=>{ const nc=((f.copy[it.id]||{}).comentarios||[]).filter(x=>!x.resolvido).length; const cd=((f.design[it.id]||{}).comentarioDesign||'').trim(); const tg=[]; if(nc)tg.push('copy'); if(cd)tg.push('arte'); if(tg.length) out.push({it,tg}); }); return zaBot(out.length?`💬 Onde você comentou em **${esc(f.periodo)}** — toque para abrir:`:`💬 Nenhum comentário seu em ${esc(f.periodo)}.`, out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.tg.join('/')})`.slice(0,42),act:'pick:'+f.idx+':'+m.it.id})):null); }
+    if(id==='ciclo-comentarios'){ const out=[]; its.forEach(it=>{ const nc=baloesDe(f.copy[it.id]||{}).filter(x=>!x.resolvido&&x.autor===quemSou()).length; const cd=((f.design[it.id]||{}).comentarioDesign||'').trim(); const tg=[]; if(nc)tg.push('copy'); if(cd)tg.push('arte'); if(tg.length) out.push({it,tg}); }); return zaBot(out.length?`💬 Onde você comentou em **${esc(f.periodo)}** — toque para abrir:`:`💬 Nenhum comentário seu em ${esc(f.periodo)}.`, out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.tg.join('/')})`.slice(0,42),act:'pick:'+f.idx+':'+m.it.id})):null); }
     if(id==='ciclo-valida-design'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign!=='aprovado'); return zaBot(p.length?'👍 Escolha a arte para validar:':'✅ Nada pendente nas artes deste ciclo.', p.length?p.slice(0,14).map(it=>({lbl:`${it.data||''} · ${it.titulo}`.slice(0,42),act:'valdesign:'+f.idx+':'+it.id})).concat([{lbl:'Cancelar',act:'cancel'}]):null); }
     if(id==='ciclo-valida-copy'){ const p=its.filter(it=>(f.copy[it.id]||{}).statusGabi!=='aprovado'); return zaBot(p.length?'👍 Escolha o texto para validar:':'✅ Nada pendente nos textos deste ciclo.', p.length?p.slice(0,14).map(it=>({lbl:`${it.data||''} · ${it.titulo}`.slice(0,42),act:'valcopy:'+f.idx+':'+it.id})).concat([{lbl:'Cancelar',act:'cancel'}]):null); }
     if(id==='ciclo-metricas') return zaBot(zaTopConteudos([f], f.periodo));
