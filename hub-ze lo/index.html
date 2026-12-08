@@ -1085,7 +1085,7 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
   /* o planejador roda dentro de um iframe: precisa de altura de tela */
   .plan-iframe-wrap{height:calc(100vh - 210px);min-height:420px}
   /* nada pode vazar para os lados */
-  .tab-content{overflow-x:hidden}
+  .tab-content{overflow-x:hidden;overflow-x:clip}   /* clip corta igual sem virar caixa de rolagem (a barra do editor gruda) */
   .mx-table-wrap,.prev-wrap{overflow-x:auto}
   /* o botão do assistente cobria botões da página */
   .za-fab{width:44px;height:44px;font-size:18px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));opacity:.9}
@@ -1801,6 +1801,121 @@ span.tr-cancel{cursor:default}
 /* quem pede "reduzir movimento" no sistema não vê animação */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* ---------- Quadro de texto (Tiptap) — Bloco 2b, como na prévia (seção 8) ---------- */
+.barra-q{position:sticky;top:10px;z-index:25;margin:0 0 14px}
+.barra-q .barra-ed{border-radius:var(--r-card);box-shadow:var(--s-1)}
+.barra-q .barra-tabela:not([hidden]){margin-top:6px;border-radius:14px;box-shadow:var(--s-1)}
+.barra-ed,.barra-tabela{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:6px 8px}
+.barra-ed{min-height:50px;background:color-mix(in oklch, var(--sup) 92%, transparent);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.barra-tabela{background:var(--acao-suave)}
+.barra-tabela[hidden],.barra-dica[hidden]{display:none}
+.barra-tabela .rot-tab{display:inline-flex;align-items:center;gap:6px;margin:0 8px 0 4px;font-size:12.5px;font-weight:620;color:var(--acao-forte)}
+.barra-tabela .rot-tab .ph{width:16px;height:16px}
+.grupo-ed{display:flex;align-items:center;gap:2px;padding:0 6px;border-right:1px solid var(--linha)}
+.grupo-ed:first-child{padding-left:0}
+.grupo-ed:last-child{border-right:0}
+.bt-ed{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:36px;height:36px;padding:0 8px;border:0;border-radius:10px;
+  background:transparent;color:var(--texto-2);font:inherit;font-size:13px;font-weight:540;white-space:nowrap;cursor:pointer;transition:background var(--d-1),color var(--d-1)}
+.bt-ed .ph{width:19px;height:19px}
+.bt-ed[data-menu] > .ph:last-child{width:11px;height:11px;opacity:.55}
+.bt-ed .v-al{display:inline-flex}
+.bt-ed .v-al .ph{width:19px;height:19px;opacity:1}
+.bt-ed:hover{background:var(--sup-2);color:var(--texto)}
+.bt-ed[aria-pressed="true"],.bt-ed[aria-expanded="true"],.bt-ed.ativo{background:var(--acao-suave);color:var(--acao-forte)}
+.bt-ed:disabled{opacity:.32;cursor:default;background:transparent}
+.bt-ed.rotulo{min-width:104px;justify-content:space-between;padding:0 8px 0 11px;color:var(--texto)}
+.bt-ed.rotulo.curto{min-width:70px}
+.bt-ed.txt{gap:6px;padding:0 10px;font-size:12.5px}
+.bt-ed.txt .ph{width:16px;height:16px}
+.bt-ed .cor-barra{position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:2px;background:var(--cor-atual, var(--tinta))}
+.bt-ed .cor-barra.vazia{background:repeating-linear-gradient(135deg, var(--linha-2) 0 3px, transparent 3px 6px)}
+@media (hover:hover){
+  .bt-ed[data-dica]:hover::after{content:attr(data-dica);position:absolute;top:calc(100% + 7px);left:50%;translate:-50% 0;z-index:40;padding:5px 9px;border-radius:9px;
+    background:var(--tinta);color:var(--sup);font-size:11.5px;font-weight:520;white-space:nowrap;pointer-events:none}
+  .bt-ed[aria-expanded="true"]::after,.bt-ed:disabled::after{display:none}
+}
+.barra-dica{margin:6px 4px 0;font-size:12.5px;color:var(--texto-3)}
+.barra-dica:empty{display:none}
+.pop-ed{position:absolute;z-index:30;min-width:190px;max-width:calc(100% - 16px);padding:6px;border-radius:16px;background:var(--sup);box-shadow:var(--s-2);animation:popEd var(--d-2) var(--ease)}
+.pop-ed.pop-emoji{width:330px;max-height:min(60vh,420px);overflow:auto;overscroll-behavior:contain}
+@keyframes popEd{from{opacity:0;translate:0 -4px}}
+.pop-ed .op{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;text-align:left;font:inherit;font-size:14px;color:var(--texto);cursor:pointer}
+.pop-ed .op .ph{width:18px;height:18px;color:var(--texto-3)}
+.pop-ed .op:hover,.pop-ed .op:focus-visible{background:var(--sup-2);outline:none}
+.pop-ed .op[aria-checked="true"]{color:var(--acao-forte);font-weight:600}
+.pop-ed .op.f-titulo{font-size:19px;font-weight:690;letter-spacing:-.015em}
+.pop-ed .op.f-sub{font-size:16px;font-weight:640}
+.pop-ed .op.f-rodape{font-size:12.5px;color:var(--texto-3)}
+.pop-ed .tit-pop{padding:6px 10px 4px;font-size:12px;font-weight:600;color:var(--texto-3)}
+.cores{display:grid;grid-template-columns:repeat(4,34px);gap:6px;padding:4px 6px 6px}
+.cor-op{position:relative;width:34px;height:34px;border:0;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(33,30,24,.1);cursor:pointer}
+.cor-op[aria-checked="true"]{outline:2px solid var(--tinta);outline-offset:2px}
+.cor-op.sem{background:repeating-linear-gradient(135deg, var(--sup-2) 0 5px, var(--sup) 5px 10px)}
+.emojis{display:grid;grid-template-columns:repeat(8,36px);gap:2px;padding:2px 4px 4px}
+.emojis button{width:36px;height:36px;border:0;border-radius:9px;background:transparent;font-size:20px;line-height:1;cursor:pointer}
+.emojis button:hover,.emojis button:focus-visible{background:var(--sup-2);outline:none}
+.q-emo-busca{position:sticky;top:-6px;z-index:1;width:100%;height:38px;margin:0 0 4px;padding:0 12px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);font:inherit;font-size:14px}
+.form-link{display:grid;gap:8px;padding:8px;width:320px;max-width:100%}
+.form-link input{height:40px;padding:0 12px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);font:inherit;font-size:14px}
+.form-link input:focus,.q-emo-busca:focus{outline:none;border-color:var(--acao);box-shadow:0 0 0 3px color-mix(in oklch, var(--acao) 20%, transparent)}
+.form-link .acoes{display:flex;gap:6px;justify-content:flex-end}
+.btn-mini{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:var(--r-full);background:var(--sup-2);color:var(--texto);font:inherit;font-size:13px;font-weight:560;cursor:pointer}
+.btn-mini .ph{width:16px;height:16px}
+.btn-mini.ok{background:var(--acao);color:var(--sup)}
+
+/* o quadro em si (editor montado ou só a leitura) */
+.quadro-host{position:relative;border:1px solid var(--linha);border-radius:14px;background:var(--sup);transition:box-shadow var(--d-2),border-color var(--d-2)}
+.quadro-host.q-editavel:focus-within{border-color:var(--acao);box-shadow:0 0 0 3px color-mix(in oklch, var(--acao) 18%, transparent)}
+.quadro-host.q-ro{border-color:transparent;background:transparent}
+.quadro-host .ProseMirror,.quadro-host > .q-leitura{outline:none;padding:12px 16px 14px;min-height:64px;overflow-wrap:anywhere}
+.quadro-host.q-ro > .q-leitura{padding:0;min-height:0}
+.q-leitura,.quadro-host .ProseMirror{font-size:14.5px;line-height:1.6;color:var(--texto);white-space:pre-wrap}
+/* cada linha do texto é um parágrafo: sem espaço entre eles, como era o texto corrido */
+.q-leitura p,.quadro-host .ProseMirror p{margin:0;min-height:1.6em}
+.q-leitura .q-tit,.quadro-host .ProseMirror h2{margin:.5em 0 .2em;font-size:1.35rem;font-weight:690;letter-spacing:-.018em;line-height:1.2}
+.q-leitura h4.q-tit,.quadro-host .ProseMirror h3{margin:.45em 0 .15em;font-size:1.12rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.q-leitura > :first-child,.quadro-host .ProseMirror > :first-child{margin-top:0}
+.q-leitura p.rodape,.quadro-host .ProseMirror p.rodape{font-size:12.5px;line-height:1.5;color:var(--texto-3)}
+.q-leitura ul,.q-leitura ol,.quadro-host .ProseMirror ul,.quadro-host .ProseMirror ol{margin:.2em 0;padding-left:1.5em;white-space:normal}
+.q-leitura li > p,.quadro-host .ProseMirror li > p{white-space:pre-wrap}
+.q-leitura li::marker,.quadro-host .ProseMirror li::marker{color:var(--texto-3)}
+.q-leitura a,.quadro-host .ProseMirror a{color:var(--acao);text-decoration:underline;text-underline-offset:3px}
+.q-leitura sup,.q-leitura sub,.quadro-host .ProseMirror sup,.quadro-host .ProseMirror sub{font-size:.72em;line-height:0}
+.quadro-host .ProseMirror mark:not(.cmt),.q-grifo{border-radius:3px;padding:0 2px;color:inherit}
+.q-leitura img,.quadro-host .ProseMirror img{display:block;max-width:min(100%, 520px);height:auto;margin:10px 0;border-radius:12px}
+.q-leitura video,.quadro-host .ProseMirror video{display:block;width:min(100%, 520px);max-height:420px;margin:10px 0;border-radius:12px;background:#17140f}
+.q-midia{display:block}
+.quadro-host .ProseMirror .ProseMirror-selectednode{outline:3px solid var(--acao);outline-offset:2px}
+.q-tab,.quadro-host .ProseMirror .tableWrapper{overflow-x:auto;margin:10px 0;white-space:normal}
+.q-tab table,.quadro-host .ProseMirror table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.q-tab th,.q-tab td,.quadro-host .ProseMirror th,.quadro-host .ProseMirror td{position:relative;min-width:80px;padding:7px 11px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);vertical-align:top;text-align:left;white-space:pre-wrap}
+.q-tab tr > :last-child,.quadro-host .ProseMirror tr > :last-child{border-right:0}
+.q-tab tr:last-child > *,.quadro-host .ProseMirror tr:last-child > *{border-bottom:0}
+.q-tab th,.quadro-host .ProseMirror th{background:var(--sup-2);font-weight:620}
+.q-tab th p,.q-tab td p,.quadro-host .ProseMirror th p,.quadro-host .ProseMirror td p{margin:0}
+.quadro-host .ProseMirror .selectedCell::after{content:'';position:absolute;inset:0;background:color-mix(in oklch, var(--acao) 15%, transparent);pointer-events:none}
+.quadro-host .ProseMirror p.is-editor-empty:first-child::before{content:attr(data-placeholder);float:left;height:0;color:var(--texto-3);pointer-events:none}
+.q-vazio{color:var(--texto-3)}
+.anexo{display:flex;align-items:center;gap:12px;max-width:420px;margin:10px 0;padding:10px 14px 10px 10px;border-radius:14px;background:var(--sup);box-shadow:var(--s-1);color:var(--texto);text-decoration:none;white-space:normal}
+.anexo-ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:var(--terra-100);color:var(--terra-700);font-size:11px;font-weight:750;letter-spacing:.03em}
+.anexo-nome{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.anexo-tam{font-size:12.5px;color:var(--texto-3)}
+.q-pe{display:flex;justify-content:flex-end;padding:6px 14px 8px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--texto-3)}
+.q-contador.passou{color:var(--terra-700);font-weight:650}
+.q-aviso{margin:0;padding:10px 14px;border-radius:12px 12px 0 0;background:var(--terra-50);color:var(--terra-700);font-size:13px}
+.vblock .q-leitura{white-space:pre-wrap}
+@media (max-width:700px){
+  .barra-q{top:6px}
+  .barra-ed{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .barra-ed::-webkit-scrollbar{display:none}
+  .barra-tabela{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .quadro-host .ProseMirror,.q-leitura{font-size:16px}   /* 16px evita o zoom automático do iOS */
+  .pop-ed.pop-emoji{width:calc(100vw - 40px)}
+  .emojis{grid-template-columns:repeat(auto-fill,36px)}
+  /* tabela estreita: alarga e rola para o lado, em vez de partir as palavras */
+  .q-tab table,.quadro-host .ProseMirror table{table-layout:auto}
+  .q-tab th,.q-tab td,.quadro-host .ProseMirror th,.quadro-host .ProseMirror td{overflow-wrap:break-word;min-width:110px}
 }
 </style>
 </head>
@@ -3690,7 +3805,7 @@ function ensureIdeiaDoc(id){
 function renderIdeiaDoc(id){
   const el=document.getElementById('ideia-doc-'+id); if(!el) return;
   const i=ensureIdeiaDoc(id);
-  el.innerHTML=rtEditorHTML(id, i, 'texto', i.texto, 'Ângulo, referência, para quando faria sentido…', 'ideia');
+  el.innerHTML=quadroHTML('ideia', id, 'texto', 'Ângulo, referência, para quando faria sentido…', 'Detalhes da ideia');
   autoGrowScope(el);
 }
 function renderIdeias(){
@@ -3710,14 +3825,14 @@ function renderIdeias(){
     let body='';
     if(ab){
       const doc=`<div class="ata-doc" id="ideia-doc-${i.id}">${
-        rtEditorHTML(i.id, i, 'texto', i.texto, 'Ângulo, referência, para quando faria sentido…', 'ideia')}</div>`;
+        quadroHTML('ideia', i.id, 'texto', 'Ângulo, referência, para quando faria sentido…', 'Detalhes da ideia')}</div>`;
       body = pode
         ? `<div class="ata-item-body">
             <div class="ata-row"><label class="ata-lbl">Tipo</label>
               <select onchange="updateIdeia(${i.id},'tipo',this.value)">${IDEIA_TIPOS.map(x=>`<option value="${x.k}"${x.k===(i.tipo||'conteudo')?' selected':''}>${x.lbl}</option>`).join('')}</select></div>
             <div class="ata-row"><label class="ata-lbl">Ideia</label><input type="text" value="${esc(i.titulo||'')}" placeholder="Ex.: série sobre adaptação escolar" oninput="updateIdeia(${i.id},'titulo',this.value)"></div>
             <div class="ata-row"><label class="ata-lbl">Detalhes</label>
-              ${fmtbarHTML('ideia','ideia'+i.id,'selecione o texto e clique em N / I',true)}
+              ${barraEdHTML('#ideia-doc-'+i.id)}
               ${doc}
               <span class="ata-prog" id="ideia-prog-${i.id}"></span></div>
             <div class="ideia-acts">
@@ -3796,7 +3911,7 @@ function ensureAtaDoc(id){
 function renderAtaDoc(id){
   const el=document.getElementById('ata-doc-'+id); if(!el) return;
   const a=ensureAtaDoc(id);
-  el.innerHTML=rtEditorHTML(id, a, 'texto', a.texto, 'Cole a transcrição da reunião ou escreva os pontos discutidos…', 'ata');
+  el.innerHTML=quadroHTML('ata', id, 'texto', 'Cole a transcrição da reunião ou escreva os pontos discutidos…', 'Anotações da ata');
   autoGrowScope(el);
 }
 function renderAtas(){
@@ -3809,13 +3924,13 @@ function renderAtas(){
     let body='';
     if(ab){
       const doc=`<div class="ata-doc" id="ata-doc-${a.id}">${
-        rtEditorHTML(a.id, a, 'texto', a.texto, 'Cole a transcrição da reunião ou escreva os pontos discutidos…', 'ata')}</div>`;
+        quadroHTML('ata', a.id, 'texto', 'Cole a transcrição da reunião ou escreva os pontos discutidos…', 'Anotações da ata')}</div>`;
       body = pode
         ? `<div class="ata-item-body">
             <div class="ata-row"><label class="ata-lbl">Data</label><input type="date" value="${esc(a.data||'')}" onchange="updateAta(${a.id},'data',this.value)"></div>
             <div class="ata-row"><label class="ata-lbl">Título / assunto</label><input type="text" value="${esc(a.titulo||'')}" placeholder="Ex.: Alinhamento de junho" oninput="updateAta(${a.id},'titulo',this.value)"></div>
             <div class="ata-row"><label class="ata-lbl">Anotações</label>
-              ${fmtbarHTML('ata','ata'+a.id,'selecione o texto e clique em N / I',true)}
+              ${barraEdHTML('#ata-doc-'+a.id)}
               ${doc}
               <span class="ata-prog" id="ata-prog-${a.id}"></span></div>
             <button class="ata-del" onclick="removeAta(${a.id})">${ph('x')}Remover ata</button>
@@ -4467,7 +4582,7 @@ function pecaVistaHTML(it){
       <span class="peca-pos">${i >= 0 ? `${i + 1} de ${lista.length}` : ''}</span>
       <span class="peca-setas">${seta(ant, -1)}${seta(prox, 1)}</span>
     </div>`;
-  const extra = area === 'copy' ? copyDicaHTML() + (copyMode === 'edit' ? copyFmtbarHTML() : '') : designDicaHTML();
+  const extra = area === 'copy' ? copyDicaHTML() + (copyMode === 'edit' && ROLE === 'editor' ? barraEdHTML('#copy-cards') : '') : designDicaHTML();
   let card;
   if (area === 'design') card = `<div class="copy-card open peca-aberta" id="design-card-${id}">${designCardInner(it, getDesign(id))}</div>`;
   else { const c = getCopy(id); card = `<div class="copy-card open peca-aberta${ajustesAbertos(c) ? ' tem-ajuste' : ''}" id="copy-card-${id}">${cardInnerHTML(it, c)}</div>`; }
@@ -4960,6 +5075,34 @@ const PH = {
   'seal-check':'M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z',
   'sliders-horizontal':'M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z',
   'warning':'M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z',
+  // barra do editor de texto (2b)
+  'arrow-counter-clockwise':'M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z',
+  'arrow-clockwise':'M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z',
+  'text-b':'M178.48,115.7A44,44,0,0,0,148,40H80a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8h80a48,48,0,0,0,18.48-92.3ZM88,56h60a28,28,0,0,1,0,56H88Zm72,136H88V128h72a32,32,0,0,1,0,64Z',
+  'text-italic':'M200,56a8,8,0,0,1-8,8H157.77L115.1,192H144a8,8,0,0,1,0,16H64a8,8,0,0,1,0-16H98.23L140.9,64H112a8,8,0,0,1,0-16h80A8,8,0,0,1,200,56Z',
+  'text-underline':'M200,224a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,224Zm-72-24a64.07,64.07,0,0,0,64-64V56a8,8,0,0,0-16,0v80a48,48,0,0,1-96,0V56a8,8,0,0,0-16,0v80A64.07,64.07,0,0,0,128,200Z',
+  'text-strikethrough':'M224,128a8,8,0,0,1-8,8H175.93c9.19,7.11,16.07,17.2,16.07,32,0,13.34-7,25.7-19.75,34.79C160.33,211.31,144.61,216,128,216s-32.33-4.69-44.25-13.21C71,193.7,64,181.34,64,168a8,8,0,0,1,16,0c0,17.35,22,32,48,32s48-14.65,48-32c0-14.85-10.54-23.58-38.77-32H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM76.33,104a8,8,0,0,0,7.61-10.49A17.3,17.3,0,0,1,83.11,88c0-18.24,19.3-32,44.89-32,18.84,0,34.16,7.42,41,19.85a8,8,0,0,0,14-7.7C173.33,50.52,152.77,40,128,40,93.29,40,67.11,60.63,67.11,88a33.73,33.73,0,0,0,1.62,10.49A8,8,0,0,0,76.33,104Z',
+  'text-superscript':'M248,144a8,8,0,0,1-8,8H192a8,8,0,0,1-6.4-12.8l43.17-57.55a16,16,0,1,0-27.86-15,8,8,0,0,1-15.09-5.33,32,32,0,1,1,55.74,29.92L208,136h32A8,8,0,0,1,248,144ZM149.24,74a8,8,0,0,0-11.29.8L92,127.79l-45.95-53A8,8,0,0,0,34,85.24L81.41,140,34,194.76a8,8,0,0,0,12.1,10.48l46-53,45.95,53a8,8,0,1,0,12.1-10.48L102.59,140l47.46-54.76A8,8,0,0,0,149.24,74Z',
+  'text-subscript':'M248,208a8,8,0,0,1-8,8H192a8,8,0,0,1-6.4-12.8l43.17-57.56a16,16,0,1,0-27.86-15,8,8,0,0,1-15.09-5.34,32.18,32.18,0,0,1,4.63-8.59,32,32,0,0,1,51.11,38.52L208,200h32A8,8,0,0,1,248,208ZM149.24,50a8,8,0,0,0-11.29.81L92,103.78l-45.95-53A8,8,0,0,0,34,61.24L81.41,116,34,170.76a8,8,0,0,0,12.1,10.48l46-53,45.95,53a8,8,0,1,0,12.1-10.48L102.59,116l47.46-54.76A8,8,0,0,0,149.24,50Z',
+  'text-t-slash':'M213.38,221.92a8,8,0,0,1-11.3-.54L136,148.69V192h24a8,8,0,0,1,0,16H96a8,8,0,0,1,0-16h24V131.09L64,69.49V88a8,8,0,0,1-16,0V56a8,8,0,0,1,.72-3.31l-6.64-7.31A8,8,0,1,1,53.92,34.62l160,176A8,8,0,0,1,213.38,221.92ZM105.79,64H120V80.43a8,8,0,0,0,16,0V64h56V88a8,8,0,0,0,16,0V56a8,8,0,0,0-8-8H105.79a8,8,0,0,0,0,16Z',
+  'text-align-left':'M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64Zm8,48H168a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm176,24H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm-48,40H40a8,8,0,0,0,0,16H168a8,8,0,0,0,0-16Z',
+  'text-align-center':'M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64ZM64,96a8,8,0,0,0,0,16H192a8,8,0,0,0,0-16Zm152,40H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm-24,40H64a8,8,0,0,0,0,16H192a8,8,0,0,0,0-16Z',
+  'text-align-right':'M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64ZM216,96H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,40H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,40H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z',
+  'text-align-justify':'M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64ZM216,96H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,40H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,40H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z',
+  'list-bullets':'M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z',
+  'list-numbers':'M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z',
+  'text-outdent':'M224,128a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM112,72H216a8,8,0,0,0,0-16H112a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM72,144a8,8,0,0,0,5.66-13.66L43.31,96,77.66,61.66A8,8,0,0,0,66.34,50.34l-40,40a8,8,0,0,0,0,11.32l40,40A8,8,0,0,0,72,144Z',
+  'text-indent':'M224,128a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM112,72H216a8,8,0,0,0,0-16H112a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM34.34,141.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0,0-11.32l-40-40A8,8,0,0,0,34.34,61.66L68.69,96,34.34,130.34A8,8,0,0,0,34.34,141.66Z',
+  'text-a-underline':'M60.59,175.24a8,8,0,0,0,10.65-3.83L87.9,136h80.2l16.66,35.41a8,8,0,1,0,14.48-6.82l-64-136a8,8,0,0,0-14.48,0l-64,136A8,8,0,0,0,60.59,175.24ZM128,50.79,160.57,120H95.43ZM224,216a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,216Z',
+  'highlighter':'M253.66,106.34a8,8,0,0,0-11.32,0L192,156.69,107.31,72l50.35-50.34a8,8,0,1,0-11.32-11.32L96,60.69A16,16,0,0,0,93.18,79.5L72,100.69a16,16,0,0,0,0,22.62L76.69,128,18.34,186.34a8,8,0,0,0,3.13,13.25l72,24A7.88,7.88,0,0,0,96,224a8,8,0,0,0,5.66-2.34L136,187.31l4.69,4.69a16,16,0,0,0,22.62,0l21.19-21.18A16,16,0,0,0,203.31,168l50.35-50.34A8,8,0,0,0,253.66,106.34ZM93.84,206.85l-55-18.35L88,139.31,124.69,176ZM152,180.69,83.31,112,104,91.31,172.69,160Z',
+  'link-break':'M198.63,57.37a32,32,0,0,0-45.19-.06L141.79,69.52a8,8,0,0,1-11.58-11l11.72-12.29a1.59,1.59,0,0,1,.13-.13,48,48,0,0,1,67.88,67.88,1.59,1.59,0,0,1-.13.13l-12.29,11.72a8,8,0,0,1-11-11.58l12.21-11.65A32,32,0,0,0,198.63,57.37ZM114.21,186.48l-11.65,12.21a32,32,0,0,1-45.25-45.25l12.21-11.65a8,8,0,0,0-11-11.58L46.19,141.93a1.59,1.59,0,0,0-.13.13,48,48,0,0,0,67.88,67.88,1.59,1.59,0,0,0,.13-.13l11.72-12.29a8,8,0,1,0-11.58-11ZM216,152H192a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16ZM40,104H64a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm120,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V192A8,8,0,0,0,160,184ZM96,72a8,8,0,0,0,8-8V40a8,8,0,0,0-16,0V64A8,8,0,0,0,96,72Z',
+  'video-camera':'M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z',
+  'file-pdf':'M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z',
+  'rows-plus-top':'M208,160H48a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V176A16,16,0,0,0,208,160Zm0,40H48V176H208v24Zm0-112H48a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V104A16,16,0,0,0,208,88Zm0,40H48V104H208v24ZM96,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H136V64a8,8,0,0,1-16,0V48H104A8,8,0,0,1,96,40Z',
+  'rows-plus-bottom':'M208,112H48a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V128A16,16,0,0,0,208,112Zm0,40H48V128H208v24Zm0-112H48A16,16,0,0,0,32,56V80A16,16,0,0,0,48,96H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,40H48V56H208V80ZM160,216a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V224H104a8,8,0,0,1,0-16h16V192a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,216Z',
+  'columns-plus-left':'M128,32H104A16,16,0,0,0,88,48V208a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V48A16,16,0,0,0,128,32Zm0,176H104V48h24ZM200,32H176a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H176V48h24ZM72,128a8,8,0,0,1-8,8H48v16a8,8,0,0,1-16,0V136H16a8,8,0,0,1,0-16H32V104a8,8,0,0,1,16,0v16H64A8,8,0,0,1,72,128Z',
+  'columns-plus-right':'M80,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16V48A16,16,0,0,0,80,32Zm0,176H56V48H80ZM152,32H128a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V48A16,16,0,0,0,152,32Zm0,176H128V48h24Zm96-80a8,8,0,0,1-8,8H224v16a8,8,0,0,1-16,0V136H192a8,8,0,0,1,0-16h16V104a8,8,0,0,1,16,0v16h16A8,8,0,0,1,248,128Z',
+  'text-h':'M208,56V200a8,8,0,0,1-16,0V136H64v64a8,8,0,0,1-16,0V56a8,8,0,0,1,16,0v64H192V56a8,8,0,0,1,16,0Z',
 };
 function ph(nome){ return `<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="${PH[nome] || ''}"/></svg>`; }
 // ── Um modo só (regra de abertura, todas as abas) ─────────────────────────────
@@ -6109,12 +6252,758 @@ window.rtRemoverWidget = function(ev, id, tipo, n){
   f.salvar();
   rtRedesenhar(id, block, at, escopo);
 };
+// ══════════════════════════════════════════════════════════════════════════════
+// QUADRO DE TEXTO (Tiptap 3) — Bloco 2b
+// ══════════════════════════════════════════════════════════════════════════════
+// O texto puro continua sendo gravado onde sempre esteve (slides[i].texto, reels, blog,
+// legenda, ata.texto, ideia.texto): a importação do time de agentes, os e-mails, a busca,
+// o assistente e os comentários da Gabi (posições no texto) dependem dele. Ao lado vai a
+// versão formatada — `fmt`, o documento do Tiptap em JSON —, que só vale enquanto o texto
+// que ela produz for IGUAL ao texto gravado. Se alguém trocar o texto por fora (importação,
+// aba aberta antes do deploy), a versão formatada é descartada e refeita a partir do
+// texto: some a formatação daquele campo, nunca o texto.
+// A legenda não tem versão formatada: o Instagram só aceita texto, emoji e quebra de linha.
+const TIPTAP_URL = './vendor/tiptap-3.35.1.js';
+let _tiptap = null;
+function tiptap(){ return _tiptap || (_tiptap = import(TIPTAP_URL).catch(e => { _tiptap = null; throw e; })); }
+
+// ── Onde mora a versão formatada de cada campo ────────────────────────────────
+const FMT_CAMPO = { reels: 'reelsFmt', blog: 'blogFmt', texto: 'fmt' };
+function fmtDoBloco(d, block){
+  if (!d) return '';
+  if (String(block).startsWith('slide:')) { const s = (d.slides || [])[+block.split(':')[1]]; return (s && s.fmt) || ''; }
+  return d[FMT_CAMPO[block]] || '';
+}
+function gravarFmt(d, block, fmt){
+  if (!d) return;
+  if (String(block).startsWith('slide:')) { const s = (d.slides || [])[+block.split(':')[1]]; if (s) s.fmt = fmt; return; }
+  if (FMT_CAMPO[block]) d[FMT_CAMPO[block]] = fmt;
+}
+
+// ── Texto puro → documento ────────────────────────────────────────────────────
+// Cada linha vira um parágrafo (linha vazia = parágrafo vazio), então o texto que sai de
+// volta é o mesmo. [tabela N], [imagem N] e [colunas N] viram o bloco de verdade; linhas
+// seguidas de "| a | b |" viram tabela (é assim que a validação antiga já as mostrava).
+const qPar = (t) => t ? { type: 'paragraph', content: [{ type: 'text', text: t }] } : { type: 'paragraph' };
+function qCelula(tipo, t){ return { type: tipo, content: String(t ?? '').trim().split('\n').map(s => qPar(s.trim())) }; }   // aparado como a leitura de '| a | b |'
+function qTabela(cab, linhas){
+  const rows = [];
+  if (cab && cab.length) rows.push({ type: 'tableRow', content: cab.map(x => qCelula('tableHeader', x)) });
+  (linhas || []).forEach(l => rows.push({ type: 'tableRow', content: (l.length ? l : ['']).map(x => qCelula('tableCell', x)) }));
+  if (!rows.length) rows.push({ type: 'tableRow', content: [qCelula('tableCell', '')] });
+  const n = Math.max(...rows.map(r => r.content.length));   // a tabela do editor é retangular
+  rows.forEach(r => { const t = r.content[0].type; while (r.content.length < n) r.content.push(qCelula(t, '')); });
+  return { type: 'table', content: rows };
+}
+function qWidget(tipo, n, d){
+  if (tipo === 'tabela') {
+    const t = ((d && d.tabelas) || [])[n]; if (!t) return null;
+    const out = [];
+    if (t.titulo) out.push({ type: 'paragraph', content: [{ type: 'text', text: t.titulo, marks: [{ type: 'bold' }] }] });
+    out.push(qTabela(t.cols || [], (t.rows || []).map(celsDa)));
+    return out;
+  }
+  if (tipo === 'imagem') {
+    const im = ((d && d.imagens) || [])[n]; if (!im || !im.url) return null;
+    return [{ type: 'image', attrs: { src: im.url, alt: im.legenda || '', n: n + 1 } }];
+  }
+  if (tipo === 'colunas') {
+    const b = ((d && d.colunas) || [])[n], it = (b && b.itens) || []; if (!it.length) return null;
+    return [qTabela(it.map(c => c.titulo || ''), [it.map(c => c.icone || ''), it.map(c => c.subtitulo || ''), it.map(c => c.apoio || '')])];
+  }
+  return null;
+}
+const qLinhaTab = (l) => /^\s*\|.*\|\s*$/.test(l);
+const qCelsPipe = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+function quadroDoTexto(texto, d){
+  const linhas = String(texto ?? '').replace(/\r/g, '').split('\n'), out = [];
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i];
+    if (qLinhaTab(l) && i + 1 < linhas.length && qLinhaTab(linhas[i + 1])) {
+      const bloco = [];
+      while (i < linhas.length && qLinhaTab(linhas[i])) bloco.push(linhas[i++]);
+      i--;
+      const rows = bloco.map(qCelsPipe).filter(r => !r.every(x => /^:?-+:?$/.test(x)));   // tira só a linha "|---|"; linha vazia fica
+      if (rows.length) { out.push(qTabela(rows[0], rows.slice(1))); continue; }
+    }
+    const re = /\[(tabela|imagem|colunas) (\d+)\]/g; let m, ult = 0, achou = false;
+    while ((m = re.exec(l)) !== null) {
+      const w = qWidget(m[1], +m[2] - 1, d); if (!w) continue;   // marca sem dono fica como texto
+      const antes = l.slice(ult, m.index); if (antes.trim()) out.push(qPar(antes));
+      // Tabela antiga: na leitura conta como a marca "[tabela N]" do texto guardado (é ali que
+      // estão as posições dos comentários da Gabi). O editor ignora os campos com "_".
+      if (m[1] !== 'imagem') w.forEach((x, k) => { if (k) x._junto = true; else x._marca = m[0]; });
+      out.push(...w); ult = m.index + m[0].length; achou = true;
+    }
+    if (!achou) { out.push(qPar(l)); continue; }
+    const resto = l.slice(ult); if (resto.trim()) out.push(qPar(resto));
+  }
+  return { type: 'doc', content: out.length ? out : [qPar('')] };
+}
+// Legenda: só parágrafos (o Instagram não tem tabela nem imagem no meio do texto).
+function quadroSimplesDoTexto(texto){
+  return { type: 'doc', content: String(texto ?? '').replace(/\r/g, '').split('\n').map(qPar) };
+}
+
+// ── Documento → texto puro (e o mapa de posições) ─────────────────────────────
+// Anda no documento na ordem do texto. `txt` recebe o que foi digitado (com a posição no
+// documento do editor); `src` recebe o que só existe no texto puro: a quebra entre blocos,
+// "• " e "1. " das listas, "| " das tabelas e as marcas [imagem N]. As duas saídas juntas,
+// em ordem, SÃO o texto gravado — e é por elas que a leitura e os grifos contam posição.
+function andarQuadro(doc, cb){
+  const nada = () => {};
+  const txt = cb.txt || nada, src = cb.src || nada, abre = cb.abre || nada, fecha = cb.fecha || nada;
+  const inline = (no, pos) => {
+    if (no.type === 'text') { const s = no.text || ''; txt(s, pos, no.marks || []); return s.length; }
+    if (no.type === 'hardBreak') { src('\n', no); return 1; }
+    return 1;
+  };
+  function bloco(no, pos, ctx){
+    const t = no.type, a = no.attrs || {};
+    const marcaMidia = t === 'image' ? (a.n ? `[imagem ${a.n}]` : '[imagem]') : t === 'video' ? '[vídeo]' : t === 'anexo' ? `[PDF: ${a.nome || 'arquivo'}]` : null;
+    if (marcaMidia !== null) { if (ctx.antes) src(ctx.antes); src(marcaMidia, no); return 1; }
+    abre(no, ctx);
+    let p = pos + 1;
+    const filhos = no.content || [];
+    // O separador que vem antes deste bloco. Tabela, linha e lista não guardam texto
+    // solto (o navegador tiraria um <span> de dentro de <table>): passam para o 1º filho.
+    const repassa = t === 'table' || t === 'tableRow' || t === 'bulletList' || t === 'orderedList';
+    const herda = repassa ? (ctx.antes || '') : '';
+    if (ctx.antes && !repassa) src(ctx.antes);
+    if (t === 'paragraph' || t === 'heading') {
+      for (const f of filhos) p += inline(f, p);
+    } else if (t === 'bulletList' || t === 'orderedList') {
+      const ini = a.start || 1, nivel = ctx.nivel || 0;
+      filhos.forEach((li, k) => {
+        const marca = '  '.repeat(nivel) + (t === 'bulletList' ? '• ' : `${ini + k}. `);
+        p += bloco(li, p, { nivel, antes: (k ? '\n' : herda) + marca });
+      });
+    } else if (t === 'listItem') {
+      filhos.forEach((f, k) => {
+        const lista = f.type === 'bulletList' || f.type === 'orderedList';
+        p += bloco(f, p, { nivel: (ctx.nivel || 0) + (lista ? 1 : 0), antes: k ? '\n' : '' });
+      });
+    } else if (t === 'table') {
+      filhos.forEach((row, k) => { p += bloco(row, p, { antes: k ? '\n' : herda }); });
+    } else if (t === 'tableRow') {
+      const n = filhos.length;
+      filhos.forEach((cel, k) => { p += bloco(cel, p, { antes: k ? ' | ' : herda + '| ', depois: k === n - 1 ? ' |' : '' }); });
+    } else if (t === 'tableCell' || t === 'tableHeader') {
+      filhos.forEach((f, k) => { p += bloco(f, p, { antes: k ? ' ' : '' }); });
+    } else {
+      filhos.forEach((f, k) => { p += bloco(f, p, { antes: k ? '\n' : '' }); });
+    }
+    if (ctx.depois) src(ctx.depois);
+    fecha(no, ctx);
+    return p - pos + 1;
+  }
+  let p = 0;
+  const topo = (doc && doc.content) || [];
+  topo.forEach((f, k) => {
+    if (f._junto) return;
+    if (f._marca) {
+      const grupo = [f]; for (let j = k + 1; j < topo.length && topo[j]._junto; j++) grupo.push(topo[j]);
+      if (k) src('\n');
+      src(f._marca, { type: 'widget', content: grupo.map(({ _marca, _junto, ...x }) => x) });
+      return;
+    }
+    p += bloco(f, p, { antes: k ? '\n' : '' });
+  });
+}
+function textoDoQuadro(doc){ let s = ''; andarQuadro(doc, { txt: x => { s += x; }, src: x => { s += x; } }); return s; }
+function segmentosDoQuadro(doc){
+  const segs = []; let off = 0;
+  andarQuadro(doc, { txt: (x, pos) => { segs.push({ off, pos, len: x.length }); off += x.length; }, src: x => { off += x.length; } });
+  return segs;
+}
+const qNorm = (s) => String(s ?? '').replace(/\r/g, '').replace(/ /g, ' ');
+// A versão formatada de um campo, se ainda vale; senão, a refeita a partir do texto.
+function docDoBloco(d, block, texto){
+  const f = fmtDoBloco(d, block);
+  if (f) {
+    try { const j = JSON.parse(f); if (j && j.type === 'doc' && qNorm(textoDoQuadro(j)) === qNorm(texto)) return j; }
+    catch (e) {}
+  }
+  return quadroDoTexto(texto, d);
+}
+
+// ── Leitura (validação, quem só lê) ───────────────────────────────────────────
+// HTML montado aqui, só com marcas e atributos conhecidos — nunca o HTML vindo do banco.
+// O que só existe no texto puro vai num <span class="vsrc"> escondido, para a contagem de
+// posição do comentário da Gabi (offsetInBlock) bater com o texto gravado; imagem, vídeo
+// e PDF vão em .vrender (fora da contagem, como antes).
+const Q_COR = /^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i;
+const Q_TAM = /^\d{1,2}(\.\d+)?px$/;
+const Q_URL = /^(https?:\/\/|mailto:)/i;
+function qMarcas(marks){
+  let ab = '', fe = '';
+  for (const m of marks || []) {
+    const a = m.attrs || {}; let o = '', c = '';
+    if (m.type === 'bold') { o = '<strong>'; c = '</strong>'; }
+    else if (m.type === 'italic') { o = '<em>'; c = '</em>'; }
+    else if (m.type === 'underline') { o = '<u>'; c = '</u>'; }
+    else if (m.type === 'strike') { o = '<s>'; c = '</s>'; }
+    else if (m.type === 'superscript') { o = '<sup>'; c = '</sup>'; }
+    else if (m.type === 'subscript') { o = '<sub>'; c = '</sub>'; }
+    else if (m.type === 'link' && Q_URL.test(a.href || '')) { o = `<a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">`; c = '</a>'; }
+    else if (m.type === 'textStyle') {
+      const st = (Q_COR.test(a.color || '') ? `color:${a.color};` : '') + (Q_TAM.test(a.fontSize || '') ? `font-size:${a.fontSize};` : '');
+      if (st) { o = `<span style="${st}">`; c = '</span>'; }
+    }
+    else if (m.type === 'highlight' && Q_COR.test(a.color || '')) { o = `<span class="q-grifo" style="background-color:${a.color}">`; c = '</span>'; }
+    ab += o; fe = c + fe;
+  }
+  return [ab, fe];
+}
+function qBlocoAttrs(no){
+  const a = no.attrs || {}, st = [];
+  if (['center', 'right', 'justify'].includes(a.textAlign)) st.push(`text-align:${a.textAlign}`);
+  const r = Math.max(0, Math.min(6, a.recuo | 0)); if (r) st.push(`margin-left:${r * 28}px`);
+  return (a.estilo === 'rodape' ? ' class="rodape"' : '') + (st.length ? ` style="${st.join(';')}"` : '');
+}
+function qMidiaHTML(no){
+  const a = no.attrs || {};
+  if (no.type === 'image') return Q_URL.test(a.src || '') ? `<span class="vrender q-midia"><img src="${esc(a.src)}" alt="${esc(a.alt || '')}" loading="lazy"></span>` : '';
+  if (no.type === 'video') return Q_URL.test(a.src || '') ? `<span class="vrender q-midia"><video src="${esc(a.src)}" controls preload="metadata"></video></span>` : '';
+  if (no.type === 'widget') return `<div class="vrender q-widget">${leituraHTML({ type: 'doc', content: no.content || [] }, [])}</div>`;
+  if (no.type === 'anexo') return Q_URL.test(a.href || '') ? `<a class="vrender anexo" href="${esc(a.href)}" target="_blank" rel="noopener noreferrer"><span class="anexo-ic">PDF</span><span class="anexo-nome">${esc(a.nome || 'arquivo.pdf')}</span><span class="anexo-tam">${esc(a.tamanho || '')}</span></a>` : '';
+  return '';
+}
+// grifos: [{ini, fim, cid, dica}] em posições do texto puro
+function leituraHTML(doc, grifos){
+  const gs = (grifos || []).filter(g => g.fim > g.ini).sort((a, b) => a.ini - b.ini);
+  let html = '', off = 0;
+  const TAG = { paragraph: 'p', bulletList: 'ul', orderedList: 'ol', listItem: 'li', tableRow: 'tr', tableCell: 'td', tableHeader: 'th' };
+  andarQuadro(doc, {
+    txt: (s, pos, marks) => {
+      const [ab, fe] = qMarcas(marks);
+      let i = 0;
+      while (i < s.length) {
+        const a = off + i, g = gs.find(x => x.ini <= a && a < x.fim);
+        const prox = g ? g.fim : gs.reduce((m, x) => (x.ini > a ? Math.min(m, x.ini) : m), Infinity);
+        const j = Math.min(s.length, prox - off), pedaco = ab + esc(s.slice(i, j)) + fe;
+        html += g ? `<mark class="cmt" data-cid="${esc(g.cid)}" title="${esc(g.dica || '')}" onclick="focarComentario('${esc(g.cid)}')">${pedaco}</mark>` : pedaco;
+        i = j;
+      }
+      off += s.length;
+    },
+    src: (s, no) => {
+      html += `<span class="vsrc${no && no.type === 'widget' ? ' vsrc-w' : ''}">${esc(s)}</span>`;
+      if (no && no.type === 'hardBreak') html += '<br>';
+      else if (no && no.type) html += qMidiaHTML(no);
+      off += s.length;
+    },
+    abre: (no) => {
+      const t = no.type;
+      if (t === 'heading') html += `<h${no.attrs && no.attrs.level === 3 ? 4 : 3} class="q-tit"${qBlocoAttrs(no)}>`;
+      else if (t === 'table') html += '<div class="q-tab"><table>';
+      else if (t === 'orderedList') html += `<ol start="${Math.max(1, (no.attrs && no.attrs.start) | 0 || 1)}">`;
+      else if (TAG[t]) html += `<${TAG[t]}${t === 'paragraph' ? qBlocoAttrs(no) : ''}>`;
+      else html += '<div>';
+    },
+    fecha: (no) => {
+      const t = no.type;
+      if (t === 'heading') html += `</h${no.attrs && no.attrs.level === 3 ? 4 : 3}>`;
+      else if (t === 'table') html += '</table></div>';
+      else html += `</${TAG[t] || 'div'}>`;
+    },
+  });
+  return html;
+}
+// Comentários abertos de um bloco → trechos a grifar (re-ancorados pela citação).
+function grifosDoTexto(cms, texto){
+  return (cms || []).map(g => { const a = ancoraDoComentario(texto, g);
+    return (a && a.start < a.end) ? { ini: a.start, fim: a.end, cid: g.id, dica: (g.autor || 'Gabi') + ': ' + (g.texto || '') } : null; }).filter(Boolean);
+}
+
+// ── Fontes: quem lê e grava cada campo ────────────────────────────────────────
+const QUADRO_FONTES = {
+  copy: {
+    ler:      (id) => getCopy(id),
+    d:        (id) => ensureCopy(id),
+    texto:    (id, b) => blockText(getCopy(id), b),
+    gravar:   (id, b, txt) => rtGravarTexto(id, b, txt),
+    salvar:   () => agendarSaveCopy(),
+    editavel: () => copyMode === 'edit' && ROLE === 'editor',
+    simples:  (b) => b === 'legenda',
+    // tabela, imagem, vídeo e PDF são instrução de diagramação: só no texto da arte
+    midia:    (b) => blocoEhArte(b),
+    ondeMidia: 'no texto da arte (slide ou roteiro do reels)',
+    grifos:   (id, b) => grifosDoBloco(getCopy(id), b),
+  },
+  ata: {
+    ler: (id) => ensureAtaDoc(id), d: (id) => ensureAtaDoc(id),
+    texto: (id) => ensureAtaDoc(id).texto || '',
+    gravar: (id, b, txt) => { ensureAtaDoc(id).texto = txt; },
+    salvar: () => agendarSalvamento(), editavel: () => atasPodeEditar(),
+    simples: () => false, midia: () => true, ondeMidia: '', grifos: () => [],
+  },
+  ideia: {
+    ler: (id) => ensureIdeiaDoc(id), d: (id) => ensureIdeiaDoc(id),
+    texto: (id) => ensureIdeiaDoc(id).texto || '',
+    gravar: (id, b, txt) => { ensureIdeiaDoc(id).texto = txt; },
+    salvar: () => agendarSalvamento(), editavel: () => ideiasPodeEditar(),
+    simples: () => false, midia: () => true, ondeMidia: '', grifos: () => [],
+  },
+};
+
+// O lugar do editor na página. Já vem com a leitura desenhada: aparece na hora, e o
+// Tiptap toma o lugar dela assim que carrega (só para quem pode editar).
+function quadroHTML(fonte, id, block, placeholder, rotulo){
+  const f = QUADRO_FONTES[fonte], simples = f.simples(block), editavel = f.editavel();
+  const texto = f.texto(id, block), d = f.ler(id);
+  const doc = simples ? quadroSimplesDoTexto(texto) : docDoBloco(d, block, texto);
+  const corpo = texto ? leituraHTML(doc, grifosDoTexto(f.grifos(id, block), texto))
+    : (editavel ? `<p class="q-vazio">${esc(placeholder || '')}</p>` : '<span class="vblock-empty">— sem texto —</span>');
+  return `<div class="quadro-host${simples ? ' q-simples' : ''}${editavel ? ' q-editavel' : ' q-ro'}" data-qf="${fonte}" data-qid="${+id}" data-qb="${esc(block)}" data-qph="${esc(placeholder || '')}" data-qrot="${esc(rotulo || '')}"><div class="q-leitura">${corpo}</div>${simples && editavel ? `<div class="q-pe"><span class="q-contador"></span></div>` : ''}</div>`;
+}
+
+// ── Montagem ──────────────────────────────────────────────────────────────────
+// Os cards são redesenhados por innerHTML (snapshot do banco, troca de peça). Um
+// observador acha os lugares novos e monta o editor; o que saiu da página é desmontado.
+const quadros = new Map();      // host → { ed, host, fonte, id, block, simples, midia }
+let quadroAtivo = null;         // último em que o cursor esteve: é nele que a barra age
+const LIMITE_LEGENDA = 2200;
+function desmontarSoltos(){
+  for (const [host, q] of quadros) if (!host.isConnected) {
+    try { q.ed.destroy(); } catch (e) {}
+    quadros.delete(host); if (quadroAtivo === q) quadroAtivo = null;
+  }
+}
+let qAgendado = false;
+function agendarQuadros(){ if (qAgendado) return; qAgendado = true; queueMicrotask(() => { qAgendado = false; montarQuadros(); }); }
+function montarQuadros(){
+  desmontarSoltos();
+  const hosts = [...document.querySelectorAll('.quadro-host.q-editavel:not([data-montado])')];
+  if (!hosts.length) return;
+  hosts.forEach(h => { h.dataset.montado = 'carregando'; });
+  tiptap().then(tt => {
+    hosts.forEach(h => { if (h.isConnected && h.dataset.montado === 'carregando') { try { montarQuadro(tt, h); } catch (e) { console.error(e); h.dataset.montado = 'erro'; } } });
+    atualizarBarras();
+  }).catch(e => {
+    console.error(e);
+    hosts.forEach(h => { h.dataset.montado = 'erro'; h.insertAdjacentHTML('afterbegin', '<p class="q-aviso">Não consegui carregar o editor de texto. Recarregue a página para editar.</p>'); });
+  });
+}
+new MutationObserver(agendarQuadros).observe(document.documentElement, { childList: true, subtree: true });
+
+let _qExt = null;
+function qExtensoes(tt){
+  if (_qExt) return _qExt;
+  const { Extension, Node, mergeAttributes } = tt;
+  // recuo (o Tiptap não traz) e o estilo "rodapé" do parágrafo — como na prévia
+  const Recuo = Extension.create({
+    name: 'recuo',
+    addGlobalAttributes(){ return [
+      { types: ['paragraph', 'heading'], attributes: { recuo: { default: 0,
+        parseHTML: el => Math.min(6, parseInt(el.getAttribute('data-recuo') || '0', 10) || 0),
+        renderHTML: a => a.recuo ? { 'data-recuo': a.recuo, style: `margin-left:${a.recuo * 28}px` } : {} } } },
+      { types: ['paragraph'], attributes: { estilo: { default: null,
+        parseHTML: el => el.classList.contains('rodape') ? 'rodape' : null,
+        renderHTML: a => a.estilo === 'rodape' ? { class: 'rodape' } : {} } } },
+    ]; },
+    addCommands(){ return {
+      recuo: delta => ({ state, tr, dispatch }) => {
+        let mudou = false;
+        state.doc.nodesBetween(state.selection.from, state.selection.to, (no, pos) => {
+          if (no.type.name !== 'paragraph' && no.type.name !== 'heading') return;
+          const v = Math.max(0, Math.min(6, (no.attrs.recuo || 0) + delta));
+          if (v !== no.attrs.recuo) { tr.setNodeMarkup(pos, undefined, { ...no.attrs, recuo: v }); mudou = true; }
+          return false;
+        });
+        if (mudou && dispatch) dispatch(tr);
+        return mudou;
+      },
+    }; },
+  });
+  const Video = Node.create({
+    name: 'video', group: 'block', atom: true, draggable: true,
+    addAttributes(){ return { src: { default: null } }; },
+    parseHTML(){ return [{ tag: 'video[src]' }]; },
+    renderHTML({ HTMLAttributes }){ return ['video', mergeAttributes(HTMLAttributes, { controls: 'true', preload: 'metadata' })]; },
+  });
+  const Anexo = Node.create({
+    name: 'anexo', group: 'block', atom: true, draggable: true,
+    addAttributes(){ return { href: { default: null }, nome: { default: 'arquivo.pdf' }, tamanho: { default: '' } }; },
+    parseHTML(){ return [{ tag: 'a[data-anexo]', priority: 1000, getAttrs: el => ({ href: el.getAttribute('href'), nome: el.dataset.nome, tamanho: el.dataset.tamanho }) }]; },
+    renderHTML({ node }){ const a = node.attrs; return ['a', { href: a.href, 'data-anexo': '', 'data-nome': a.nome, 'data-tamanho': a.tamanho, class: 'anexo', target: '_blank', rel: 'noopener noreferrer' },
+      ['span', { class: 'anexo-ic' }, 'PDF'], ['span', { class: 'anexo-nome' }, a.nome], ['span', { class: 'anexo-tam' }, a.tamanho]]; },
+  });
+  // imagem com o número dela na galeria do conteúdo ("imagem N")
+  const Imagem = tt.Image.extend({
+    addAttributes(){ return { ...this.parent?.(), n: { default: null,
+      parseHTML: el => parseInt(el.getAttribute('data-n') || '', 10) || null,
+      renderHTML: a => a.n ? { 'data-n': a.n } : {} } }; },
+  });
+  return (_qExt = { Recuo, Video, Anexo, Imagem });
+}
+// Comentários abertos da Gabi grifados também na edição (como já era).
+function qExtGrifos(tt, q){
+  return tt.Extension.create({ name: 'grifosGabi', addProseMirrorPlugins(){ return [ new tt.Plugin({
+    key: new tt.PluginKey('grifosGabi'),
+    props: { decorations(state){
+      const f = QUADRO_FONTES[q.fonte], cms = f.grifos(q.id, q.block);
+      if (!cms.length) return null;
+      const json = state.doc.toJSON(), gs = grifosDoTexto(cms, textoDoQuadro(json));
+      if (!gs.length) return null;
+      const segs = segmentosDoQuadro(json), decos = [];
+      for (const g of gs) for (const s of segs) {
+        const a = Math.max(g.ini, s.off), b = Math.min(g.fim, s.off + s.len);
+        if (b > a) decos.push(tt.Decoration.inline(s.pos + a - s.off, s.pos + b - s.off, { nodeName: 'mark', class: 'cmt rt-cmt', 'data-cid': g.cid, title: g.dica }));
+      }
+      return tt.DecorationSet.create(state.doc, decos);
+    } },
+  }) ]; } });
+}
+function montarQuadro(tt, host){
+  const fonte = host.dataset.qf, f = QUADRO_FONTES[fonte]; if (!f) return;
+  const id = +host.dataset.qid, block = host.dataset.qb || 'texto', simples = f.simples(block);
+  const texto = f.texto(id, block);
+  const conteudo = simples ? quadroSimplesDoTexto(texto) : docDoBloco(f.ler(id), block, texto);
+  const q = { host, fonte, id, block, simples, midia: !simples && f.midia(block), ed: null };
+  const X = qExtensoes(tt), ph0 = host.dataset.qph || 'Escreva aqui…';
+  const extensoes = simples
+    ? [ tt.StarterKit.configure({ heading: false, bold: false, italic: false, underline: false, strike: false, code: false, codeBlock: false, blockquote: false,
+          horizontalRule: false, bulletList: false, orderedList: false, listItem: false, listKeymap: false, link: false }),
+        tt.Placeholder.configure({ placeholder: ph0 }), tt.CharacterCount, qExtGrifos(tt, q) ]
+    : [ tt.StarterKit.configure({ heading: { levels: [2, 3] }, code: false, codeBlock: false, blockquote: false, horizontalRule: false,
+          link: { openOnClick: false, autolink: true, defaultProtocol: 'https' } }),
+        tt.TextStyle, tt.Color, tt.FontSize, tt.Highlight.configure({ multicolor: true }),
+        tt.TextAlign.configure({ types: ['heading', 'paragraph'] }), tt.Subscript, tt.Superscript,
+        tt.TableKit.configure({ table: { resizable: false } }), X.Imagem, X.Video, X.Anexo, X.Recuo,
+        tt.Placeholder.configure({ placeholder: ph0 }), tt.CharacterCount, qExtGrifos(tt, q) ];
+  const leitura = host.querySelector('.q-leitura'); if (leitura) leitura.remove();
+  const ed = new tt.Editor({
+    element: host, extensions: extensoes, content: conteudo,
+    editorProps: { attributes: { 'aria-label': host.dataset.qrot || 'Texto', 'aria-multiline': 'true', role: 'textbox', spellcheck: 'true' },
+      // copiar sai como o texto guardado (uma quebra por linha), não com linha em branco entre parágrafos
+      clipboardTextSerializer: (slice) => textoDoQuadro({ type: 'doc', content: slice.content.toJSON() || [] }) },
+    enableContentCheck: true,
+    // conteúdo que o editor não entende (versão formatada estragada): volta ao texto puro
+    onContentError: ({ editor }) => { editor.commands.setContent(simples ? quadroSimplesDoTexto(texto) : quadroDoTexto(texto, f.ler(id)), { emitUpdate: false }); },
+  });
+  q.ed = ed;
+  // a área de digitação vem antes do rodapé (contador), não depois
+  const pe = host.querySelector('.q-pe'); if (pe) host.appendChild(pe);
+  quadros.set(host, q);
+  host.dataset.montado = '1';
+  ed.on('update', () => {
+    const j = ed.getJSON(), txt = textoDoQuadro(j);
+    f.gravar(id, block, txt);                                  // texto puro: sempre
+    if (!simples) gravarFmt(f.d(id), block, JSON.stringify(j)); // a versão formatada, ao lado
+    f.salvar();
+  });
+  ed.on('focus', () => { quadroAtivo = q; atualizarBarras(); });
+  ed.on('transaction', () => { if (quadroAtivo === q) atualizarBarras(); if (simples) contarLegenda(q); });
+  if (simples) contarLegenda(q);
+}
+function contarLegenda(q){
+  const c = q.host.querySelector('.q-contador'); if (!c) return;
+  const n = q.ed.storage.characterCount.characters();
+  c.textContent = `${n.toLocaleString('pt-BR')} / ${LIMITE_LEGENDA.toLocaleString('pt-BR')} caracteres`;
+  c.classList.toggle('passou', n > LIMITE_LEGENDA);
+}
+
+// ── Barra de formatação ───────────────────────────────────────────────────────
+// Uma barra por lugar (a peça aberta, cada ata, cada ideia), fixa no topo enquanto se
+// rola; ela age no editor em que o cursor está. Na legenda só valem desfazer, refazer
+// e emoji; tabela, imagem, vídeo e PDF só no texto da arte (e em atas e ideias).
+const Q_FORMATOS = [ { k: 'titulo', nome: 'Título', cls: 'f-titulo' }, { k: 'sub', nome: 'Subtítulo', cls: 'f-sub' }, { k: 'corpo', nome: 'Corpo', cls: '' }, { k: 'rodape', nome: 'Rodapé', cls: 'f-rodape' } ];
+const Q_TAMANHOS = [null, 12, 14, 15, 17, 20, 24, 30];
+const Q_ALINHA = [ { k: 'left', nome: 'Alinhar à esquerda' }, { k: 'center', nome: 'Centralizar' }, { k: 'right', nome: 'Alinhar à direita' }, { k: 'justify', nome: 'Justificar' } ];
+const Q_CORES = [ [null, 'Padrão'], ['#211E18', 'Tinta'], ['#534F49', 'Cinza'], ['#127E8A', 'Teal'], ['#AC5416', 'Terra'], ['#6F5309', 'Ocre'], ['#117AA3', 'Azul'], ['#12854D', 'Verde'] ];
+const Q_GRIFOS = [ [null, 'Sem grifo'], ['#F8D995', 'Ocre'], ['#C8FCD8', 'Verde'], ['#D9F1FE', 'Azul'], ['#FEE8DC', 'Terra'], ['#C6F7FE', 'Teal'], ['#E3DFD9', 'Cinza'], ['#FED2BB', 'Pêssego'] ];
+const Q_ICONE_AL = { left: 'text-align-left', center: 'text-align-center', right: 'text-align-right', justify: 'text-align-justify' };
+// alcance: seletor do pedaço da página em que esta barra manda
+function barraEdHTML(alcance){
+  const B = (cmd, icone, dica, alterna) => `<button type="button" class="bt-ed" data-cmd="${cmd}" data-dica="${dica}" aria-label="${dica}"${alterna ? ' aria-pressed="false"' : ''}>${ph(icone)}</button>`;
+  const M = (menu, conteudo, dica, cls = '') => `<button type="button" class="bt-ed ${cls}" data-menu="${menu}" data-dica="${dica}" aria-label="${dica}" aria-haspopup="true" aria-expanded="false">${conteudo}</button>`;
+  const G = (...xs) => `<div class="grupo-ed">${xs.join('')}</div>`;
+  const BT = (cmd, icone, txt) => `<button type="button" class="bt-ed txt" data-cmd="${cmd}">${ph(icone)}${txt}</button>`;
+  return `<div class="barra-q" data-alcance="${esc(alcance)}">
+    <div class="barra-ed" role="toolbar" aria-label="Formatação do texto">${
+      G(B('desfazer', 'arrow-counter-clockwise', 'Desfazer'), B('refazer', 'arrow-clockwise', 'Refazer')) +
+      G(M('formato', `<span class="v">Corpo</span>${ph('caret-down')}`, 'Formato do parágrafo', 'rotulo'),
+        M('tamanho', `<span class="v">Auto</span>${ph('caret-down')}`, 'Tamanho da fonte', 'rotulo curto')) +
+      G(B('negrito', 'text-b', 'Negrito', 1), B('italico', 'text-italic', 'Itálico', 1), B('sublinhado', 'text-underline', 'Sublinhado', 1), B('tachado', 'text-strikethrough', 'Tachado', 1),
+        B('sobrescrito', 'text-superscript', 'Sobrescrito', 1), B('subscrito', 'text-subscript', 'Subscrito', 1), B('limpar', 'text-t-slash', 'Limpar formatação')) +
+      G(M('alinhar', `<span class="v-al">${ph('text-align-left')}</span>${ph('caret-down')}`, 'Alinhamento'),
+        B('topicos', 'list-bullets', 'Tópicos', 1), B('numeros', 'list-numbers', 'Lista numerada', 1),
+        B('recuar', 'text-outdent', 'Recuar para a esquerda'), B('avancar', 'text-indent', 'Recuar para a direita')) +
+      G(M('cor', `${ph('text-a-underline')}<span class="cor-barra"></span>`, 'Cor da fonte'), M('grifo', `${ph('highlighter')}<span class="cor-barra vazia"></span>`, 'Grifar')) +
+      G(M('link', ph('link'), 'Link'), B('imagem', 'image', 'Imagem'), B('video', 'video-camera', 'Vídeo'), B('pdf', 'file-pdf', 'PDF'),
+        B('tabela', 'table', 'Tabela'), M('emoji', ph('smiley'), 'Emoji'))
+    }</div>
+    <div class="barra-tabela" role="toolbar" aria-label="Tabela" hidden><span class="rot-tab">${ph('table')}Tabela</span>${
+      BT('lin-cima', 'rows-plus-top', 'Linha acima') + BT('lin-baixo', 'rows-plus-bottom', 'Linha abaixo') + BT('col-esq', 'columns-plus-left', 'Coluna à esquerda')
+      + BT('col-dir', 'columns-plus-right', 'Coluna à direita') + BT('cabecalho', 'text-h', 'Cabeçalho') + BT('tira-lin', 'trash', 'Tirar linha')
+      + BT('tira-col', 'trash', 'Tirar coluna') + BT('tira-tab', 'trash', 'Apagar tabela')
+    }</div>
+    <p class="barra-dica" aria-live="polite"></p>
+  </div>`;
+}
+// O editor em que a barra age: o último com cursor dentro do alcance dela; sem isso, o primeiro.
+function alvoDaBarra(barra){
+  desmontarSoltos();
+  const raiz = document.querySelector(barra.dataset.alcance);
+  if (!raiz) return null;
+  if (quadroAtivo && raiz.contains(quadroAtivo.host)) return quadroAtivo;
+  for (const q of quadros.values()) if (raiz.contains(q.host)) return q;
+  return null;
+}
+const Q_CMD = {
+  desfazer: c => c.undo(), refazer: c => c.redo(),
+  negrito: c => c.toggleBold(), italico: c => c.toggleItalic(), sublinhado: c => c.toggleUnderline(), tachado: c => c.toggleStrike(),
+  sobrescrito: c => c.unsetSubscript().toggleSuperscript(), subscrito: c => c.unsetSuperscript().toggleSubscript(), limpar: c => c.unsetAllMarks(),
+  topicos: c => c.toggleBulletList(), numeros: c => c.toggleOrderedList(),
+  tabela: c => c.insertTable({ rows: 3, cols: 3, withHeaderRow: true }),
+  'lin-cima': c => c.addRowBefore(), 'lin-baixo': c => c.addRowAfter(), 'col-esq': c => c.addColumnBefore(), 'col-dir': c => c.addColumnAfter(),
+  cabecalho: c => c.toggleHeaderRow(), 'tira-lin': c => c.deleteRow(), 'tira-col': c => c.deleteColumn(), 'tira-tab': c => c.deleteTable(),
+};
+const Q_SO_LEGENDA = new Set(['desfazer', 'refazer', 'emoji']);
+const Q_DE_MIDIA = new Set(['imagem', 'video', 'pdf', 'tabela']);
+function qRodar(q, f){ f(q.ed.chain().focus()).run(); }
+function qPode(q, cmd){
+  if (!q) return false;
+  if (q.simples) return Q_SO_LEGENDA.has(cmd);
+  if (Q_DE_MIDIA.has(cmd)) return q.midia;
+  return true;
+}
+function qFormatoAtual(ed){
+  if (ed.isActive('heading', { level: 2 })) return 'titulo';
+  if (ed.isActive('heading', { level: 3 })) return 'sub';
+  return ed.getAttributes('paragraph').estilo === 'rodape' ? 'rodape' : 'corpo';
+}
+function atualizarBarras(){
+  document.querySelectorAll('.barra-q').forEach(barra => {
+    const q = alvoDaBarra(barra), ed = q && q.ed, eb = barra.querySelector('.barra-ed');
+    eb.querySelectorAll('.bt-ed').forEach(b => {
+      const cmd = b.dataset.cmd || b.dataset.menu;
+      b.disabled = !qPode(q, cmd);
+    });
+    const dica = barra.querySelector('.barra-dica');
+    if (dica) dica.textContent = !q ? '' : q.simples ? 'Na legenda do Instagram só entram texto, emoji e quebra de linha.' : '';
+    const tab = barra.querySelector('.barra-tabela');
+    if (!ed) { tab.hidden = true; return; }
+    const press = (cmd, v) => { const b = eb.querySelector(`[data-cmd="${cmd}"]`); if (b && b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(!!v)); };
+    if (!q.simples) {
+      press('negrito', ed.isActive('bold')); press('italico', ed.isActive('italic')); press('sublinhado', ed.isActive('underline'));
+      press('tachado', ed.isActive('strike')); press('sobrescrito', ed.isActive('superscript')); press('subscrito', ed.isActive('subscript'));
+      press('topicos', ed.isActive('bulletList')); press('numeros', ed.isActive('orderedList'));
+      eb.querySelector('[data-menu="formato"] .v').textContent = Q_FORMATOS.find(x => x.k === qFormatoAtual(ed)).nome;
+      const fs = ed.getAttributes('textStyle').fontSize; eb.querySelector('[data-menu="tamanho"] .v').textContent = fs ? parseInt(fs, 10) : 'Auto';
+      const al = ['center', 'right', 'justify'].find(k => ed.isActive({ textAlign: k })) || 'left', vAl = eb.querySelector('.v-al');
+      if (vAl.dataset.al !== al) { vAl.dataset.al = al; vAl.innerHTML = ph(Q_ICONE_AL[al]); }
+      eb.querySelector('[data-menu="cor"] .cor-barra').style.setProperty('--cor-atual', ed.getAttributes('textStyle').color || 'var(--tinta)');
+      const gr = ed.getAttributes('highlight').color, bg = eb.querySelector('[data-menu="grifo"] .cor-barra');
+      bg.classList.toggle('vazia', !gr); bg.style.setProperty('--cor-atual', gr || 'transparent');
+      const lk = eb.querySelector('[data-menu="link"]'); lk.classList.toggle('ativo', ed.isActive('link'));
+    }
+    const und = eb.querySelector('[data-cmd="desfazer"]'), red = eb.querySelector('[data-cmd="refazer"]');
+    und.disabled = !ed.can().undo(); red.disabled = !ed.can().redo();
+    tab.hidden = q.simples || !ed.isActive('table');
+  });
+}
+// cliques na barra (delegado: as barras nascem e morrem com os cards)
+// Copiar da leitura: o texto vem com os separadores escondidos (.vsrc), igual ao texto guardado.
+document.addEventListener('copy', e => {
+  const sel = window.getSelection(); if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+  const r = sel.getRangeAt(0), no = r.commonAncestorContainer, el = no.nodeType === 1 ? no : no.parentElement;
+  if (!el || !el.closest('.q-leitura') && !el.querySelector('.q-leitura')) return;
+  const frag = r.cloneContents(); if (!frag.querySelector('.vsrc')) return;
+  frag.querySelectorAll('.vsrc-w').forEach(x => x.remove());
+  const caixa = document.createElement('div'); caixa.appendChild(frag.cloneNode(true));
+  caixa.querySelectorAll('.vsrc').forEach(x => x.remove());
+  e.clipboardData.setData('text/plain', frag.textContent);
+  e.clipboardData.setData('text/html', caixa.innerHTML);
+  e.preventDefault();
+});
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.barra-q .bt-ed')) e.preventDefault(); });   // não tira o cursor do texto
+document.addEventListener('click', e => {
+  const bt = e.target.closest && e.target.closest('.barra-q .bt-ed'); if (!bt || bt.disabled) return;
+  const barra = bt.closest('.barra-q'), q = alvoDaBarra(barra);
+  if (!q) { showToast('Clique no texto primeiro.'); return; }
+  if (bt.dataset.menu) { qAbrirMenu(bt.dataset.menu, bt, barra, q); return; }
+  const cmd = bt.dataset.cmd;
+  if (cmd === 'recuar' || cmd === 'avancar') { const d = cmd === 'avancar' ? 1 : -1; qRodar(q, c => q.ed.isActive('listItem') ? (d > 0 ? c.sinkListItem('listItem') : c.liftListItem('listItem')) : c.recuo(d)); return; }
+  if (cmd === 'imagem' || cmd === 'video' || cmd === 'pdf') { qInserirArquivo(q, cmd); return; }
+  if (Q_CMD[cmd]) qRodar(q, Q_CMD[cmd]);
+});
+
+// imagem, vídeo e PDF entram como bloco; o cursor segue para depois dele
+function qInserirBloco(ed, no){
+  ed.chain().focus().insertContent(no).run();
+  const s = ed.state.selection;
+  if (!s.node) return;
+  const depois = s.$to.nodeAfter;
+  if (depois && depois.isTextblock) ed.commands.setTextSelection(s.to + 1); else ed.commands.createParagraphNear();
+}
+function qEscolherArquivo(accept){
+  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => res(i.files[0] || null); i.click(); });
+}
+const qTamanho = n => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+async function qInserirArquivo(q, tipo){
+  const accept = { imagem: 'image/*', video: 'video/*', pdf: 'application/pdf' }[tipo];
+  const arq = await qEscolherArquivo(accept); if (!arq) return;
+  if (!CLOUDINARY_CLOUD || !CLOUDINARY_PRESET) { showToast('Upload ainda não configurado (Cloudinary).'); return; }
+  const barrado = barrarPorTamanho(arq); if (barrado) { showToast(barrado); return; }
+  const nome = { imagem: 'a imagem', video: 'o vídeo', pdf: 'o PDF' }[tipo];
+  showToast(`Enviando ${nome}…`);
+  let r;
+  try { r = await uploadCloudinary(arq); }
+  catch (e) { console.error(e); showToast(`Não deu para enviar “${arq.name}”: ${e.message}`); return; }
+  // depois do envio, o card pode ter sido redesenhado: busca o editor e a peça de novo
+  const q2 = [...quadros.values()].find(x => x.fonte === q.fonte && x.id === q.id && x.block === q.block) || null;
+  const d = QUADRO_FONTES[q.fonte].d(q.id);
+  if (tipo === 'imagem') {
+    if (!Array.isArray(d.imagens)) d.imagens = [];
+    d.imagens.push({ url: r.url, publicId: r.publicId, legenda: '' });
+    if (q2) qInserirBloco(q2.ed, { type: 'image', attrs: { src: r.url, alt: '', n: d.imagens.length } });
+  } else if (q2) {
+    qInserirBloco(q2.ed, tipo === 'video' ? { type: 'video', attrs: { src: r.url } } : { type: 'anexo', attrs: { href: r.url, nome: arq.name, tamanho: qTamanho(arq.size) } });
+  }
+  QUADRO_FONTES[q.fonte].salvar();
+  showToast(q2 ? `✓ ${nome[0].toUpperCase() + nome.slice(2)} entrou no texto` : 'Enviado, mas o texto foi redesenhado — clique nele e insira de novo.');
+}
+
+// ── Menus da barra ────────────────────────────────────────────────────────────
+let qMenu = null;
+function qFecharMenu(devolverFoco){
+  if (!qMenu) return;
+  qMenu.bt.setAttribute('aria-expanded', 'false');
+  qMenu.pop.remove();
+  document.removeEventListener('pointerdown', qMenu.fora, true);
+  window.removeEventListener('scroll', qMenu.rolou);
+  if (devolverFoco) qMenu.bt.focus();
+  qMenu = null;
+}
+function qEmojisHTML(){
+  const rec = emojisRecentes();
+  const bt = (e) => `<button type="button" data-v="${e}" aria-label="${e}">${e}</button>`;
+  return `<input type="search" class="q-emo-busca" placeholder="Buscar emoji — ex.: seta, coração, livro" autocomplete="off" aria-label="Buscar emoji">
+    <div class="q-emo-res"></div>
+    ${rec.length ? `<div class="tit-pop">Recentes</div><div class="emojis">${rec.map(bt).join('')}</div>` : ''}
+    ${FMT_EMOJI_GRUPOS.map(([lbl, lista]) => `<div class="tit-pop">${lbl}</div><div class="emojis">${lista.map(bt).join('')}</div>`).join('')}`;
+}
+function qConteudoMenu(tipo, ed){
+  const cheq = v => `aria-checked="${v}" role="menuitemradio"`;
+  if (tipo === 'formato') return Q_FORMATOS.map(f => `<button type="button" class="op ${f.cls}" data-v="${f.k}" ${cheq(qFormatoAtual(ed) === f.k)}>${f.nome}</button>`).join('');
+  if (tipo === 'tamanho') { const atual = ed.getAttributes('textStyle').fontSize || null;
+    return Q_TAMANHOS.map(t => `<button type="button" class="op" data-v="${t ?? ''}" ${cheq((t ? t + 'px' : null) === atual)}>${t ? t + ' px' : 'Automático (do formato)'}</button>`).join(''); }
+  if (tipo === 'alinhar') return Q_ALINHA.map(a => `<button type="button" class="op" data-v="${a.k}" ${cheq(ed.isActive({ textAlign: a.k }) || (a.k === 'left' && !['center', 'right', 'justify'].some(k => ed.isActive({ textAlign: k }))))}>${ph(Q_ICONE_AL[a.k])}${a.nome}</button>`).join('');
+  if (tipo === 'cor' || tipo === 'grifo') {
+    const lista = tipo === 'cor' ? Q_CORES : Q_GRIFOS;
+    const atual = tipo === 'cor' ? ed.getAttributes('textStyle').color : ed.getAttributes('highlight').color;
+    return `<div class="tit-pop">${tipo === 'cor' ? 'Cor da fonte' : 'Grifar'}</div><div class="cores">${lista.map(([c, n]) =>
+      `<button type="button" class="cor-op${c ? '' : ' sem'}" data-v="${c ?? ''}" style="--c:${c ?? 'transparent'}" title="${n}" aria-label="${n}" ${cheq((c || null) === (atual || null))}></button>`).join('')}</div>`;
+  }
+  if (tipo === 'emoji') return qEmojisHTML();
+  if (tipo === 'link') { const href = ed.getAttributes('link').href || '';
+    return `<form class="form-link"><label class="vh" for="q-link-url">Endereço do link</label>
+      <input id="q-link-url" type="text" inputmode="url" placeholder="Cole o endereço (https://…)" value="${esc(href)}" autocomplete="off">
+      <div class="acoes">${href ? `<button type="button" class="btn-mini" data-tirar>${ph('link-break')}Tirar link</button>` : ''}<button type="submit" class="btn-mini ok">${ph('check')}Aplicar</button></div></form>`; }
+  return '';
+}
+function qAplicarMenu(tipo, v, q){
+  if (tipo === 'formato') qRodar(q, c => v === 'titulo' ? c.setHeading({ level: 2 }) : v === 'sub' ? c.setHeading({ level: 3 })
+    : c.setParagraph().updateAttributes('paragraph', { estilo: v === 'rodape' ? 'rodape' : null }));
+  else if (tipo === 'tamanho') qRodar(q, c => v ? c.setFontSize(v + 'px') : c.unsetFontSize());
+  else if (tipo === 'alinhar') qRodar(q, c => v === 'left' ? c.unsetTextAlign() : c.setTextAlign(v));
+  else if (tipo === 'cor') qRodar(q, c => v ? c.setColor(v) : c.unsetColor());
+  else if (tipo === 'grifo') qRodar(q, c => v ? c.setHighlight({ color: v }) : c.unsetHighlight());
+  else if (tipo === 'emoji') { qRodar(q, c => c.insertContent(v)); guardarEmojiRecente(v); }
+}
+function qAbrirMenu(tipo, bt, barra, q){
+  const mesmo = qMenu && qMenu.bt === bt; qFecharMenu(); if (mesmo) return;
+  const ed = q.ed, pop = document.createElement('div');
+  pop.className = 'pop-ed' + (tipo === 'emoji' ? ' pop-emoji' : '');
+  pop.setAttribute('role', tipo === 'link' || tipo === 'emoji' ? 'dialog' : 'menu'); pop.setAttribute('aria-label', bt.getAttribute('aria-label'));
+  pop.innerHTML = qConteudoMenu(tipo, ed);
+  barra.appendChild(pop);
+  const qr = barra.getBoundingClientRect(), br = bt.getBoundingClientRect();
+  let esq = br.left - qr.left; if (esq + pop.offsetWidth > qr.width - 8) esq = Math.max(8, qr.width - pop.offsetWidth - 8);
+  pop.style.left = esq + 'px'; pop.style.top = (br.bottom - qr.top + 6) + 'px';
+  bt.setAttribute('aria-expanded', 'true');
+  const fora = e => { if (!pop.contains(e.target) && !bt.contains(e.target)) qFecharMenu(); };
+  document.addEventListener('pointerdown', fora, true);
+  const y0 = scrollY, rolou = () => { if (Math.abs(scrollY - y0) > 24) qFecharMenu(); };   // o menu não acompanha a barra fixa
+  window.addEventListener('scroll', rolou, { passive: true });
+  qMenu = { pop, bt, fora, rolou };
+  if (tipo === 'link') {
+    const inp = pop.querySelector('#q-link-url'); inp.focus(); inp.select();
+    pop.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      let url = inp.value.trim(); qFecharMenu();
+      if (!url) { qRodar(q, c => c.extendMarkRange('link').unsetLink()); return; }
+      if (!/^(https?:|mailto:)/i.test(url)) url = 'https://' + url;
+      if (ed.state.selection.empty && !ed.isActive('link')) qRodar(q, c => c.insertContent({ type: 'text', text: url, marks: [{ type: 'link', attrs: { href: url } }] }));
+      else qRodar(q, c => c.extendMarkRange('link').setLink({ href: url }));
+    });
+    const tirar = pop.querySelector('[data-tirar]'); if (tirar) tirar.addEventListener('click', () => { qFecharMenu(); qRodar(q, c => c.extendMarkRange('link').unsetLink()); });
+  } else if (tipo === 'emoji') {
+    const busca = pop.querySelector('.q-emo-busca'), res = pop.querySelector('.q-emo-res');
+    busca.focus();
+    busca.addEventListener('input', () => {
+      const qq = normTxt(busca.value).trim();
+      if (!qq) { res.innerHTML = ''; return; }
+      if (!emojiCatalogo) res.innerHTML = '<div class="tit-pop">Buscando…</div>';
+      carregarCatalogoEmoji().then(cat => {
+        if (normTxt(busca.value).trim() !== qq) return;
+        const termos = qq.split(/\s+/), achados = cat.filter(x => termos.every(t => x.k.includes(t))).slice(0, 56);
+        res.innerHTML = achados.length ? `<div class="emojis">${achados.map(x => `<button type="button" data-v="${x.u}" aria-label="${x.u}">${x.u}</button>`).join('')}</div>`
+          : `<div class="tit-pop">Nenhum emoji para “${esc(busca.value)}”.</div>`;
+      }).catch(() => { res.innerHTML = '<div class="tit-pop">Não consegui carregar a busca agora — use a lista abaixo.</div>'; });
+    });
+    pop.addEventListener('mousedown', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
+    pop.addEventListener('click', e => { const o = e.target.closest('[data-v]'); if (!o) return; qFecharMenu(); qAplicarMenu('emoji', o.dataset.v, q); });
+  } else {
+    pop.addEventListener('mousedown', e => e.preventDefault());
+    pop.addEventListener('click', e => { const o = e.target.closest('[data-v]'); if (!o) return; qFecharMenu(); qAplicarMenu(tipo, o.dataset.v, q); });
+    (pop.querySelector('[aria-checked="true"]') || pop.querySelector('button')).focus();
+  }
+  pop.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); qFecharMenu(true); return; }
+    if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.tagName === 'INPUT') return;
+    const itens = [...pop.querySelectorAll('button')], i = itens.indexOf(document.activeElement), dd = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+    const alvo = itens[(i + dd + itens.length) % itens.length]; if (alvo) alvo.focus(); e.preventDefault();
+  });
+}
+
+// ── Imagens da galeria do conteúdo e o texto formatado ────────────────────────
+// Tirar a imagem N da galeria renumera as marcas no texto (removerMarcaERenumerar);
+// a versão formatada acompanha: o bloco sai e os números seguintes descem.
+// Roda ANTES de removerMarcaERenumerar: nos campos com versão formatada válida, o texto
+// passa a ser o que ela produz (já sem a imagem e renumerado) — e aí a renumeração do
+// texto não acha mais nada para mexer nesses campos. Os outros seguem o caminho antigo.
+function fmtTirarImagem(id, c, idx){
+  const ajusta = (no) => {
+    if (!no || !Array.isArray(no.content)) return no;
+    no.content = no.content.filter(f => !(f.type === 'image' && +((f.attrs || {}).n) === idx + 1)).map(f => {
+      if (f.type === 'image' && f.attrs && +f.attrs.n > idx + 1) f.attrs = { ...f.attrs, n: +f.attrs.n - 1 };
+      return ajusta(f);
+    });
+    if (no.type === 'doc' && !no.content.length) no.content = [{ type: 'paragraph' }];
+    return no;
+  };
+  const mexidos = new Set();
+  COPY_BLOCOS(c).forEach(b => {
+    const f = fmtDoBloco(c, b); if (!f) return;
+    let j = null; try { j = JSON.parse(f); } catch (e) {}
+    if (!j || qNorm(textoDoQuadro(j)) !== qNorm(blockText(c, b))) { gravarFmt(c, b, ''); return; }   // já não valia
+    j = ajusta(j);
+    gravarFmt(c, b, JSON.stringify(j));
+    rtGravarTexto(id, b, textoDoQuadro(j));
+    mexidos.add(b);
+  });
+  return mexidos;
+}
+
 function slidesHTML(id, c) {
   return c.slides.map((s, i) => `
     <div class="slide-card">
       <div class="slide-head"><span class="slide-num">Slide ${i+1}</span>
         ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">${ph('x')}remover</button>`:''}</div>
-      ${rtEditorHTML(id, c, 'slide:'+i, s.texto, 'Texto do slide '+(i+1)+'…')}
+      ${quadroHTML('copy', id, 'slide:'+i, 'Texto do slide '+(i+1)+'…', 'Texto do slide '+(i+1))}
       ${commentListHTML(id, c, 'slide:'+i)}
     </div>`).join('');
 }
@@ -6125,7 +7014,7 @@ function renderSlides(id) {
 function cardEdit(it, c) {
   const arte = c.isVideo
     ? `<div class="cf"><label class="cf-lbl">Texto da arte — Reels</label>
-        ${rtEditorHTML(it.id, c, 'reels', c.reels, 'Roteiro / texto da arte do reels…')}
+        ${quadroHTML('copy', it.id, 'reels', 'Roteiro / texto da arte do reels…', 'Texto da arte do reels')}
         ${commentListHTML(it.id, c, 'reels')}</div>`
     : `<div class="cf"><label class="cf-lbl">Texto da arte — Slides do carrossel</label>
         <div id="slides-${it.id}">${slidesHTML(it.id, c)}</div>
@@ -6138,10 +7027,10 @@ function cardEdit(it, c) {
       <input type="text" value="${esc(c.materiais)}" placeholder="https://drive.google.com/..." oninput="updateCopyField(${it.id},'materiais',this)"></div>
     ${arte}
     <div class="cf"><label class="cf-lbl">Texto da legenda</label>
-      ${rtEditorHTML(it.id, c, 'legenda', c.legenda, 'Legenda do post, com hashtags…')}
+      ${quadroHTML('copy', it.id, 'legenda', 'Legenda do post, com hashtags…', 'Legenda do Instagram')}
       ${commentListHTML(it.id, c, 'legenda')}</div>
     <div class="cf"><label class="cf-lbl">Texto de blog (opcional)</label>
-      ${rtEditorHTML(it.id, c, 'blog', c.blog, 'Texto do blog, se houver…')}
+      ${quadroHTML('copy', it.id, 'blog', 'Texto do blog, se houver…', 'Texto de blog')}
       ${commentListHTML(it.id, c, 'blog')}</div>
     ${copyImagensHTML(it.id, c)}
 `;
@@ -6183,11 +7072,9 @@ function inlineTabelasRef(html, c){
 }
 function vblockHTML(id, c, block, label, text) {
   const comments = (c.comentarios||[]).filter(x => x.block === block && !x.resolvido);
-  let corpo = renderComentado(text||'', comments);
-  corpo = inlineImagens(corpo, c);      // imagem na posição em que foi inserida
-  corpo = inlineTabelasRef(corpo, c);   // tabela na posição em que foi inserida
-  corpo = inlineColunasRef(corpo, c);   // bloco de colunas, idem
-  corpo = inlineTabelas(corpo);         // compatibilidade: tabela escrita em texto com |
+  // O texto formatado (ou, sem ele, o texto puro) — com tabela, imagem e grifos no lugar.
+  const doc = block === 'legenda' ? quadroSimplesDoTexto(text) : docDoBloco(c, block, text);
+  const corpo = text ? `<div class="q-leitura">${leituraHTML(doc, grifosDoTexto(comments, text))}</div>` : '<span class="vblock-empty">— sem texto —</span>';
   // Só quem valida (Gabi/Vitor) seleciona para comentar — a equipe de design só lê.
   const podeCmt = ehCliente();
   return `<div class="cf">
@@ -6409,8 +7296,15 @@ window.onCopyImgFiles = async function(id, input){
 window.removeCopyImg = function(id,i){
   const c=ensureCopy(id);
   if(!confirm(`Remover a imagem ${i+1}? Ela sai do texto e as outras são renumeradas.`)) return;
+  // campos com texto formatado: o texto sai dele, já sem a imagem e renumerado
+  const mexidos = fmtTirarImagem(id, c, i);
+  const guardados = [...mexidos].map(b => [b, blockText(c, b)]);
   c.imagens.splice(i,1);
   removerMarcaERenumerar(c,'imagem',i);
+  guardados.forEach(([b, t]) => {   // a renumeração do texto não vale para eles (já feita)
+    if (b === 'reels') c.reels = t; else if (b === 'legenda') c.legenda = t; else if (b === 'blog') c.blog = t;
+    else if (b.startsWith('slide:') && c.slides[+b.split(':')[1]]) c.slides[+b.split(':')[1]].texto = t;
+  });
   agendarSaveCopy(); renderOneCard(id);
 };
 window.updateCopyImgLegenda = function(id,i,el){ const c=ensureCopy(id); if(c.imagens[i]) c.imagens[i].legenda=el.value; agendarSaveCopy(); };
@@ -6428,14 +7322,13 @@ function nomeDoCampo(el){
   return lbl ? lbl.toLowerCase() : 'texto';
 }
 window.inserirImgNoTexto = function(id,i){
-  const card=document.getElementById('copy-card-'+id);
-  let ed = (ultimoCampoCopy && card && card.contains(ultimoCampoCopy) && document.body.contains(ultimoCampoCopy))
-    ? ultimoCampoCopy : null;
-  if(ed && !blocoEhArte(ed.dataset.copyblock)) ed = null;
-  if(!ed && card) ed = card.querySelector('.rt-editor[data-copyblock^="slide:"], .rt-editor[data-copyblock="reels"]');
-  if(!ed){ showToast('Clique antes no texto da arte onde a imagem deve entrar.'); return; }
-  rtInserirMarca(id, ed.dataset.copyblock, `[imagem ${i+1}]`);
-  showToast(`Imagem ${i+1} entrou em: ${nomeDoCampo(ed)}`);
+  desmontarSoltos();
+  const ehArte = (q) => q && q.fonte === 'copy' && q.id === +id && q.midia;
+  const q = ehArte(quadroAtivo) ? quadroAtivo : ([...quadros.values()].find(ehArte) || null);
+  if(!q){ showToast('Clique antes no texto da arte onde a imagem deve entrar.'); return; }
+  const im = (getCopy(id).imagens || [])[i]; if(!im) return;
+  qInserirBloco(q.ed, { type:'image', attrs:{ src: im.url, alt: im.legenda || '', n: i + 1 } });
+  showToast(`Imagem ${i+1} entrou em: ${nomeDoCampo(q.host)}`);
 };
 function copyImagensHTML(id, c){
   const todas=c.imagens||[];
@@ -7146,6 +8039,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
   window.__seedGrade = (items) => { gradeItems = items; renderDesignCards(); };
   // Alterna edição/validação sem recarregar o ciclo (o Firestore local nega leitura)
   window.__setCopyMode = (m) => { copyMode = m; buildCopyTab(); return copyMode; };
+  window.__quadro = { quadroDoTexto, quadroSimplesDoTexto, textoDoQuadro, docDoBloco, leituraHTML, quadros, fontes: QUADRO_FONTES, copy: () => copyData };
   window.__copyTxt = (id, block) => blockText(getCopy(id), block);
   // O que o próximo salvamento gravaria, campo a campo (itens.{id}.{campo}) — para
   // conferir em teste sem gravar nada. Mesma conta de gravarPecas.
