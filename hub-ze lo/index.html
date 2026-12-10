@@ -2064,6 +2064,93 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
   .balao,.b-vazio{position:relative;top:auto!important;margin-bottom:10px}
   .balao.ativo{translate:0 0}
 }
+/* ── Conteúdos (3b): arte à esquerda, validação e conversa num box à direita ── */
+.dz-area{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dz-area .dz-btn{min-height:40px;padding:0 16px;border-radius:var(--r-full);border:0;background:var(--acao);color:var(--sup);font-size:13.5px}
+.dz-area .dz-btn:hover{background:var(--acao);filter:brightness(1.08)}
+.dz-area .dz-thumbs,.dz-area .dz-erro,.dz-area > div.dz-ordhint{flex-basis:100%;margin:0}
+.dz-lim,.dz-progress{margin:0}
+.arte-doc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:24px;align-items:start}
+.arte-col,.arte-lado{min-width:0}
+.arte-doc .prev-grid.um{grid-template-columns:minmax(0,440px);justify-content:start}
+.conv{padding:18px;border-radius:var(--r-3);background:var(--sup-2)}
+.conv-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.conv-cab h3{margin:0;font-size:15px;font-weight:640;color:var(--texto)}
+.conv-st{padding:3px 10px;border-radius:var(--r-full);background:var(--sup);font-size:12px;font-weight:600;color:var(--texto-2)}
+.conv-st.ok{background:var(--verde-50);color:var(--verde-700)} .conv-st.aj{background:var(--terra-100);color:var(--terra-700)}
+.conv-dec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.conv-bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid var(--linha-2);border-radius:14px;background:var(--sup);white-space:nowrap;font:inherit;font-size:13px;font-weight:600;color:var(--texto);cursor:pointer;transition:border-color var(--d-1),background var(--d-1)}
+.conv-bt .ph{width:18px;height:18px}
+.conv-bt.ok .ph{color:var(--verde-700)} .conv-bt.aj .ph{color:var(--terra-600)}
+.conv-bt:hover{border-color:var(--texto-3)}
+.conv-bt:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+.conv-bt.ok[aria-pressed="true"]{background:var(--verde-50);border-color:var(--verde-600);color:var(--verde-700)}
+.conv-bt.aj[aria-pressed="true"]{background:var(--terra-50);border-color:var(--terra-500);color:var(--terra-700)}
+.conv-lista{display:flex;flex-direction:column;gap:10px}
+.conv-msg{--cor:var(--linha-2);position:relative;padding:12px 14px 12px 16px;border-radius:16px;background:var(--sup);box-shadow:var(--s-1);font-size:13.5px;line-height:1.5;color:var(--texto)}
+.conv-msg::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--cor)}
+.conv-msg.gabi{--cor:var(--gabi-borda)} .conv-msg.vitor{--cor:var(--vitor-borda)} .conv-msg.bonina{--cor:var(--bonina-borda)}
+.conv-msg .quem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px;font-weight:620;color:var(--texto-2)}
+.conv-msg.gabi .quem{color:var(--gabi)} .conv-msg.vitor .quem{color:var(--vitor)} .conv-msg.bonina .quem{color:var(--bonina)}
+.conv-msg time{font-weight:500;color:var(--texto-3)}
+.conv-slide{display:inline-flex;align-items:center;gap:4px;min-height:24px;margin-left:auto;padding:0 9px;border:0;border-radius:var(--r-full);background:var(--sup-2);font:inherit;font-size:12px;font-weight:600;color:var(--texto);cursor:pointer}
+.conv-slide:hover{background:var(--linha)} .conv-slide.fora{cursor:default;color:var(--texto-3)}
+.conv-slide .ph{width:14px;height:14px}
+.conv-msg .acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.conv-msg .btn-mini{height:30px;padding:0 11px;font-size:12.5px} .conv-msg .btn-mini .ph{width:14px;height:14px}
+.conv-vazio{margin:0;font-size:13px;color:var(--texto-3)}
+.conv .b-ver{margin-top:10px}
+.conv-nova{margin-top:14px;padding-top:14px;border-top:1px solid var(--linha)}
+.conv-slides{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:9px;font-size:12.5px;color:var(--texto-2)}
+.conv-slides > span{margin-right:3px}
+.conv-slides .chip{min-width:32px;justify-content:center;padding:0 10px}
+.conv-nova textarea{display:block;width:100%;box-sizing:border-box;min-height:76px;padding:10px 12px;border:1px solid var(--linha-2);border-radius:12px;background:var(--sup);font:inherit;font-size:14px;line-height:1.5;color:var(--texto);resize:vertical}
+.conv-nova textarea:focus{outline:2px solid var(--acao);outline-offset:-1px;border-color:transparent}
+.conv-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.conv-aviso{font-size:12px;color:var(--texto-3)}
+.conv-pe .btn-mini{flex:none}
+.arte-lado .enviar-row{margin-top:12px}
+.feed-ciclos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:560px;margin:0 auto 14px}
+@container (max-width: 720px){ .arte-doc{grid-template-columns:minmax(0,1fr);gap:20px} .arte-doc .prev-grid.um{grid-template-columns:minmax(0,440px)} }
+/* ── Métricas (3b): cartões com variação, tabela e conteúdos que abrem e fecham ── */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:20px;border-radius:var(--r-card);background:var(--sup);box-shadow:var(--s-1)}
+.kpi .rot{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3;color:var(--texto-2)}
+.kpi .rot img{flex:none}
+.kpi .val{margin-top:12px;font-size:2.4rem;font-weight:680;letter-spacing:-.025em;line-height:1;color:var(--texto);font-variant-numeric:tabular-nums}
+.kpi .var{display:flex;align-items:flex-start;gap:4px;margin-top:9px;font-size:12.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+.kpi .var.sobe{color:var(--verde-700)} .kpi .var.desce{color:var(--terra-700)} .kpi .var.neutra{color:var(--texto-3)}
+.kpi .var .ph{flex:none;width:13px;height:13px;margin-top:2px}
+.tabela-env{margin-top:16px;overflow-x:auto;border-radius:var(--r-card);background:var(--sup);box-shadow:var(--s-1)}
+.tabela-env:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+.tabela{width:100%;min-width:820px;border-collapse:collapse;font-size:13.5px;color:var(--texto)}
+.tabela th{padding:13px 12px;border-bottom:1px solid var(--linha);font-size:12.5px;font-weight:560;color:var(--texto-3);text-align:left;white-space:nowrap}
+.tabela td{padding:9px 12px;border-bottom:1px solid var(--linha)}
+.tabela th:first-child,.tabela td:first-child{padding-left:18px} .tabela th:last-child,.tabela td:last-child{padding-right:18px}
+.tabela tr:last-child td{border-bottom:0}
+.tabela .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabela .tt{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:2px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tabela .tt img{flex:none} .tabela .tt b{display:block;font-weight:560;line-height:1.35} .tabela .tt:hover b{color:var(--acao)}
+.tabela .tt small{font-size:12px;color:var(--texto-3)}
+.tabela .tt:focus-visible{outline:2px solid var(--acao);outline-offset:2px;border-radius:8px}
+.pm-lista{display:flex;flex-direction:column;gap:8px}
+.copy-card.pm-card{margin:0;padding:0;overflow:hidden}
+.pm-cab{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 18px;border:0;background:none;font:inherit;color:var(--texto);text-align:left;cursor:pointer}
+.pm-cab:focus-visible{outline:2px solid var(--acao);outline-offset:-3px;border-radius:var(--r-3)}
+.pm-cab > img{flex:none}
+.pm-tit{flex:1;min-width:0} .pm-tit small{display:block;font-size:12.5px;color:var(--texto-3);font-variant-numeric:tabular-nums} .pm-tit b{font-size:14.5px;font-weight:600;line-height:1.3}
+.pm-res{display:flex;gap:18px;font-size:12.5px;color:var(--texto-3);white-space:nowrap;font-variant-numeric:tabular-nums} .pm-res b{font-size:14.5px;font-weight:640;color:var(--texto)} .pm-res em{font-style:normal}
+.pm-cab .mini{margin-left:0}
+.pm-seta{display:grid;flex:none;color:var(--texto-3)} .pm-seta .ph{width:17px;height:17px;transition:rotate var(--d-2) var(--ease)} .pm-cab[aria-expanded="true"] .pm-seta .ph{rotate:180deg}
+.pm-corpo{padding:4px 18px 18px} .pm-corpo[hidden]{display:none}
+.pm-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pm-ro,.pm-calc-val{font-variant-numeric:tabular-nums}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:620px){
+  .kpi{padding:15px} .kpi .val{font-size:1.75rem}
+  .pm-cab{flex-wrap:wrap;gap:6px 11px;padding:12px 14px} .pm-tit{flex-basis:calc(100% - 78px)} .pm-res{order:5;flex:1;margin-left:41px;gap:12px} .pm-cab .mini{order:6}
+  .conv{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -2186,6 +2273,7 @@ let designData = { itens:{} };
 let copyBase = {}, designBase = {}, postsBase = {}, postsCicloBase = '';
 let copyFalhou = false, designFalhou = false, postsFalhou = false;
 let designMode = null;        // null = lista de ciclos | 'edit' | 'valida'
+let feedCiclo = '';            // feed: '' = o ano todo | docId de um ciclo
 let designView = null;        // com designMode null: null = lista de ciclos | 'feed'
 let designExpanded = new Set(); // ids dos conteúdos de design abertos (sanfona)
 let designUnsub = null;
@@ -3236,7 +3324,7 @@ function anoBarHTML() {
 }
 window.setAno = function(a) {
   if (anoAtivo === a) return;
-  anoAtivo = a;
+  anoAtivo = a; feedCiclo = '';
   planOpen = null; planView = null; copyMode = null; designMode = null;   // o feed fica: trocar o ano troca o feed
   renderTabContent(); navegou(); window.scrollTo(0, 0);
 };
@@ -3248,7 +3336,7 @@ window.setAno = function(a) {
 // frente e só sai do HUB quando não há mais para onde voltar.
 let navPronto = false;
 function snapNav(){
-  return { tabAtivo, subMode, planOpen, planView, copyMode, designMode, designView,
+  return { tabAtivo, subMode, planOpen, planView, copyMode, designMode, designView, feedCiclo,
            copyCiclo, anoAtivo, metricaGranularity, buscaFiltro, pecaAberta,
            filtros: Object.fromEntries(Object.entries(fCiclo).map(([k, v]) => [k, [...v]])) };
 }
@@ -3266,7 +3354,7 @@ function aplicarNav(s){
   if(!s) return;
   tabAtivo = s.tabAtivo; subMode = s.subMode;
   planOpen = s.planOpen; planView = s.planView;
-  copyMode = s.copyMode; designMode = s.designMode; designView = s.designView || null;
+  copyMode = s.copyMode; designMode = s.designMode; designView = s.designView || null; feedCiclo = s.feedCiclo || '';
   copyCiclo = s.copyCiclo; anoAtivo = s.anoAtivo;
   if(s.metricaGranularity) metricaGranularity = s.metricaGranularity;
   buscaFiltro = s.buscaFiltro || '';
@@ -3310,6 +3398,7 @@ const F3D_EXTRA = {
   carrossel:'Bookmark tabs/3D/bookmark_tabs_3d.png', post:'Framed picture/3D/framed_picture_3d.png',
   reels:'Clapper board/3D/clapper_board_3d.png', story:'Mobile phone/3D/mobile_phone_3d.png', blog:'Open book/3D/open_book_3d.png',
   ampulheta:'Hourglass not done/3D/hourglass_not_done_3d.png', lupa:'Magnifying glass tilted right/3D/magnifying_glass_tilted_right_3d.png',
+  alvo:'Bullseye/3D/bullseye_3d.png', pin3d:'Pushpin/3D/pushpin_3d.png', balao3d:'Speech balloon/3D/speech_balloon_3d.png', lista3d:'Clipboard/3D/clipboard_3d.png',
   bell:'Bell/3D/bell_3d.png', megafone:'Megaphone/3D/megaphone_3d.png', sparkles:'Sparkles/3D/sparkles_3d.png'
 };
 // Ícone do ciclo, ligado ao tema (06/12): o Vitor escolhe ao criar o ciclo ou depois, no
@@ -3489,7 +3578,7 @@ function renderTabContent() {
       return;
     }
     gradePronta = null;
-    carregarCiclo(docId).then(() => { gradePronta = docId; if (tabAtivo === 'copy' && copyMode !== null && copyCiclo === docId) buildCopyTab(); });
+    carregarCiclo(docId).then(() => { if (copyCiclo !== docId) return; gradePronta = docId; if (tabAtivo === 'copy' && copyMode !== null && copyCiclo === docId) buildCopyTab(); });
   } else if (tabAtivo === 'design') {
     if (designMode === null) { if (designView === 'feed') renderFeed(); else buildDesignCiclos(); return; }
     cont.innerHTML = esqueletoHTML('Carregando as artes do ciclo…');
@@ -3499,10 +3588,13 @@ function renderTabContent() {
       return;
     }
     gradePronta = null;
-    carregarCiclo(docId).then(() => { gradePronta = docId; if (tabAtivo === 'design' && designMode !== null && copyCiclo === docId) buildDesignTab(); });
+    carregarCiclo(docId).then(() => { if (copyCiclo !== docId) return; gradePronta = docId; if (tabAtivo === 'design' && designMode !== null && copyCiclo === docId) buildDesignTab(); });
   } else if (tabAtivo === 'metricas') {
     cont.innerHTML = esqueletoHTML('Carregando as métricas…', 'metricas');
-    carregarMetricas().then(() => { if (tabAtivo === 'metricas') buildMetricasTab(); });
+    const cx = ctxPainel();
+    if (!cx) { buildMetricasTab(); return; }
+    copyCiclo = cx.docId; gradePronta = null;   // sempre lê o ciclo mostrado (o que está na memória pode ser de outro)
+    Promise.all([carregarMetricas(), carregarCiclo(cx.docId)]).then(() => { if (copyCiclo !== cx.docId) return; gradePronta = cx.docId; if (tabAtivo === 'metricas') buildMetricasTab(); });
   } else {
     // A engrenagem da Base de Dados vale para todos os papéis, inclusive o Bonina (combinado 04/12).
     cont.innerHTML = `
@@ -3660,7 +3752,9 @@ function pintarCabecalho() {
   if (!tit) return;
   const l = lugarNaArea();
   if (!l) {
-    tit.textContent = m.title;
+    const cx = tabAtivo === 'metricas' ? ctxPainel() : null;
+    if (cx) tit.innerHTML = `${esc(m.title)} de <span class="acento">${esc(periodoFrase(cx.p.periodo))}</span>`;
+    else tit.textContent = m.title;
     if (mig) { mig.hidden = true; mig.innerHTML = ''; }
     if (acoes) acoes.innerHTML = tabAtivo === 'dados' ? dadosTopoHTML() : '';
     return;
@@ -4730,7 +4824,7 @@ window.setSubMode = function(m) {
 // ══════════════════════════════════════════════════════════════════════════════
 
 // ══════════════════════════════════════════════════════════════════════════════
-// PAINEL DO CICLO (prévia 2, seção 2) — Copy, Conteúdos e Planejamento
+// PAINEL DO CICLO (prévia 2, seção 2) — Copy, Conteúdos, Métricas e Planejamento
 // ══════════════════════════════════════════════════════════════════════════════
 // Com um ciclo aberto, a coluna da esquerda junta a busca (que procura também dentro dos
 // textos), a árvore anos → ciclos → conteúdos (troca de ciclo sem voltar à lista) e os
@@ -4787,6 +4881,7 @@ const ROT_ETAPA = {
   copy:   [['semtexto','Sem texto'],['pendente','Esperando a Gabi'],['ajustes','Com ajuste'],['aprovado','Aprovados'],['cancelado','Cancelados']],
   design: [['semtexto','Sem arte'],['pendente','Esperando a Gabi'],['ajustes','Com ajuste'],['aprovado','Aprovadas']],
   plan:   [['pendente','Esperando a Gabi'],['aprovado','Aprovados'],['ajuste','Com ajuste'],['bloqueado','Bloqueados'],['redirecionado','Redirecionados']],
+  metricas: [['com','Com dados'],['sem','Sem dados']],
 };
 // Formato → ícone 3D e cor da capa (prévia 2): carrossel teal, post terra, reels azul,
 // story ocre, blog areia.
@@ -4808,6 +4903,11 @@ function ctxPainel(){
     if (!planOpen || planView) return null;
     const p = plist[planOpen.idx]; return p ? { area:'plan', docId: cicloDocId(p), p } : null;
   }
+  if (tabAtivo === 'metricas') {   // sem lista de ciclos: abre direto num ciclo do ano (o último visto, se for dele)
+    const doAno = ciclosDoAno().map(x => x.p);
+    const p = doAno.find(x => cicloDocId(x) === copyCiclo) || doAno[0] || plist[0];
+    return p ? { area:'metricas', docId: cicloDocId(p), p } : null;
+  }
   if ((tabAtivo === 'copy' && copyMode !== null) || (tabAtivo === 'design' && designMode !== null)) {
     const p = plist.find(x => cicloDocId(x) === copyCiclo) || plist[0];
     return p ? { area: tabAtivo, docId: cicloDocId(p), p } : null;
@@ -4819,7 +4919,7 @@ function itensBase(){
   if (c.area === 'plan') return planItensDoc === c.docId ? planItens : [];
   return gradePronta === c.docId ? (gradeItems || []) : [];
 }
-function etapaDe(it){ return tabAtivo === 'plan' ? (it.etapa || 'pendente') : situacaoDoItem(it); }
+function etapaDe(it){ return tabAtivo === 'metricas' ? (postComDados(getPost(it.id)) ? 'com' : 'sem') : tabAtivo === 'plan' ? (it.etapa || 'pendente') : situacaoDoItem(it); }
 const GRUPOS_F = [
   { k:'formato', nome:'Formato', de: it => String(it.formato || '').trim() || 'Sem formato', rot: v => v,
     ordem: (a, b) => (ORDEM_FMT.indexOf(fmtInfo(a).k) - ORDEM_FMT.indexOf(fmtInfo(b).k)) || a.localeCompare(b, 'pt') },
@@ -4894,7 +4994,7 @@ function filtrosHTML(c){
     if (!cont.size) return '';
     const n = fCiclo[g.k].size;
     return `<details class="filtro" data-g="${g.k}"${filtrosAbertos.has(g.k) ? ' open' : ''} ontoggle="lembrarFiltro(this)">
-      <summary><span>${g.nome}</span>${n ? `<span class="qtd-f">${n}</span>` : ''}${ph('caret-down')}</summary>
+      <summary><span>${g.k === 'etapa' && tabAtivo === 'metricas' ? 'Números' : g.nome}</span>${n ? `<span class="qtd-f">${n}</span>` : ''}${ph('caret-down')}</summary>
       <div class="chips">${[...cont.keys()].sort(g.ordem).map(v => `<button type="button" class="chip toque" aria-pressed="${fCiclo[g.k].has(v)}" data-g="${g.k}" data-v="${esc(v)}" data-foco="f:${g.k}:${esc(v)}" onclick="alternarFiltro(this)">${esc(g.rot(v))}<span class="num">${cont.get(v)}</span></button>`).join('')}</div>
     </details>`;
   }).join('');
@@ -4962,6 +5062,7 @@ function aplicarFiltros(){
   pintarPainel();
   if (!c) return;
   if (c.area === 'plan') enviarFiltroPlan();
+  else if (c.area === 'metricas') buildMetricasTab();
   else if (pecaAberta != null) { pecaAberta = null; desenharCiclo(); }
   else { const f = document.getElementById('ferr'); if (f) f.innerHTML = ferrHTML(); desenharGrade(); }
   navTrocou();
@@ -5162,7 +5263,7 @@ function cardCicloHTML(it){
   const id = +it.id, f = fmtInfo(it.formato), area = tabAtivo === 'design' ? 'design' : 'copy';
   const mid = desMidias(desDe(id)), capa = mid[0];
   const titulo = it.titulo || '(sem título)';
-  const c = copyDe(id), nAj = area === 'copy' ? ajustesAbertos(c) : 0;
+  const c = copyDe(id), nAj = area === 'copy' ? ajustesAbertos(c) : abertosNaArte(desDe(id));
   const cancel = c.statusGabi === 'cancelado';
   const campo = capa
     ? `<div class="card-campo com-arte"><img class="card-arte" loading="lazy" decoding="async" src="${esc(capaThumb(capa))}" alt="">${capa.type === 'video' ? `<span class="card-play" aria-hidden="true">${ph('play')}</span>` : ''}<span class="selo" title="${esc(it.formato || '')}">${img3d(f.k, 22)}</span>${mid.length > 1 ? `<span class="paginas">1/${mid.length}</span>` : ''}</div>`
@@ -5175,7 +5276,7 @@ function cardCicloHTML(it){
     <div class="card-corpo">
       <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}</span>
       <h3 class="card-tit">${esc(titulo)}</h3>
-      <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${nAj} pedido(s) em aberto nos textos">${ph('pencil-simple')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
+      <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${area === 'copy' ? nAj + ' pedido(s) em aberto nos textos' : nAj + ' comentário(s) em aberto na arte'}">${ph(area === 'copy' ? 'pencil-simple' : 'chat-circle-text')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
     </div>
   </article>`;
 }
@@ -5253,6 +5354,7 @@ function desenharCiclo(){
   pintarCabecalho(); pintarPainel();
 }
 window.abrirPeca = function(id, trocando){
+  if (tabAtivo === 'metricas') { abrirPm(+id); return; }   // árvore e busca do painel, em Métricas
   if (!(gradeItems || []).some(x => +x.id === +id)) return;
   if (typeof fecharTrilhaMenu === 'function') fecharTrilhaMenu();
   pecaAberta = +id;
@@ -5288,17 +5390,37 @@ window.irParaPlan = function(id){
 };
 
 // ── Carregamento cross-doc + tempo real ───────────────────────────────────────
+// O que ainda não foi gravado sai ANTES de trocar de ciclo, no documento do ciclo que está
+// na memória. Sem isso, quem editava e trocava de ciclo em menos de 1 s perdia a edição —
+// ou ela caía no documento do ciclo novo (os ids se repetem entre ciclos).
+let cicloEmMemoria = null;   // docId dono de copyData / designData / postsData
+function gravarPendentes(){
+  if (!cicloEmMemoria) return;
+  const abrindo = copyCiclo; copyCiclo = cicloEmMemoria;
+  if (copySaveTimer)   { clearTimeout(copySaveTimer);   copySaveTimer = null;   salvarCopy(); }
+  if (designSaveTimer) { clearTimeout(designSaveTimer); designSaveTimer = null; salvarDesign(); }
+  if (postsSaveTimer)  { clearTimeout(postsSaveTimer);  postsSaveTimer = null;  salvarPosts(); }
+  copyCiclo = abrindo;
+}
 async function carregarCiclo(docId) {
-  copyCiclo = docId;
+  gravarPendentes();
+  [copyUnsub, designUnsub, postsUnsub].forEach(u => { if (u) u(); });   // o ciclo anterior para de escrever na memória
+  copyUnsub = designUnsub = postsUnsub = null;
+  copyCiclo = docId; cicloEmMemoria = docId;
   gradeItems = [];
-  copyData = { itens:{} };
+  copyData = { itens:{} }; copyBase = {};
+  designData = { itens:{} }; designBase = {};
+  postsData = { itens:{}, ciclo:{} }; postsBase = {}; postsCicloBase = estavel({});
+  const trocou = () => copyCiclo !== docId;   // a pessoa já abriu outro: esta leitura não vale mais
   planEstados = {}; planLido = false;
   try {
     const gsnap = await getDoc(doc(db, 'planejamentos', docId));
+    if (trocou()) return;
     if (gsnap.exists() && Array.isArray(gsnap.data().items)) gradeItems = gsnap.data().items;
     if (gsnap.exists()) planEstados = gsnap.data().estados || {};
     planLido = true;
   } catch(e){ console.warn('Falha ao carregar grade do planejamento', e); }
+  if (trocou()) return;
   // Só os estados (etapa 1 da trilha): a grade em si continua vindo da leitura acima.
   if (planUnsub) { planUnsub(); planUnsub = null; }
   planUnsub = onSnapshot(doc(db, 'planejamentos', docId), (snap) => {
@@ -5316,20 +5438,23 @@ async function carregarCiclo(docId) {
   const normCopy = (itens) => { Object.values(itens).forEach(it => { if (it && typeof it === 'object') normalizeCopy(it); }); return itens; };
   try {
     const csnap = await getDoc(copyRef(docId));
+    if (trocou()) return;
     if (csnap.exists()) copyData = { itens: normCopy(csnap.data().itens || {}) };
-  } catch(e){ console.warn('Falha ao carregar copies', e); copyFalhou = true; }
+  } catch(e){ if (trocou()) return; console.warn('Falha ao carregar copies', e); copyFalhou = true; }
   copyBase = retrato(copyData.itens);
   designData = { itens:{} };
   try {
     const dsnap = await getDoc(designRef(docId));
+    if (trocou()) return;
     if (dsnap.exists()) designData = { itens: dsnap.data().itens || {} };
-  } catch(e){ console.warn('Falha ao carregar design', e); designFalhou = true; }
+  } catch(e){ if (trocou()) return; console.warn('Falha ao carregar design', e); designFalhou = true; }
   designBase = retrato(designData.itens);
   postsData = { itens:{}, ciclo:{} };
   try {
     const psnap = await getDoc(postsRef(docId));
+    if (trocou()) return;
     if (psnap.exists()) postsData = { itens: psnap.data().itens || {}, ciclo: psnap.data().ciclo || {} };
-  } catch(e){ console.warn('Falha ao carregar métricas por post', e); postsFalhou = true; }
+  } catch(e){ if (trocou()) return; console.warn('Falha ao carregar métricas por post', e); postsFalhou = true; }
   postsBase = retrato(postsData.itens); postsCicloBase = estavel(postsData.ciclo || {});
   avisarCicloNaoCarregado();
   if (copyUnsub) { copyUnsub(); copyUnsub = null; }
@@ -8419,9 +8544,11 @@ const bCurto = (s, n = 90) => { s = String(s || ''); return s.length > n ? s.sli
 const bTexto = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 
 // ── Gravação: cada balão no caminho dele ───────────────────────────────────────
-async function gravarNoBalao(id, bid, campos, resposta){
-  if (!copyCiclo || copyFalhou || bloqueiaGravacaoLocal()) return;
-  const ref = copyRef(copyCiclo), agora = new Date().toISOString(), args = [];
+// onde = 'design' → a conversa da arte, que mora em design/…itens.{id}.baloes do mesmo jeito.
+async function gravarNoBalao(id, bid, campos, resposta, onde){
+  const naArte = onde === 'design';
+  if (!copyCiclo || (naArte ? designFalhou : copyFalhou) || bloqueiaGravacaoLocal()) return;
+  const ref = naArte ? designRef(copyCiclo) : copyRef(copyCiclo), agora = new Date().toISOString(), args = [];
   const caminho = (...k) => new FieldPath('itens', String(id), 'baloes', String(bid), ...k);
   if (campos && campos.__novo) args.push(caminho(), campos.__novo);
   else for (const k in (campos || {})) args.push(caminho(k), campos[k]);
@@ -8448,11 +8575,11 @@ function avisarDoBalao(id, oque){
 }
 let bonCopyFila = new Map();
 let timerBonCopy = null;
-function registrarBoninaCopy(id, oque){
+function registrarBoninaCopy(id, oque, naArte){
   if (!ehVisualizador()) return;
-  const chave = id + '#' + (copyCiclo || '');
+  const chave = (naArte ? 'arte#' : '') + id + '#' + (copyCiclo || '');
   let reg = bonCopyFila.get(chave);
-  if (!reg) { reg = { rotulo: rotuloDoItem('copy', id, copyCiclo), oque: new Set() }; bonCopyFila.set(chave, reg); }
+  if (!reg) { reg = { rotulo: rotuloDoItem(naArte ? 'design' : 'copy', id, copyCiclo), oque: new Set(), naArte: !!naArte }; bonCopyFila.set(chave, reg); }
   reg.oque.add(oque);
   clearTimeout(timerBonCopy);
   timerBonCopy = setTimeout(() => despacharBoninaCopy(false), AVISO_ESPERA_MS);
@@ -8463,9 +8590,10 @@ function despacharBoninaCopy(fechando){
   const regs = [...bonCopyFila.values()]; bonCopyFila.clear();
   const lista = regs.map(r => `${r.rotulo} — ${[...r.oque].join('; ')}`);
   const n = lista.length;
-  notificarNovidades('Copy', lista, null, {
+  const artes = regs.some(r => r.naArte), textos = regs.some(r => !r.naArte);
+  notificarNovidades(artes && !textos ? 'Artes' : 'Copy', lista, null, {
     destinos: [...new Set([...EDITOR_EMAILS, ...CLIENTE_EMAILS])],
-    titulo: 'A Bonina comentou nos textos',
+    titulo: 'A Bonina comentou ' + (artes && textos ? 'nos textos e nas artes' : artes ? 'nas artes' : 'nos textos'),
     resumo: `${n} conteúdo${n > 1 ? 's' : ''} com comentário ou sugestão da Bonina.`,
     beacon: !!fechando,
   });
@@ -8870,6 +8998,7 @@ window.feedAbrirPeca = function(docId, id){
   pecaPendente = +id;
   setTimeout(() => zaDestacar('design-card-' + id), 950);
 };
+window.setFeedCiclo = function(d){ feedCiclo = d || ''; renderFeed(); navTrocou(); const b = document.querySelector('.feed-ciclos [aria-pressed="true"]'); if (b) b.focus({ preventScroll:true }); };
 function renderFeed(){
   const cont = document.getElementById('tab-content'); if (!cont) return;
   const barra = `<div class="cycle-open-bar">
@@ -8877,8 +9006,13 @@ function renderFeed(){
     </div>`;
   if (!asstCache.carregado) { cont.innerHTML = anoBarHTML() + barra + `<p class="feed-legenda">Carregando as artes de todos os ciclos…</p>`; return; }
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const pecas = [];
-  (asstCache.cycles || []).filter(c => c.ano === anoAtivo).forEach(c => (c.items || []).forEach(it => {
+  const pecas = [], doAno = ciclosDoAno().map(x => x.p);
+  if (feedCiclo && !doAno.some(p => cicloDocId(p) === feedCiclo)) feedCiclo = '';
+  const bt = (d, rot) => `<button type="button" class="chip toque" aria-pressed="${feedCiclo === d}" onclick="setFeedCiclo('${esc(d)}')">${esc(rot)}</button>`;
+  const ciclos = doAno.length > 1 ? `<div class="feed-ciclos" role="group" aria-label="Ciclo do feed">${bt('', 'Ano todo')} ${doAno.map(p => bt(cicloDocId(p), rotuloCiclo(p))).join(' ')}</div>` : '';
+  const pCiclo = feedCiclo && doAno.find(p => cicloDocId(p) === feedCiclo);
+  const deQue = pCiclo ? `${periodoFrase(pCiclo.periodo)} de ${anoAtivo}` : anoAtivo;
+  (asstCache.cycles || []).filter(c => c.ano === anoAtivo && (!feedCiclo || c.docId === feedCiclo)).forEach(c => (c.items || []).forEach(it => {
     if (/story/i.test(it.formato || '')) return;
     const mid = desMidias(c.design[it.id]);
     pecas.push({ c, it, capa: mid[0] || null, n: mid.length, quando: dataDoItem(it.data, c.ano) });
@@ -8902,10 +9036,10 @@ function renderFeed(){
   // "agendado" em cada peça já diz isso sem mexer nas posições.
   const grade = pecas.map(tile).join('');
   const semArte = pecas.filter(p => !p.capa).length;
-  cont.innerHTML = anoBarHTML() + barra + (pecas.length
-    ? `<p class="feed-legenda">${pecas.length} peças de ${anoAtivo}${semArte ? ` · ${semArte} ainda sem arte` : ''} · da mais recente para a mais antiga · story não aparece no grid · ${ph('stack')} carrossel · ${ph('play')} vídeo · toque numa peça para abri-la</p>
+  cont.innerHTML = anoBarHTML() + barra + ciclos + (pecas.length
+    ? `<p class="feed-legenda">${pecas.length} peças de ${deQue}${semArte ? ` · ${semArte} ainda sem arte` : ''} · da mais recente para a mais antiga · story não aparece no grid · ${ph('stack')} carrossel · ${ph('play')} vídeo · toque numa peça para abri-la</p>
        <div class="feed-grid">${grade}</div>`
-    : `<p class="feed-legenda">Nenhuma peça de feed em ${anoAtivo} ainda.</p>`);
+    : `<p class="feed-legenda">Nenhuma peça de feed em ${deQue} ainda.</p>`);
 }
 
 // ── Render da aba (ciclo aberto) ───────────────────────────────────────────────
@@ -8940,12 +9074,11 @@ function uploadAreaHTML(id,d){
   }).join('');
   const dica = m.length>1 ? `<div class="dz-ordhint">A ordem acima é a ordem dos slides no carrossel. Reels só quando houver um único vídeo, sozinho.</div>` : '';
   return `<div class="dz-area">
-    <div class="dz-thumbs">${thumbs}</div>
-    <label class="dz-btn">${ph('upload-simple')}Subir arte / vídeo<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="onDesignFiles(${id},this)"></label>
+    <label class="dz-btn">${ph('upload-simple')}Subir arte e vídeo<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="onDesignFiles(${id},this)"></label>
+    <span class="dz-ordhint dz-lim">Limite de ${mbs(UPLOAD_MAX)} por arquivo.</span>
     <span class="dz-progress" id="dz-prog-${id}"></span>
     <div class="dz-erro" id="dz-erro-${id}" style="display:none"></div>
-    <div class="dz-ordhint">Limite de ${mbs(UPLOAD_MAX)} por arquivo.</div>
-    ${dica}
+    ${thumbs ? `<div class="dz-thumbs">${thumbs}</div>` : ''}${dica}
   </div>`;
 }
 // Erro de upload fica fixo no card (o toast some rápido demais para uma
@@ -8956,10 +9089,153 @@ function mostrarErroUpload(id, msg){
   el.innerHTML=`<span class="dz-erro-ico">${ph('warning')}</span><span>${esc(msg)}</span><button class="dz-erro-x" aria-label="Fechar" onclick="this.parentNode.style.display='none'">${ph('x')}</button>`;
   el.style.display='flex';
 }
-// O status da arte agora é a caixinha "Val. arte" da trilha; aqui fica o comentário.
-function designStatusRow(id,d){
-  return `<div class="cf"><textarea rows="2" placeholder="Comentário para o design (opcional)..." oninput="updateDesignComment(${id},this)">${esc(d.comentarioDesign||'')}</textarea></div>`;
+// ── Validação e conversa da arte (3b) ──────────────────────────────────────────
+// Um box só por arte: a decisão (a mesma da caixinha "Val. arte" da trilha) e a conversa
+// entre Gabi, Vitor e Bonina. Cada mensagem mora em itens.{id}.baloes.{bid} e é gravada
+// sozinha, com arrayUnion nas respostas, como os balões da Copy. Pode apontar um slide:
+// guarda a posição e o publicId do arquivo, porque a ordem dos slides muda.
+// O campo antigo (comentarioDesign) aparece como a primeira mensagem e não é mais escrito.
+const verResolvidosArte = new Set();
+function chaveRasc(id){ return 'zelo:rasc-arte:' + (copyCiclo || '') + ':' + id; }
+function lerRasc(id){ try { return JSON.parse(localStorage.getItem(chaveRasc(id)) || '{}') || {}; } catch (e) { return {}; } }
+function guardarRasc(id, r){ try { if (r && ((r.texto || '').trim() || r.slide != null)) localStorage.setItem(chaveRasc(id), JSON.stringify(r)); else localStorage.removeItem(chaveRasc(id)); } catch (e) {} }
+const antigoNaArte = (d) => String((d && d.comentarioDesign) || '').trim();
+const msgsArte = (d) => Object.values((d && d.baloes) || {}).filter(b => b && b.id && b.tipo === 'comentario').sort((a, b) => (a.ts || 0) - (b.ts || 0));
+// Em aberto, para o selo do card. O comentário antigo de uma arte já aprovada não conta.
+function abertosNaArte(d){
+  return msgsArte(d).filter(b => !b.resolvido).length + (antigoNaArte(d) && !d.comentarioResolvido && d.statusDesign !== 'aprovado' ? 1 : 0);
 }
+// "Comentário seu": o campo antigo não guardava autor; só a Gabi e o Vitor escreviam nele.
+function comenteiNaArte(d){ return msgsArte(d).some(b => !b.resolvido && b.autor === quemSou()) || (!ehVisualizador() && !!antigoNaArte(d) && !d.comentarioResolvido); }
+function slideDaMsg(d, b){
+  if (b.slide == null) return -1;
+  const m = desMidias(d);
+  return b.midia ? m.findIndex(x => x.publicId === b.midia) : (b.slide < m.length ? b.slide : -1);
+}
+function msgArteHTML(id, d, b){
+  const bid = esc(b.id), i = slideDaMsg(d, b);
+  const onde = b.slide == null ? '' : i >= 0
+    ? `<button type="button" class="conv-slide" onclick="irParaSlide(${+id},${i})" title="Ver este slide">${ph('image')}Slide ${i + 1}</button>`
+    : `<span class="conv-slide fora">${ph('image')}Slide ${+b.slide + 1} (trocado)</span>`;
+  const quando = b.ts ? `<time>${quandoRelativo(new Date(b.ts).toISOString())}</time>` : '';
+  const resp = (b.respostas || []).map(x => `<div class="b-resp ${corDoAutor(x.autor)}"><b>${esc(x.autor || '')}</b> ${bTexto(x.texto)}</div>`).join('');
+  const acoes = b.resolvido
+    ? `<div class="b-feito">${ph('check')}Resolvido${b.resolvidoPor ? ' por ' + esc(b.resolvidoPor) : ''}</div>`
+    : `<div class="acoes"><button type="button" class="btn-mini" onclick="abrirRespostaArte('${bid}')">${ph('arrow-bend-up-left')}Responder</button>
+        ${podeResolverB(b) ? `<button type="button" class="btn-mini" onclick="resolverMsgArte(${+id},'${bid}')">${ph('check-circle')}Resolver</button>` : ''}</div>
+      <div class="b-form" hidden><textarea rows="2" placeholder="Responder…" aria-label="Resposta"></textarea>
+        <div class="acoes"><button type="button" class="btn-mini" onclick="abrirRespostaArte('${bid}')">Cancelar</button><button type="button" class="btn-mini ok" onclick="responderMsgArte(${+id},'${bid}')">${ph('paper-plane-right')}Enviar</button></div></div>`;
+  return `<div class="conv-msg ${corDoAutor(b.autor)}${b.resolvido ? ' resolvida' : ''}" id="msg-${bid}">
+    <div class="quem"><span>${esc(b.autor || '')}</span> ${quando}${onde}</div><div class="b-texto">${bTexto(b.texto)}</div>${resp}${acoes}</div>`;
+}
+function msgAntigaHTML(id, d){
+  const feito = d.comentarioResolvido;
+  return `<div class="conv-msg antiga${feito ? ' resolvida' : ''}"><div class="quem"><span>Comentário anterior</span></div>
+    <div class="b-texto">${bTexto(antigoNaArte(d))}</div>${feito ? `<div class="b-feito">${ph('check')}Resolvido por ${esc(String(feito))}</div>`
+      : podeValidarDesign() ? `<div class="acoes"><button type="button" class="btn-mini" onclick="resolverAntigoArte(${+id})">${ph('check-circle')}Resolver</button></div>` : ''}</div>`;
+}
+function conversaArteHTML(id, d){
+  const msgs = msgsArte(d), st = d.statusDesign || '', m = desMidias(d), rasc = lerRasc(id);
+  const antigo = antigoNaArte(d);
+  const ab = msgs.filter(b => !b.resolvido), ok = msgs.filter(b => b.resolvido);
+  const nOk = ok.length + (antigo && d.comentarioResolvido ? 1 : 0), vendo = verResolvidosArte.has(+id) && nOk > 0;
+  const lista = vendo ? (antigo && d.comentarioResolvido ? msgAntigaHTML(id, d) : '') + ok.map(b => msgArteHTML(id, d, b)).join('')
+                      : (antigo && !d.comentarioResolvido ? msgAntigaHTML(id, d) : '') + ab.map(b => msgArteHTML(id, d, b)).join('');
+  const ver = nOk ? `<button type="button" class="b-ver" onclick="alternarResolvidosArte(${+id})">${vendo ? `${ph('arrow-bend-up-left')}Voltar aos abertos` : `${ph('check-circle')}Ver resolvidos (${nOk})`}</button>` : '';
+  const decisao = podeValidarDesign() ? `<div class="conv-dec" role="group" aria-label="Decisão sobre a arte">
+      <button type="button" class="conv-bt ok" aria-pressed="${st === 'aprovado'}" onclick="decidirArte(${+id},'aprovado')">${ph('check-circle')}${st === 'aprovado' ? 'Aprovada' : 'Aprovar a arte'}</button>
+      <button type="button" class="conv-bt aj" aria-pressed="${st === 'ajustes_necessarios'}" onclick="decidirArte(${+id},'ajustes_necessarios')">${ph('warning')}${st === 'ajustes_necessarios' ? 'Ajuste pedido' : 'Pedir ajuste'}</button></div>` : '';
+  const selo = st ? `<span class="conv-st ${st === 'aprovado' ? 'ok' : st === 'ajustes_necessarios' ? 'aj' : ''}">${designLabel(st)}</span>` : `<span class="conv-st">${m.length ? 'Aguardando validação' : 'Sem arte ainda'}</span>`;
+  const slides = m.length > 1 ? `<div class="conv-slides" role="group" aria-label="Sobre qual parte é o comentário"><span>Sobre</span>
+      <button type="button" class="chip" aria-pressed="${rasc.slide == null}" onclick="escolherSlideArte(${+id},null)">Peça toda</button>
+      ${m.map((_, i) => `<button type="button" class="chip" aria-pressed="${rasc.slide === i}" aria-label="Slide ${i + 1}" onclick="escolherSlideArte(${+id},${i})">${i + 1}</button>`).join('')}</div>` : '';
+  return `<div class="conv-cab"><h3>Validação e comentários</h3> ${selo}</div>${decisao}
+    <div class="conv-lista">${lista || `<p class="conv-vazio">Nenhum comentário ${nOk ? 'em aberto' : 'ainda'}.</p>`}</div>${ver}
+    <div class="conv-nova">${slides}
+      <textarea id="conv-txt-${+id}" rows="3" aria-label="Escrever um comentário sobre a arte" placeholder="${podeValidarDesign() ? 'O que precisa mudar, ou o que ficou bom…' : 'Responda ou pergunte sobre a arte…'}" oninput="rascunharArte(${+id},this)">${esc(rasc.texto || '')}</textarea>
+      <div class="conv-pe"><span class="conv-aviso" id="conv-aviso-${+id}">${(rasc.texto || '').trim() ? AVISO_RASC : ''}</span>
+      <button type="button" class="btn-mini ok" onclick="enviarMsgArte(${+id},true)">${ph('paper-plane-right')}Enviar comentário</button></div></div>`;
+}
+const AVISO_RASC = 'Rascunho: ninguém vê até você enviar.';
+function pintarConversa(id){ const el = document.getElementById('conv-' + id); if (el) el.innerHTML = conversaArteHTML(id, getDesign(id)); }
+function avisarDaArte(id, oque){
+  if (ehCliente()) registrarAtividadeGabi('design', id, oque);
+  else if (ehVisualizador()) registrarBoninaCopy(id, oque, true);
+}
+function mostrarSlide(id, i){ ['ig', 'li'].forEach(p => { carouselIdx[carKey(id, p)] = i; updateCarousel(id, p); }); }
+window.irParaSlide = function(id, i){
+  mostrarSlide(id, i);
+  const q = document.getElementById('car-' + id + '-ig');
+  if (q) { const t = q.getBoundingClientRect(); if (t.top < 60 || t.top > innerHeight * .6) q.scrollIntoView({ behavior: semMovimento.matches ? 'auto' : 'smooth', block: 'start' }); }
+};
+window.rascunharArte = function(id, el){
+  guardarRasc(id, { ...lerRasc(id), texto: el.value });
+  const a = document.getElementById('conv-aviso-' + id); if (a) a.textContent = el.value.trim() ? AVISO_RASC : '';
+};
+window.escolherSlideArte = function(id, i){
+  const x = lerRasc(id); if (i == null) delete x.slide; else x.slide = i;
+  guardarRasc(id, x); pintarConversa(id);
+  if (i != null) mostrarSlide(id, i);
+  const t = document.getElementById('conv-txt-' + id); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
+};
+window.enviarMsgArte = function(id, redesenha){
+  const x = lerRasc(id), t = document.getElementById('conv-txt-' + id), txt = ((t ? t.value : x.texto) || '').trim();
+  if (!txt) { if (t) t.focus(); return false; }
+  if (designFalhou) { gravacaoBloqueada('artes'); return false; }   // o texto continua no rascunho
+  const d = ensureDesign(id), md = x.slide != null ? desMidias(d)[x.slide] : null;
+  const b = bLimpo({ id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tipo: 'comentario', autor: quemSou(), por: USER_EMAIL || ROLE,
+                     ts: Date.now(), texto: txt, resolvido: false, respostas: [], ...(md ? { slide: x.slide, midia: md.publicId || '' } : {}) });
+  if (!d.baloes || typeof d.baloes !== 'object') d.baloes = {};
+  d.baloes[b.id] = b;
+  gravarNoBalao(id, b.id, { __novo: b }, null, 'design');
+  guardarRasc(id, null); if (t) t.value = '';
+  verResolvidosArte.delete(+id);
+  avisarDaArte(id, 'comentou a arte');
+  if (redesenha) { pintarConversa(id); const nt = document.getElementById('conv-txt-' + id); if (nt) nt.focus({ preventScroll: true }); }
+  return true;
+};
+// A decisão leva junto o comentário que estiver escrito. Clicar de novo na que já vale desfaz
+// — a não ser que haja texto novo: aí é só mais um comentário, e a decisão fica.
+window.decidirArte = function(id, val){
+  if (!podeValidarDesign()) return;
+  if (designFalhou) { gravacaoBloqueada('artes'); return; }
+  const enviou = (lerRasc(id).texto || '').trim() ? enviarMsgArte(id, false) : false;
+  if (enviou && ensureDesign(id).statusDesign === val) pintarConversa(id); else setDesignStatus(id, val);
+  if (val === 'ajustes_necessarios' && !enviou && ensureDesign(id).statusDesign === val) {
+    const t = document.getElementById('conv-txt-' + id); if (t) { t.focus(); showToast('Conte no comentário o que precisa mudar e clique em Enviar.'); }
+  }
+};
+window.abrirRespostaArte = function(bid){
+  const f = document.querySelector('#msg-' + CSS.escape(bid) + ' .b-form'); if (!f) return;
+  f.hidden = !f.hidden; if (!f.hidden) f.querySelector('textarea').focus();
+};
+window.responderMsgArte = function(id, bid){
+  const ta = document.querySelector('#msg-' + CSS.escape(bid) + ' .b-form textarea'), txt = (ta ? ta.value : '').trim();
+  if (!txt) { if (ta) ta.focus(); return; }
+  if (designFalhou) { gravacaoBloqueada('artes'); return; }
+  const b = (ensureDesign(id).baloes || {})[bid]; if (!b) return;
+  const x = { autor: quemSou(), texto: txt, ts: Date.now() };
+  b.respostas = [...(b.respostas || []), x];
+  gravarNoBalao(id, bid, null, x, 'design');
+  avisarDaArte(id, 'respondeu na conversa da arte');
+  pintarConversa(id);
+};
+window.resolverMsgArte = function(id, bid){
+  const b = (ensureDesign(id).baloes || {})[bid]; if (!b || !podeResolverB(b)) return;
+  if (designFalhou) { gravacaoBloqueada('artes'); return; }
+  const campos = { resolvido: true, resolvidoPor: quemSou(), resolvidoEm: new Date().toISOString() };
+  Object.assign(b, campos);
+  gravarNoBalao(id, bid, campos, null, 'design');
+  avisarDaArte(id, 'resolveu um comentário da arte');
+  pintarConversa(id);
+};
+window.resolverAntigoArte = function(id){
+  if (!podeValidarDesign()) return;
+  ensureDesign(id).comentarioResolvido = quemSou();
+  avisarDaArte(id, 'resolveu um comentário da arte');
+  agendarSaveDesign(); pintarConversa(id);
+};
+window.alternarResolvidosArte = function(id){ id = +id; if (verResolvidosArte.has(id)) verResolvidosArte.delete(id); else verResolvidosArte.add(id); pintarConversa(id); };
 function carouselHTML(id,plat,d){
   const imgs=desMidias(d);
   const head = plat==='ig'
@@ -9006,14 +9282,12 @@ function designCardInner(it,d){
   // espaço e nenhuma das duas dava para ver direito. Com uma só, ela cabe maior.
   const previews=`<div class="prev-grid um">${carouselHTML(it.id,'ig',d)}</div>`;
   const baixar=baixarAreaHTML(it.id,d);
-  // Um modo só: subir (Bonina e Vitor) e validar (Gabi e Vitor) no mesmo card. O status
-  // da validação é a caixinha "Val. arte" da trilha; aqui fica o comentário, num box só.
+  // Um modo só: subir (Bonina e Vitor), no canto de cima à esquerda; a arte; e, ao lado,
+  // um box com a decisão e a conversa.
   const upload = podeSubirDesign() ? uploadAreaHTML(it.id,d) : '';
   const enviar = (podeSubirDesign() && d.enviadoEm) ? `<div class="enviar-row"><span class="enviado-tag">${ph('check')}enviado para validação</span></div>` : '';
-  const validacao = podeValidarDesign()
-    ? `<div class="val-box"><div class="cf-lbl">Comentário para o design</div>${designStatusRow(it.id,d)}</div>`
-    : (d.comentarioDesign ? `<div class="val-box"><div class="cf-lbl">Comentário do validador</div><div style="font-size:12px;color:var(--z-text-sec)">${esc(d.comentarioDesign)}</div></div>` : '');
-  const corpo = upload+previews+baixar+enviar+validacao;
+  const corpo = `${upload}<div class="arte-doc"><div class="arte-col">${previews}${baixar}</div>
+    <div class="arte-lado"><section class="conv" id="conv-${it.id}" aria-label="Validação e comentários da arte">${conversaArteHTML(it.id,d)}</section>${enviar}</div></div>`;
   return header+`<div class="cc-body">${corpo}</div>`;
 }
 // Baixar os arquivos direto do HUB — sem pedir o material de volta ao design.
@@ -9095,7 +9369,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
   window.__seedCiclo = (items, posts) => {
     gradeItems = items || [];
     postsData = { itens: posts || {}, ciclo: {} };
-    copyCiclo = copyCiclo || 'teste-local';
+    copyCiclo = copyCiclo || 'teste-local'; gradePronta = copyCiclo;
     if (tabAtivo === 'metricas') buildMetricasTab();
     else if (tabAtivo === 'copy' && copyMode) buildCopyTab();
     else if (tabAtivo === 'design' && designMode) buildDesignTab();
@@ -9148,13 +9422,6 @@ window.setDesignStatus=function(id,val){
   if (d.statusDesign === 'aprovado') registrarHistorico('design', id, 'arte_aprovada');
   else if (d.statusDesign === 'ajustes_necessarios') registrarHistorico('design', id, 'arte_ajuste');
   agendarSaveDesign(); renderDesignCard(id);
-};
-window.updateDesignComment=function(id,el){
-  const d=ensureDesign(id); d.comentarioDesign=el.value;
-  // oninput dispara a cada tecla — a fila é por conteúdo, então isto só renova
-  // o prazo dos 90s em vez de empilhar aviso.
-  if(el.value.trim()) registrarAtividadeGabi('design', id, 'escreveu um comentário na arte');
-  agendarSaveDesign();
 };
 // Envio de um email. Em condicoes normais usa o SDK; quando a aba esta fechando
 // o SDK nao termina a tempo, entao vai por sendBeacon (a REST do EmailJS aceita
@@ -9482,21 +9749,66 @@ function tabelaDados(plat){
     <div class="mx-table-wrap"><table class="mx-table">${header}${rows}</table></div>
     <button class="add-btn" onclick="addSnapshot()">+ Adicionar mês</button>`;
 }
+const metAbertos = new Set();   // conteúdos abertos em "Por conteúdo" (docId#id)
+const chavePm = (id) => (copyCiclo || '') + '#' + id;
+function metFerrHTML(itens){
+  const ativos = [...GRUPOS_F.flatMap(g => [...fCiclo[g.k]].map(v => ({ g:g.k, v, rot:g.rot(v) }))),
+                  ...(buscaFiltro.trim() ? [{ g:'busca', v:'', rot:`“${buscaFiltro.trim()}”` }] : [])];
+  const pills = ativos.map(a => `<span class="ativo-pill">${esc(a.rot)}<button type="button" class="toque" data-g="${a.g}" data-v="${esc(a.v)}" onclick="tirarFiltro(this)" aria-label="Tirar o filtro ${esc(a.rot)}">${ph('x')}</button></span>`).join('');
+  const seg = (v, ic, rot) => `<button type="button" aria-pressed="${metricaGranularity === v}" onclick="setGran('${v}')">${ph(ic)}<span>${rot}</span></button>`;
+  const todos = itens.length > 0 && itens.every(it => metAbertos.has(chavePm(it.id)));
+  return `${botaoPainelHTML()}<span class="contagem" aria-live="polite"><b>${itens.length}</b> ${itens.length === 1 ? 'conteúdo' : 'conteúdos'}</span><div class="ativos">${pills}</div>
+    ${metricaGranularity === 'posts' && itens.length ? `<div class="ferr-acoes"><button type="button" class="btn-mini" id="pm-todos" onclick="alternarTodosPm()">${todos ? 'Fechar todos' : 'Abrir todos'}</button></div>` : ''}
+    <div class="seg" role="group" aria-label="Ver as métricas">${seg('resumo', 'chart-bar', 'Resumo do ciclo')} ${seg('posts', 'file-text', 'Por conteúdo')}</div>`;
+}
 function buildMetricasTab(){
   const cont=document.getElementById('tab-content'); if(!cont) return;
-  const gran=`<div class="mx-granbar">
-    <button class="mx-gbtn${metricaGranularity==='resumo'?' on':''}" onclick="setGran('resumo')">${ph('chart-bar')}Resumo do ciclo</button>
-    <button class="mx-gbtn${metricaGranularity==='posts'?' on':''}" onclick="setGran('posts')">${ph('file-text')}Por conteúdo</button></div>`;
-  // Os dois modos são por ciclo — garante um ciclo do ano ativo carregado.
-  const lista=ciclosDoAno();
-  if(lista.length && !lista.some(({p})=>cicloDocId(p)===copyCiclo)){
-    const docId=cicloDocId(lista[0].p);
-    carregarCiclo(docId).then(()=>{ if(tabAtivo==='metricas') buildMetricasTab(); });
-    cont.innerHTML=`${anoBarHTML()}${gran}<div id="metricas-body">${esqueletoHTML('Carregando ' + anoAtivo + '…', 'metricas')}</div>`;
-    return;
-  }
-  const body = (metricaGranularity==='posts') ? postsMetricasHTML() : resumoCicloHTML();
-  cont.innerHTML=`${anoBarHTML()}${gran}<div id="metricas-body">${body}</div>`;
+  const cx=ctxPainel();
+  if(!cx){ cont.innerHTML='<div id="metricas-body"><p class="mx-empty">Nenhum ciclo ainda. Adicione um ciclo na aba Planejamento.</p></div>'; pintarPainel(); return; }
+  const itens=itensVisiveis();
+  const body = !gradeItems.length ? vazioEstadoHTML(true) : !itens.length ? vazioEstadoHTML(false)
+             : metricaGranularity==='posts' ? postsMetricasHTML(itens) : resumoCicloHTML(itens, cx);
+  cont.innerHTML=`<div class="ferr" id="ferr">${metFerrHTML(itens)}</div><div id="metricas-body">${body}</div>`;
+  pintarCabecalho(); pintarPainel();
+  contarNumeros(cx.docId);
+}
+// Os números dos cartões contam até o valor na primeira vez que o ciclo aparece. O texto
+// já nasce certo; a contagem é só enfeite e não roda para quem pediu menos movimento.
+let contouCiclo = null;
+function contarNumeros(docId){
+  const els=[...document.querySelectorAll('.kpi .val[data-alvo]')];
+  if(!els.length || contouCiclo===docId) return; contouCiclo=docId;
+  if(semMovimento.matches || document.hidden) return;
+  const t0=performance.now(), DUR=600;
+  const passo=(t)=>{ const k=Math.max(0,Math.min(1,(t-t0)/DUR)), e=1-Math.pow(1-k,3);
+    els.forEach(el=>{ el.textContent = k>=1 ? el.dataset.final : fmtMetric(el.dataset.fmt==='pct' ? Math.round(+el.dataset.alvo*e*100)/100 : Math.round(+el.dataset.alvo*e), el.dataset.fmt); });
+    if(k<1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+// O ciclo imediatamente antes deste no calendário (atravessa o ano).
+function cicloAnterior(p){
+  const ordem = x => anoCiclo(x)*12 + Math.max(0, MESES_NOMES.indexOf(periodoFrase(x.periodo).split(' ')[0]));
+  return (estado.planejamentos||[]).filter(x=>ordem(x)<ordem(p)).sort((a,b)=>ordem(b)-ordem(a))[0] || null;
+}
+// Com que comparar: { a: totais do anterior, cic: seguidores, rot } ou { motivo }.
+// Filtro de formato vale para os dois ciclos; os outros filtros não têm equivalente lá.
+function baseDeComparacao(p){
+  const ant=cicloAnterior(p); if(!ant) return { motivo:'Primeiro ciclo medido' };
+  const rot=periodoFrase(ant.periodo), c=asstCache.carregado ? (asstCache.cycles||[]).find(x=>x.docId===cicloDocId(ant)) : null;
+  if(!c) return { motivo:'' };
+  if(fCiclo.campanha.size||fCiclo.mes.size||buscaFiltro.trim()) return { motivo:'Sem comparação com este filtro' };
+  const a=agregarPosts((c.items||[]).filter(it=>!fCiclo.formato.size||fCiclo.formato.has(String(it.formato||'').trim()||'Sem formato')), c.posts);
+  return a.n ? { a, cic:c.metCiclo||{}, rot } : { motivo:`Sem números de ${rot}` };
+}
+const varNeutra = (t) => `<div class="var neutra">${esc(t)}</div>`;
+function variacaoHTML(cur, ant, tipo, base){
+  if(base.motivo!=null) return varNeutra(base.motivo);
+  if(cur==null||ant==null||isNaN(cur)||isNaN(ant)||(tipo==='pct'&&!ant)) return varNeutra('Sem base para comparar');
+  const d = tipo==='pct' ? (cur-ant)/ant*100 : cur-ant;
+  const n = Math.round(d*10)/10, txt = Math.abs(n).toLocaleString('pt-BR',{maximumFractionDigits:1});
+  const uni = tipo==='pct' ? '% por conteúdo' : tipo==='pontos' ? (Math.abs(n)<2 ? ' ponto' : ' pontos') : '';
+  if(!n) return varNeutra('Igual a '+base.rot);
+  return `<div class="var ${n>0?'sobe':'desce'}">${ph(n>0?'caret-up':'caret-down')}<span>${n>0?'+':'−'}${txt}${uni} sobre ${esc(base.rot)}</span></div>`;
 }
 
 // ── Métricas por conteúdo (puxadas da grade) ──────────────────────────────────
@@ -9514,15 +9826,15 @@ function postEng(p,tipo){ const a=postAlcance(p,tipo), i=postInteracoes(p,tipo);
 // conteúdo saiu — então o resumo/gráfico só considera os que já têm dado lançado.
 function postComDados(p){ if(!p) return false; return Object.keys(p).some(k=>{ const v=p[k]; return v!=='' && v!=null && !isNaN(Number(v)); }); }
 function agregarPosts(items, posts){
-  let alcance=0, inter=0, n=0; const scored=[];
+  let alcance=0, inter=0, n=0, salvos=0, nSoc=0; const scored=[];
   (items||[]).forEach(it=>{
     const p=(posts||{})[it.id]; if(!postComDados(p)) return;
     const tipo=tipoPost(it); const a=postAlcance(p,tipo), i=postInteracoes(p,tipo);
-    alcance+=a; inter+=i; n++;
+    alcance+=a; inter+=i; n++; if(tipo==='social'){ nSoc++; salvos+=Number(p.salvamentos)||0; }
     scored.push({ it, eng:(a>0?(i/a*100):0), alcance:a, inter:i });
   });
   scored.sort((x,y)=>y.eng-x.eng);
-  return { alcance, inter, n, engMedio:(alcance>0?(inter/alcance*100):null), best:scored[0]||null, top:scored.slice(0,3) };
+  return { alcance, inter, n, salvos, nSoc, engMedio:(alcance>0?(inter/alcance*100):null), best:scored[0]||null, top:scored.slice(0,3) };
 }
 // Gráfico combinado por conteúdo: barras de Alcance (esq.) e Interações (dir.),
 // cada uma na sua escala, + linha do Engajamento (%) com tracejado da média.
@@ -9585,74 +9897,85 @@ window.mxTip = function(ev, box){
   tip.innerHTML = `<strong>${titulo}</strong><span>${numeros}</span>`;
   tip.style.display = 'block';
 };
-function agendarSavePosts(){ const el=document.getElementById('save-status'); if(el){el.textContent='● Salvando...';el.classList.add('saving');} clearTimeout(postsSaveTimer); postsSaveTimer=setTimeout(salvarPosts,1000); }
+function agendarSavePosts(){
+  // a comparação do ciclo seguinte lê o cache: ele acompanha o que foi digitado agora
+  const cc=(asstCache.cycles||[]).find(x=>x.docId===copyCiclo); if(cc){ cc.posts=postsData.itens; cc.metCiclo=postsData.ciclo||{}; }
+  const el=document.getElementById('save-status'); if(el){el.textContent='● Salvando...';el.classList.add('saving');} clearTimeout(postsSaveTimer); postsSaveTimer=setTimeout(salvarPosts,1000); }
 async function salvarPosts(){
   if(!copyCiclo) return;
   if(postsFalhou){ gravacaoBloqueada('métricas por post'); return; }
   if(bloqueiaGravacaoLocal()) return;
   try{
-    const ciclo = postsData.ciclo || {}, cicloEscrito = estavel(ciclo);
+    const ciclo = postsData.ciclo || {}, cicloEscrito = estavel(ciclo), dono = copyCiclo;
     await gravarPecas(postsRef(copyCiclo), postsData.itens, postsBase, cicloEscrito !== postsCicloBase ? { ciclo } : null);
-    postsCicloBase = cicloEscrito;
+    if (copyCiclo === dono) postsCicloBase = cicloEscrito;
     const el=document.getElementById('save-status'); if(el){el.textContent='✓ Salvo';el.classList.remove('saving');} setTimeout(()=>{const e2=document.getElementById('save-status'); if(e2)e2.textContent='';},2500); }catch(e){ showToast('Erro ao salvar métricas por post.'); console.error(e); } }
-function postsMetricasHTML(){
-  const plist=ciclosDoAno().map(x=>x.p);
-  const cur=plist.find(p=>cicloDocId(p)===copyCiclo)||plist[0]||{};
-  const sel=plist.length>1
-    ? `<select class="copy-cycle-sel" onchange="setPostsCiclo(this.value)">${plist.map(p=>`<option value="${esc(cicloDocId(p))}"${cicloDocId(p)===copyCiclo?' selected':''}>${esc(p.periodo)}</option>`).join('')}</select>`
-    : `<span style="font-size:13px;font-weight:600;color:var(--z-teal)">${esc(cur.periodo||'')}</span>`;
-  if(!gradeItems.length) return `<div class="copy-cycle-bar">${sel}</div><p style="font-size:13px;color:var(--z-text-sec)">Nenhum conteúdo na grade deste ciclo.</p>`;
+function postsMetricasHTML(itens){
   const hint=podeEditarMetricas()
-    ? `<div class="mx-hint">Registre o desempenho de cada conteúdo. <strong>Interações</strong> e <strong>taxa de engajamento</strong> são calculadas automaticamente.</div>`
-    : `<div class="mx-hint">Desempenho de cada conteúdo do ciclo.</div>`;
-  return `<div class="copy-cycle-bar">${sel}</div>${hint}<div>${gradeItems.map(it=>postMetricaCard(it,getPost(it.id))).join('')}</div>`;
+    ? `<div class="mx-hint">Abra um conteúdo para registrar o desempenho dele. <strong>Interações</strong> e <strong>taxa de engajamento</strong> são calculadas automaticamente.</div>`
+    : `<div class="mx-hint">Desempenho de cada conteúdo do ciclo. Abra um para ver todos os números.</div>`;
+  return `${hint}<div class="pm-lista">${itens.map(it=>postMetricaCard(it,getPost(it.id))).join('')}</div>`;
 }
-// Resumo do ciclo: totais/médias calculados do "Por conteúdo" + seguidores manuais.
-function resumoCicloHTML(){
-  const plist=ciclosDoAno().map(x=>x.p);
-  const cur=plist.find(p=>cicloDocId(p)===copyCiclo)||plist[0]||{};
-  const sel=plist.length>1
-    ? `<select class="copy-cycle-sel" onchange="setPostsCiclo(this.value)">${plist.map(p=>`<option value="${esc(cicloDocId(p))}"${cicloDocId(p)===copyCiclo?' selected':''}>${esc(p.periodo)}</option>`).join('')}</select>`
-    : `<span style="font-size:13px;font-weight:600;color:var(--z-teal)">${esc(cur.periodo||'')}</span>`;
-  const ag=agregarPosts(gradeItems, postsData.itens);
-  const cic=postsData.ciclo||{};
-  const podeEd=podeEditarMetricas();
-  // Sem a etiqueta "auto": o aviso logo acima já diz que os 4 são calculados sozinhos.
-  const card=(lbl,val)=>`<div class="mx-card mx-card-calc" style="border-top-color:var(--z-teal)"><div class="mx-card-lbl">${lbl}</div><div class="mx-card-val">${val}</div></div>`;
-  const cards=card('Alcance / Visualizações',fmtMetric(ag.alcance,'int'))
-    +card('Interações totais',fmtMetric(ag.inter,'int'))
-    +card('Engajamento médio',ag.engMedio==null?'—':fmtMetric(ag.engMedio,'pct'))
-    +card('Conteúdos com dados',String(ag.n));
+// Uma linha por conteúdo com números, colunas alinhadas. Clicar abre o conteúdo.
+function tabelaCicloHTML(itens){
+  const com=itens.filter(it=>postComDados(getPost(it.id))); if(!com.length) return '';
+  const num=v=>` <td class="n">${v}</td>`;
+  const linhas=com.map(it=>{
+    const p=getPost(it.id), tipo=tipoPost(it), soc=tipo==='social', eng=postEng(p,tipo);
+    const c=k=>num(soc?fmtMetric(p[k],'int'):'—');
+    return `<tr><td><button type="button" class="tt" onclick="abrirPm(${+it.id})" title="Ver os números deste conteúdo">${img3d(fmtInfo(it.formato).k,22)}<span><b>${esc(it.titulo||'(sem título)')}</b> <small>${esc(it.data||'sem data')} · ${esc(it.formato||'')}</small></span></button></td>${
+      num(fmtMetric(postAlcance(p,tipo),'int'))}${num(tipo==='blog'?'—':fmtMetric(postInteracoes(p,tipo),'int'))}${c('curtidas')}${c('comentarios')}${c('salvamentos')}${c('compartilhamentos')}${num(tipo==='blog'||eng==null?'—':fmtMetric(eng,'pct'))}</tr>`;
+  }).join('');
+  return `<div class="tabela-env" tabindex="0" role="region" aria-label="Números por conteúdo"><table class="tabela">
+    <thead><tr><th>Conteúdo</th> <th class="n">Alcance</th> <th class="n">Interações</th> <th class="n">Curtidas</th> <th class="n">Coment.</th> <th class="n">Salvos</th> <th class="n">Compart.</th> <th class="n">Engaj.</th></tr></thead>
+    <tbody>${linhas}</tbody></table></div>`;
+}
+// Resumo do ciclo: totais/médias calculados do "Por conteúdo" + seguidores manuais. O cartão
+// mostra o total; a variação compara a média por conteúdo (ciclos têm tamanhos diferentes).
+function resumoCicloHTML(itens, cx){
+  const ag=agregarPosts(itens, postsData.itens), cic=postsData.ciclo||{}, podeEd=podeEditarMetricas();
+  const base=ag.n ? baseDeComparacao(cx.p) : { motivo:'' }, b=base.a||{};
+  const med=(t,n)=>n?t/n:null, tem=v=>v!=null&&v!==''&&!isNaN(v);
+  const kpi=(ic,rot,v,fmt,vr)=>{ const f=tem(v)?fmtMetric(v,fmt):'—';
+    return `<div class="kpi"><div class="rot">${img3d(ic,22)}${rot}</div> <span class="val"${tem(v)?` data-alvo="${+v}" data-fmt="${fmt}" data-final="${esc(f)}"`:''}>${f}</span> ${vr}</div> `; };
+  const seg=cic.seguidoresGanhos, segAnt=base.cic&&base.cic.seguidoresGanhos;
+  const varSeg=temFiltro() ? varNeutra('Do ciclo inteiro, sem filtro') : !tem(seg) ? varNeutra(podeEd?'Informe no fim da página':'Ainda não informado')
+             : variacaoHTML(+seg, tem(segAnt)?+segAnt:null, 'num', base);
+  const cards=kpi('metricas','Alcance / Visualizações',ag.n?ag.alcance:null,'int',variacaoHTML(med(ag.alcance,ag.n),med(b.alcance,b.n),'pct',base))
+    +kpi('balao3d','Interações totais',ag.n?ag.inter:null,'int',variacaoHTML(med(ag.inter,ag.n),med(b.inter,b.n),'pct',base))
+    +kpi('alvo','Engajamento médio',ag.engMedio,'pct',variacaoHTML(ag.engMedio,b.engMedio,'pontos',base))
+    +kpi('pin3d','Salvamentos',ag.nSoc?ag.salvos:null,'int',variacaoHTML(med(ag.salvos,ag.nSoc),med(b.salvos,b.nSoc),'pct',base))
+    +kpi('sparkles','Novos seguidores',seg,'int',varSeg)
+    +kpi('lista3d','Conteúdos com dados',ag.n,'int',varNeutra(`de ${itens.length} ${itens.length===1?'conteúdo':'conteúdos'}`));
   const best=ag.top.length
     ? `<div class="rc-best"><div class="rc-best-lbl">${ph('trophy')}Top ${ag.top.length} — melhor engajamento</div>`
-      + ag.top.map((b,i)=>`<div class="rc-rank-item"><span class="rc-rank">${i+1}</span><div class="rc-best-body"><strong>${esc(b.it.data||'')} — ${esc(b.it.titulo||'(sem título)')}</strong><span>${fmtMetric(b.eng,'pct')} · ${fmtMetric(b.alcance,'int')} alcance · ${fmtMetric(b.inter,'int')} interações</span></div></div>`).join('')
+      + ag.top.map((t,i)=>`<div class="rc-rank-item"><span class="rc-rank">${i+1}</span><div class="rc-best-body"><strong>${esc(t.it.data||'')} — ${esc(t.it.titulo||'(sem título)')}</strong><span>${fmtMetric(t.eng,'pct')} · ${fmtMetric(t.alcance,'int')} alcance · ${fmtMetric(t.inter,'int')} interações</span></div></div>`).join('')
       + `</div>`
     : '';
-  const segField=(k,lbl,ph)=> podeEd
-    ? `<div class="rc-field"><label>${lbl}</label><input type="number" step="any" value="${esc(cic[k]??'')}" placeholder="${ph}" oninput="updateCicloMetrica('${k}',this)"></div>`
+  const segField=(k,lbl,dica)=> podeEd
+    ? `<div class="rc-field"><label for="rc-${k}">${lbl}</label><input id="rc-${k}" type="number" step="any" value="${esc(cic[k]??'')}" placeholder="${dica}" oninput="updateCicloMetrica('${k}',this)"></div>`
     : `<div class="rc-field"><label>${lbl}</label><div class="pm-ro">${fmtMetric(cic[k],'int')}</div></div>`;
   const hint=podeEd
     ? `<div class="mx-hint">Calculado <strong>automaticamente</strong> a partir do que você preenche em <strong>Por conteúdo</strong>. Só os <strong>seguidores</strong> são informados à mão (não dá para deduzir dos posts).</div>`
     : `<div class="mx-hint">Resumo do ciclo, a partir do desempenho de cada conteúdo.</div>`;
-  return `<div class="copy-cycle-bar">${sel}</div>${hint}
-    <div class="mx-cards">${cards}</div>
-    ${best}
-    ${resumoChartHTML(gradeItems, postsData.itens, ag.engMedio)}
+  return `${hint}<div class="kpis">${cards}</div>${tabelaCicloHTML(itens)}${best}
+    ${resumoChartHTML(itens, postsData.itens, ag.engMedio)}
     <div class="rc-manual"><div class="rc-manual-title">${ph('users')}Seguidores</div><div class="rc-grid">${segField('seguidoresGanhos','Ganhos no ciclo','ex.: 120')}${segField('seguidoresTotal','Total no fim do ciclo','ex.: 1.320')}</div></div>`;
 }
 window.updateCicloMetrica=function(k,el){ if(!postsData.ciclo) postsData.ciclo={}; const v=el.value; postsData.ciclo[k]=(v===''?'':Number(v)); agendarSavePosts(); };
 function postMetricaCard(it,p){
   const tipo=tipoPost(it); const campos=POST_METRICAS[tipo];
-  const cabec=`<div class="cc-head"><div class="cc-meta">
-      <div class="cc-date">${ph('calendar-blank')}${esc(it.data||'--')}</div>
-      <div class="cc-title">${esc(it.titulo||'(sem título)')}</div>
-      <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div>
-    </div><div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div></div>`;
+  const id=+it.id, ab=metAbertos.has(chavePm(id));
+  const cabec=`<button type="button" class="pm-cab" id="pm-cab-${id}" aria-expanded="${ab}" aria-controls="pm-corpo-${id}" onclick="alternarPm(${id})">
+      ${img3d(fmtInfo(it.formato).k,30)}
+      <span class="pm-tit"><small>${esc(it.data||'--')}</small> <b>${esc(it.titulo||'(sem título)')}</b></span>
+      <span class="pm-res" id="pm-res-${id}">${pmResumoHTML(p,tipo)}</span> ${miniTrilhaHTML(id)}<span class="pm-seta">${ph('caret-down')}</span></button>`;
+  const topo=`<div class="pm-topo"><div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''} ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div> ${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div>`;
   const inputs=campos.map(f=>{
     const val=(p[f.k]===undefined)?'':p[f.k];
-    return `<div class="pm-field"><label>${f.lbl}</label>${
+    return `<div class="pm-field"><label${podeEditarMetricas()?` for="pm-${it.id}-${f.k}"`:''}>${f.lbl}</label>${
       podeEditarMetricas()
-        ? `<input type="${f.fmt==='text'?'text':'number'}" step="any" value="${esc(val)}" oninput="updatePostMetrica(${it.id},'${f.k}',this)">`
+        ? `<input id="pm-${it.id}-${f.k}" type="${f.fmt==='text'?'text':'number'}" step="any" value="${esc(val)}" oninput="updatePostMetrica(${it.id},'${f.k}',this)">`
         : `<div class="pm-ro">${fmtMetric(val,f.fmt)}</div>`}</div>`;
   }).join('');
   let calc='';
@@ -9668,10 +9991,35 @@ function postMetricaCard(it,p){
       <div class="pm-calc-card"><div class="pm-calc-lbl">Taxa de engajamento</div><div class="pm-calc-val" id="pm-eng-${it.id}">${eng==null?'—':fmtMetric(eng,'pct')}</div><div class="pm-calc-sub">interações ÷ visualizações</div></div>
     </div>`;
   }
-  return `<div class="copy-card pm-card" id="pm-card-${it.id}">${cabec}<div class="pm-grid">${inputs}</div>${calc}</div>`;
+  return `<div class="copy-card pm-card" id="pm-card-${it.id}">${cabec}<div class="pm-corpo" id="pm-corpo-${id}"${ab?'':' hidden'}>${topo}<div class="pm-grid">${inputs}</div>${calc}</div></div>`;
 }
+// Os números do card fechado: alcance e engajamento, ou o aviso de que faltam.
+function pmResumoHTML(p,tipo){
+  if(!postComDados(p)) return '<em>Sem dados</em>';
+  const eng=postEng(p,tipo);
+  return `<span><b>${fmtMetric(postAlcance(p,tipo),'int')}</b> ${tipo==='social'?'alcance':'visualizações'}</span>${tipo==='blog'||eng==null?'':` <span><b>${fmtMetric(eng,'pct')}</b> engaj.</span>`}`;
+}
+window.alternarPm=function(id){
+  const k=chavePm(id), ab=!metAbertos.has(k); if(ab) metAbertos.add(k); else metAbertos.delete(k);
+  const c=document.getElementById('pm-cab-'+id), b=document.getElementById('pm-corpo-'+id);
+  if(c) c.setAttribute('aria-expanded',String(ab)); if(b) b.hidden=!ab;
+  const t=document.getElementById('pm-todos'); if(t) t.textContent = itensVisiveis().every(it=>metAbertos.has(chavePm(it.id))) ? 'Fechar todos' : 'Abrir todos';
+};
+window.alternarTodosPm=function(){
+  const l=itensVisiveis(), abrir=!l.every(it=>metAbertos.has(chavePm(it.id)));
+  l.forEach(it=>{ if(abrir) metAbertos.add(chavePm(it.id)); else metAbertos.delete(chavePm(it.id)); });
+  buildMetricasTab(); const t=document.getElementById('pm-todos'); if(t) t.focus({preventScroll:true});
+};
+// Da tabela, da árvore ou da busca: "Por conteúdo" com aquele conteúdo aberto.
+window.abrirPm=function(id){
+  painelAberto(false);
+  if(!itensVisiveis().some(x=>+x.id===+id)){ Object.values(fCiclo).forEach(s=>s.clear()); buscaFiltro=''; }
+  metricaGranularity='posts'; metAbertos.add(chavePm(id)); buildMetricasTab(); navTrocou();
+  const c=document.getElementById('pm-cab-'+id); if(c){ c.scrollIntoView({block:'center'}); c.focus({preventScroll:true}); }
+};
 function atualizaPostCalc(id){
   const p=getPost(id); const tipo=postTipoById(id);
+  const er=document.getElementById('pm-res-'+id); if(er) er.innerHTML=pmResumoHTML(p,tipo);
   const ei=document.getElementById('pm-inter-'+id); if(ei) ei.textContent=fmtMetric(calcInteracoes(p),'int');
   const eng=postEng(p,tipo); const ee=document.getElementById('pm-eng-'+id); if(ee) ee.textContent=(eng==null?'—':fmtMetric(eng,'pct'));
 }
@@ -9687,8 +10035,8 @@ window.setMetricaPlat=function(p){ metricaPlat=p; buildMetricasTab(); };
 window.setMetricaView=function(v){ metricaView=v; buildMetricasTab(); };
 window.setMetricaChart=function(plat,k){ metricaChart[plat]=k; buildMetricasTab(); };
 window.updatePostMetrica=function(id,k,el){ const p=ensurePost(id); const v=el.value; p[k]=(v===''?'':(el.type==='number'?Number(v):v)); agendarSavePosts(); atualizaPostCalc(id); };
-window.setPostsCiclo=function(docId){ carregarCiclo(docId).then(()=>{ if(tabAtivo==='metricas') buildMetricasTab(); }); };
-window.setGran=function(g){ metricaGranularity=g; buildMetricasTab(); };
+window.setPostsCiclo=function(docId){ const i=(estado.planejamentos||[]).findIndex(p=>cicloDocId(p)===docId); if(i>=0) trocarCicloPainel(docId,i); };
+window.setGran=function(g){ metricaGranularity=g; buildMetricasTab(); navTrocou(); const b=document.querySelector('#ferr .seg [aria-pressed="true"]'); if(b) b.focus({preventScroll:true}); };
 if (['localhost','127.0.0.1'].includes(location.hostname)) {
   window.__seedMetricas = () => {
     metricasData = { snapshots:[
@@ -9761,6 +10109,8 @@ async function carregarTudoAssistente(){
   if (tabAtivo === 'plan' && !planOpen && (!planView || planView.startsWith('campanha:'))) renderTabContent();
   // listas de ciclos de Copy e Conteúdos: os cartões ganham a contagem de conteúdos
   else if ((tabAtivo === 'copy' && copyMode === null) || (tabAtivo === 'design' && designMode === null && designView !== 'feed')) renderTabContent();
+  // Métricas: chegou o ciclo anterior, a variação dos cartões pode ser calculada
+  if (tabAtivo === 'metricas' && gradePronta && document.getElementById('metricas-body')) { const ae = document.activeElement; if (!ae || !ae.closest || !ae.closest('#metricas-body')) buildMetricasTab(); }
   if(document.getElementById('za-menu')) zaRenderMenu();
 }
 
@@ -10096,7 +10446,7 @@ function zaQuery(id){
   if(id==='copy-ler'){ const p=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const cp=c.copy[it.id]; if(cp&&(cp.legenda||cp.reels||(cp.slides&&cp.slides.some(s=>s.texto)))) p.push({c,it}); })); return zaBot(p.length?'📖 Escolha o texto para abrir:':'Nenhum texto de copy preenchido ainda.', p.length?p.slice(0,14).map(m=>({lbl:`${m.it.data||''} · ${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':copy'})):null); }
   if(id==='copy-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const n=baloesDe(c.copy[it.id]||{}).filter(x=>!x.resolvido&&x.autor===quemSou()).length; if(n) out.push({c,it,n}); })); return zaBot(out.length?'💬 Textos com comentário seu — toque para abrir:':'💬 Você não tem comentários abertos nos textos.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.n})`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':copy'})):null); }
   if(id==='des-ver'){ const p=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const d=c.design[it.id]; if(d&&(desMidias(d).length||d.enviadoEm)) p.push({c,it}); })); return zaBot(p.length?'📖 Escolha a arte para ver:':'Nenhuma arte enviada ainda.', p.length?p.slice(0,14).map(m=>({lbl:`${m.it.data||''} · ${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':design'})):null); }
-  if(id==='des-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ const cm=((c.design[it.id]||{}).comentarioDesign||'').trim(); if(cm) out.push({c,it}); })); return zaBot(out.length?'💬 Artes com comentário seu — toque para abrir:':'💬 Você não deixou comentários nas artes.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':design'})):null); }
+  if(id==='des-comentarios'){ const out=[]; cy.forEach(c=>(c.items||[]).forEach(it=>{ if(comenteiNaArte(c.design[it.id])) out.push({c,it}); })); return zaBot(out.length?'💬 Artes com comentário seu — toque para abrir:':'💬 Você não tem comentários abertos nas artes.', out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo}`.slice(0,42),act:'go:'+m.c.idx+':'+m.it.id+':design'})):null); }
   if(id==='db-posicionamento') return zaBot(`📍 **Posicionamento**\n${v(E.identidade.posicionamento)}`);
   if(id==='db-publico')        return zaBot(`👥 **Público-alvo**\n${v(E.publicoAlvo.descricao)}`);
   if(id==='db-objetivos')      return zaBot(`🎯 **Objetivos (6 meses)**\n${v(E.objetivos.objetivo6m)}\n\n**Como medir:**\n${v(E.objetivos.metrica)}`);
@@ -10133,7 +10483,7 @@ function zaQuery(id){
     if(id==='ciclo-falta'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign!=='aprovado'); return zaBot(p.length?`⏳ Falta aprovar em **${esc(f.periodo)}** (${p.length}):\n`+p.map(it=>`• ${it.data||''} ${it.titulo}`).join('\n'):`✅ Tudo aprovado em ${esc(f.periodo)}!`); }
     if(id==='ciclo-aprovados'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign==='aprovado'); return zaBot(p.length?`✅ Já aprovados em **${esc(f.periodo)}** (${p.length}):\n`+p.map(it=>`• ${it.data||''} ${it.titulo}`).join('\n'):`Nenhum conteúdo aprovado ainda em ${esc(f.periodo)}.`); }
     if(id==='ciclo-agenda'){ const ord=its.slice().sort((a,b)=>{ const pa=String(a.data||'').split('/'),pb=String(b.data||'').split('/'); return ((+pa[1]||0)*100+(+pa[0]||0))-((+pb[1]||0)*100+(+pb[0]||0)); }); return zaBot(ord.length?`🗓️ **Agenda — ${esc(f.periodo)}:**\n`+ord.map(it=>`• ${it.data||'--'} — ${it.titulo} (${it.formato||''})`).join('\n'):'Sem conteúdos neste ciclo.'); }
-    if(id==='ciclo-comentarios'){ const out=[]; its.forEach(it=>{ const nc=baloesDe(f.copy[it.id]||{}).filter(x=>!x.resolvido&&x.autor===quemSou()).length; const cd=((f.design[it.id]||{}).comentarioDesign||'').trim(); const tg=[]; if(nc)tg.push('copy'); if(cd)tg.push('arte'); if(tg.length) out.push({it,tg}); }); return zaBot(out.length?`💬 Onde você comentou em **${esc(f.periodo)}** — toque para abrir:`:`💬 Nenhum comentário seu em ${esc(f.periodo)}.`, out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.tg.join('/')})`.slice(0,42),act:'pick:'+f.idx+':'+m.it.id})):null); }
+    if(id==='ciclo-comentarios'){ const out=[]; its.forEach(it=>{ const nc=baloesDe(f.copy[it.id]||{}).filter(x=>!x.resolvido&&x.autor===quemSou()).length; const cd=comenteiNaArte(f.design[it.id]); const tg=[]; if(nc)tg.push('copy'); if(cd)tg.push('arte'); if(tg.length) out.push({it,tg}); }); return zaBot(out.length?`💬 Onde você comentou em **${esc(f.periodo)}** — toque para abrir:`:`💬 Nenhum comentário seu em ${esc(f.periodo)}.`, out.length?out.slice(0,14).map(m=>({lbl:`${m.it.titulo} (${m.tg.join('/')})`.slice(0,42),act:'pick:'+f.idx+':'+m.it.id})):null); }
     if(id==='ciclo-valida-design'){ const p=its.filter(it=>(f.design[it.id]||{}).statusDesign!=='aprovado'); return zaBot(p.length?'👍 Escolha a arte para validar:':'✅ Nada pendente nas artes deste ciclo.', p.length?p.slice(0,14).map(it=>({lbl:`${it.data||''} · ${it.titulo}`.slice(0,42),act:'valdesign:'+f.idx+':'+it.id})).concat([{lbl:'Cancelar',act:'cancel'}]):null); }
     if(id==='ciclo-valida-copy'){ const p=its.filter(it=>(f.copy[it.id]||{}).statusGabi!=='aprovado'); return zaBot(p.length?'👍 Escolha o texto para validar:':'✅ Nada pendente nos textos deste ciclo.', p.length?p.slice(0,14).map(it=>({lbl:`${it.data||''} · ${it.titulo}`.slice(0,42),act:'valcopy:'+f.idx+':'+it.id})).concat([{lbl:'Cancelar',act:'cancel'}]):null); }
     if(id==='ciclo-metricas') return zaBot(zaTopConteudos([f], f.periodo));
