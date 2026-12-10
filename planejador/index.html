@@ -118,7 +118,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .cc.open .cc-cab-chev{transform:rotate(180deg)}
 .cc-corpo{display:none;padding:0 1rem 1rem}
 .cc.open .cc-corpo{display:block}
-.cc-corpo .pill.p-data{display:none}   /* a data já está no cabeçalho */
+.cc-corpo .pill.p-data,.cc-corpo .pill.p-camp{display:none}   /* a data e a campanha já estão no cabeçalho */
+.cc-cab-camp{display:flex;margin-top:6px}
 @media(max-width:620px){
   .cc-cab{padding:.75rem .8rem}
   .cc-cab-dir{flex-direction:column;align-items:flex-end;gap:4px}
@@ -133,6 +134,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .cc-desc-lbl{display:block;font-size:10.5px;font-weight:700;color:var(--z-ocre-dark);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 .pill{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.p-camp{display:inline-flex;align-items:center;gap:4px;background:#FEE8DC;color:#8A4009;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-camp .ph{width:12px;height:12px;flex:none}
+.item-row-resumo .p-camp{margin-left:8px;flex:none}
 .p-pilar{background:var(--z-teal-light);color:var(--z-teal)}
 .p-fmt{background:var(--z-ocre-light);color:var(--z-ocre-dark)}
 .p-data{background:var(--z-bg);color:var(--z-text-sec);border:0.5px solid var(--z-border)}
@@ -540,6 +544,17 @@ function aplicarDadosDoDoc(data) {
 
 // ─── FIREBASE ─────────────────────────────────────────────────────────────────
 const DOC_REF = doc(db, "planejamentos", DOC_ID);
+// Campanhas: as peças marcadas no HUB levam `campanha` (o id); o nome vem de lá.
+let nomesCampanha = {};
+async function carregarCampanhas(){
+  try {
+    const s = await getDoc(doc(db, 'hubs', 'ze lo__campanhas'));
+    nomesCampanha = {};
+    ((s.exists() && s.data().campanhas) || []).forEach(k => { if (k && k.id) nomesCampanha[k.id] = k.nome || k.id; });
+    if (document.getElementById('screen-doc').classList.contains('active')) buildDoc(); else renderEditItems();
+  } catch (e) { console.warn('Campanhas não carregaram:', e && e.code); }
+}
+const pillCampanha = (it) => it.campanha ? `<span class="pill p-camp" title="Campanha: ${esc(nomesCampanha[it.campanha] || it.campanha)}">${ph('flag')}${esc(nomesCampanha[it.campanha] || it.campanha)}</span>` : '';
 
 async function carregarDoFirebase() {
   let _ctx = {};
@@ -563,6 +578,7 @@ async function carregarDoFirebase() {
     avisarGradeNaoCarregada();
   }
   // Contexto do ciclo: usa o salvo; para ciclo novo, cai nos parâmetros da URL.
+  carregarCampanhas();
   if (!_ctx.periodo && _params.get('periodo')) _ctx.periodo = _params.get('periodo');
   if (!_ctx.ciclo && _params.get('ciclo'))   _ctx.ciclo   = _params.get('ciclo');
   for (const k in CTX_FIELDS) { const el = document.getElementById(CTX_FIELDS[k]); if (el) el.value = _ctx[k] || ''; }
@@ -783,7 +799,7 @@ function primeiroDia(mes, ano) { return new Date(ano, mes-1, 1).getDay(); }
 // abre só o que vai ser escrito. Quem está aberto fica guardado entre redesenhos.
 let editAbertos = new Set();
 function resumoEditRow(it){
-  return `<span class="irs-data">${esc(it.data) || '--/--'}</span><span class="irs-tit">${esc(it.titulo) || '(sem título)'}</span>`;
+  return `<span class="irs-data">${esc(it.data) || '--/--'}</span><span class="irs-tit">${esc(it.titulo) || '(sem título)'}</span>${pillCampanha(it)}`;
 }
 window.toggleEditRow = function(id){
   if (editAbertos.has(id)) editAbertos.delete(id); else editAbertos.add(id);
@@ -1155,6 +1171,7 @@ function atualizarStats() {
 // status: clicar abre as opções; clicar de novo no status atual desmarca (setStatus).
 // Ícones: Phosphor (regular, licença MIT), embutidos.
 const PH = {
+  'flag':'M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z',
   'lightbulb':'M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z',
   'caret-down':'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
   'arrow-u-up-left':'M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z',
@@ -1266,6 +1283,7 @@ function renderCards() {
         <div class="cc-cab-txt">
           <span class="cc-cab-data">${ph('calendar-blank')}<span class="cc-cab-dt">${esc(it.data)||'--'}</span></span>
           <span class="cc-cab-tit">${esc(it.titulo)||'(sem titulo)'}</span>
+          ${it.campanha ? `<span class="cc-cab-camp">${pillCampanha(it)}</span>` : ''}
         </div>
         <div class="cc-cab-dir">${selo}<span class="cc-cab-chev">${ph('caret-down')}</span></div>
       </div>`;
@@ -1292,7 +1310,7 @@ function renderCards() {
             ${formatos.map(f=>`<option value="${f}"${f===it.formato?' selected':''}>${f}</option>`).join('')}
           </select>
         </div>`;
-        hc += `<span class="pill p-camada">${it.camada}</span>`;
+        hc += `<span class="pill p-camada">${it.camada}</span>${pillCampanha(it)}`;
         hc += `</div>`; // /pills
       } else {
         // Modo Vitor: leitura com indicadores de edição da Gabi
@@ -1301,7 +1319,7 @@ function renderCards() {
           <span class="pill p-data${gf.data?' pill-modified':''}">${ph('calendar-blank')}${esc(it.data)||'--'}</span>
           <span class="pill p-pilar${gf.pilar?' pill-modified':''}">${esc(it.pilar)}</span>
           <span class="pill p-fmt${gf.formato?' pill-modified':''}">${esc(it.formato)}</span>
-          <span class="pill p-camada">${it.camada}</span>
+          <span class="pill p-camada">${it.camada}</span>${pillCampanha(it)}
         </div>`;
       }
 

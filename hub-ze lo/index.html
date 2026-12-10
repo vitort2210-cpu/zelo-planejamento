@@ -689,6 +689,77 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .sp-esp{font-size:10.5px;font-weight:700;color:#7A5F12;background:#FBF6E8;border-radius:20px;padding:2px 8px}
 .sp-esp.trav{color:#B4472F;background:#FBEAE7}
 .sp-atras{font-size:11.5px;color:#B4472F;margin-top:6px;line-height:1.4}
+/* Bloco 3a: semanas clicáveis, tarefa livre, editor do sprint e da campanha */
+button.sp-sem{font:inherit;cursor:pointer}
+.sp-sem.vendo{box-shadow:inset 0 0 0 2px var(--texto)}
+.sp-sem:focus-visible,.sp-seta:focus-visible,.sp-caixa:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+.sp-troca{display:inline-flex;gap:2px}
+.sp-seta{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--linha);border-radius:var(--r-full);background:var(--sup);color:var(--texto-2);cursor:pointer;padding:0}
+.sp-seta .ph{width:14px;height:14px}
+.sp-seta:disabled{opacity:.35;cursor:default}
+.sp-agora{border:0;background:none;color:var(--acao);font:inherit;font-size:12px;font-weight:650;cursor:pointer;text-decoration:underline;padding:0}
+.sp-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 14px 0}
+.btn-mini:disabled{opacity:.45;cursor:not-allowed}
+.sp-caixa{display:inline-grid;place-items:center;border:0;background:none;padding:0;width:22px;height:22px;color:var(--texto-2);cursor:pointer;flex:none}
+.sp-caixa .ph{width:20px;height:20px}
+.sp-caixa[aria-checked="true"]{color:var(--z-teal)}
+.sp-caixa.ro{cursor:default}
+.sp-tar.livre.ok .sp-tar-t{text-decoration:line-through;color:var(--texto-2)}
+.sp-head.sp-vazio,.spe .sp-head{cursor:default}
+.spe-corpo{padding:14px;display:flex;flex-direction:column;gap:14px}
+.spe-sem{border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:var(--sup)}
+.spe-sem-t{font-size:12.5px;color:var(--texto-2);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.spe-sem-t b{color:var(--texto);margin-right:4px}
+.spe-pessoas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.spe-quem{font-size:12px;font-weight:750;margin-bottom:4px}
+.spe-tar{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.4;padding:3px 0;color:var(--texto)}
+.spe-tar > .ph{width:14px;height:14px;flex:none;margin-top:2px;color:var(--texto-2)}
+.spe-tar span{flex:1;min-width:0;overflow-wrap:anywhere}
+.spe-mais{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--linha);border-radius:var(--r-full);background:none;font:inherit;font-size:12px;color:var(--texto-2);padding:3px 10px;cursor:pointer;margin-top:4px}
+.spe-mais .ph{width:13px;height:13px}
+.spe-mais:hover{border-color:var(--acao);color:var(--acao)}
+.spe-nova{display:inline-block;font-size:12px;color:var(--acao);font-weight:650;margin-top:4px}
+.spe-add-t{font-size:12.5px;color:var(--texto-2);margin-top:12px}
+.spe-add{border:1px solid var(--linha);border-radius:10px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:8px;background:var(--sup-2)}
+.spe-tipo{display:flex;flex-wrap:wrap;gap:4px}
+.spe-linha{display:flex;gap:6px;flex-wrap:wrap}
+.spe-linha .spe-in{flex:1;min-width:120px}
+.spe-in{height:34px;border:1px solid var(--linha);border-radius:8px;padding:0 10px;font:inherit;font-size:13px;background:var(--sup);color:var(--texto);min-width:0}
+.spe-itens{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 10px;align-content:start;background:var(--sup);border:1px solid var(--linha);border-radius:8px;padding:6px}
+.spe-itens label{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 4px;cursor:pointer}
+.spe-itens label span{font-weight:700;color:var(--z-teal);min-width:40px;font-variant-numeric:tabular-nums}
+.ce-wrap{display:flex;flex-direction:column;gap:16px}
+.ce-campos{display:flex;flex-direction:column;gap:10px}
+.ce-l{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:var(--texto-2)}
+.ce-l input,.ce-l textarea{font:inherit;font-size:14px;font-weight:400;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:8px 10px;background:var(--sup)}
+.ce-l textarea{resize:vertical}
+.ce-datas{display:flex;gap:10px;flex-wrap:wrap}
+.ce-datas .ce-l{flex:1;min-width:150px}
+.ce-sec{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ce-sec > *{align-self:stretch}
+.ce-sec > .btn-mini{align-self:flex-start}
+.ce-sec-t{font-size:13px;font-weight:750;color:var(--texto)}
+.ce-sec-t span{font-weight:500;color:var(--texto-2)}
+.ce-etapa{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.ce-etapa input{font:inherit;font-size:13px;border:1px solid var(--linha);border-radius:8px;padding:7px 9px;background:var(--sup);color:var(--texto);min-width:0}
+@media (max-width:640px){.ce-etapa{grid-template-columns:1fr 1fr auto}.ce-etapa input:nth-child(3){grid-column:1/3}}
+.ce-tira{display:inline-grid;place-items:center;width:26px;height:26px;border:0;border-radius:var(--r-full);background:none;color:var(--texto-2);cursor:pointer;padding:0;flex:none}
+.ce-tira:hover{background:var(--sup-2);color:#B4472F}
+.ce-tira .ph{width:14px;height:14px}
+.ce-dica{font-size:12px;color:var(--texto-2);margin:0;line-height:1.45}
+.ce-peca{display:flex;align-items:center;gap:12px;background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;cursor:pointer}
+.ce-peca input{width:16px;height:16px;flex:none}
+.ce-outra{display:block;font-size:11px;color:var(--z-terra);font-weight:650}
+.ce-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ce-esp{flex:1}
+.ce-excluir{color:#B4472F}
+.camp-nova{margin:0 0 14px}
+.camp-per{font-size:12.5px;color:var(--texto-2);margin:-4px 0 10px;font-variant-numeric:tabular-nums}
+.dv-rico{white-space:normal}
+.dv-rico p{margin:0 0 6px}
+.dv-rico p:last-child{margin-bottom:0}
+.dv-rico ul,.dv-rico ol{margin:0 0 6px;padding-left:20px}
+.fld .quadro-host .ProseMirror,.fld .quadro-host > .q-leitura{font-size:13.5px;min-height:48px;padding:9px 12px}
 .sp-rodape{font-size:11px;color:var(--z-text-sec);padding:10px 14px 12px;line-height:1.45}
 .cc-rodada{font-size:10.5px;font-weight:600;color:var(--z-text-sec);margin-top:4px}
 .cc-rodada.alem{color:#B4472F;font-weight:700}
@@ -2345,6 +2416,30 @@ async function salvarNoFirebase() {
   }
 }
 
+// ── Campos de texto corrido da Base no editor novo (Bloco 3a) ────────────────
+// O texto puro continua no mesmo campo de sempre; a versão formatada vai ao lado, em
+// <campo>Fmt, dentro do mesmo objeto (identidade, publicoAlvo...). Leitura e assistente
+// seguem lendo o texto puro. A posição na lista é o id do editor: só acrescentar no fim.
+const BASE_RICOS = ['relacaoRedes.motivacao','relacaoRedes.oQueJaTentou','relacaoRedes.disponibilidade','relacaoRedes.fontesInternas','relacaoRedes.materiaisExistentes',
+  'identidade.posicionamento','identidade.naoE',
+  'publicoAlvo.descricao','publicoAlvo.perguntaChave','publicoAlvo.oQuePrecisaSaber','publicoAlvo.jornada',
+  'objetivos.objetivo6m','objetivos.metrica','objetivos.eventosProximos','objetivos.fracasso'];
+function baseFmtDe(id){
+  const p = BASE_RICOS[id] + 'Fmt';
+  return { get fmt(){ return String(getByPath(estado, p) || ''); }, set fmt(v){ setByPath(estado, p, v); } };
+}
+function fldQ(label, path, placeholder){
+  return `<div class="fld"><label class="fl">${label}</label>${quadroHTML('base', BASE_RICOS.indexOf(path), 'texto', placeholder, label)}</div>`;
+}
+// Leitura: a versão formatada, se ainda bate com o texto; senão o texto puro.
+function baseRico(path){
+  const t = String(getByPath(estado, path) || '');
+  if (!t.trim()) return '';
+  const f = getByPath(estado, path + 'Fmt');
+  if (f) { try { const j = JSON.parse(f); if (j && j.type === 'doc' && qNorm(textoDoQuadro(j)) === qNorm(t)) return `<div class="dv-rico">${leituraHTML(j, [])}</div>`; } catch (e) {} }
+  return esc(t);
+}
+
 // ── FIELD HELPER ─────────────────────────────────────────────────────────────
 function fld(label, path, placeholder, type, rows) {
   const val = esc(String(getByPath(estado, path) || ''));
@@ -2417,18 +2512,18 @@ function renderSecC() {
 }
 
 function renderSecD() {
-  document.getElementById('bod-d').innerHTML = `
-    ${fld('Por que você quer investir em marketing de conteúdo agora?','relacaoRedes.motivacao','O que motivou essa decisão neste momento?','textarea',3)}
-    ${fld('O que já tentou nas redes e não funcionou?','relacaoRedes.oQueJaTentou','Posts esporádicos, contratou freelancer, impulsionou posts...','textarea',3)}
-    ${fld('Tem disponibilidade para participar ativamente? (aparecer em vídeos, aprovar conteúdo em até 48h)','relacaoRedes.disponibilidade','Sim / Não / Parcialmente — explique como prefere participar')}
-    ${fld('Quem dentro da empresa pode fornecer informações, cases e bastidores?','relacaoRedes.fontesInternas','Nomes e cargos das pessoas que podem contribuir com conteúdo')}
-    ${fld('Tem fotos, vídeos ou materiais existentes que possamos usar?','relacaoRedes.materiaisExistentes','Onde estão? Google Drive, WhatsApp, HD externo...')}`;
+  document.getElementById('bod-d').innerHTML = `${barraEdHTML('#bod-d')}
+    ${fldQ('Por que você quer investir em marketing de conteúdo agora?','relacaoRedes.motivacao','O que motivou essa decisão neste momento?')}
+    ${fldQ('O que já tentou nas redes e não funcionou?','relacaoRedes.oQueJaTentou','Posts esporádicos, contratou freelancer, impulsionou posts...')}
+    ${fldQ('Tem disponibilidade para participar ativamente? (aparecer em vídeos, aprovar conteúdo em até 48h)','relacaoRedes.disponibilidade','Sim / Não / Parcialmente — explique como prefere participar')}
+    ${fldQ('Quem dentro da empresa pode fornecer informações, cases e bastidores?','relacaoRedes.fontesInternas','Nomes e cargos das pessoas que podem contribuir com conteúdo')}
+    ${fldQ('Tem fotos, vídeos ou materiais existentes que possamos usar?','relacaoRedes.materiaisExistentes','Onde estão? Google Drive, WhatsApp, HD externo...')}`;
 }
 
 function renderSecE() {
-  document.getElementById('bod-e').innerHTML = `
-    ${fld('Posicionamento (como você descreve a empresa em 1-2 frases?)','identidade.posicionamento','Ex.: Somos uma consultoria especializada em...','textarea',3)}
-    ${fld('O que a empresa NÃO é / não quer ser associada','identidade.naoE','Ex.: Não somos escola, não somos ONG, não somos curso online...','textarea',2)}
+  document.getElementById('bod-e').innerHTML = `${barraEdHTML('#bod-e')}
+    ${fldQ('Posicionamento (como você descreve a empresa em 1-2 frases?)','identidade.posicionamento','Ex.: Somos uma consultoria especializada em...')}
+    ${fldQ('O que a empresa NÃO é / não quer ser associada','identidade.naoE','Ex.: Não somos escola, não somos ONG, não somos curso online...')}
     ${fld('Slogan','identidade.slogan','Tagline ou frase síntese da marca')}
     ${fld('Adjetivos que descrevem o tom ideal (separados por vírgula)','identidade.adjetivos','Ex.: técnico, acessível, ético, comprometido...')}
     ${fld('Temas centrais para a marca (separados por vírgula)','identidade.temasOK','Ex.: educação infantil, formação de professores, políticas públicas...')}
@@ -2436,19 +2531,19 @@ function renderSecE() {
 }
 
 function renderSecF() {
-  document.getElementById('bod-f').innerHTML = `
-    ${fld('Quem é o público ideal? (cargo, contexto, dor principal)','publicoAlvo.descricao','Ex.: Professores de CEIs municipais que precisam de formação continuada...','textarea',4)}
-    ${fld('Que pergunta esse público costuma ter que a marca pode responder?','publicoAlvo.perguntaChave','Ex.: "Como trabalhar o desenvolvimento cognitivo de 0-3 anos na prática?"','textarea',2)}
-    ${fld('O que esse público AINDA não sabe que precisa saber?','publicoAlvo.oQuePrecisaSaber','Ex.: Que a qualidade na creche depende mais da formação do adulto do que dos brinquedos...','textarea',2)}
-    ${fld('Em qual momento da jornada essa pessoa encontra a marca?','publicoAlvo.jornada','Ex.: Quando busca formação para a equipe, quando precisa de consultoria para nova unidade...')}`;
+  document.getElementById('bod-f').innerHTML = `${barraEdHTML('#bod-f')}
+    ${fldQ('Quem é o público ideal? (cargo, contexto, dor principal)','publicoAlvo.descricao','Ex.: Professores de CEIs municipais que precisam de formação continuada...')}
+    ${fldQ('Que pergunta esse público costuma ter que a marca pode responder?','publicoAlvo.perguntaChave','Ex.: “Como trabalhar o desenvolvimento cognitivo de 0-3 anos na prática?”')}
+    ${fldQ('O que esse público AINDA não sabe que precisa saber?','publicoAlvo.oQuePrecisaSaber','Ex.: Que a qualidade na creche depende mais da formação do adulto do que dos brinquedos...')}
+    ${fldQ('Em qual momento da jornada essa pessoa encontra a marca?','publicoAlvo.jornada','Ex.: Quando busca formação para a equipe, quando precisa de consultoria para nova unidade...')}`;
 }
 
 function renderSecG() {
-  document.getElementById('bod-g').innerHTML = `
-    ${fld('Qual é o principal objetivo nos próximos 6 meses?','objetivos.objetivo6m','Ex.: Aumentar reconhecimento, gerar leads, incidir em políticas...','textarea',3)}
-    ${fld('Como você vai saber que deu certo? (métrica concreta)','objetivos.metrica','Ex.: +X% de engajamento, N contratos vindos das redes...','textarea',2)}
-    ${fld('Tem algum evento, lançamento ou data importante nos próximos 3 meses?','objetivos.eventosProximos','Ex.: Lançamento de curso, seminário, aniversário da empresa...')}
-    ${fld('O que seria considerado um "fracasso" para você?','objetivos.fracasso','Ex.: Postar e não ter engajamento, não receber nenhum contato novo...')}`;
+  document.getElementById('bod-g').innerHTML = `${barraEdHTML('#bod-g')}
+    ${fldQ('Qual é o principal objetivo nos próximos 6 meses?','objetivos.objetivo6m','Ex.: Aumentar reconhecimento, gerar leads, incidir em políticas...')}
+    ${fldQ('Como você vai saber que deu certo? (métrica concreta)','objetivos.metrica','Ex.: +X% de engajamento, N contratos vindos das redes...')}
+    ${fldQ('Tem algum evento, lançamento ou data importante nos próximos 3 meses?','objetivos.eventosProximos','Ex.: Lançamento de curso, seminário, aniversário da empresa...')}
+    ${fldQ('O que seria considerado um “fracasso” para você?','objetivos.fracasso','Ex.: Postar e não ter engajamento, não receber nenhum contato novo...')}`;
 }
 
 function renderRefsList() {
@@ -2575,16 +2670,9 @@ function renderSecL() {
 }
 
 function renderSecM() {
-  // A Visão Macro existe só para 2027 (2026 não tem plano macro).
-  const destaque = (anoAtivo !== 2027) ? '' : `
-    <div class="mac-destaque" onclick="abrirMacro()" role="button" tabindex="0">
-      <div class="mac-destaque-ico">${ph('map-trifold')}</div>
-      <div class="mac-destaque-txt">
-        <div class="mac-destaque-t">Visão Macro 2027</div>
-        <div class="mac-destaque-s">O plano do ano que guia todos os ciclos — funil, temas e indicadores</div>
-      </div>
-      <div class="mac-destaque-cta">Explorar${ph('arrow-right')}</div>
-    </div>`;
+  // A Visão Macro saiu da tela (Bloco 3a, 08/12): o plano 2027 continua no banco
+  // (hubs/"ze lo__estrategia-2027"), só não tem mais entrada.
+  const novaCamp = ROLE === 'editor' ? `<button type="button" class="add-ciclo-btn camp-nova" onclick="novaCampanha()">+ Nova campanha</button>` : '';
   const cards = ciclosDoAno().map(({ p, i }) => {
     const delBtn = (ROLE === 'editor' && !cicloEhBase(cicloDocId(p)))
       ? `<button type="button" class="ciclo-del toque" title="Excluir este ciclo" aria-label="Excluir este ciclo" onclick="removerCiclo('${esc(cicloDocId(p))}')">${ph('trash')}</button>` : '';
@@ -2603,7 +2691,7 @@ function renderSecM() {
         </div>
       </div>`
     : `<button class="add-ciclo-btn" onclick="abrirAddCiclo()">+ Adicionar ciclo</button>`);
-  document.getElementById('bod-m').innerHTML = anoBarHTML() + destaque + campanhasHTML() + cardsBloco + addBlock;
+  document.getElementById('bod-m').innerHTML = anoBarHTML() + campanhasHTML() + novaCamp + cardsBloco + addBlock;
 }
 
 // ── Campanhas ─────────────────────────────────────────────────────────────────
@@ -2643,7 +2731,7 @@ window.campanhaAbrirPeca = function(docId, id){
 function renderCampanha(id){
   const cont = document.getElementById('tab-content'); if (!cont) return;
   const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === id);
-  const barra = `<div class="cycle-open-bar"><button class="back-ciclos" onclick="fecharCampanha()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button></div>`;
+  const barra = `<div class="cycle-open-bar"><button class="back-ciclos" onclick="fecharCampanha()">${ph('arrow-left')}<span>Voltar aos ciclos</span></button> ${k && ROLE === 'editor' ? `<button type="button" class="btn-mini" onclick="editarCampanha('${esc(k.id)}')">${ph('pencil-simple')}Editar campanha</button>` : ''}</div>`;
   if (!k || !asstCache.carregado) { cont.innerHTML = barra + `<p class="feed-legenda">${k ? 'Carregando as peças…' : 'Campanha não encontrada.'}</p>`; return; }
   const chip = (ok, txt, cls) => `<span class="camp-st ${ok ? 'ok' : (cls || '')}">${txt}</span>`;
   const linhas = pecasDaCampanha(id).map(({ c, it }) => {
@@ -2659,12 +2747,225 @@ function renderCampanha(id){
   const arco = (k.arco || []).map(a => `<div class="camp-etapa"><b>${esc(a.nome)}</b><span>${esc(a.quando)}</span><small>${esc(a.texto)}</small></div>`).join('');
   cont.innerHTML = barra + `<div class="camp-wrap">
     <div class="camp-k">Campanha</div><h2 class="camp-h">${esc(k.nome)}</h2>
+    ${k.inicio || k.fim ? `<p class="camp-per">${k.inicio ? 'De ' + esc(fmtDataAta(k.inicio)) : ''}${k.fim ? (k.inicio ? ' a ' : 'Até ') + esc(fmtDataAta(k.fim)) : ''}</p>` : ''}
     <p class="camp-obj">${esc(k.objetivo || '')}</p>
     ${arco ? `<div class="camp-arco">${arco}</div>` : ''}
     <div class="camp-lista">${linhas || '<p class="feed-legenda">Nenhuma peça com esta campanha ainda.</p>'}</div>
     <p class="feed-legenda">As peças moram no ciclo do mês delas. Toque numa para abrir a copy.</p>
   </div>`;
 }
+
+// ── Campanha na tela (Bloco 3a) ────────────────────────────────────────────────
+// Só o Vitor cria e edita. A campanha mora em hubs/"ze lo__campanhas" ({ campanhas: [] });
+// as peças continuam no ciclo delas e levam `campanha` (o id) no item da grade
+// (planejamentos/{docId}.items). Tudo grava por transação: lê a versão mais recente do
+// banco, troca só o que mudou e grava de uma vez — o planejador aberto noutra aba não perde nada.
+let campEd = null;   // { id|null, nome, inicio, fim, objetivo, arco:[{nome,quando,texto}], marcadas:Set('docId#id') }
+const chavePeca = (c, it) => c.docId + '#' + it.id;
+// Data da peça no calendário: dd/mm do item + ano do ciclo.
+function dataDaPeca(c, it){
+  const m = String(it.data || '').match(/^(\d{1,2})\/(\d{1,2})/);
+  return m ? new Date(c.ano || anoAtivo, +m[2] - 1, +m[1]) : null;
+}
+function slugCampanha(nome){
+  const base = String(nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'campanha';
+  const usadas = new Set(((campanhasDoc && campanhasDoc.campanhas) || []).map(k => k.id));
+  let id = base, n = 2; while (usadas.has(id)) id = base + '-' + (n++);
+  return id;
+}
+function anosDaCampanha(inicio, fim){
+  const a = +String(inicio || '').slice(0, 4), b = +String(fim || '').slice(0, 4);
+  if (!a && !b) return [anoAtivo];
+  const out = []; for (let y = a || b; y <= (b || a); y++) out.push(y); return out;
+}
+window.novaCampanha = function(){
+  if (ROLE !== 'editor') return;
+  campEd = { id: null, nome: '', inicio: '', fim: '', objetivo: '', arco: [], marcadas: new Set() };
+  planView = 'campanha-ed'; renderTabContent(); navegou(); window.scrollTo(0, 0);
+};
+window.editarCampanha = function(id){
+  if (ROLE !== 'editor') return;
+  const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === id); if (!k) return;
+  const marcadas = new Set();
+  (asstCache.cycles || []).forEach(c => (c.items || []).forEach(it => { if (it.campanha === id) marcadas.add(chavePeca(c, it)); }));
+  campEd = { id, nome: k.nome || '', inicio: k.inicio || '', fim: k.fim || '', objetivo: k.objetivo || '',
+             arco: (k.arco || []).map(a => ({ nome: a.nome || '', quando: a.quando || '', texto: a.texto || '' })), marcadas };
+  planView = 'campanha-ed'; renderTabContent(); navegou(); window.scrollTo(0, 0);
+};
+window.cancelarCampanha = function(){
+  const id = campEd && campEd.id; campEd = null;
+  planView = id ? 'campanha:' + id : null; renderTabContent(); navegou(); window.scrollTo(0, 0);
+};
+window.campCampo = function(k, el){ if (!campEd) return; campEd[k] = el.value; if (k === 'inicio' || k === 'fim') pintarPecasCampanha(); };
+window.campArco = function(i, k, el){ if (campEd && campEd.arco[i]) campEd.arco[i][k] = el.value; };
+window.campArcoMais = function(){ if (!campEd) return; campEd.arco.push({ nome: '', quando: '', texto: '' }); pintarArcoCampanha(); };
+window.campArcoTira = function(i){ if (!campEd) return; campEd.arco.splice(i, 1); pintarArcoCampanha(); };
+window.campMarca = function(chave, el){ if (!campEd) return; if (el.checked) campEd.marcadas.add(chave); else campEd.marcadas.delete(chave); contarMarcadas(); };
+function contarMarcadas(){ const e = document.getElementById('camp-n'); if (e) e.textContent = campEd.marcadas.size; }
+function pintarArcoCampanha(){
+  const el = document.getElementById('camp-arco-ed'); if (!el || !campEd) return;
+  el.innerHTML = campEd.arco.map((a, i) => `<div class="ce-etapa">
+      <input type="text" value="${esc(a.nome)}" placeholder="Etapa (ex.: Escutar)" aria-label="Nome da etapa ${i + 1}" oninput="campArco(${i},'nome',this)">
+      <input type="text" value="${esc(a.quando)}" placeholder="Quando (ex.: novembro)" aria-label="Quando" oninput="campArco(${i},'quando',this)">
+      <input type="text" value="${esc(a.texto)}" placeholder="O que acontece" aria-label="O que acontece" oninput="campArco(${i},'texto',this)">
+      <button type="button" class="ce-tira" aria-label="Tirar a etapa ${i + 1}" onclick="campArcoTira(${i})">${ph('x')}</button></div>`).join('')
+    || '<p class="ce-dica">Sem etapas. Elas são opcionais.</p>';
+}
+// Peças do período (de todos os ciclos), mais as que já estão marcadas fora dele.
+function pintarPecasCampanha(){
+  const el = document.getElementById('camp-pecas-ed'); if (!el || !campEd) return;
+  if (!asstCache.carregado) { el.innerHTML = '<p class="ce-dica">Carregando os ciclos…</p>'; return; }
+  const ini = dataIso(campEd.inicio), fim = dataIso(campEd.fim);
+  const nomes = {}; ((campanhasDoc && campanhasDoc.campanhas) || []).forEach(k => { nomes[k.id] = k.nome; });
+  const linhas = [];
+  (asstCache.cycles || []).forEach(c => (c.items || []).forEach(it => {
+    const d = dataDaPeca(c, it), ch = chavePeca(c, it);
+    const noPeriodo = d && ini && fim && d >= ini && d <= fim;
+    if (!noPeriodo && !campEd.marcadas.has(ch) && !(campEd.id && it.campanha === campEd.id)) return;
+    linhas.push({ c, it, d, ch });
+  }));
+  linhas.sort((a, b) => (a.d ? +a.d : 9e15) - (b.d ? +b.d : 9e15));
+  if (!linhas.length) {
+    el.innerHTML = `<p class="ce-dica">${ini && fim ? 'Nenhum conteúdo planejado entre essas datas.' : 'Escolha o início e o fim para listar os conteúdos do período, de todos os ciclos.'}</p>`;
+    return;
+  }
+  el.innerHTML = linhas.map(({ c, it, ch }) => {
+    const outra = it.campanha && it.campanha !== campEd.id ? `<small class="ce-outra">hoje em: ${esc(nomes[it.campanha] || it.campanha)}</small>` : '';
+    return `<label class="ce-peca"><input type="checkbox" ${campEd.marcadas.has(ch) ? 'checked' : ''} onchange="campMarca('${esc(ch)}',this)">
+      <span class="camp-data">${esc(it.data || '--')}<small>${c.ano || ''}</small></span>
+      <span class="camp-info"><b>${esc(it.titulo || '(sem título)')}</b><small>${esc(it.formato || '')} · ${esc(c.periodo || '')}</small>${outra}</span></label>`;
+  }).join('');
+}
+function renderCampanhaEd(){
+  const cont = document.getElementById('tab-content'); if (!cont || !campEd) { planView = null; renderTabContent(); return; }
+  cont.innerHTML = `<div class="camp-wrap ce-wrap">
+    <div class="camp-k">${campEd.id ? 'Editar campanha' : 'Nova campanha'}</div>
+    <div class="ce-campos">
+      <label class="ce-l">Nome<input id="ce-nome" type="text" value="${esc(campEd.nome)}" placeholder="Ex.: Nova consultoria — gestão de pessoas" oninput="campCampo('nome',this)"></label>
+      <div class="ce-datas">
+        <label class="ce-l">Início<input type="date" value="${esc(campEd.inicio)}" onchange="campCampo('inicio',this)"></label>
+        <label class="ce-l">Fim<input type="date" value="${esc(campEd.fim)}" onchange="campCampo('fim',this)"></label>
+      </div>
+      <label class="ce-l">Objetivo<textarea rows="3" placeholder="O que a campanha quer alcançar" oninput="campCampo('objetivo',this)">${esc(campEd.objetivo)}</textarea></label>
+    </div>
+    <div class="ce-sec"><div class="ce-sec-t">Etapas do arco <span>(opcional)</span></div>
+      <div id="camp-arco-ed"></div>
+      <button type="button" class="btn-mini" onclick="campArcoMais()">${ph('plus')}Etapa</button></div>
+    <div class="ce-sec"><div class="ce-sec-t">Conteúdos da campanha <span>(<b id="camp-n">${campEd.marcadas.size}</b> marcados)</span></div>
+      <p class="ce-dica">Os conteúdos de todos os ciclos entre o início e o fim. Marcar põe a etiqueta da campanha na grade do ciclo.</p>
+      <div id="camp-pecas-ed" class="camp-lista"></div></div>
+    <div class="ce-acoes">
+      ${campEd.id ? `<button type="button" class="btn-mini ce-excluir" onclick="excluirCampanha()">${ph('trash')}Excluir campanha</button>` : ''}
+      <span class="ce-esp"></span>
+      <button type="button" class="btn-mini" onclick="cancelarCampanha()">Cancelar</button>
+      <button type="button" class="btn-mini ok" id="ce-salvar" onclick="salvarCampanha()">${ph('check')}Salvar campanha</button>
+    </div>
+  </div>`;
+  pintarArcoCampanha(); pintarPecasCampanha();
+  if (!campEd.id) { const n = document.getElementById('ce-nome'); if (n) n.focus(); }
+}
+// Liga/desliga `campanha` nos itens de uma grade, por transação. mudancas: { itemId: id|null }
+async function marcarCampanhaNaGrade(docId, mudancas){
+  const ref = doc(db, 'planejamentos', docId);
+  let novos = null;
+  await runTransaction(db, async (tx) => {
+    const s = await tx.get(ref);
+    if (!s.exists()) throw new Error('a grade de ' + docId + ' não foi encontrada');
+    novos = (s.data().items || []).map(it => {
+      if (!(String(it.id) in mudancas)) return it;
+      const v = mudancas[it.id], o = { ...it };
+      if (v) o.campanha = v; else delete o.campanha;
+      return o;
+    });
+    tx.update(ref, { items: novos, updatedAt: new Date().toISOString() });
+  });
+  return novos;
+}
+// Troca (ou tira, com k = null) uma campanha na lista, por transação.
+async function gravarListaCampanhas(id, k){
+  let lista = null;
+  await runTransaction(db, async (tx) => {
+    const s = await tx.get(CAMPANHAS_REF);
+    lista = ((s.exists() && s.data().campanhas) || []).filter(x => x && x.id !== id);
+    if (k) {
+      const i = ((s.exists() && s.data().campanhas) || []).findIndex(x => x && x.id === id);
+      if (i >= 0) lista.splice(Math.min(i, lista.length), 0, k); else lista.push(k);
+    }
+    tx.set(CAMPANHAS_REF, { campanhas: lista, updatedAt: new Date().toISOString() }, { merge: true });
+  });
+  return lista;
+}
+// O que muda em cada grade para as marcações ficarem como em `marcadas`.
+function mudancasDaCampanha(id, marcadas){
+  const por = {};
+  (asstCache.cycles || []).forEach(c => (c.items || []).forEach(it => {
+    const tem = it.campanha === id, quer = marcadas.has(chavePeca(c, it));
+    if (tem === quer) return;
+    (por[c.docId] = por[c.docId] || {})[it.id] = quer ? id : null;
+  }));
+  return por;
+}
+function aplicarNaMemoria(por){
+  for (const docId in por) {
+    const c = (asstCache.cycles || []).find(x => x.docId === docId); if (!c) continue;
+    c.items = (c.items || []).map(it => {
+      if (!(String(it.id) in por[docId])) return it;
+      const o = { ...it }; if (por[docId][it.id]) o.campanha = por[docId][it.id]; else delete o.campanha; return o;
+    });
+    if (docId === copyCiclo && Array.isArray(gradeItems)) gradeItems = c.items;
+  }
+}
+window.salvarCampanha = async function(){
+  if (ROLE !== 'editor' || !campEd) return;
+  const nome = campEd.nome.trim();
+  if (!nome) { showToast('Dê um nome para a campanha.'); const n = document.getElementById('ce-nome'); if (n) n.focus(); return; }
+  if (campEd.inicio && campEd.fim && campEd.fim < campEd.inicio) { showToast('O fim vem antes do início.'); return; }
+  if (!asstCache.carregado) { showToast('Espere os ciclos carregarem.'); return; }
+  const id = campEd.id || slugCampanha(nome);
+  const antiga = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === id) || {};
+  const k = JSON.parse(JSON.stringify({ ...antiga, id, nome, inicio: campEd.inicio, fim: campEd.fim,
+    anos: anosDaCampanha(campEd.inicio, campEd.fim), objetivo: campEd.objetivo.trim(),
+    arco: campEd.arco.map(a => ({ nome: a.nome.trim(), quando: a.quando.trim(), texto: a.texto.trim() })).filter(a => a.nome || a.quando || a.texto) }));
+  const por = mudancasDaCampanha(id, campEd.marcadas);
+  const bt = document.getElementById('ce-salvar'); if (bt) bt.disabled = true;
+  try {
+    if (bloqueiaGravacaoLocal()) {
+      const l = ((campanhasDoc && campanhasDoc.campanhas) || []).filter(x => x.id !== id); l.push(k);
+      campanhasDoc = { ...(campanhasDoc || {}), campanhas: l };
+      showToast('🔧 Modo local — a campanha não é gravada');
+    } else {
+      const lista = await gravarListaCampanhas(id, k);
+      campanhasDoc = { ...(campanhasDoc || {}), campanhas: lista };
+      for (const docId in por) await marcarCampanhaNaGrade(docId, por[docId]);
+      showToast('Campanha salva.');
+    }
+    aplicarNaMemoria(por);
+    campEd = null; planView = 'campanha:' + id; renderTabContent(); navegou(); window.scrollTo(0, 0);
+  } catch (e) {
+    console.error(e); if (bt) bt.disabled = false;
+    showToast('Não consegui salvar a campanha: ' + (e.message || 'verifique a conexão'));
+  }
+};
+window.excluirCampanha = async function(){
+  if (ROLE !== 'editor' || !campEd || !campEd.id) return;
+  const id = campEd.id, n = mudancasDaCampanha(id, new Set());
+  const qtas = Object.values(n).reduce((s, m) => s + Object.keys(m).length, 0);
+  if (!confirm(`Excluir a campanha "${campEd.nome}"?${qtas ? ` As ${qtas} peças marcadas perdem a etiqueta (continuam nos ciclos).` : ''}`)) return;
+  try {
+    if (bloqueiaGravacaoLocal()) {
+      campanhasDoc = { ...(campanhasDoc || {}), campanhas: ((campanhasDoc && campanhasDoc.campanhas) || []).filter(x => x.id !== id) };
+      showToast('🔧 Modo local — nada foi apagado no banco');
+    } else {
+      for (const docId in n) await marcarCampanhaNaGrade(docId, n[docId]);
+      const lista = await gravarListaCampanhas(id, null);
+      campanhasDoc = { ...(campanhasDoc || {}), campanhas: lista };
+      showToast('Campanha excluída.');
+    }
+    aplicarNaMemoria(n);
+    campEd = null; planView = null; renderTabContent(); navegou(); window.scrollTo(0, 0);
+  } catch (e) { console.error(e); showToast('Não consegui excluir: ' + (e.message || 'verifique a conexão')); }
+};
 
 // Abre a página do bimestre num iframe dentro do hub (mantém tudo no hub)
 function renderPlanIframe() {
@@ -3175,6 +3476,7 @@ function renderTabContent() {
   if (tabAtivo === 'plan') {
     if (planView === 'macro') { renderMacroView(); return; }
     if (planView && planView.startsWith('campanha:')) { renderCampanha(planView.slice(9)); return; }
+    if (planView === 'campanha-ed') { renderCampanhaEd(); return; }
     if (planOpen) { renderPlanIframe(); return; }
     cont.innerHTML = `<div id="bod-m"></div>`;
     renderSecM();
@@ -3332,6 +3634,7 @@ function lugarNaArea() {
   const doCiclo = () => plist.find(p => cicloDocId(p) === copyCiclo) || plist[0] || {};
   if (tabAtivo === 'plan') {
     if (planView === 'macro') return { onde: 'Visão macro', titulo: 'Visão <span class="acento">macro do ano</span>', voltar: 'fecharMacro()' };
+    if (planView === 'campanha-ed') return { onde: 'Campanha', titulo: campEd && campEd.id ? 'Editar <span class="acento">campanha</span>' : 'Nova <span class="acento">campanha</span>', voltar: 'cancelarCampanha()' };
     if (planView && planView.startsWith('campanha:')) {
       const k = ((campanhasDoc && campanhasDoc.campanhas) || []).find(x => x.id === planView.slice(9));
       return { onde: 'Campanha', titulo: 'Campanha' + (k && k.nome ? ` <span class="acento">${esc(k.nome)}</span>` : ''), voltar: 'fecharCampanha()' };
@@ -3447,6 +3750,9 @@ function buildDocView() {
   // que a Gabi digita já ficava salvo — mas esta tela só renderizava as seções do
   // briefing. Aqui entram as demais, e só aparecem quando têm conteúdo.
   const blk = (l, v) => v ? `<div class="dv-blk"><div class="dv-blk-l">${l}</div><div class="dv-blk-v">${esc(v)}</div></div>` : '';
+  // campo de texto corrido: a versão formatada, se houver
+  const blkR = (l, path) => { const h = baseRico(path); return h ? `<div class="dv-blk"><div class="dv-blk-l">${l}</div>
+<div class="dv-blk-v">${h}</div></div>` : ''; };
   const empLinhas = [
     emp.responsavel && `${emp.responsavel}${emp.cargo ? ' · ' + emp.cargo : ''}`,
     emp.email, emp.whatsapp || emp.telefone, emp.site, emp.endereco, emp.cnpj && 'CNPJ ' + emp.cnpj
@@ -3470,11 +3776,11 @@ function buildDocView() {
   const relTem = rel.motivacao || rel.oQueJaTentou || rel.disponibilidade || rel.fontesInternas || rel.materiaisExistentes;
   const cardRel = relTem ? `<div class="dv-card">
       <div class="dv-card-t">${ph('chat-circle')}Relação com as redes ${dvTagCliente()}</div>
-      ${blk('Por que investir agora', rel.motivacao)}
-      ${blk('O que já tentou', rel.oQueJaTentou)}
-      ${blk('Disponibilidade', rel.disponibilidade)}
-      ${blk('Quem alimenta o conteúdo', rel.fontesInternas)}
-      ${blk('Materiais que já existem', rel.materiaisExistentes)}
+      ${blkR('Por que investir agora', 'relacaoRedes.motivacao')}
+      ${blkR('O que já tentou', 'relacaoRedes.oQueJaTentou')}
+      ${blkR('Disponibilidade', 'relacaoRedes.disponibilidade')}
+      ${blkR('Quem alimenta o conteúdo', 'relacaoRedes.fontesInternas')}
+      ${blkR('Materiais que já existem', 'relacaoRedes.materiaisExistentes')}
     </div>` : '';
   // Concorrentes segue o mesmo padrão enxuto das Referências: nome + link.
   const cardConc = conc.length ? `<div class="dv-card dv-card-full">
@@ -3488,30 +3794,30 @@ function buildDocView() {
   document.getElementById('sub-content').innerHTML = `
     <div class="dv-hero">
       ${id.slogan ? `<div class="dv-hero-slogan">“${esc(id.slogan)}”</div>` : ''}
-      ${id.posicionamento ? `<div class="dv-hero-pos">${esc(id.posicionamento)}</div>` : ''}
+      ${id.posicionamento ? `<div class="dv-hero-pos">${baseRico('identidade.posicionamento')}</div>` : ''}
       ${id.adjetivos ? `<div class="dv-hero-tom">${pillsCSV(id.adjetivos)}</div>` : ''}
     </div>
 
     <div class="dv-grid">
       <div class="dv-card">
         <div class="dv-card-t">${ph('target')}Identidade</div>
-        ${id.naoE ? `<div class="dv-blk"><div class="dv-blk-l">O que NÃO somos</div><div class="dv-blk-v">${esc(id.naoE)}</div></div>` : ''}
+        ${blkR('O que NÃO somos', 'identidade.naoE')}
         <div class="dv-blk"><div class="dv-blk-l">Temas centrais</div><div class="dv-pills">${pillsCSV(id.temasOK)}</div></div>
         <div class="dv-blk"><div class="dv-blk-l">Temas a evitar</div><div class="dv-pills">${pillsCSV(id.temasEvitar,'terra')}</div></div>
       </div>
       <div class="dv-card">
         <div class="dv-card-t">${ph('users')}Público-Alvo</div>
-        <div class="dv-blk-v">${esc(pub.descricao) || '—'}</div>
-        ${blk('Pergunta que a marca responde', pub.perguntaChave)}
-        ${blk('O que esse público precisa saber', pub.oQuePrecisaSaber)}
-        ${blk('Jornada até virar cliente', pub.jornada)}
+        ${blkR('Quem é', 'publicoAlvo.descricao') || '<div class="dv-blk-v">—</div>'}
+        ${blkR('Pergunta que a marca responde', 'publicoAlvo.perguntaChave')}
+        ${blkR('O que esse público precisa saber', 'publicoAlvo.oQuePrecisaSaber')}
+        ${blkR('Jornada até virar cliente', 'publicoAlvo.jornada')}
       </div>
       <div class="dv-card">
         <div class="dv-card-t">${ph('flag')}Objetivos</div>
-        <div class="dv-blk-v">${esc(obj.objetivo6m) || '—'}</div>
-        ${blk('Como medir o sucesso', obj.metrica)}
-        ${blk('Eventos e datas à frente', obj.eventosProximos)}
-        ${blk('O que seria um fracasso', obj.fracasso)}
+        ${blkR('Objetivo dos próximos 6 meses', 'objetivos.objetivo6m') || '<div class="dv-blk-v">—</div>'}
+        ${blkR('Como medir o sucesso', 'objetivos.metrica')}
+        ${blkR('Eventos e datas à frente', 'objetivos.eventosProximos')}
+        ${blkR('O que seria um fracasso', 'objetivos.fracasso')}
       </div>
       <div class="dv-card">
         <div class="dv-card-t">${ph('microphone-stage')}Guia de Voz</div>
@@ -3744,6 +4050,7 @@ function situacaoNaEtapa(etapa, c, it){
   return 'falta';
 }
 function contarTarefa(t){
+  if (t.tipo === 'livre') return { feito: t.feito ? 1 : 0, total: 1, espera: {}, travado: 0, semGrade: false };
   const c = (asstCache.cycles || []).find(x => x.docId === t.ciclo);
   const r = { feito: 0, total: 0, espera: {}, travado: 0, semGrade: !c || !(c.items || []).length };
   // Planejamento pronto = a grade tem conteúdo além das peças de campanha (essas podem
@@ -3772,14 +4079,52 @@ function semanaAtual(semanas){
   if (i >= 0) return i;
   return hoje < dataIso((semanas[0] || {}).inicio) ? 0 : semanas.length - 1;
 }
+// Sprints criados na tela (Bloco 3a) moram em `lista`, no mesmo documento; o plano
+// antigo (semanas/chegada/nota no topo do documento) continua lá e aparece como o
+// primeiro sprint, só para ler. Um sprint por vez: enquanto um não acabou, não se cria
+// outro. Tarefa de etapa = contada sozinha; tarefa livre = quem faz marca a caixinha.
+let sprintVer = null;   // { id, semana } — o que está na tela; null = o sprint de agora, semana de agora
+let sprintEd = null;    // rascunho do editor (só o Vitor)
+const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hojeZero = () => { const h = new Date(); h.setHours(0, 0, 0, 0); return h; };
+function sprintsTodos(){
+  const out = [];
+  const p = sprintPlano || {};
+  if (Array.isArray(p.semanas) && p.semanas.length) {
+    const ult = p.semanas[p.semanas.length - 1];
+    out.push({ id: 'legado', legado: true, nome: 'Sprint até ' + fmtDiaMes(p.chegada || ult.fim), inicio: p.semanas[0].inicio,
+               fim: p.chegada || ult.fim, chegada: p.chegada, nota: p.nota || '', semanas: p.semanas });
+  }
+  (Array.isArray(p.lista) ? p.lista : []).forEach(s => { if (s && s.id && Array.isArray(s.semanas)) out.push(s); });
+  return out.sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
+}
+// O de agora: o que está correndo; senão o próximo; senão o último.
+function sprintDeAgora(l){
+  const h = hojeZero();
+  return l.find(s => dataIso(s.inicio) <= h && h <= dataIso(s.fim))
+      || l.find(s => dataIso(s.inicio) > h) || l[l.length - 1] || null;
+}
+const sprintCorrendo = (l) => l.find(s => hojeZero() <= dataIso(s.fim)) || null;   // ainda não acabou
 function renderSprint(){
   const wrap = document.getElementById('sprint-wrap'); if (!wrap) return;
-  const sem = (sprintPlano && sprintPlano.semanas) || [];
-  if (!asstCache.carregado || !sem.length) { wrap.innerHTML = ''; return; }   // sem plano, sem painel
-  const ia = semanaAtual(sem), s = sem[ia];
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const chegada = dataIso(sprintPlano.chegada);
+  if (sprintEd) { renderSprintEd(); return; }
+  const lista = sprintsTodos();
+  if (!asstCache.carregado) { wrap.innerHTML = ''; return; }
+  if (!lista.length) {
+    wrap.innerHTML = ROLE === 'editor' ? `<div class="sp-panel"><div class="sp-head sp-vazio"><span class="sp-t">${ph('flag-checkered')}Sprint</span>
+      <span class="sp-mini">Nenhum sprint ainda.</span><button type="button" class="btn-mini" onclick="event.stopPropagation();novoSprint()">${ph('calendar-plus')}Novo sprint</button></div></div>` : '';
+    return;
+  }
+  const atual = sprintDeAgora(lista);
+  const sp = (sprintVer && lista.find(s => s.id === sprintVer.id)) || atual;
+  const sem = sp.semanas || [];
+  const iAgora = semanaAtual(sem);
+  const ia = sprintVer && sprintVer.id === sp.id && sprintVer.semana != null ? Math.min(sprintVer.semana, sem.length - 1) : iAgora;
+  const s = sem[ia] || { tarefas: [] };
+  const hoje = hojeZero();
+  const chegada = dataIso(sp.chegada || sp.fim);
   const faltam = chegada ? Math.round((chegada - hoje) / 86400000) : null;
+  const meu = quemSou();
   const pessoas = Object.keys(SPRINT_QUEM).map(quem => {
     const desta = (s.tarefas || []).filter(t => t.quem === quem).map(t => ({ t, r: contarTarefa(t) }));
     const atras = sem.slice(0, ia).flatMap(w => (w.tarefas || []).filter(t => t.quem === quem))
@@ -3788,24 +4133,33 @@ function renderSprint(){
       feito: desta.reduce((a, x) => a + x.r.feito, 0), total: desta.reduce((a, x) => a + x.r.total, 0),
       pend: atras.reduce((a, x) => a + (x.r.total - x.r.feito), 0) };
   });
-  const meu = ROLE === 'editor' ? 'Vitor' : (ehCliente() ? 'Gabi' : 'Bonina');
-  const titulo = `${ph('flag-checkered')}Sprint · ${esc(s.nome)} de ${sem.length} · ${fmtDiaMes(s.inicio)}–${fmtDiaMes(s.fim)}`;
+  const iSp = lista.indexOf(sp);
+  const titulo = `${ph('flag-checkered')}${lista.length > 1 || !sp.legado ? esc(sp.nome || 'Sprint') + ' · ' : 'Sprint · '}${esc(s.nome || '')} de ${sem.length} · ${fmtDiaMes(s.inicio)}–${fmtDiaMes(s.fim)}`;
   const resumo = pessoas.map(p => `<span class="sp-mini"><b style="color:${SPRINT_QUEM[p.quem].cor}">${p.quem}</b> ${p.total ? `${p.feito}/${p.total}` : '—'}${p.pend ? ` <span class="sp-mini-atras">+${p.pend}</span>` : ''}</span>`).join('');
   if (!sprintAberto) {
     wrap.innerHTML = `<div class="sp-panel"><div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0">
       <span class="sp-t">${titulo}</span>${resumo}<span class="pd-chev">${ph('caret-right')}</span></div></div>`;
     return;
   }
-  const trilha = sem.map((w, i) => `<div class="sp-sem${i < ia ? ' passou' : ''}${i === ia ? ' agora' : ''}">
-      <b>${esc(w.nome)}</b><span>${fmtDiaMes(w.inicio)}</span></div>`).join('')
-    + `<div class="sp-sem sp-chegada"><b>${ph('flag-checkered')}</b><span>${fmtDiaMes(sprintPlano.chegada)}</span></div>`;
+  const trilha = sem.map((w, i) => `<button type="button" class="sp-sem${i < iAgora && sp === atual ? ' passou' : ''}${i === iAgora && sp === atual ? ' agora' : ''}${i === ia ? ' vendo' : ''}"
+      onclick="verSemana('${esc(sp.id)}',${i})" aria-pressed="${i === ia}" title="Ver a semana ${esc(w.nome)}"><b>${esc(w.nome)}</b><span>${fmtDiaMes(w.inicio)}</span></button>`).join('')
+    + `<div class="sp-sem sp-chegada"><b>${ph('flag-checkered')}</b><span>${fmtDiaMes(sp.chegada || sp.fim)}</span></div>`;
   const notas = (x) => {
+    if (x.t.tipo === 'livre') return x.t.feito && x.t.feitoPor ? `<span class="sp-esp ok">marcada por ${esc(x.t.feitoPor)}</span>` : '';
     if (x.r.semGrade && !['plano', 'validar-plano'].includes(x.t.etapa)) return `<span class="sp-esp">a grade ainda não existe</span>`;
     return Object.entries(x.r.espera).map(([q, n]) => `<span class="sp-esp">${ph('pause')}${n} esperando ${(SPRINT_QUEM[q] || {}).artigo || 'o'} ${q}</span>`).join('')
       + (x.r.travado ? `<span class="sp-esp trav">${ph('lock')}${x.r.travado} travado${x.r.travado > 1 ? 's' : ''}</span>` : '');
   };
   const tarefa = (x) => {
     const ok = x.r.total && x.r.feito >= x.r.total;
+    if (x.t.tipo === 'livre') {
+      const pode = ROLE === 'editor' || x.t.quem === meu;
+      const caixa = pode
+        ? `<button type="button" class="sp-caixa" role="checkbox" aria-checked="${!!x.t.feito}" aria-label="Marcar “${esc(x.t.rotulo || '')}” como feita"
+             onclick="marcarTarefaLivre('${esc(sp.id)}',${ia},'${esc(x.t.id)}')">${ph(x.t.feito ? 'check-square' : 'square')}</button>`
+        : `<span class="sp-caixa ro">${ph(x.t.feito ? 'check-square' : 'square')}</span>`;
+      return `<div class="sp-tar livre${ok ? ' ok' : ''}">${caixa}<span class="sp-tar-t">${esc(x.t.rotulo || '')}</span>${notas(x)}</div>`;
+    }
     return `<div class="sp-tar${ok ? ' ok' : ''}"><span class="sp-tar-t">${ok ? ph('check') : ''}${esc(x.t.rotulo || SPRINT_ETAPA[x.t.etapa] || '')}</span>
       <span class="sp-tar-n">${x.r.total ? `${x.r.feito} de ${x.r.total}` : '—'}</span>${notas(x)}</div>`;
   };
@@ -3822,15 +4176,231 @@ function renderSprint(){
       ${p.pend ? `<div class="sp-atras">${ph('arrow-u-up-left')}${p.pend} ainda de semanas anteriores: ${p.atras.map(x => esc(x.t.rotulo || '')).join(' · ')}</div>` : ''}
     </div>`;
   }).join('');
+  const correndo = sprintCorrendo(lista);
+  const acoes = ROLE !== 'editor' ? '' : `<div class="sp-acoes">
+      ${!sp.legado ? `<button type="button" class="btn-mini" onclick="editarSprint('${esc(sp.id)}')">${ph('pencil-simple')}Editar sprint</button>` : ''}
+      <button type="button" class="btn-mini" onclick="novoSprint()" ${correndo ? `disabled title="Um sprint por vez: “${esc(correndo.nome)}” vai até ${fmtDiaMes(correndo.fim)}"` : ''}>${ph('calendar-plus')}Novo sprint</button>
+      ${correndo ? `<span class="sp-mini">Um sprint por vez: o próximo pode ser criado depois de ${fmtDiaMes(correndo.fim)}.</span>` : ''}
+    </div>`;
+  const troca = lista.length > 1 ? `<span class="sp-troca" onclick="event.stopPropagation()">
+      <button type="button" class="sp-seta" ${iSp <= 0 ? 'disabled' : ''} aria-label="Sprint anterior" onclick="verSprint(${iSp - 1})">${ph('caret-left')}</button>
+      <button type="button" class="sp-seta" ${iSp >= lista.length - 1 ? 'disabled' : ''} aria-label="Próximo sprint" onclick="verSprint(${iSp + 1})">${ph('caret-right')}</button></span>` : '';
+  const voltaAgora = (sp !== atual || ia !== iAgora) ? `<button type="button" class="sp-agora" onclick="event.stopPropagation();verSemana(null)">Voltar para esta semana</button>` : '';
   wrap.innerHTML = `<div class="sp-panel aberto">
-    <div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0"><span class="sp-t">${titulo}</span>
-      ${faltam != null ? `<span class="sp-faltam">${faltam > 0 ? `faltam ${faltam} dias para a chegada` : 'chegada'}</span>` : ''}<span class="pd-chev">${ph('caret-down')}</span></div>
-    ${sprintPlano.nota ? `<div class="sp-nota">${esc(sprintPlano.nota)}</div>` : ''}
+    <div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0"><span class="sp-t">${titulo}</span>${troca}${voltaAgora}
+      ${faltam != null && sp === atual ? `<span class="sp-faltam">${faltam > 0 ? `faltam ${faltam} dias para a chegada` : 'chegada'}</span>` : ''}<span class="pd-chev">${ph('caret-down')}</span></div>
+    ${sp.nota ? `<div class="sp-nota">${esc(sp.nota)}</div>` : ''}
     <div class="sp-trilha">${trilha}</div>
     <div class="sp-pistas">${pistas}</div>
-    <div class="sp-rodape">Ninguém marca nada aqui: o andamento é contado no HUB. Copy finalizada → texto aprovado pela Gabi → arte subida → arte aprovada.</div>
+    ${acoes}
+    <div class="sp-rodape">As tarefas de etapa ninguém marca: o andamento é contado no HUB (copy finalizada → texto aprovado pela Gabi → arte subida → arte aprovada). As tarefas livres, quem faz marca a caixinha.</div>
   </div>`;
 }
+window.verSemana = function(id, i){ sprintVer = id == null ? null : { id, semana: i }; renderSprint(); };
+window.verSprint = function(i){ const l = sprintsTodos(); const sp = l[i]; if (!sp) return; sprintVer = { id: sp.id, semana: sp === sprintDeAgora(l) ? null : 0 }; renderSprint(); };
+
+// ── Gravação do sprint: por transação, só a `lista` ─────────────────────────────
+async function mexerNaListaSprints(fn){
+  if (bloqueiaGravacaoLocal()) {
+    sprintPlano = sprintPlano || {};
+    sprintPlano.lista = fn(JSON.parse(JSON.stringify(sprintPlano.lista || [])));
+    showToast('🔧 Modo local — o sprint não é gravado');
+    return;
+  }
+  let lista = null;
+  await runTransaction(db, async (tx) => {
+    const s = await tx.get(SPRINT_REF);
+    lista = fn(JSON.parse(JSON.stringify((s.exists() && s.data().lista) || [])));
+    tx.set(SPRINT_REF, { lista, updatedAt: new Date().toISOString() }, { merge: true });
+  });
+  sprintPlano = sprintPlano || {};
+  sprintPlano.lista = lista;
+}
+window.marcarTarefaLivre = async function(sid, si, tid){
+  const sp = sprintsTodos().find(x => x.id === sid); if (!sp || sp.legado) return;
+  const t = ((sp.semanas[si] || {}).tarefas || []).find(x => x.id === tid); if (!t) return;
+  if (!(ROLE === 'editor' || t.quem === quemSou())) return;
+  const feito = !t.feito;
+  try {
+    await mexerNaListaSprints(l => {
+      const x = (((l.find(y => y.id === sid) || {}).semanas || [])[si] || {}).tarefas || [];
+      const tt = x.find(y => y.id === tid);
+      if (tt) { tt.feito = feito; if (feito) { tt.feitoPor = quemSou(); tt.feitoEm = new Date().toISOString(); } else { delete tt.feitoPor; delete tt.feitoEm; } }
+      return l;
+    });
+    renderSprint();
+  } catch (e) { console.error(e); showToast('Não consegui marcar: ' + (e.message || 'verifique a conexão')); }
+};
+
+// ── Editor do sprint (só o Vitor) ───────────────────────────────────────────────
+// Semanas de 7 dias a partir do início, a última cortada no fim.
+function semanasDoPeriodo(inicio, fim){
+  const a = dataIso(inicio), b = dataIso(fim); if (!a || !b || b < a) return [];
+  const out = []; let d = new Date(a), n = 1;
+  while (d <= b && n <= 26) {
+    const f = new Date(d); f.setDate(f.getDate() + 6); if (f > b) f.setTime(b.getTime());
+    out.push({ nome: 'S' + n, inicio: isoDe(d), fim: isoDe(f), tarefas: [] });
+    d = new Date(f); d.setDate(d.getDate() + 1); n++;
+  }
+  return out;
+}
+window.novoSprint = function(){
+  if (ROLE !== 'editor') return;
+  const c = sprintCorrendo(sprintsTodos());
+  if (c) { showToast(`Um sprint por vez: “${c.nome}” vai até ${fmtDiaMes(c.fim)}.`); return; }
+  const ini = hojeZero(), fim = new Date(ini); fim.setDate(fim.getDate() + 27);
+  sprintEd = { id: null, nome: '', inicio: isoDe(ini), fim: isoDe(fim), nota: '', semanas: semanasDoPeriodo(isoDe(ini), isoDe(fim)), add: null };
+  sprintAberto = true; renderSprint();
+};
+window.editarSprint = function(id){
+  if (ROLE !== 'editor') return;
+  const sp = sprintsTodos().find(x => x.id === id); if (!sp || sp.legado) return;
+  sprintEd = { ...JSON.parse(JSON.stringify(sp)), add: null };
+  sprintAberto = true; renderSprint();
+};
+window.cancelarSprint = function(){ sprintEd = null; renderSprint(); };
+window.spCampo = function(k, el){
+  if (!sprintEd) return;
+  sprintEd[k] = el.value;
+  if (k === 'inicio' || k === 'fim') {
+    const novas = semanasDoPeriodo(sprintEd.inicio, sprintEd.fim);
+    const perde = sprintEd.semanas.slice(novas.length).reduce((s, w) => s + (w.tarefas || []).length, 0);
+    novas.forEach((w, i) => { if (sprintEd.semanas[i]) w.tarefas = sprintEd.semanas[i].tarefas || []; });
+    sprintEd.semanas = novas; sprintEd.add = null;
+    if (perde) showToast(`${perde} tarefa(s) ficaram de fora: as semanas delas saíram do período.`);
+    pintarSemanasEd();
+  }
+};
+const ETAPA_PADRAO = { Vitor: 'copy', Gabi: 'texto', Bonina: 'arte' };
+window.spAbrirAdd = function(si, quem){
+  if (!sprintEd) return;
+  const ciclos = asstCache.cycles || [];
+  const w = sprintEd.semanas[si], a = dataIso(w.inicio), b = dataIso(w.fim);
+  // o ciclo que tem conteúdo nesta semana; senão o primeiro
+  const c = ciclos.find(c => (c.items || []).some(it => { const d = dataDaPeca(c, it); return d && d >= a && d <= b; })) || ciclos[0];
+  sprintEd.add = { si, quem, tipo: 'etapa', etapa: ETAPA_PADRAO[quem] || 'copy', ciclo: c ? c.docId : '', ids: new Set(), texto: '' };
+  marcarDaSemana(); pintarSemanasEd();
+};
+function marcarDaSemana(){
+  const ad = sprintEd && sprintEd.add; if (!ad) return;
+  const w = sprintEd.semanas[ad.si], a = dataIso(w.inicio), b = dataIso(w.fim);
+  const c = (asstCache.cycles || []).find(x => x.docId === ad.ciclo);
+  ad.ids = new Set(((c && c.items) || []).filter(it => { const d = dataDaPeca(c, it); return d && d >= a && d <= b; }).map(it => +it.id));
+}
+window.spAdd = function(k, el){
+  const ad = sprintEd && sprintEd.add; if (!ad) return;
+  if (k === 'id') { const v = +el.value; if (el.checked) ad.ids.add(v); else ad.ids.delete(v); return; }
+  ad[k] = el.value;
+  if (k === 'ciclo') marcarDaSemana();
+  if (k !== 'texto') pintarSemanasEd();
+};
+window.spAddFechar = function(){ if (sprintEd) { sprintEd.add = null; pintarSemanasEd(); } };
+window.spAddConfirmar = function(){
+  const ad = sprintEd && sprintEd.add; if (!ad) return;
+  const w = sprintEd.semanas[ad.si]; w.tarefas = w.tarefas || [];
+  const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  if (ad.tipo === 'livre') {
+    const tx = String(ad.texto || '').trim(); if (!tx) { showToast('Escreva a tarefa.'); return; }
+    w.tarefas.push({ id, tipo: 'livre', quem: ad.quem, rotulo: tx, feito: false });
+  } else {
+    const c = (asstCache.cycles || []).find(x => x.docId === ad.ciclo);
+    if (!c) { showToast('Escolha o ciclo.'); return; }
+    const semItens = ad.etapa === 'plano' || ad.etapa === 'validar-plano';
+    const ids = [...ad.ids].sort((x, y) => x - y);
+    if (!semItens && !ids.length) { showToast('Marque ao menos um conteúdo.'); return; }
+    const datas = ids.map(i => ((c.items || []).find(it => +it.id === i) || {}).data).filter(Boolean);
+    const rot = String(ad.texto || '').trim() || (SPRINT_ETAPA[ad.etapa] + (semItens ? ' — ' + (c.periodo || '') : ' — ' + (datas.length > 4 ? datas.slice(0, 4).join(', ') + ` e mais ${datas.length - 4}` : datas.join(', '))));
+    w.tarefas.push(semItens ? { id, etapa: ad.etapa, quem: ad.quem, ciclo: c.docId, rotulo: rot }
+                            : { id, etapa: ad.etapa, quem: ad.quem, ciclo: c.docId, ids, rotulo: rot });
+  }
+  sprintEd.add = null; pintarSemanasEd();
+};
+window.spTira = function(si, ti){ if (!sprintEd) return; (sprintEd.semanas[si].tarefas || []).splice(ti, 1); pintarSemanasEd(); };
+function addFormHTML(ad){
+  const ciclos = asstCache.cycles || [];
+  const c = ciclos.find(x => x.docId === ad.ciclo);
+  const semItens = ad.etapa === 'plano' || ad.etapa === 'validar-plano';
+  const itens = semItens || !c ? '' : `<div class="spe-itens">${ordenarGradePorData((c.items || []).slice()).map(it =>
+      `<label><input type="checkbox" value="${+it.id}" ${ad.ids.has(+it.id) ? 'checked' : ''} onchange="spAdd('id',this)"><span>${esc(it.data || '--')}</span>${esc(it.titulo || '(sem título)')}</label>`).join('') || '<p class="ce-dica">Ciclo sem conteúdos.</p>'}</div>`;
+  return `<div class="spe-add">
+    <div class="spe-tipo" role="radiogroup" aria-label="Tipo de tarefa">
+      <button type="button" class="bp-tipo" role="radio" aria-checked="${ad.tipo === 'etapa'}" onclick="spAdd('tipo',{value:'etapa'})">${ph('flag-checkered')}De etapa (conta sozinha)</button>
+      <button type="button" class="bp-tipo" role="radio" aria-checked="${ad.tipo === 'livre'}" onclick="spAdd('tipo',{value:'livre'})">${ph('check-square')}Livre (marca à mão)</button></div>
+    ${ad.tipo === 'livre' ? `<input type="text" class="spe-in" placeholder="Ex.: gravar o vídeo do webinar" value="${esc(ad.texto)}" oninput="spAdd('texto',this)" aria-label="Tarefa">`
+    : `<div class="spe-linha">
+        <select class="spe-in" onchange="spAdd('etapa',this)" aria-label="Etapa">${Object.entries(SPRINT_ETAPA).map(([k, v]) => `<option value="${k}"${k === ad.etapa ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <select class="spe-in" onchange="spAdd('ciclo',this)" aria-label="Ciclo">${ciclos.map(x => `<option value="${esc(x.docId)}"${x.docId === ad.ciclo ? ' selected' : ''}>${esc(x.periodo || x.docId)}</option>`).join('')}</select></div>
+      ${semItens ? '' : '<p class="ce-dica">Já vêm marcados os conteúdos com data nesta semana.</p>'}${itens}
+      <input type="text" class="spe-in" placeholder="Nome da tarefa (opcional — sai sozinho)" value="${esc(ad.texto)}" oninput="spAdd('texto',this)" aria-label="Nome da tarefa">`}
+    <div class="ce-acoes"><span class="ce-esp"></span><button type="button" class="btn-mini" onclick="spAddFechar()">Cancelar</button>
+      <button type="button" class="btn-mini ok" onclick="spAddConfirmar()">${ph('plus')}Adicionar</button></div></div>`;
+}
+function pintarSemanasEd(){
+  const el = document.getElementById('spe-semanas'); if (!el || !sprintEd) return;
+  if (!sprintEd.semanas.length) { el.innerHTML = '<p class="ce-dica">Escolha o início e o fim: as semanas aparecem aqui.</p>'; return; }
+  const ad = sprintEd.add;
+  el.innerHTML = sprintEd.semanas.map((w, si) => `<div class="spe-sem">
+    <div class="spe-sem-t"><b>${esc(w.nome)}</b> ${fmtDiaMes(w.inicio)}–${fmtDiaMes(w.fim)}</div>
+    <div class="spe-pessoas">${Object.keys(SPRINT_QUEM).map(quem => {
+      const ts = (w.tarefas || []).map((t, ti) => ({ t, ti })).filter(x => x.t.quem === quem);
+      return `<div class="spe-pessoa"><div class="spe-quem" style="color:${SPRINT_QUEM[quem].cor}">${quem}</div>
+        ${ts.map(({ t, ti }) => `<div class="spe-tar">${ph(t.tipo === 'livre' ? 'square' : 'flag-checkered')}<span>${esc(t.rotulo || SPRINT_ETAPA[t.etapa] || '')}</span>
+          <button type="button" class="ce-tira" aria-label="Tirar a tarefa" onclick="spTira(${si},${ti})">${ph('x')}</button></div>`).join('')}
+        ${ad && ad.si === si && ad.quem === quem ? `<span class="spe-nova">nova tarefa ↓</span>`
+          : `<button type="button" class="spe-mais" onclick="spAbrirAdd(${si},'${quem}')">${ph('plus')}Tarefa</button>`}</div>`;
+    }).join('')}</div>${ad && ad.si === si ? `<div class="spe-add-t">Nova tarefa para <b style="color:${SPRINT_QUEM[ad.quem].cor}">${ad.quem}</b> na ${esc(w.nome)}</div>` + addFormHTML(ad) : ''}</div>`).join('');
+}
+function renderSprintEd(){
+  const wrap = document.getElementById('sprint-wrap'); if (!wrap || !sprintEd) return;
+  wrap.innerHTML = `<div class="sp-panel aberto spe">
+    <div class="sp-head"><span class="sp-t">${ph('flag-checkered')}${sprintEd.id ? 'Editar sprint' : 'Novo sprint'}</span></div>
+    <div class="spe-corpo">
+      <div class="ce-campos">
+        <label class="ce-l">Nome<input id="spe-nome" type="text" value="${esc(sprintEd.nome)}" placeholder="Ex.: Janeiro e fevereiro" oninput="spCampo('nome',this)"></label>
+        <div class="ce-datas">
+          <label class="ce-l">Início<input type="date" value="${esc(sprintEd.inicio)}" onchange="spCampo('inicio',this)"></label>
+          <label class="ce-l">Fim<input type="date" value="${esc(sprintEd.fim)}" onchange="spCampo('fim',this)"></label>
+        </div>
+        <label class="ce-l">Recado do sprint (opcional)<textarea rows="2" placeholder="O que precisa estar pronto no fim" oninput="spCampo('nota',this)">${esc(sprintEd.nota || '')}</textarea></label>
+      </div>
+      <div id="spe-semanas"></div>
+      <div class="ce-acoes">
+        ${sprintEd.id ? `<button type="button" class="btn-mini ce-excluir" onclick="excluirSprint()">${ph('trash')}Excluir sprint</button>` : ''}
+        <span class="ce-esp"></span>
+        <button type="button" class="btn-mini" onclick="cancelarSprint()">Cancelar</button>
+        <button type="button" class="btn-mini ok" id="spe-salvar" onclick="salvarSprint()">${ph('check')}Salvar sprint</button>
+      </div>
+    </div></div>`;
+  pintarSemanasEd();
+  if (!sprintEd.id) { const n = document.getElementById('spe-nome'); if (n) n.focus(); }
+}
+window.salvarSprint = async function(){
+  if (ROLE !== 'editor' || !sprintEd) return;
+  const nome = String(sprintEd.nome || '').trim();
+  if (!nome) { showToast('Dê um nome para o sprint.'); const n = document.getElementById('spe-nome'); if (n) n.focus(); return; }
+  if (!sprintEd.semanas.length) { showToast('Confira o início e o fim.'); return; }
+  const id = sprintEd.id || 'sp' + Date.now().toString(36);
+  // um por vez: o novo não pode começar antes de outro acabar
+  const outro = sprintsTodos().find(s => s.id !== id && dataIso(s.fim) >= dataIso(sprintEd.inicio) && dataIso(s.inicio) <= dataIso(sprintEd.fim));
+  if (outro) { showToast(`As datas batem com “${outro.nome}” (${fmtDiaMes(outro.inicio)}–${fmtDiaMes(outro.fim)}). Um sprint por vez.`); return; }
+  const { add, ...resto } = sprintEd;
+  const sp = JSON.parse(JSON.stringify({ ...resto, id, nome, nota: String(sprintEd.nota || '').trim() }));
+  const bt = document.getElementById('spe-salvar'); if (bt) bt.disabled = true;
+  try {
+    await mexerNaListaSprints(l => { const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = sp; else l.push(sp); return l; });
+    if (!bloqueiaGravacaoLocal()) showToast('Sprint salvo.');
+    sprintEd = null; sprintVer = null; renderSprint();
+  } catch (e) { console.error(e); if (bt) bt.disabled = false; showToast('Não consegui salvar o sprint: ' + (e.message || 'verifique a conexão')); }
+};
+window.excluirSprint = async function(){
+  if (ROLE !== 'editor' || !sprintEd || !sprintEd.id) return;
+  if (!confirm(`Excluir o sprint “${sprintEd.nome}”? As tarefas dele somem (as peças dos ciclos não mudam).`)) return;
+  const id = sprintEd.id;
+  try {
+    await mexerNaListaSprints(l => l.filter(x => x.id !== id));
+    sprintEd = null; sprintVer = null; renderSprint();
+  } catch (e) { console.error(e); showToast('Não consegui excluir: ' + (e.message || 'verifique a conexão')); }
+};
 window.toggleSprint = function(){ sprintAberto = !sprintAberto; renderSprint(); };
 window.irPend = function(i){
   const l=(window.__pend||[])[i]; if(!l) return;
@@ -5158,6 +5728,11 @@ const PH = {
   'arrow-bend-up-left':'M232,200a8,8,0,0,1-16,0,88.1,88.1,0,0,0-88-88H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,61.66L51.31,96H128A104.11,104.11,0,0,1,232,200Z',
   'folder-simple':'M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z',
   'arrow-square-out':'M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z',
+  // bloco 3a (campanha e sprint)
+  'plus':'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z',
+  'calendar-plus':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z',
+  'check-square':'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM224,48V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM208,208V48H48V208H208Z',
+  'square':'M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Z',
   // barra do editor de texto (2b)
   'arrow-counter-clockwise':'M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z',
   'arrow-clockwise':'M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z',
@@ -6618,6 +7193,13 @@ const QUADRO_FONTES = {
     midia:    (b) => blocoEhArte(b),
     ondeMidia: 'no texto da arte (slide ou roteiro do reels)',
     grifos:   (id, b) => grifosDoBloco(getCopy(id), b),
+  },
+  base: {
+    ler: (id) => baseFmtDe(id), d: (id) => baseFmtDe(id),
+    texto: (id) => String(getByPath(estado, BASE_RICOS[id]) || ''),
+    gravar: (id, b, txt) => setByPath(estado, BASE_RICOS[id], txt),
+    salvar: () => agendarSalvamento(), editavel: () => true,
+    simples: () => false, midia: () => false, ondeMidia: '', grifos: () => [],
   },
   ata: {
     ler: (id) => ensureAtaDoc(id), d: (id) => ensureAtaDoc(id),
@@ -9175,6 +9757,7 @@ async function carregarTudoAssistente(){
   try{ const cd=await getDoc(CAMPANHAS_REF); campanhasDoc = cd.exists() ? cd.data() : null; }catch(e){}
   asstCache={ carregado:true, cycles };
   if (document.getElementById('sprint-wrap')) renderSprint();
+  if (tabAtivo === 'plan' && planView === 'campanha-ed') pintarPecasCampanha();
   if (tabAtivo === 'plan' && !planOpen && (!planView || planView.startsWith('campanha:'))) renderTabContent();
   // listas de ciclos de Copy e Conteúdos: os cartões ganham a contagem de conteúdos
   else if ((tabAtivo === 'copy' && copyMode === null) || (tabAtivo === 'design' && designMode === null && designView !== 'feed')) renderTabContent();
@@ -9451,7 +10034,6 @@ function zaRenderMenu(){
       zaMb('⭐ Referências de marca','q:db-referencias'),
       zaMb('↗ Abrir a Base de Dados','nav:dados') ]; break;
     case 'plan': b=[
-      zaMb('🗺️ Ver o plano do ano (Visão Macro)','abrirmacro'),
       zaMb('🔢 Quantos conteúdos por ciclo','q:plan-contagem'),
       zaMb('⏳ O que ainda não validei','q:plan-naovalidados'),
       zaMb('🗓️ O que está planejado num mês','q:plan-mes'),
