@@ -888,14 +888,6 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
 /* hint do modo validação (cliente) */
 .copy-hint{background:var(--z-terra-light);border:1px solid var(--z-terra);border-radius:10px;padding:10px 13px;margin-bottom:1.1rem;font-size:12px;color:var(--z-text);line-height:1.5}
 /* Instrução da Gabi: "selecione e escreva", em passos, para não passar batido */
-.copy-hint.howto{padding:13px 15px}
-.howto-t{font-size:13px;font-weight:800;color:var(--z-terra);margin-bottom:9px}
-.howto-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
-.howto-step{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid rgba(217,129,78,.35);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45}
-.howto-n{flex:0 0 18px;height:18px;border-radius:50%;background:var(--z-terra);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.howto-ex{display:block;font-size:11px;color:var(--z-text-sec);margin-top:2px}
-.howto-mark{background:#FFE2CD;border-bottom:2px solid var(--z-terra);padding:0 3px;border-radius:2px}
-.howto-foot{font-size:11.5px;color:var(--z-text-sec);margin-top:9px;line-height:1.5}
 /* Deixa visível que o texto é "selecionável para comentar" */
 .vblock.vb-cmt:hover{background:#fff;border-color:var(--z-terra);box-shadow:inset 0 0 0 1px rgba(217,129,78,.18)}
 .vblock.vb-cmt::selection,.vblock.vb-cmt *::selection{background:#FFD9BE}
@@ -1137,7 +1129,6 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
   .gabi-dec{gap:6px}
   .gd-chip,.st-chip{min-height:34px;font-size:11.5px}
   .cmt-pop{width:calc(100vw - 24px);max-width:300px}
-  .howto-steps{grid-template-columns:1fr}
   /* filtros */
   .mes-bar,.filtro-bar{gap:5px}
   .mes-chip,.st-fchip{min-height:34px}
@@ -1461,6 +1452,28 @@ span.tr-cancel{cursor:default}
 .area-tile img{width:46px;height:46px;translate:0 -1px;filter:drop-shadow(0 6px 8px rgba(33,30,24,.14))}
 .area-tit{min-width:0}
 .main-title{margin:0;font-size:clamp(26px, 1.6vw + 14px, 34px);font-weight:690;letter-spacing:-.022em;line-height:1.05;color:var(--texto)}
+.tit-linha{display:flex;align-items:center;gap:12px}
+.tit-linha .main-title{min-width:0}
+.tut-abre{flex:none;position:relative;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--linha-2);border-radius:50%;background:var(--sup);font:inherit;font-size:14px;font-weight:650;color:var(--acao-forte);cursor:pointer;transition:background var(--d-1),border-color var(--d-1)}
+.tut-abre::after{content:'';position:absolute;inset:-7px}   /* alvo de toque de 44px */
+.tut-abre:hover{background:var(--acao-suave);border-color:var(--acao)}
+/* ── Tutoriais em balões ── */
+.tut{position:fixed;inset:0;z-index:9600;overflow:hidden}
+.tut-foco{position:fixed;border-radius:16px;pointer-events:none;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--teal-400),0 0 0 200vmax rgba(3,53,58,.42)}
+.tut-foco.sem{left:50%;top:50%;width:0;height:0;box-shadow:0 0 0 200vmax rgba(3,53,58,.42)}
+.tut-b{position:fixed;box-sizing:border-box;width:min(340px, calc(100vw - 32px));padding:18px;border-radius:20px;background:var(--sup);box-shadow:var(--s-3);color:var(--texto);animation:avEntra var(--d-3) var(--ease) both}
+.tut-b::before{content:'';position:absolute;left:var(--seta,40px);width:16px;height:16px;border-radius:3px;background:var(--sup);transform:rotate(45deg)}
+.tut-b.baixo::before{top:-7px} .tut-b.cima::before{bottom:-7px} .tut-b.solto::before{display:none}
+.tut-b h3{margin:0 0 6px;font-size:17px;font-weight:640;letter-spacing:-.01em;line-height:1.25}
+.tut-b h3:focus{outline:none}
+.tut-b p{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:var(--texto-2)}
+.tut-b p.tut-onde{margin-top:-8px;font-size:13px;color:var(--texto-3)}
+.tut-nov{display:inline-flex;margin-bottom:8px;padding:3px 10px;border-radius:var(--r-full);background:var(--ocre-100);color:var(--ocre-800);font-size:12.5px;font-weight:620}
+.tut-pe{display:flex;align-items:center;gap:6px}
+.tut-pts{display:flex;gap:5px;margin-right:auto} .tut-pts i{width:7px;height:7px;border-radius:9px;background:var(--linha-2)} .tut-pts i.on{width:20px;background:var(--acao)}
+.tut-pe button{min-height:44px;padding:0 14px;border:0;border-radius:var(--r-full);background:none;font:inherit;font-size:14.5px;font-weight:580;color:var(--texto-2);cursor:pointer}
+.tut-pe .ir{padding:0 20px;background:var(--acao);color:var(--sup)}
+@media (prefers-reduced-motion:reduce){ .tut-b{animation:none} }
 .main-sub{margin-top:7px;font-size:14px;line-height:1.45;color:var(--texto-2);max-width:62ch}
 /* migalhas: onde a pessoa está dentro da área; o nome da área volta para a lista de ciclos */
 .migalhas{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-bottom:6px;font-size:13px;line-height:1.3;color:var(--texto-3)}
@@ -3610,7 +3623,7 @@ function buildHub() {
       <main class="main">
         <div class="main-head">
           <span class="area-tile" style="--tile:${m.tile}" aria-hidden="true">${icoNav(tabAtivo, 46)}</span>
-          <div class="area-tit"><nav class="migalhas" id="migalhas" aria-label="Você está em" hidden></nav><h1 class="main-title" id="main-title">${esc(m.title)}</h1><div class="main-sub">${esc(m.sub)}</div></div>
+          <div class="area-tit"><nav class="migalhas" id="migalhas" aria-label="Você está em" hidden></nav><div class="tit-linha"><h1 class="main-title" id="main-title">${esc(m.title)}</h1><button type="button" class="tut-abre" onclick="reverTutorial()" aria-label="Ver as dicas desta aba" title="Ver as dicas desta aba">?</button></div><div class="main-sub">${esc(m.sub)}</div></div>
           <div class="hh-dir"><div class="hh-acoes" id="hh-acoes"></div><div class="hh-save" id="save-status"></div></div>
         </div>
         <div id="tab-content" class="tab-content"></div>
@@ -5408,15 +5421,7 @@ function desenharGrade(){
 // Anterior e próximo seguem a ordem filtrada (se a peça estiver fora do filtro, o ciclo inteiro).
 function listaNav(){ const l = itensVisiveis(); return l.some(x => +x.id === +pecaAberta) ? l : (gradeItems || []); }
 function copyDicaHTML(){
-  if (copyMode === 'valida' && podeValidarCopy()) return `<div class="copy-hint howto">
-        <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
-        <div class="howto-steps">
-          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: segure a palavra, arraste as pontas até pegar o trecho e toque em “Comentar ou sugerir”</span></div></div>
-          <div class="howto-step"><span class="howto-n">2</span><div><strong>Comente</strong> na caixinha — ou escolha <strong>Sugestão</strong> e escreva como o trecho deve ficar</div></div>
-          <div class="howto-step"><span class="howto-n">3</span><div>O trecho fica <span class="howto-mark">grifado</span> e o balão aparece ao lado; o Vitor recebe o aviso</div></div>
-        </div>
-        <div class="howto-foot">Depois marque a <strong>decisão</strong> de cada material (aprovar / ajustar). Tudo salva sozinho — não existe botão de salvar.</div>
-      </div>`;
+  if (copyMode === 'valida' && podeValidarCopy()) return '';   // quem ensina são os balões (TUTORIAL)
   if (copyMode === 'valida') return `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('eye')} Visualização — somente leitura.</div>`;
   return '';
 }
@@ -10743,6 +10748,190 @@ function mostrarLogin(msgHTML, semAcesso) {
   document.getElementById('auth-signout').style.display = semAcesso ? '' : 'none';
 }
 
+// ══════════════════════════════════════════════════════════════════════════════
+// TUTORIAIS EM BALÕES (textos aprovados pelo Vitor na prévia de 12/2026)
+// ══════════════════════════════════════════════════════════════════════════════
+// Cada dica aparece uma vez por pessoa, na primeira vez em que o lugar dela está na tela
+// (algumas só ao abrir um conteúdo). "Pular" encerra as da aba; o "?" mostra tudo de novo.
+// O que cada um já viu mora em hubs/"ze lo__tutoriais": { vistos: { <papel>: { <dica>: data } } }.
+// Textos: editor / cliente / visualizador; "todos" vale para quem não tem o seu.
+const TUT_REF = doc(db, 'hubs', CLIENT_ID + '__tutoriais');
+const noPlan = (sel) => { const f = document.querySelector('.plan-iframe'); try { return f && f.contentDocument ? f.contentDocument.querySelector(sel) : null; } catch (e) { return null; } };
+const comTexto = (sel) => [...document.querySelectorAll(sel)].find(e => e.textContent.trim() && e.getClientRects().length);
+const TUTORIAL = {
+  dados: [
+    { id:'sprint', alvo: () => document.querySelector('#sprint-wrap .sp-panel'),
+      editor:['Crie o sprint da equipe','Defina as datas e as tarefas de cada pessoa. Só existe um sprint por vez: quando ele termina, você cria o próximo.'],
+      todos:['Suas tarefas da semana','Quando houver um sprint, as suas tarefas aparecem aqui. Marque as que terminar.'] },
+    { id:'espera', alvo: () => document.querySelector('#pend-wrap .pd-load') ? null : document.querySelector('#pend-wrap .pd-panel'),
+      todos:['Comece por aqui','Esta caixa junta tudo o que depende de você, em todas as abas. Clique para abrir a lista.'] },
+    { id:'ideias', alvo: () => document.querySelector('.ideias-panel'),
+      todos:['Teve uma ideia? Anote','Vale qualquer coisa, mesmo pela metade. Todos da equipe podem escrever no brainstorming.'] },
+  ],
+  plan: [
+    { id:'plano', alvo: () => noPlan('.cc-cab-dir .tr-cx'), onde:'Aparece ao abrir a validação de um ciclo.',
+      editor:['A etapa de cada conteúdo','A caixinha “Plano” mostra se a Gabi já aprovou a pauta. Clique nela para ver ou mudar a etapa.'],
+      cliente:['Aprove a pauta aqui','Clique em “Plano” para aprovar ou pedir ajuste. O Vitor recebe o aviso sozinho.'],
+      visualizador:['O que vem por aí','Aqui está tudo o que será publicado e quando. A caixinha verde indica que a pauta foi aprovada.'] },
+    { id:'turbo', alvo: () => noPlan('button.turbo'), onde:'Aparece ao abrir um ciclo.',
+      editor:['Marque o que vai ser turbinado','A marca aparece também na Copy, nos Conteúdos e nas Métricas, e tem filtro próprio.'],
+      cliente:['Marque o que vai ser turbinado','A marca aparece também na Copy, nos Conteúdos e nas Métricas, para ninguém esquecer.'] },
+    { id:'filtro', alvo: () => document.querySelector('.plan-iframe') && !noPlan('.cc, .item-edit-row') ? null   // a grade ainda está carregando
+        : comTexto('.abre-painel') || comTexto('#painel-ciclo:not([hidden]) details.filtro'),   // no celular o painel fica guardado fora da tela onde:'Aparece ao abrir um ciclo.',
+      todos:['Encontre mais rápido','Filtre por formato, campanha ou etapa. Os filtros começam fechados; clique para abrir.'] },
+  ],
+  copy: [
+    { id:'trecho', alvo: () => comTexto('.peca-texto .q-leitura > *, .peca-texto .ProseMirror > *'), onde:'Aparece ao abrir um conteúdo.',
+      editor:['Direcione um trecho','Selecione o texto e escolha: comentário, direcionamento para a arte ou referência. No celular, segure o dedo na palavra e arraste as pontas.'],
+      cliente:['Mude só o trecho que quiser','Selecione o texto e comente, ou escreva como ele deve ficar. No celular, segure o dedo na palavra e arraste as pontas.'],
+      visualizador:['Dúvida em um trecho?','Selecione o texto e comente. No celular, segure o dedo na palavra. O Vitor e a Gabi recebem o aviso.'] },
+    { id:'balao', onde:'Aparece quando há um balão no conteúdo aberto.',
+      alvo: () => document.querySelector(ROLE === 'editor' ? '.balao:has([onclick*="aceitarSugestao"])' : ROLE === 'cliente' ? '.baloes .balao:not(.geral)' : '.baloes .balao.vitor'),
+      editor:['Aceite a sugestão com um clique','“Aceitar” troca o texto na hora. “Responder” mantém a conversa no mesmo balão.'],
+      cliente:['Acompanhe a conversa','Cada comentário vira um balão. Dá para responder, aceitar uma sugestão ou marcar como resolvido.'],
+      visualizador:['Olhe os direcionamentos','Os balões do Vitor dizem o que fazer na arte. Clique em um para ver o trecho grifado.'] },
+    { id:'decisao', alvo: () => comTexto('.copy-card .trilha .tr-cx:nth-child(3)'), onde:'Aparece ao abrir um conteúdo.',
+      cliente:['No fim, dê a sua decisão','Clique em “Val. copy” para aprovar ou pedir ajuste. Quando você aprova, o Bonina já pode começar a arte. Tudo salva sozinho.'] },
+    { id:'vista', alvo: () => comTexto('#ferr .seg'), onde:'Aparece ao abrir um ciclo.',
+      todos:['Grade ou lista','A grade mostra as artes grandes. A lista mostra mais conteúdos de uma vez.'] },
+  ],
+  design: [
+    { id:'subir', alvo: () => document.querySelector('.dz-area .dz-btn'), onde:'Aparece ao abrir um conteúdo.',
+      editor:['Suba a arte aqui','Vale imagem e vídeo, e tudo salva sozinho. A ordem das miniaturas é a ordem do carrossel.'],
+      visualizador:['Suba a arte aqui','Vale imagem e vídeo, e tudo salva sozinho. A ordem das miniaturas é a ordem do carrossel.'] },
+    { id:'slides', alvo: () => document.querySelector('.conv-slides'), onde:'Aparece ao abrir um carrossel.',
+      todos:['Comente mais de um slide','Escolha os slides 1, 2 e 5 e escreva uma vez só. Quem lê clica no número e vai direto ao slide.'] },
+    { id:'validar', alvo: () => document.querySelector('.conv-dec'), onde:'Aparece ao abrir um conteúdo.',
+      editor:['A decisão fica junto da conversa','Aprove ou peça ajuste no mesmo lugar dos comentários.'],
+      cliente:['Aprove ou peça ajuste','Se pedir ajuste, diga o que mudar nos comentários logo abaixo.'] },
+    { id:'feed', alvo: () => document.querySelector('.feed-abrir'), onde:'Fica na lista de ciclos.',
+      todos:['Veja como o feed vai ficar','O “Feed do Instagram” mostra as artes lado a lado, na ordem de publicação.'] },
+  ],
+  metricas: [
+    { id:'resumo', alvo: () => document.querySelector(innerWidth < 700 ? '.kpis > *' : '.kpis'),   // no celular, o bloco não cabe na tela
+      onde:'Fica no resumo do ciclo.',
+      todos:['O resumo do ciclo','Os números do ciclo aberto, comparados com o ciclo anterior.'] },
+    { id:'peca', alvo: () => document.querySelector('.pm-lista > *') || comTexto('#ferr .seg'), onde:'Fica em “Por conteúdo”.',
+      editor:['Conteúdo por conteúdo','Abra um conteúdo para preencher os números e ver como ele foi.'],
+      todos:['Conteúdo por conteúdo','Abra um conteúdo para ver os números dele, um por um.'] },
+  ],
+};
+// Balão de novidade, quando algo mudar. Só aparece para quem já viu as dicas da aba, uma vez,
+// até a data "ate". Ex.: { id:'nov-x', area:'copy', papeis:['cliente'], ate:'2027-02-01',
+// alvo: () => document.querySelector('…'), todos:['Título','Texto'] }
+const NOVIDADES = [];
+const tutTexto = (d) => d[ROLE] || d.todos || null;
+const tutChave = (area, d) => d.nov ? d.id : area + '_' + d.id;
+const tutVistos = new Set();
+let tutPronto = false, tutAberto = null, tutAntes = '';
+
+// Sem a lista do banco não se mostra nada sozinho (senão a pessoa veria tudo de novo a cada falha).
+async function iniciarTutorial(){
+  const p = new URLSearchParams(location.search);
+  if (isLocalhost && !p.has('tutorial')) return;
+  try {
+    const s = await getDoc(TUT_REF), v = s.exists() ? ((s.data().vistos || {})[ROLE] || {}) : {};
+    Object.keys(v).forEach(k => tutVistos.add(k));
+    tutPronto = true;
+  } catch (e) { console.warn('Tutorial: não li o que já foi visto.', e && e.code); return; }
+  setInterval(olharTutorial, 700);
+}
+function tutMarcar(chaves){
+  const novas = chaves.filter(k => !tutVistos.has(k)); if (!novas.length) return;
+  novas.forEach(k => tutVistos.add(k));
+  if (!tutPronto || bloqueiaGravacaoLocal()) return;
+  const agora = new Date().toISOString();
+  setDoc(TUT_REF, { vistos: { [ROLE]: Object.fromEntries(novas.map(k => [k, agora])) } }, { merge: true })
+    .catch(e => console.warn('Tutorial: não gravou.', e && e.code));
+}
+const tutNaTela = (el) => { if (!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+// Posição na janela do HUB, mesmo quando o alvo está dentro do planejador (iframe).
+function tutCaixa(el){
+  const r = el.getBoundingClientRect(); let x = r.left, y = r.top, l = 0, t = 0, d = innerWidth, b = innerHeight;
+  if (el.ownerDocument !== document) {
+    const f = el.ownerDocument.defaultView.frameElement.getBoundingClientRect();
+    x += f.left; y += f.top; l = Math.max(l, f.left); t = Math.max(t, f.top); d = Math.min(d, f.right); b = Math.min(b, f.bottom);
+  }
+  const x1 = Math.max(l, x), y1 = Math.max(t, y), x2 = Math.min(d, x + r.width), y2 = Math.min(b, y + r.height);
+  return { x: x1, y: y1, w: Math.max(0, x2 - x1), h: Math.max(0, y2 - y1) };
+}
+// De tempos em tempos, vê se há dica nova com o lugar dela na tela. Espera a tela assentar
+// (mesmas dicas em duas olhadas) e nunca interrompe quem está escrevendo ou com algo aberto.
+function olharTutorial(){
+  if (tutAberto || document.hidden) return;
+  const ocupado = document.querySelector('#trilha-menu, .data-modal, .avatar-menu, .ico-pop, .impc-modal.open, .spe') || document.body.classList.contains('painel-aberto')
+    || [...document.querySelectorAll('#cmt-pop, #za-panel, .impc-modal, .tr-menu')].some(e => e.getClientRects().length);
+  const foco = document.activeElement, sel = window.getSelection();
+  if (ocupado || (foco && (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))) || (sel && !sel.isCollapsed)) { tutAntes = ''; return; }
+  const area = tabAtivo, novas = (TUTORIAL[area] || []).filter(d => tutTexto(d) && !tutVistos.has(tutChave(area, d)) && tutNaTela(d.alvo()));
+  if (!novas.length) {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const nv = NOVIDADES.find(d => d.area === area && d.ate >= hoje && (!d.papeis || d.papeis.includes(ROLE)) && !tutVistos.has(d.id) && tutNaTela(d.alvo()));
+    if (nv) abrirTutorial([{ ...nv, nov: true }], area);
+    return;
+  }
+  const marca = area + novas.map(d => d.id + Math.round(tutCaixa(d.alvo()).y)).join();
+  if (marca !== tutAntes) { tutAntes = marca; return; }
+  abrirTutorial(novas, area);
+}
+window.reverTutorial = function(){ abrirTutorial((TUTORIAL[tabAtivo] || []).filter(tutTexto), tabAtivo, true); };
+function abrirTutorial(dicas, area, rever){
+  if (tutAberto || !dicas.length) return;
+  const cx = document.createElement('div'); cx.className = 'tut';
+  document.body.appendChild(cx);
+  tutAberto = { dicas, area, rever, i: 0, cx, volta: document.activeElement, quadro: 0 };
+  cx.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.dataset.t === 'pular' ? fecharTutorial(true) : passarTutorial(); });
+  document.addEventListener('keydown', teclaTutorial, true);
+  desenharTutorial();
+}
+function desenharTutorial(){
+  const T = tutAberto, d = T.dicas[T.i], [tit, txt] = tutTexto(d), alvo = d.alvo(), tem = tutNaTela(alvo), ult = T.i === T.dicas.length - 1;
+  T.alvo = tem ? alvo : null;
+  if (tem) alvo.scrollIntoView({ block: 'center', behavior: 'instant' });
+  T.cx.innerHTML = `<div class="tut-foco${tem ? '' : ' sem'}"></div>
+    <div class="tut-b" role="dialog" aria-modal="true" aria-labelledby="tut-t" aria-describedby="tut-x">
+      ${d.nov ? '<span class="tut-nov">Novidade</span>' : ''}<h3 id="tut-t" tabindex="-1">${esc(tit)}</h3><p id="tut-x">${esc(txt)}</p>
+      ${!tem && d.onde ? `<p class="tut-onde">${esc(d.onde)}</p>` : ''}
+      <div class="tut-pe"><span class="tut-pts" role="img" aria-label="Dica ${T.i + 1} de ${T.dicas.length}">${T.dicas.length > 1 ? T.dicas.map((_, k) => `<i${k === T.i ? ' class="on"' : ''}></i>`).join('') : ''}</span>
+        ${ult ? '' : '<button type="button" data-t="pular">Pular</button>'}<button type="button" class="ir" data-t="ir">${ult ? 'Entendi' : 'Próxima'}</button></div></div>`;
+  if (!T.rever) tutMarcar([tutChave(T.area, d)]);
+  cancelAnimationFrame(T.quadro); seguirTutorial();
+  T.cx.querySelector('#tut-t').focus({ preventScroll: true });
+}
+// Acompanha o alvo (rolagem, tela que muda de tamanho, conteúdo que chega depois).
+function seguirTutorial(){
+  const T = tutAberto; if (!T) return;
+  if (tabAtivo !== T.area) { fecharTutorial(); return; }   // saiu da aba (voltar do navegador)
+  const foco = T.cx.querySelector('.tut-foco'), b = T.cx.querySelector('.tut-b'), w = b.offsetWidth, h = b.offsetHeight, W = innerWidth, H = innerHeight;
+  if (T.alvo && !tutNaTela(T.alvo)) { const novo = T.dicas[T.i].alvo(); T.alvo = tutNaTela(novo) ? novo : null; }
+  let x, y, lado = 'solto', seta = 40;
+  const c = T.alvo && tutCaixa(T.alvo), m = 6;
+  foco.classList.toggle('sem', !(c && c.w && c.h));
+  if (c && c.w && c.h) {
+    foco.style.cssText = `left:${c.x - m}px;top:${c.y - m}px;width:${c.w + 2 * m}px;height:${c.h + 2 * m}px`;
+    x = Math.max(16, Math.min(c.x, W - w - 16)); y = c.y + c.h + 24; lado = 'baixo';
+    if (y + h > H - 12) { y = c.y - h - 24; lado = 'cima'; }
+    if (y < 12) { y = H - h - 16; lado = 'solto'; }
+    seta = Math.max(18, Math.min(c.x + Math.min(c.w / 2, 60) - x - 8, w - 36));
+  } else { foco.style.cssText = ''; x = (W - w) / 2; y = (H - h) / 2; }
+  b.className = 'tut-b ' + lado; b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.setProperty('--seta', seta + 'px');
+  T.quadro = requestAnimationFrame(seguirTutorial);
+}
+function passarTutorial(){ const T = tutAberto; if (T.i >= T.dicas.length - 1) return fecharTutorial(); T.i++; desenharTutorial(); }
+function fecharTutorial(pulou){
+  const T = tutAberto; if (!T) return;
+  if (pulou && !T.rever) tutMarcar((TUTORIAL[T.area] || []).filter(tutTexto).map(d => tutChave(T.area, d)));
+  cancelAnimationFrame(T.quadro); document.removeEventListener('keydown', teclaTutorial, true);
+  T.cx.remove(); tutAberto = null; tutAntes = '';
+  if (T.volta && T.volta.isConnected) T.volta.focus({ preventScroll: true });
+}
+function teclaTutorial(e){
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecharTutorial(true); return; }
+  if (e.key !== 'Tab') return;
+  const bs = [...tutAberto.cx.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+  e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+}
+
 async function iniciarHub(role, email) {
   ROLE = role; USER_EMAIL = email;
   document.getElementById('auth-screen').style.display = 'none';
@@ -10761,6 +10950,7 @@ async function iniciarHub(role, email) {
   // Carrega todos os ciclos em segundo plano para o painel de pendências (e o
   // assistente aproveita o mesmo cache).
   if (!asstCache.carregado) carregarTudoAssistente().then(() => renderPendencias());
+  iniciarTutorial();
 }
 
 // Override de teste só em localhost (valida a UI por papel sem o popup do Google)
