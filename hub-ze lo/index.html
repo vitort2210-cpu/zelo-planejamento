@@ -920,6 +920,26 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
 .impc-box input[type=file]{display:block;font-size:12px;margin:8px 0}
 .impc-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .impc-actions button{padding:9px 16px;font-size:13px;border-radius:8px;font-family:inherit;font-weight:600;cursor:pointer;border:1px solid var(--z-border);background:#fff;color:var(--z-text-sec)}
+.lib-box ul{list-style:none;margin:0;padding:0}
+.lib-box li label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--linha);font-size:13.5px;cursor:pointer}
+.lib-box li input{margin-top:3px;width:16px;height:16px;accent-color:var(--teal-600,#11808C);flex:none}
+.lib-box li small{display:block;font-size:12px;color:var(--texto-3)}
+.lib-box li.fora label{color:var(--texto-3)}
+.lib-box .lib-vazio{font-size:13px;color:var(--texto-3);border-top:1px solid var(--linha);padding:10px 0 0}
+.avisar-btn .lib-n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.28);font-size:11.5px;line-height:18px;text-align:center}
+.card-selo{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px}
+.card-selo .ph{width:13px;height:13px}
+.card-selo.rasc{background:var(--papel-2,#F5F2ED);color:var(--texto-2);box-shadow:inset 0 0 0 1px var(--linha)}
+.card-selo.mudou{background:var(--ocre-100,#FEEBC2);color:var(--ocre-800,#7A4E00)}
+.card.rascunho-g{box-shadow:none;background:transparent;outline:2px dashed var(--linha);outline-offset:-2px}
+.card.rascunho-g .card-campo{filter:grayscale(1);opacity:.45}
+.card.rascunho-g .card-tit{color:var(--texto-2)}
+.card-prod{font-size:12.5px;color:var(--texto-3)}
+.rasc-g{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:34px 18px 40px;color:var(--texto-2)}
+.rasc-g h3{margin:6px 0 0;font-size:17px;color:var(--texto)}
+.rasc-g p{margin:0;max-width:42ch;font-size:14px}
+.aviso-mudou{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:12px;background:var(--ocre-100,#FEEBC2);color:var(--ocre-800,#7A4E00);font-size:13.5px;font-weight:560}
+.aviso-rasc{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:12px;background:var(--papel-2,#F5F2ED);color:var(--texto-2);font-size:13.5px;box-shadow:inset 0 0 0 1px var(--linha)}
 .impc-actions .impc-go{border-color:var(--z-teal);background:var(--z-teal);color:#fff}
 /* banner da Gabi */
 .gabi-banner{background:var(--z-terra-light);border:1px solid var(--z-terra);border-radius:12px;padding:14px 16px;margin-bottom:1.25rem}
@@ -5018,14 +5038,14 @@ function situacaoCopy(it){
   const temTexto = c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some(s=>s.texto)));
   const g=(c&&c.statusGabi)||'';
   if(g==='cancelado') return 'cancelado';
-  if(!temTexto) return 'semtexto';
+  if(!temTexto || rascunhoParaGabi('copy', it.id)) return 'semtexto';
   if(g==='aprovado') return 'aprovado';
   if(g==='revisao_necessaria') return 'ajustes';
   return 'pendente';
 }
 function situacaoDesign(it){
   const d=(designData.itens||{})[it.id];
-  if(!d || !desMidias(d).length) return 'semtexto';       // "sem arte"
+  if(!d || !desMidias(d).length || rascunhoParaGabi('design', it.id)) return 'semtexto';       // "sem arte"
   const s=d.statusDesign||'';
   if(s==='aprovado') return 'aprovado';
   if(s==='ajustes_necessarios') return 'ajustes';
@@ -5093,7 +5113,7 @@ function passaGrupos(it){
 // (slides, legenda, roteiro, blog, direcionamento) — sem as letras negritas do Unicode.
 function textoDaPeca(it){
   const partes = [it.titulo, it.pilar, it.formato, it.data, it.descricao];
-  if (tabAtivo !== 'plan') {
+  if (tabAtivo !== 'plan' && !rascunhoParaGabi('copy', it.id)) {
     const c = (copyData.itens || {})[it.id] || {};
     partes.push(c.legenda, c.reels, c.blog, c.direcionamento);
     (Array.isArray(c.slides) ? c.slides : []).forEach(s => partes.push(s && s.texto));
@@ -5376,9 +5396,9 @@ function ferrHTML(){
   const pills = ativos.map(a => `<span class="ativo-pill">${esc(a.rot)}<button type="button" class="toque" data-g="${a.g}" data-v="${esc(a.v)}" onclick="tirarFiltro(this)" aria-label="Tirar o filtro ${esc(a.rot)}">${ph('x')}</button></span>`).join('');
   let acoes = '';
   if (tabAtivo === 'copy' && copyMode === 'edit' && ROLE === 'editor')
-    acoes = `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button><button class="avisar-btn" onclick="avisarCopyCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>`;
+    acoes = `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button>${botaoLiberarHTML('copy')}`;
   else if (tabAtivo === 'design' && podeSubirDesign())
-    acoes = `<button class="avisar-btn" onclick="enviarDesignCiclo()">${ph('bell-ringing')}Avisar a Gabi das novidades</button>`;
+    acoes = botaoLiberarHTML('design');
   const seg = (v, ic, rot) => `<button type="button" data-v="${v}" aria-pressed="${vistaCiclo === v}" onclick="setVista('${v}')">${ph(ic)}<span>${rot}</span></button>`;
   return `${botaoPainelHTML()}
     <span class="contagem" aria-live="polite"><b>${n}</b> ${n === 1 ? 'conteúdo' : 'conteúdos'}</span>
@@ -5423,21 +5443,22 @@ function miniTrilhaHTML(id){
 function turboHTML(id, cls){ return desDe(id).turbinar ? `<span class="turbo${cls ? ' ' + cls : ''}" title="Marcado para turbinar">${ph('rocket-launch')}<span>Turbinar</span></span>` : ''; }
 function cardCicloHTML(it){
   const id = +it.id, f = fmtInfo(it.formato), area = tabAtivo === 'design' ? 'design' : 'copy';
-  const mid = desMidias(desDe(id)), capa = mid[0];
+  const rasc = rascunhoParaGabi(area, id);
+  const mid = rasc ? [] : desMidias(desDe(id)), capa = mid[0];
   const titulo = it.titulo || '(sem título)';
-  const c = copyDe(id), nAj = area === 'copy' ? ajustesAbertos(c) : abertosNaArte(desDe(id));
+  const c = copyDe(id), nAj = rasc ? 0 : area === 'copy' ? ajustesAbertos(c) : abertosNaArte(desDe(id));
   const cancel = c.statusGabi === 'cancelado';
   const campo = capa
     ? `<div class="card-campo com-arte"><img class="card-arte" loading="lazy" decoding="async" src="${esc(capaThumb(capa, vistaCiclo === 'lista'))}" alt="">${capa.type === 'video' ? `<span class="card-play" aria-hidden="true">${ph('play')}</span>` : ''}<span class="selo" title="${esc(it.formato || '')}">${img3d(f.k, 22)}</span>${mid.length > 1 ? `<span class="paginas">1/${mid.length}</span>` : ''}</div>`
     : `<div class="card-campo" style="--campo:${f.campo}"><span class="grao" aria-hidden="true"></span>${img3d(f.k, 84)}</div>`;
   const etq = it.campanha ? `${ph('flag')}<span title="Campanha: ${esc(nomeCampanha(it.campanha))}">${esc(nomeCampanha(it.campanha))}</span>` : `${ph('file-text')}<span>${esc(it.formato || 'Sem formato')}</span>`;
   const dia = diaSemana(it);
-  return `<article class="card${cancel ? ' cancelado' : ''}" id="${area}-card-${id}" data-id="${id}" tabindex="0" role="button"
+  return `<article class="card${cancel ? ' cancelado' : ''}${rasc ? ' rascunho-g' : ''}" id="${area}-card-${id}" data-id="${id}" tabindex="0" role="button"
       aria-label="${esc(titulo)}${it.formato ? ', ' + esc(it.formato) : ''}, ${esc(it.data || 'sem data')}${cancel ? ', cancelado' : ''}" onclick="abrirPeca(${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirPeca(${id})}">
     ${campo}
     <div class="card-corpo">
       <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}${turboHTML(id)}</span>
-      <h3 class="card-tit">${esc(titulo)}</h3>
+      <h3 class="card-tit">${esc(titulo)}</h3>${rasc ? `<span class="card-prod">${area === 'design' ? 'A arte ainda está em produção.' : 'O Vitor ainda está escrevendo.'}</span>` : seloCartaoHTML(area, id)}
       <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${area === 'copy' ? nAj + ' pedido(s) em aberto nos textos' : nAj + ' comentário(s) em aberto na arte'}">${ph(area === 'copy' ? 'pencil-simple' : 'chat-circle-text')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
     </div>
   </article>`;
@@ -5466,7 +5487,7 @@ function copyDicaHTML(){
 }
 function designDicaHTML(){
   if (!podeSubirDesign()) return '';
-  return `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('paperclip')} As artes sobem e <strong>salvam sozinhas</strong>${podeValidarDesign() ? ' — e a validação fica no mesmo lugar' : ''}. Ao terminar, volte para <strong>Todos os conteúdos</strong> e clique <strong>${ph('bell-ringing')} Avisar a Gabi das novidades</strong> uma vez — ela recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`;
+  return `<div class="copy-hint" style="background:var(--z-teal-light);border-color:var(--z-teal)">${ph('paperclip')} As artes sobem e <strong>salvam sozinhas</strong>${podeValidarDesign() ? ' — e a validação fica no mesmo lugar' : ''}. Ao terminar, volte para <strong>Todos os conteúdos</strong> e clique <strong>${ph('bell-ringing')} Liberar para a Gabi</strong>: até lá ela não vê a arte nova, e recebe <strong>um</strong> aviso com tudo, não um por arte.</div>`;
 }
 function pecaVistaHTML(it){
   const area = tabAtivo === 'design' ? 'design' : 'copy', id = +it.id;
@@ -5483,7 +5504,11 @@ function pecaVistaHTML(it){
       <span class="peca-pos">${i >= 0 ? `${i + 1} de ${lista.length}` : ''}</span>
       <span class="peca-setas">${seta(ant, -1)}${seta(prox, 1)}</span>
     </div>`;
-  const extra = area === 'copy' ? copyDicaHTML() + (copyMode === 'edit' && ROLE === 'editor' ? barraEdHTML('#copy-cards') : '') : designDicaHTML();
+  const peca = area === 'design' ? desDe(id) : copyDe(id);
+  const aviso = ROLE === 'cliente' ? (mudouParaGabi(peca) ? `<div class="aviso-mudou">${ph('arrows-clockwise')}Mudou desde a sua última leitura.</div>` : '')
+    : (area === 'copy' ? ROLE === 'editor' && temConteudoCopy(peca) : temArteDes(peca)) && !liberada(peca)
+      ? `<div class="aviso-rasc">${ph('pencil-simple')}Rascunho: a Gabi ainda não vê ${area === 'design' ? 'esta arte' : 'este texto'}. Ela vê depois do “Liberar para a Gabi”.</div>` : '';
+  const extra = aviso + (area === 'copy' ? copyDicaHTML() + (copyMode === 'edit' && ROLE === 'editor' ? barraEdHTML('#copy-cards') : '') : designDicaHTML());
   let card;
   if (area === 'design') card = `<div class="copy-card open peca-aberta" id="design-card-${id}">${designCardInner(it, getDesign(id))}</div>`;
   else { const c = getCopy(id); card = `<div class="copy-card open peca-aberta${ajustesAbertos(c) ? ' tem-ajuste' : ''}" id="copy-card-${id}">${cardInnerHTML(it, c)}</div>`; }
@@ -5499,6 +5524,12 @@ function desenharCiclo(){
   if (it) {
     (area === 'design' ? designExpanded : copyExpanded).add(+it.id);
     cont.innerHTML = pecaVistaHTML(it);
+    // A Gabi abriu a peça que tinha mudado: o selo "mudou" sai (só este campo).
+    const vista = ROLE === 'cliente' ? (area === 'design' ? desDe(+it.id) : copyDe(+it.id)) : null;
+    if (vista && mudouParaGabi(vista)) {
+      (area === 'design' ? ensureDesign(+it.id) : ensureCopy(+it.id)).gabiViuEm = new Date().toISOString();
+      if (area === 'design') agendarSaveDesign(); else agendarSaveCopy();
+    }
     if (area === 'design') { updateCarousel(+it.id, 'ig'); updateCarousel(+it.id, 'li'); }
     autoGrowScope(document.getElementById(area + '-cards'));
   } else {
@@ -5845,6 +5876,119 @@ function registrarHistorico(onde, id, acao, extra){
   updateDoc(ref, new FieldPath('itens', String(id), 'historico'), arrayUnion(ev))
     .catch(e => console.warn('Não registrei no histórico:', acao, e && e.code));
 }
+// ── Rascunho e "Liberar para a Gabi" (P4) ────────────────────────────────────────
+// Salvar é automático; avisar é um gesto. A Gabi só vê o texto e a arte que alguém
+// liberou: `liberado: true` na peça de copy ou de design. O que ela já via antes do P4
+// foi marcado assim no banco na publicação; peça nova nasce rascunho (o Vitor e a
+// Bonina veem tudo). Liberar grava `liberadoEm` e manda UM e-mail. Mexer depois disso
+// grava `alteradoEm`: a Gabi vê a versão nova com o selo "mudou" até abrir a peça
+// (`gabiViuEm`), e a peça entra no próximo "Liberar". Texto: libera o Vitor. Arte: o
+// Vitor ou a Bonina.
+const temTextoCopy = (c) => !!(c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some(x => x && x.texto))));
+// O que conta como "tem o que mostrar" na copy: texto ou a orientação do Vitor (ex.: o roteiro de um vídeo).
+const temConteudoCopy = (c) => temTextoCopy(c) || !!(c && String(c.direcionamento || '').trim());
+const temArteDes   = (d) => !!(d && desMidias(d).length);
+const liberada     = (p) => !!(p && p.liberado === true);
+const mudouAposLiberar = (p) => liberada(p) && !!p.alteradoEm && p.alteradoEm > (p.liberadoEm || '');
+const mudouParaGabi    = (p) => liberada(p) && !!p.alteradoEm && p.alteradoEm > (p.gabiViuEm || p.liberadoEm || '');
+// A Gabi não vê o rascunho. Arte: só conta como rascunho quando já tem arquivo.
+function rascunhoParaGabi(area, id){
+  if (ROLE !== 'cliente') return false;
+  if (area === 'design') { const d = desDe(id); return temArteDes(d) && !liberada(d); }
+  return !liberada(copyDe(id));
+}
+function marcarAlterada(p){ if (liberada(p) && ROLE !== 'cliente') p.alteradoEm = new Date().toISOString(); }
+// No cache do painel e do assistente, a Gabi recebe a peça sem o rascunho (só os status).
+function ocultarRascunhos(c){
+  for (const id in c.copy) { const x = c.copy[id]; if (x && !liberada(x)) c.copy[id] = { statusCopy: x.statusCopy || '', statusGabi: x.statusGabi || '' }; }
+  for (const id in c.design) { const d = c.design[id]; if (temArteDes(d) && !liberada(d)) { const { midias, imagens, video, ...resto } = d; c.design[id] = resto; } }
+}
+// O que vai na lista do "Liberar": rascunho com texto (marcado se finalizado) ou arte
+// nova (marcada), e o que mudou depois de liberado (marcado).
+const ROT_STATUS_COPY = { andamento: 'em andamento', bloqueado: 'bloqueado', '': 'sem status' };
+function candidatosLiberar(area){
+  return (gradeItems || []).map(it => {
+    const id = +it.id, p = area === 'design' ? desDe(id) : copyDe(id);
+    if (area === 'design' ? !temArteDes(p) : (!temConteudoCopy(p) || p.statusGabi === 'cancelado')) return null;
+    if (!liberada(p)) {
+      if (area === 'design') return { it, id, marcado: true, nota: 'Arte nova' };
+      const pronto = p.statusCopy === 'finalizado';
+      return { it, id, marcado: pronto, nota: pronto ? 'Novo · marcado como finalizado'
+        : `Ainda ${ROT_STATUS_COPY[p.statusCopy || ''] || 'sem status'}: fica de fora, a não ser que você marque` };
+    }
+    if (mudouAposLiberar(p)) return { it, id, marcado: true, nota: area === 'design' ? 'Mudou depois de liberada' : 'Mudou depois de liberado' };
+    return null;
+  }).filter(Boolean);
+}
+function podeLiberar(area){ return area === 'design' ? podeSubirDesign() : (ROLE === 'editor' && copyMode === 'edit'); }
+function botaoLiberarHTML(area){
+  const n = candidatosLiberar(area).filter(x => x.marcado).length;
+  return `<button class="avisar-btn" onclick="abrirLiberar('${area}')">${ph('bell-ringing')}Liberar para a Gabi${n ? `<span class="lib-n" aria-label="${n} esperando">${n}</span>` : ''}</button>`;
+}
+// Selo do cartão: para quem produz, rascunho ou "mudou"; para a Gabi, "mudou".
+function seloCartaoHTML(area, id){
+  const p = area === 'design' ? desDe(id) : copyDe(id);
+  if (ROLE === 'cliente') return mudouParaGabi(p) ? `<span class="card-selo mudou">${ph('arrows-clockwise')}Mudou desde a sua última leitura</span>` : '';
+  if (area === 'copy' && ROLE !== 'editor') return '';
+  const tem = area === 'design' ? temArteDes(p) : temConteudoCopy(p);
+  if (tem && !liberada(p)) return `<span class="card-selo rasc" title="A Gabi ainda não vê">${ph('pencil-simple')}Rascunho · a Gabi não vê</span>`;
+  if (mudouAposLiberar(p)) return `<span class="card-selo mudou">${ph('arrows-clockwise')}${area === 'design' ? 'Mudou depois de liberada' : 'Mudou depois de liberado'}</span>`;
+  return '';
+}
+// A peça aberta, para a Gabi, enquanto é rascunho.
+function rascunhoGabiHTML(it, area){
+  const emPeca = +pecaAberta === +it.id;
+  return `<div class="cc-head"><div class="cc-meta">${dataDoCardHTML(it)}
+      <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo || '(sem título)')}</${emPeca ? 'h2' : 'div'}>
+      <div class="cc-tags">${it.pilar ? `<span class="cc-tag">${esc(it.pilar)}</span>` : ''}${it.formato ? `<span class="cc-tag fmt">${esc(it.formato)}</span>` : ''}${it.campanha ? `<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>` : ''}</div></div></div>
+    <div class="rasc-g">${img3d('ampulheta', 64)}
+      <h3>${area === 'design' ? 'A arte ainda está em produção' : 'O Vitor ainda está escrevendo'}</h3>
+      <p>${area === 'design' ? 'Ela aparece aqui quando for liberada para você, e você recebe um e-mail.' : 'O texto aparece aqui quando ele liberar para você, e você recebe um e-mail.'}</p></div>`;
+}
+window.abrirLiberar = function(area){
+  if (!podeLiberar(area)) return;
+  let m = document.getElementById('lib-modal');
+  if (!m) { m = document.createElement('div'); m.id = 'lib-modal'; m.className = 'impc-modal';
+    m.addEventListener('click', e => { if (e.target === m) fecharLiberar(); });
+    m.addEventListener('keydown', e => { if (e.key === 'Escape') fecharLiberar(); });
+    document.body.appendChild(m); }
+  const cs = candidatosLiberar(area), oque = area === 'design' ? 'estas artes' : 'estes textos';
+  m.innerHTML = `<div class="impc-box lib-box" role="dialog" aria-modal="true" aria-labelledby="lib-tit">
+      <h3 id="lib-tit">Liberar para a Gabi</h3>
+      <p>${cs.length ? `Ela passa a ver ${oque} e recebe <strong>um</strong> e-mail com a lista.` : ''}</p>
+      ${cs.length ? `<ul>${cs.map(x => `<li${x.marcado ? '' : ' class="fora"'}><label><input type="checkbox" value="${x.id}"${x.marcado ? ' checked' : ''}>
+        <span>${esc((x.it.data ? x.it.data + ' — ' : '') + (x.it.titulo || '(sem título)'))}<small>${esc(x.nota)}</small></span></label></li>`).join('')}</ul>`
+        : `<div class="lib-vazio">Nada para liberar: ${area === 'design' ? 'as artes deste ciclo' : 'os textos deste ciclo'} já estão com a Gabi, e nada mudou desde então.</div>`}
+      <div class="impc-actions"><button type="button" onclick="fecharLiberar()">${cs.length ? 'Cancelar' : 'Fechar'}</button>
+        ${cs.length ? `<button type="button" class="impc-go" onclick="confirmarLiberar('${area}')">Liberar e avisar</button>` : ''}</div></div>`;
+  m.style.display = 'flex';
+  const f = m.querySelector('input,button'); if (f) f.focus();
+};
+window.fecharLiberar = function(){ const m = document.getElementById('lib-modal'); if (m) m.style.display = 'none'; };
+window.confirmarLiberar = function(area){
+  if (!podeLiberar(area)) return;
+  if (area === 'design' ? designFalhou : copyFalhou) { gravacaoBloqueada(area === 'design' ? 'artes' : 'copy'); return; }
+  const ids = [...document.querySelectorAll('#lib-modal input[type=checkbox]:checked')].map(x => +x.value);
+  if (!ids.length) { showToast('Marque pelo menos um.'); return; }
+  const agora = new Date().toISOString(), novos = [], mudaram = [];
+  ids.forEach(id => {
+    const it = (gradeItems || []).find(x => +x.id === id); if (!it) return;
+    const p = area === 'design' ? ensureDesign(id) : ensureCopy(id);
+    (liberada(p) ? mudaram : novos).push(`${it.data || ''} — ${it.titulo || '(sem título)'}`);
+    p.liberado = true; p.liberadoEm = agora; p.notificadoEm = agora;
+    if (area === 'design') {
+      if (!p.enviadoEm) p.enviadoEm = agora;
+      p.enviadoPor = USER_EMAIL || ROLE;
+      if (!p.statusDesign) p.statusDesign = 'em_analise';
+      registrarHistorico('design', id, 'arte_liberada');
+    } else registrarHistorico('copy', id, 'liberada');
+  });
+  fecharLiberar();
+  if (area === 'design') { agendarSaveDesign(); renderDesignCards(); } else { agendarSaveCopy(); renderCopyCards(); }
+  const lista = [...novos.map(x => 'Novo: ' + x), ...mudaram.map(x => 'Mudou: ' + x)];
+  notificarNovidades(area === 'design' ? 'Conteúdos' : 'Copy', lista, null, { destinos: AVISAR_GABI, titulo: 'Liberado para você' });
+  showToast(`🔔 ${lista.length} ${area === 'design' ? 'conteúdo(s)' : 'texto(s)'} liberado(s). A Gabi recebe um e-mail.`);
+};
 function contarNoHistorico(peca, acao){ return ((peca && peca.historico) || []).filter(h => h.acao === acao).length; }
 // Rodada = pedido de ajuste DEPOIS de a peça mudar. Desmarcar e marcar de novo, sem a
 // peça ter mudado no meio, é a mesma rodada — senão um clique a mais virava cobrança.
@@ -6088,7 +6232,7 @@ const ETAPA = {
        pode: podeSubirDesign,
        valor: (id) => { const d = desDe(id);
          if (d.producaoArte === 'preciso') return 'preciso';
-         if (desMidias(d).length) return 'enviada';
+         if (desMidias(d).length) return rascunhoParaGabi('design', id) ? 'producao' : 'enviada';
          return d.producaoArte === 'producao' ? 'producao' : ''; },
        opcoes: { '':['Sem arte','palette','vazio'], producao:['Em produção','paint-brush','curso'],
                  preciso:['Preciso de algo','question','trava'], enviada:['Arte enviada','image','ok',true] },
@@ -6374,7 +6518,9 @@ window.importarCopyJSON = async function() {
   Object.values(itens).forEach(it => { if (it && typeof it === 'object') normalizeCopy(it); });
   // O histórico e os balões não vêm no JSON e não podem sumir: fica o que a peça já tinha.
   Object.keys(itens).forEach(id => { const ant = (copyData.itens || {})[id] || {}; if (!itens[id]) return;
-    if (ant.historico) itens[id].historico = ant.historico; if (ant.baloes) itens[id].baloes = ant.baloes; });
+    if (ant.historico) itens[id].historico = ant.historico; if (ant.baloes) itens[id].baloes = ant.baloes;
+    ['liberado', 'liberadoEm', 'gabiViuEm', 'alteradoEm'].forEach(k => { if (ant[k] !== undefined) itens[id][k] = ant[k]; });
+    marcarAlterada(itens[id]); });
   copyData = { itens: { ...(copyData.itens || {}), ...itens } };
   Object.keys(itens).forEach(id => registrarHistorico('copy', id, 'importada_do_time'));
   await salvarCopy();
@@ -6410,24 +6556,6 @@ window.trocarModoCopy = function() {
   if (ROLE !== 'editor' || copyMode === null) return;
   copyMode = copyMode === 'edit' ? 'valida' : 'edit';
   buildCopyTab(); navegou();
-};
-// Copy: avisa a Gabi de uma vez sobre os textos novos (com conteúdo, não aprovados
-// e ainda não avisados). Uma notificação só.
-window.avisarCopyCiclo = function() {
-  const novos=[];
-  (gradeItems||[]).forEach(it=>{
-    const c=copyData.itens[it.id]; if(!c) return;
-    const temTexto = c.legenda||c.reels||c.blog||(Array.isArray(c.slides)&&c.slides.some(s=>s.texto));
-    if(temTexto && c.statusGabi!=='aprovado' && !c.notificadoEm){
-      c.notificadoEm=new Date().toISOString();
-      novos.push(`${it.data||''} — ${it.titulo||'(sem título)'}`);
-      registrarHistorico('copy', it.id, 'liberada');
-    }
-  });
-  if(!novos.length){ showToast('Nenhum texto novo para avisar (tudo já avisado ou aprovado).'); return; }
-  agendarSaveCopy();
-  notificarNovidades('Copy', novos, null, { destinos: AVISAR_GABI });
-  showToast(`🔔 ${novos.length} texto(s) — a Gabi foi avisada uma vez.`);
 };
 
 // ── Formatação do copy (Unicode + emoji) ──────────────────────────────────────
@@ -6783,6 +6911,7 @@ window.trocarDatas = function(id){
 };
 
 function cardInnerHTML(it, c) {
+  if (rascunhoParaGabi('copy', it.id)) return rascunhoGabiHTML(it, 'copy');
   const body = (copyMode === 'edit' ? cardEdit(it, c) : cardValidacao(it, c));
   // Selo de ajuste no cabeçalho: com o card fechado dá para ver, de relance na
   // lista, quais conteúdos têm pedido de alteração esperando.
@@ -7122,7 +7251,7 @@ function rtGravarTexto(id, block, txt){
   else if(block === 'legenda') c.legenda = txt;
   else if(block === 'blog') c.blog = txt;
   else if(block.startsWith('slide:')) { const i = +block.split(':')[1]; if(c.slides[i]) c.slides[i].texto = txt; }
-  if (antigo !== txt) marcarAlteradaAposLiberar(id, c);
+  if (antigo !== txt) { marcarAlteradaAposLiberar(id, c); if (ROLE === 'editor') marcarAlterada(c); }
 }
 // Texto mexido depois de a Gabi ter sido avisada: registra uma vez a cada liberação e
 // a cada pedido de ajuste dela — não a cada tecla. É o que abre a rodada seguinte.
@@ -9496,6 +9625,7 @@ window.toggleDesignCard = function(id){
   if(el && designExpanded.has(id)) autoGrowScope(el);
 };
 function designCardInner(it,d){
+  if (rascunhoParaGabi('design', it.id)) return rascunhoGabiHTML(it, 'design');
   const emPeca = +pecaAberta === +it.id;
   const header=`<div class="cc-head${emPeca ? '' : ' cc-toggle'}"${emPeca ? '' : ` onclick="toggleDesignCard(${it.id})" role="button" tabindex="0"`}>
       <div class="cc-meta">
@@ -9562,6 +9692,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
   window.__setCopyMode = (m) => { copyMode = m; buildCopyTab(); return copyMode; };
   window.__quadro = { quadroDoTexto, quadroSimplesDoTexto, textoDoQuadro, docDoBloco, leituraHTML, quadros, fontes: QUADRO_FONTES, copy: () => copyData };
   window.__copyTxt = (id, block) => blockText(getCopy(id), block);
+  window.__p4 = { texto: (id, block, txt) => { rtGravarTexto(id, block, txt); agendarSaveCopy(); }, copyDe, desDe, candidatos: candidatosLiberar, liberada };
   // O que o próximo salvamento gravaria, campo a campo (itens.{id}.{campo}) — para
   // conferir em teste sem gravar nada. Mesma conta de gravarPecas.
   const __dif = (itens, base) => pecasMudadas(itens, base).mud.map(id => {
@@ -9630,6 +9761,7 @@ window.onDesignFiles=async function(id,input){
       if(r.resource_type==='video') dd.midias.push({ type:'video', url:r.url, publicId:r.publicId });
       else dd.midias.push({ type:'image', url:r.url, publicId:r.publicId, w:r.w, h:r.h });
       dd.notificadoEm=''; // arte nova/alterada volta a contar como novidade
+      marcarAlterada(dd);
       ok++;
     }catch(e){ console.error(e); erro=`Não deu para enviar “${f.name}”: ${e.message}`; }
   }
@@ -9643,8 +9775,8 @@ window.onDesignFiles=async function(id,input){
     registrarHistorico('design', id, 'arte_enviada');   // um registro por envio, não por arquivo
   }
 };
-window.removeDesignMidia=function(id,i){ const d=ensureDesign(id); (d.midias||[]).splice(i,1); agendarSaveDesign(); renderDesignCard(id); };
-window.moveDesignMidia=function(id,i,dir){ const d=ensureDesign(id); const m=d.midias||[]; const j=i+dir; if(j<0||j>=m.length) return; [m[i],m[j]]=[m[j],m[i]]; carouselIdx[carKey(id,'ig')]=0; carouselIdx[carKey(id,'li')]=0; agendarSaveDesign(); renderDesignCard(id); };
+window.removeDesignMidia=function(id,i){ const d=ensureDesign(id); (d.midias||[]).splice(i,1); marcarAlterada(d); agendarSaveDesign(); renderDesignCard(id); };
+window.moveDesignMidia=function(id,i,dir){ const d=ensureDesign(id); const m=d.midias||[]; const j=i+dir; if(j<0||j>=m.length) return; [m[i],m[j]]=[m[j],m[i]]; marcarAlterada(d); carouselIdx[carKey(id,'ig')]=0; carouselIdx[carKey(id,'li')]=0; agendarSaveDesign(); renderDesignCard(id); };
 window.setDesignStatus=function(id,val){
   const d=ensureDesign(id); d.statusDesign=(d.statusDesign===val?'':val);
   registrarAtividadeGabi('design', id, d.statusDesign ? `marcou a arte como “${designLabel(d.statusDesign)}”` : 'tirou a marcação da arte');
@@ -9860,23 +9992,6 @@ window.addEventListener('message', (ev)=>{
 
 // Conteúdos: envia de uma vez todas as artes novas (com mídia, não aprovadas e
 // ainda não avisadas). Uma notificação só, não uma por arte.
-window.enviarDesignCiclo=function(){
-  const novos=[];
-  (gradeItems||[]).forEach(it=>{
-    const d=ensureDesign(it.id);
-    if(desMidias(d).length && d.statusDesign!=='aprovado' && !d.notificadoEm){
-      if(!d.enviadoEm) d.enviadoEm=new Date().toISOString();
-      d.enviadoPor=USER_EMAIL||ROLE;
-      if(!d.statusDesign) d.statusDesign='em_analise';
-      d.notificadoEm=new Date().toISOString();
-      novos.push(`${it.data||''} — ${it.titulo||'(sem título)'}`);
-    }
-  });
-  if(!novos.length){ showToast('Nenhuma novidade — tudo já foi enviado ou aprovado.'); return; }
-  agendarSaveDesign(); renderDesignCards();
-  notificarNovidades('Conteúdos', novos, null, { destinos: AVISAR_GABI });
-  showToast(`🔔 ${novos.length} conteúdo(s) enviado(s). A Gabi foi avisada uma vez.`);
-};
 
 // ══════════════════════════════════════════════════════════════════════════════
 // ABA MÉTRICAS — dashboard manual (números-destaque + evolução por plataforma)
@@ -10327,6 +10442,7 @@ async function carregarTudoAssistente(){
     try{ const cp=await getDoc(copyRef(docId)); if(cp.exists()) c.copy=cp.data().itens||{}; }catch(e){}
     try{ const dz=await getDoc(designRef(docId)); if(dz.exists()) c.design=dz.data().itens||{}; }catch(e){}
     try{ const pp=await getDoc(postsRef(docId)); if(pp.exists()){ c.posts=pp.data().itens||{}; c.metCiclo=pp.data().ciclo||{}; } }catch(e){}
+    if (ROLE === 'cliente') ocultarRascunhos(c);
     cycles.push(c);
   }
   try{ const ms=await getDoc(metricasRef); if(ms.exists()&&Array.isArray(ms.data().snapshots)) metricasData={ snapshots:ms.data().snapshots }; }catch(e){}
@@ -10859,7 +10975,14 @@ const TUTORIAL = {
 // Balão de novidade, quando algo mudar. Só aparece para quem já viu as dicas da aba, uma vez,
 // até a data "ate". Ex.: { id:'nov-x', area:'copy', papeis:['cliente'], ate:'2027-02-01',
 // alvo: () => document.querySelector('…'), todos:['Título','Texto'] }
-const NOVIDADES = [];
+const NOVIDADES = [
+  { id:'nov-liberar-copy', area:'copy', papeis:['editor'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.avisar-btn'),
+    todos:['Liberar para a Gabi','Agora o texto novo é rascunho: a Gabi só vê depois que você liberar aqui. Sai um e-mail só, com a lista.'] },
+  { id:'nov-liberar-arte', area:'design', papeis:['editor','visualizador'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.avisar-btn'),
+    todos:['Liberar para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui. Sai um e-mail só, com a lista.'] },
+];
 const tutTexto = (d) => d[ROLE] || d.todos || null;
 const tutChave = (area, d) => d.nov ? d.id : area + '_' + d.id;
 const tutVistos = new Set();
