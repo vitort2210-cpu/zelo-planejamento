@@ -124,10 +124,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 button.turbo{cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease} button.turbo:hover{border-color:#C8784A;color:#8A4009}
 .turbo:focus-visible{outline:2px solid var(--z-teal);outline-offset:2px}
 .turbo.on{background:#FEE8DC;border-color:#E9A57C;color:#8A4009} .turbo .ph{width:15px;height:15px;flex:none;margin:0}
-@media(max-width:620px){ .cc-cab-dir .turbo > span{display:none} .cc-cab-dir .turbo{width:34px;height:34px;padding:0;justify-content:center} }
 @media(max-width:620px){
   .cc-cab{padding:.75rem .8rem}
-  .cc-cab-dir{flex-direction:column;align-items:flex-end;gap:4px}
+  /* turbinar e validação lado a lado, do mesmo tamanho, cada um com o nome embaixo */
+  .cc-cab-dir{align-items:flex-start;gap:6px}
+  .cc-cab-dir .cc-cab-chev{height:34px}
   .cc-corpo{padding:0 .8rem .9rem}
 }
 .cc.aprovado{border-left-color:#1B6B3A}
@@ -286,7 +287,11 @@ button.tr-cx:focus-visible .tr-box{outline:2px solid #127E8A;outline-offset:2px}
 .tm-op .tm-ok{margin-left:auto;color:#0C693C;font-size:15px}
 .tm-op .tr-box,.tm-atual .tr-box{width:24px;height:24px;font-size:14px;border-radius:7px}
 .tm-nota{padding:4px 8px 6px;font-size:11.5px;color:#77726B;line-height:1.4}
-@media(max-width:620px){ .tr-cx{width:44px} .tr-box{width:34px;height:34px} }
+@media(max-width:620px){ .tr-cx{width:44px} .tr-box{width:34px;height:34px}
+  .cc-cab-dir .turbo{position:relative;width:34px;height:34px;margin:0 5px 14px;padding:0;justify-content:center;border-width:1.5px;border-color:#D1CDC6;border-radius:9px;color:#77726B}
+  .cc-cab-dir .turbo.on{border-color:#EB8C55;color:#8A4009}
+  .cc-cab-dir .turbo > span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:10px;line-height:1.1;color:#534F49}
+  .cc-cab-dir .turbo.on > span{color:#8A4009} }
 .ph{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em}
 .ph:first-child{margin-inline-end:.35em}
 .cc-cab-chev .ph,.cx-plano .ph,.tr-box .ph{margin:0}

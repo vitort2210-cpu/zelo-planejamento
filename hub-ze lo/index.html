@@ -1210,13 +1210,19 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
     --verde-50:oklch(97.5% 0.037 155); --verde-100:oklch(94.5% 0.072 155); --verde-600:oklch(54.5% 0.129 155); --verde-700:oklch(46% 0.109 155);
   }
 }
+/* O negrito e o itálico da copy são letras especiais do Unicode (valem no Instagram), com o
+   acento solto. Muitos celulares não têm fonte que junte os dois e mostravam um símbolo no
+   lugar do "Ã". Estas duas fontes (feitas da Inter, licença em vendor/Inter-OFL.txt) só têm
+   essas letras e acentos. Vêm depois da Inter na lista, para não mexer no resto do texto. */
+@font-face{font-family:'Zelo Negrito';src:url('./vendor/zelo-negrito.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0300-0303,U+0308,U+0327,U+1D5D4-1D607,U+1D7EC-1D7F5}
+@font-face{font-family:'Zelo Italico';src:url('./vendor/zelo-italico.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0300-0303,U+0308,U+0327,U+1D608-1D63B}
 :root{
   /* papéis */
   --fundo:var(--papel); --sup:var(--branco); --sup-2:var(--papel-2);
   --texto:var(--tinta); --texto-2:var(--tinta-2); --texto-3:var(--tinta-3);
   --acao:var(--teal-600); --acao-forte:var(--teal-700); --acao-suave:var(--teal-50);
   --feito:var(--verde-600); --feito-suave:var(--verde-50);
-  --f-ui:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-ui:'Inter', 'Zelo Negrito', 'Zelo Italico', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --f-destaque:'Fraunces', 'Iowan Old Style', Georgia, serif;
   --xh:.546;
   --r-1:8px; --r-2:12px; --r-3:16px; --r-card:22px; --r-full:999px;
@@ -1483,6 +1489,7 @@ span.tr-cancel{cursor:default}
   .main-head .hh-dir{grid-column:1/-1;justify-content:flex-start}
 }
 @media(max-width:620px){
+  body{padding:16px}
   .container{padding-bottom:7rem}
   .shell{flex-direction:column;align-items:stretch;gap:.9rem}
   .sidebar{position:static;width:auto;height:auto;min-height:0;max-height:none;flex-direction:row;justify-content:space-between;align-items:center;
@@ -1491,7 +1498,7 @@ span.tr-cancel{cursor:default}
   .sidebar .brand-logo{width:70px}
   .side-foot{margin:0}
   /* a pílula de vidro: solta das bordas, o conteúdo rola por trás */
-  .side-nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1100;
+  .side-nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1100;
     flex-direction:row;justify-content:space-around;align-items:center;gap:0;height:68px;margin:0;padding:0 6px;
     border:0;border-radius:28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
     box-shadow:var(--s-3), inset 0 0 0 1px rgba(255,255,255,.65)}
@@ -1508,7 +1515,7 @@ span.tr-cancel{cursor:default}
   .area-tile img{width:32px;height:32px}
   .main-title{font-size:24px}
   .main-sub{font-size:13px;margin-top:4px}
-  .za-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .za-fab{right:16px;bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 /* ── cartão de ciclo (prévia 2, "Abrir um ciclo") ── */
 :root{ --campo-teal:#75BFC9; --campo-terra:#E79D74; --campo-ocre:#EFD08F; --campo-azul:#86C0DF; --campo-areia:#E5DDD0; }
@@ -1859,6 +1866,12 @@ span.tr-cancel{cursor:default}
 .turbo .ph{width:14px;height:14px;margin:0;flex:none}
 .card-data .turbo,.pm-tit .turbo{min-height:20px;margin-left:8px;padding:0 8px;font-size:11.5px;vertical-align:middle}
 .turbo.so-ico{min-height:0;margin-left:6px;padding:0;background:none;vertical-align:-2px} .turbo.so-ico > span{display:none}
+/* contorno inteiro: a borda é da cor da faixa. Com borda transparente, o fundo branco
+   aparecia entre a cor e a sombra, e o contorno ficava falhado (visível no celular). */
+.atas-panel,.sp-panel,.pd-panel.ok,.pd-panel.calmo{border-color:var(--linha-2);box-shadow:0 1px 2px rgba(33,30,24,.05),0 3px 10px -4px rgba(33,30,24,.08)}
+.atas-panel{border-color:var(--ocre-200)}
+.atas-panel.ideias-panel{border-color:#C9BCEC}
+.atas-head:last-child{border-bottom:0}
 .sp-descanso{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
 .sp-descanso > .ph{width:20px;height:20px;margin:0;color:var(--texto-3)}
 .sp-desc-txt{flex:1;min-width:180px;display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--texto-2)} .sp-desc-txt b{font-size:14.5px;font-weight:620;color:var(--texto)}
@@ -2077,6 +2090,18 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
 .bp-rot{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;color:var(--texto-2)}
 .cmt-pop input#bp-link{width:100%;box-sizing:border-box;font-size:12px;padding:6px 8px;border:0.5px solid var(--z-border);border-radius:6px;font-family:inherit;margin-bottom:6px;color:var(--z-text)}
 .cmt-pop textarea{box-sizing:border-box}
+/* No toque: o botão aparece enquanto há texto selecionado, e a caixinha vira uma folha
+   embaixo, acima do teclado (--teclado vem do visualViewport). */
+.sel-toque{position:fixed;left:50%;bottom:max(calc(100px + env(safe-area-inset-bottom)), calc(var(--teclado, 0px) + 12px));z-index:1250;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;
+  border:0;border-radius:var(--r-full);background:var(--texto);color:var(--sup);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:var(--s-3);cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.sel-toque[hidden]{display:none}
+.sel-toque .ph{width:19px;height:19px;margin:0}
+.cmt-pop.folha{position:fixed;left:16px;right:16px;bottom:calc(var(--teclado, 0px) + 12px + env(safe-area-inset-bottom));z-index:1300;box-sizing:border-box;width:auto;max-width:none;max-height:calc(100dvh - var(--teclado, 0px) - 24px);overflow:auto;padding:16px;border-radius:var(--r-card)}
+.folha .cmt-pop-t{font-size:13px;margin-bottom:8px}
+.folha .bp-cit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px;font-size:13px;font-style:italic;color:var(--texto-3)}
+.folha .bp-tipo{height:38px;padding:0 13px!important;font-size:13.5px!important}
+.folha textarea,.cmt-pop.folha input#bp-link{font-size:16px;padding:9px 11px;border-radius:10px}   /* 16px: sem zoom no iOS */
+.folha .pop-actions button{min-height:42px;padding:0 18px;font-size:14px}
 /* coluna estreita (celular, painel apertado): os balões vão para baixo do texto */
 @container (max-width: 720px){
   .peca-doc{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -3624,6 +3649,7 @@ window.abrirAvatar = function(ev) {
 };
 
 function renderTabContent() {
+  esconderSelToque();
   const cont = document.getElementById('tab-content');
   if (!cont) return;
   pintarCabecalho();
@@ -5381,7 +5407,7 @@ function copyDicaHTML(){
   if (copyMode === 'valida' && podeValidarCopy()) return `<div class="copy-hint howto">
         <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
         <div class="howto-steps">
-          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: toque e segure a palavra</span></div></div>
+          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: segure a palavra, ajuste as alças e toque em “Comentar o trecho”</span></div></div>
           <div class="howto-step"><span class="howto-n">2</span><div><strong>Comente</strong> na caixinha — ou escolha <strong>Sugestão</strong> e escreva como o trecho deve ficar</div></div>
           <div class="howto-step"><span class="howto-n">3</span><div>O trecho fica <span class="howto-mark">grifado</span> e o balão aparece ao lado; o Vitor recebe o aviso</div></div>
         </div>
@@ -8041,7 +8067,9 @@ function showCmtPopover(itemId, block, a, b, x, y, opts) {
     quote: opts.quote ?? canon.slice(a, b), antes: opts.antes ?? canon.slice(Math.max(0, a - 24), a), depois: opts.depois ?? canon.slice(b, b + 24) };
   let pop = document.getElementById('cmt-pop');
   if (!pop) { pop = document.createElement('div'); pop.id = 'cmt-pop'; pop.className = 'cmt-pop'; document.body.appendChild(pop); }
-  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Sobre o trecho selecionado</div>
+  const folha = !!opts.folha;
+  pop.classList.toggle('folha', folha);
+  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Sobre o trecho selecionado</div>${folha ? `<div class="bp-cit">“${esc(pendingSel.quote)}”</div>` : ''}
     ${tipos.length > 1 ? `<div class="bp-tipos" role="radiogroup" aria-label="Tipo de balão">${tipos.map(t =>
       `<button type="button" class="bp-tipo" role="radio" data-tipo="${t}" aria-checked="false" onclick="escolherTipoBalao('${t}')">${ph(B_TIPOS[t].ic)}${B_TIPOS[t].nome}</button>`).join('')}</div>` : ''}
     <div data-so="sugestao"><label class="bp-rot" for="bp-novo">Trocar por</label><textarea id="bp-novo" rows="2">${esc(pendingSel.quote)}</textarea></div>
@@ -8049,17 +8077,18 @@ function showCmtPopover(itemId, block, a, b, x, y, opts) {
     <textarea id="cmt-pop-ta" rows="3" aria-label="Texto do balão"></textarea>
     <div class="pop-actions"><button class="pop-cancel" onclick="cancelCmt()">Cancelar</button><button class="pop-save" id="bp-salvar" onclick="salvarCmt()">Comentar</button></div>`;
   pop.style.display = 'block';
-  pop.style.left = Math.max(8 + scrollX, Math.min(x, scrollX + window.innerWidth - pop.offsetWidth - 8)) + 'px';
-  pop.style.top  = (y + 8) + 'px';
-  escolherTipoBalao(tipo);
+  pop.style.left = folha ? '' : Math.max(8 + scrollX, Math.min(x, scrollX + window.innerWidth - pop.offsetWidth - 8)) + 'px';
+  pop.style.top  = folha ? '' : (y + 8) + 'px';
+  escolherTipoBalao(tipo, folha);
 }
-window.escolherTipoBalao = function(t){
+window.escolherTipoBalao = function(t, semFoco){
   const pop = document.getElementById('cmt-pop'); if (!pop || !BP_TEXTOS[t]) return;
   pop.dataset.tipo = t;
   pop.querySelectorAll('.bp-tipo').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tipo === t)));
   const ta = document.getElementById('cmt-pop-ta'); ta.placeholder = BP_TEXTOS[t][0];
   document.getElementById('bp-salvar').textContent = BP_TEXTOS[t][1];
   const foco = t === 'sugestao' ? document.getElementById('bp-novo') : t === 'referencia' ? document.getElementById('bp-link') : ta;
+  if (semFoco) return;   // na folha do celular, o teclado só sobe quando a pessoa toca no campo
   foco.focus({ preventScroll: true });
   if (t === 'sugestao') foco.select();
 };
@@ -8541,41 +8570,72 @@ window.salvarCmt = function() {
   criarBalao(itemId, dados);
 };
 
-// Seleção de texto na leitura → popover do balão (todos os papéis). Vale para mouse e
-// para toque: no celular segura-se a palavra e solta. Na edição do Vitor, os balões
-// saem dos botões da barra (qAbrirBalao).
-function onSelecaoValidacao(e) {
-  if (e.target.closest && e.target.closest('#cmt-pop')) return;
+// Seleção de texto na leitura → balão (todos os papéis). Com o mouse, a caixinha abre ao
+// soltar. No toque, quem seleciona é o sistema: segurar a palavra e arrastar as alças não
+// manda touchend para a página. Por isso lá se ouve a própria seleção (selectionchange) e
+// aparece um botão fixo. Na edição do Vitor, os balões saem da barra (qAbrirBalao) ou dele.
+function trechoNaLeitura(avisar) {
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
-  const alvo = e.target.closest && e.target.closest('.vblock, .quadro-host.q-ro[data-qf="copy"]');
-  if (!alvo) return;
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const range = sel.getRangeAt(0), no = range.startContainer, el = no.nodeType === 1 ? no : no.parentElement;
+  const alvo = el && el.closest('.vblock, .quadro-host.q-ro[data-qf="copy"]');
+  if (!alvo) return null;
   const block = alvo.classList.contains('vblock') ? alvo : alvo.querySelector('.q-leitura');
-  if (!block) return;
+  if (!block) return null;
   const itemId = +(alvo.dataset.item || alvo.dataset.qid), bloco = alvo.dataset.block || alvo.dataset.qb;
-  const range = sel.getRangeAt(0);
-  if (!block.contains(range.startContainer) || !block.contains(range.endContainer)) return;
+  if (!block.contains(range.startContainer) || !block.contains(range.endContainer)) return null;
   // Dentro da tabela/imagem renderizada não dá para mapear a posição no texto-fonte.
   if (ehRenderizado(range.startContainer) || ehRenderizado(range.endContainer)) {
-    showToast('Para comentar a tabela ou a imagem, selecione o texto ao redor dela.');
-    return;
+    if (avisar) showToast('Para comentar a tabela ou a imagem, selecione o texto ao redor dela.');
+    return null;
   }
   const s = offsetInBlock(block, range.startContainer, range.startOffset);
   const en = offsetInBlock(block, range.endContainer, range.endOffset);
   const a = Math.min(s, en), b = Math.max(s, en);
-  if (b <= a) return;
-  // No toque não existe pageX/pageY do evento: usa o retângulo da seleção.
-  let px = e.pageX, py = e.pageY;
-  if (px == null || py == null) {
-    const r = range.getBoundingClientRect();
-    px = r.left + window.scrollX; py = r.bottom + window.scrollY;
-  }
-  showCmtPopover(itemId, bloco, a, b, px, py);
+  return b > a ? { itemId, bloco, a, b } : null;
 }
-document.addEventListener('mouseup', onSelecaoValidacao);
-// touchend dispara logo ao soltar, antes de o navegador fechar a seleção; o
-// pequeno atraso deixa a seleção do celular se firmar antes de ler.
-document.addEventListener('touchend', (e) => { setTimeout(() => onSelecaoValidacao(e), 120); });
+let ponteiroToque = false;      // o último gesto foi com o dedo?
+document.addEventListener('pointerdown', (e) => { ponteiroToque = e.pointerType === 'touch'; if (!ponteiroToque) esconderSelToque(); }, true);
+document.addEventListener('mouseup', (e) => {
+  if (ponteiroToque || (e.target.closest && e.target.closest('#cmt-pop'))) return;
+  if (!(e.target.closest && e.target.closest('.vblock, .quadro-host.q-ro[data-qf="copy"]'))) return;
+  const t = trechoNaLeitura(true);
+  if (t) showCmtPopover(t.itemId, t.bloco, t.a, t.b, e.pageX, e.pageY);
+});
+var abrirDoToque = null, timerSelToque = null;   // var: renderTabContent pode rodar antes desta linha
+function esconderSelToque(){ abrirDoToque = null; const b = document.getElementById('sel-toque'); if (b) b.hidden = true; }
+function lerSelToque(){
+  const pop = document.getElementById('cmt-pop');
+  if (!ponteiroToque || (pop && pop.style.display === 'block')) return esconderSelToque();
+  // guarda o trecho já lido: em alguns aparelhos o toque no botão desfaz a seleção antes do clique
+  const t = trechoNaLeitura(false);
+  if (t) abrirDoToque = () => showCmtPopover(t.itemId, t.bloco, t.a, t.b, 0, 0, { folha: true });
+  else {
+    const no = window.getSelection() && window.getSelection().anchorNode;
+    const q = no && [...quadros.values()].find(x => x.fonte === 'copy' && x.ed && x.host.contains(no));
+    if (!q || q.ed.state.selection.empty) return esconderSelToque();
+    const { from, to } = q.ed.state.selection;
+    // recolhe a seleção do editor: ele a refaz sozinho, e o botão voltaria depois de salvar
+    abrirDoToque = () => { qAbrirBalao(q, 'comentario', { from, to, folha: true }); q.ed.commands.setTextSelection(to); q.ed.commands.blur(); };
+  }
+  let b = document.getElementById('sel-toque');
+  if (!b) {
+    b = document.createElement('button'); b.type = 'button'; b.id = 'sel-toque'; b.className = 'sel-toque';
+    b.innerHTML = ph('chat-circle-text') + 'Comentar o trecho';
+    b.addEventListener('pointerdown', (e) => e.preventDefault());
+    b.addEventListener('mousedown', (e) => e.preventDefault());
+    b.addEventListener('click', () => { const f = abrirDoToque; clearTimeout(timerSelToque); esconderSelToque(); if (!f) return; f(); window.getSelection().removeAllRanges(); });
+    document.body.appendChild(b);
+  }
+  b.hidden = false;
+}
+document.addEventListener('selectionchange', () => { clearTimeout(timerSelToque); timerSelToque = setTimeout(lerSelToque, 350); });
+// Altura do teclado do celular, para a folha e o botão ficarem acima dele.
+if (window.visualViewport) {
+  const medir = () => { const v = window.visualViewport, t = v.scale > 1.05 ? 0 : Math.max(0, window.innerHeight - v.height - v.offsetTop);
+    document.documentElement.style.setProperty('--teclado', (t > 80 ? Math.round(t) : 0) + 'px'); };
+  visualViewport.addEventListener('resize', medir); visualViewport.addEventListener('scroll', medir);
+}
 document.addEventListener('mousedown', (e) => {
   const p = document.getElementById('cmt-pop');
   if (p && p.style.display === 'block' && !e.target.closest('#cmt-pop') && !e.target.closest('.vblock, .quadro-host.q-ro')) hideCmtPopover();
@@ -8900,8 +8960,8 @@ function qOffsetDoPos(json, pos){
   for (const s of segmentosDoQuadro(json)) { if (pos < s.pos) return s.off; if (pos <= s.pos + s.len) return s.off + (pos - s.pos); }
   return textoDoQuadro(json).length;
 }
-function qAbrirBalao(q, tipo){
-  const ed = q.ed, { from, to } = ed.state.selection;
+function qAbrirBalao(q, tipo, sel){
+  const ed = q.ed, { from, to } = sel || ed.state.selection;
   if (from === to) { showToast('Selecione o trecho primeiro.'); return; }
   const json = ed.getJSON(), texto = textoDoQuadro(json);
   const a = qOffsetDoPos(json, from), b = qOffsetDoPos(json, to);
@@ -8909,7 +8969,7 @@ function qAbrirBalao(q, tipo){
   const co = ed.view.coordsAtPos(to);
   showCmtPopover(q.id, q.block, a, b, co.left + scrollX, co.bottom + scrollY,
     { quote: texto.slice(a, b), antes: texto.slice(Math.max(0, a - 24), a), depois: texto.slice(b, b + 24),
-      tipos: ['comentario', 'direcionamento', 'referencia'], tipo });
+      tipos: ['comentario', 'direcionamento', 'referencia'], tipo, folha: !!(sel && sel.folha) || ponteiroToque });
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
