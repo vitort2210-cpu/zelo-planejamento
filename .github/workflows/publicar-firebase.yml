@@ -21,8 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Monta a pasta que vai ao ar
         run: bash .github/scripts/montar-site.sh
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_HOSTING_KEY }}
-          projectId: zelo-planejamento
-          channelId: live
+      - name: Publica
+        run: node .github/scripts/publicar.mjs
+        env:
+          FIREBASE_HOSTING_KEY: ${{ secrets.FIREBASE_HOSTING_KEY }}

@@ -27,7 +27,6 @@ set-out_26/
 
 # --- JSON solto na raiz (staging local, nao entrega) ---
 /*.json
-!/firebase.json
 
 # --- pasta montada para publicar (montar-site.sh) ---
 /site/
