@@ -19,7 +19,7 @@ const sum = (t) => {
 
 const CLIENT_ID   = 'ze lo';
 const DIAS_AVISO  = parseInt(process.env.DIAS_AVISO || '14', 10); // 2 semanas
-const HUB_URL     = 'https://vitort2210-cpu.github.io/zelo-planejamento/hub-ze%20lo/';
+const HUB_URL     = 'https://hub-zelo.web.app/';
 const DESTINOS    = (process.env.LEMBRETE_DESTINOS || 'consultoria.zelo@gmail.com,vitort2210@gmail.com')
   .split(',').map(s => s.trim()).filter(Boolean);
 
