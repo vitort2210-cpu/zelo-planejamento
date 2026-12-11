@@ -2290,16 +2290,27 @@ const MODE = new URLSearchParams(window.location.search).get('mode') || '';
 const DOC_REF = doc(db, 'hubs', CLIENT_ID);
 
 // ── ACESSO / PAPÉIS ───────────────────────────────────────────────────────────
-const EDITOR_EMAILS       = ["vitort2210@gmail.com"];
-const CLIENTE_EMAILS      = ["consultoria.zelo@gmail.com"]; // TODO: adicionar email da Gabi
-const VISUALIZADOR_EMAILS = ["boninaestudio.contato@gmail.com"]; // equipe de design — somente leitura
-function papelDoEmail(email) {
-  const e = (email || '').toLowerCase();
-  if (EDITOR_EMAILS.map(x => x.toLowerCase()).includes(e)) return 'editor';
-  if (CLIENTE_EMAILS.map(x => x.toLowerCase()).includes(e)) return 'cliente';
-  if (VISUALIZADOR_EMAILS.map(x => x.toLowerCase()).includes(e)) return 'visualizador';
-  return null; // sem acesso
+// Quem entra e com que papel mora em config/papeis ({ emails: { "<email>": "<papel>" } }), a mesma
+// lista que as regras do banco usam. Nenhum e-mail no código: a página é pública.
+const PAPEIS_REF = doc(db, 'config', 'papeis');
+let PAPEIS = {};                  // { email: papel }, preenchido no login (lerPapeis)
+let EDITOR_EMAILS = [], CLIENTE_EMAILS = [], VISUALIZADOR_EMAILS = [];
+// Quem recebe cada aviso: cada fluxo tem o seu destino, com o Vitor sempre em cópia.
+let AVISAR_GABI = [], NOTIFY_EMAILS = [];
+function aplicarPapeis(emails) {
+  PAPEIS = {};
+  Object.entries(emails || {}).forEach(([e, p]) => { if (['editor', 'cliente', 'visualizador'].includes(p)) PAPEIS[e.trim().toLowerCase()] = p; });
+  const com = (p) => Object.keys(PAPEIS).filter(e => PAPEIS[e] === p);
+  EDITOR_EMAILS = com('editor'); CLIENTE_EMAILS = com('cliente'); VISUALIZADOR_EMAILS = com('visualizador');
+  AVISAR_GABI   = [...CLIENTE_EMAILS, ...EDITOR_EMAILS];
+  NOTIFY_EMAILS = [...EDITOR_EMAILS, ...CLIENTE_EMAILS, ...VISUALIZADOR_EMAILS];
 }
+async function lerPapeis() {
+  const s = await getDoc(PAPEIS_REF);
+  if (!s.exists() || !Object.keys(s.data().emails || {}).length) throw new Error('config/papeis vazio');
+  aplicarPapeis(s.data().emails);
+}
+const papelDoEmail = (email) => { const e = String(email || '').toLowerCase(); return Object.hasOwn(PAPEIS, e) ? PAPEIS[e] : null; };   // null = sem acesso
 let ROLE = 'editor';
 let USER_EMAIL = '';
 const ehCliente      = () => ROLE === 'cliente';
@@ -2315,12 +2326,6 @@ const CLOUDINARY_PRESET = "zelo_consultoria";   // upload preset UNSIGNED
 const EMAILJS_SERVICE   = "service_3uv68w3";
 const EMAILJS_TEMPLATE  = "template_p66vskp";
 const EMAILJS_PUBLIC    = "eBaosKiJh8yqHfEWN";
-// Quem recebe cada aviso. Antes tudo ia para os tres, entao a Bonina recebia
-// avisos destinados a Gabi e vice-versa. Agora cada fluxo tem o seu destino, com
-// o Vitor sempre em copia por coordenar o processo.
-const AVISAR_GABI    = [...CLIENTE_EMAILS, ...EDITOR_EMAILS];
-const AVISAR_BONINA  = [...VISUALIZADOR_EMAILS, ...EDITOR_EMAILS];
-const NOTIFY_EMAILS  = [...new Set([...EDITOR_EMAILS, ...CLIENTE_EMAILS, ...VISUALIZADOR_EMAILS])];
 const WHATSAPP_ALVOS    = [];   // WhatsApp cancelado por enquanto (código fica dormente)
 
 // ── ESTADO DA ABA COPY (cross-doc: grade do planejamento + conteúdo de copy) ──
@@ -10629,7 +10634,7 @@ function zaFichaValidar(area,c,it){
 function zaQuery(id){
   const E=estado, v=x=>(x&&String(x).trim())?String(x):'—', cy=zaCy();
   if(id==='ajuda') return zaAjuda();
-  if(id==='ajuda-humano') return zaBot('🆘 Sem problema! Você pode:\n• **Escrever sua pergunta** aqui embaixo que eu tento encontrar.\n• Usar **☰ Início** para ver todas as opções.\n• Falar direto com o **Vitor** (vitort2210@gmail.com) para o que eu não resolver.');
+  if(id==='ajuda-humano') return zaBot(`🆘 Sem problema! Você pode:\n• **Escrever sua pergunta** aqui embaixo que eu tento encontrar.\n• Usar **☰ Início** para ver todas as opções.\n• Falar direto com o **Vitor**${EDITOR_EMAILS[0] ? ' (' + EDITOR_EMAILS[0] + ')' : ''} para o que eu não resolver.`);
   if(id==='db-slogan') return zaBot(`🏁 **Slogan**\n"${v(E.identidade.slogan)}"`);
   if(id==='db-resumo') return zaBot(`🧭 **Resumo da marca**\n📍 ${v(E.identidade.posicionamento)}\n🏁 "${v(E.identidade.slogan)}"\n👥 Público: ${v(E.publicoAlvo.descricao)}\n🗣️ Tom: ${v(E.identidade.adjetivos)}`);
   if(id==='db-referencias'){ const r=(E.referencias||[]).filter(x=>x.nome); return zaBot(r.length?'⭐ **Referências de marca:**\n'+r.map(x=>`• ${x.nome}${x.oQueGosta?` — ${x.oQueGosta}`:''}${x.link?` (${x.link})`:''}`).join('\n'):'Nenhuma referência de marca cadastrada.'); }
@@ -10778,7 +10783,8 @@ const TUTORIAL = {
       editor:['Marque o que vai ser turbinado','A marca aparece também na Copy, nos Conteúdos e nas Métricas, e tem filtro próprio.'],
       cliente:['Marque o que vai ser turbinado','A marca aparece também na Copy, nos Conteúdos e nas Métricas, para ninguém esquecer.'] },
     { id:'filtro', alvo: () => document.querySelector('.plan-iframe') && !noPlan('.cc, .item-edit-row') ? null   // a grade ainda está carregando
-        : comTexto('.abre-painel') || comTexto('#painel-ciclo:not([hidden]) details.filtro'),   // no celular o painel fica guardado fora da tela onde:'Aparece ao abrir um ciclo.',
+        : comTexto('.abre-painel') || comTexto('#painel-ciclo:not([hidden]) details.filtro'),   // no celular o painel fica guardado fora da tela
+      onde:'Aparece ao abrir um ciclo.',
       todos:['Encontre mais rápido','Filtre por formato, campanha ou etapa. Os filtros começam fechados; clique para abrir.'] },
   ],
   copy: [
@@ -10957,12 +10963,24 @@ async function iniciarHub(role, email) {
 // Override de teste só em localhost (valida a UI por papel sem o popup do Google)
 const asParam = new URLSearchParams(location.search).get('as');
 if (isLocalhost && ['editor','cliente','visualizador'].includes(asParam)) {
-  const emailTeste = { editor:'vitort2210@gmail.com', cliente:'consultoria.zelo@gmail.com', visualizador:'boninaestudio.contato@gmail.com' }[asParam];
-  iniciarHub(asParam, emailTeste);
+  // Sem login o Firestore nega a lista: usa e-mails de teste. Com o banco falso, a lista vem dele.
+  lerPapeis().catch(() => aplicarPapeis({ 'editor@teste.local':'editor', 'cliente@teste.local':'cliente', 'visualizador@teste.local':'visualizador' }))
+    .then(() => iniciarHub(asParam, Object.keys(PAPEIS).find(e => PAPEIS[e] === asParam)));
 } else {
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     if (!user) { mostrarLogin(); return; }
-    const papel = papelDoEmail(user.email);
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('loading').classList.remove('hide');
+    let falha = null;
+    try { await lerPapeis(); } catch (e) { falha = e; }
+    if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;   // saiu ou trocou de conta enquanto lia
+    // Quem não está na lista não consegue nem lê-la: as regras negam. Outro erro é conexão.
+    if (falha && falha.code !== 'permission-denied') {
+      console.error('Não li config/papeis:', falha);
+      mostrarLogin('Não consegui conferir o seu acesso agora. Veja a sua conexão e <button type="button" class="auth-link" style="margin:0;font-size:inherit" onclick="location.reload()">tente de novo</button>.', true);
+      return;
+    }
+    const papel = falha ? null : papelDoEmail(user.email);
     if (!papel) {
       mostrarLogin(`A conta <strong>${esc(user.email)}</strong> não tem acesso a este hub.<br>Entre com uma conta autorizada.`, true);
       return;
