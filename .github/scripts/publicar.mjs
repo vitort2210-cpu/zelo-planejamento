@@ -19,7 +19,14 @@ const CONFIG = { headers: [
 function lerChave() {
   const txt = process.env.CHAVE_ARQUIVO ? readFileSync(process.env.CHAVE_ARQUIVO, 'utf8') : process.env.FIREBASE_HOSTING_KEY;
   if (!txt) throw new Error('O segredo FIREBASE_HOSTING_KEY está vazio ou não existe.');
-  let k; try { k = JSON.parse(txt); } catch { throw new Error('O segredo FIREBASE_HOSTING_KEY não é o conteúdo inteiro do arquivo JSON.'); }
+  let k; try { k = JSON.parse(txt.replace(/^\uFEFF/, '').trim()); }
+  catch {
+    // Diz o que há de errado sem mostrar nada do conteúdo (o registro do robô é público).
+    const t = txt.trim(), sim = (x) => (x ? 'sim' : 'não');
+    throw new Error(`O segredo FIREBASE_HOSTING_KEY não é o arquivo JSON inteiro: ${t.length} caracteres (o certo é ~2400), `
+      + `começa com chave { ${sim(t.startsWith('{'))}, termina com } ${sim(t.endsWith('}'))}, tem "private_key" ${sim(t.includes('private_key'))}, `
+      + `parece comando ou caminho ${sim(/Get-ChildItem|chaves/.test(t))}.`);
+  }
   if (!k.client_email || !k.private_key) throw new Error('A chave do segredo não é de uma conta de serviço.');
   return k;
 }
