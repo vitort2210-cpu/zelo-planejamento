@@ -679,9 +679,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .sp-voce{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--z-teal);border-radius:20px;padding:1px 6px;vertical-align:2px}
 .sp-papel{font-size:11px;color:var(--z-text-sec)}
 .sp-p-n{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--z-text);font-variant-numeric:tabular-nums}
-.sp-pista{position:relative;height:8px;border-radius:8px;background:var(--z-bg);margin:14px 11px 12px}
+.sp-pista{position:relative;height:8px;border-radius:8px;background:var(--z-bg);margin:18px 15px 16px}
 .sp-feito{position:absolute;left:0;top:0;bottom:0;border-radius:8px;opacity:.35}
-.sp-corredor{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--z-text)}
+.sp-corredor{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--z-text)}
 .sp-tar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;padding:5px 0;border-top:1px dashed var(--z-border)}
 .sp-pista + .sp-tar{border-top:none}
 .sp-tar-t{flex:1;min-width:150px;color:var(--z-text)}
@@ -2037,6 +2037,19 @@ span.tr-cancel{cursor:default}
 }
 /* ── Balões da copy (2b-2): coluna ao lado do texto, cor de quem escreveu ── */
 :root{--azul-200:#B5E4FE;--gabi:var(--ocre-800);--gabi-borda:var(--ocre-400);--vitor:var(--azul-700);--vitor-borda:var(--azul-500);--bonina:var(--terra-700);--bonina-borda:var(--terra-400)}
+/* Foto de quem escreveu. A imagem chega do banco (carregarFotos) como variável na raiz; sem ela, a inicial na cor da pessoa. */
+.foto{--t:22px;display:inline-grid;place-items:center;flex:none;width:var(--t);height:var(--t);border-radius:50%;overflow:hidden;vertical-align:middle;
+  background:var(--c,var(--texto-3)) center/cover no-repeat;color:#fff;font-size:calc(var(--t)*.46);line-height:1;font-weight:700;font-style:normal;user-select:none}
+.foto::before{content:attr(data-i)}
+.foto.vitor{--c:var(--vitor);background-image:var(--foto-vitor,none)} .foto.gabi{--c:var(--gabi);background-image:var(--foto-gabi,none)} .foto.bonina{--c:var(--bonina);background-image:var(--foto-bonina,none)}
+:root.com-foto-vitor .foto.vitor::before,:root.com-foto-gabi .foto.gabi::before,:root.com-foto-bonina .foto.bonina::before{content:none}
+.avatar-btn .foto,.av-ini .foto{--t:100%;font-size:inherit;background-color:transparent}
+.b-resp .foto{--t:20px;margin-right:5px;margin-top:-2px}
+.hh-ult .foto{--t:18px;margin:-2px 3px 0 2px}
+.ideia-autor .foto,.ideia-rodape .foto{--t:20px;margin:-2px 4px 0 0}
+.sp-corredor .foto{--t:100%}
+.conv-msg .quem .foto{--t:26px}
+.balao .quem .foto{--t:24px}
 .cc-body{container-type:inline-size}
 .peca-doc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
 .peca-texto{min-width:0}
@@ -3612,7 +3625,6 @@ function buildHub() {
   const m = TAB_META[tabAtivo] || TAB_META.plan;
   // O nome de cada área vai no aria-label e na dica (data-dica) que aparece ao passar o mouse.
   const navItem = (key) => `<button type="button" class="nav-item${tabAtivo===key?' active':''}" onclick="setTab('${key}')" data-dica="${esc(TAB_META[key].title)}" aria-label="${esc(TAB_META[key].title)}"${tabAtivo===key?' aria-current="page"':''}><span class="indica" aria-hidden="true"></span><span class="nav-ico">${icoNav(key, 31)}</span></button>`;
-  const inicial = (USER_EMAIL || '?').trim().charAt(0).toUpperCase();
   document.getElementById('view-edit').innerHTML = `
     <div class="shell">
       <aside class="sidebar" aria-label="Áreas do HUB">
@@ -3621,7 +3633,7 @@ function buildHub() {
           ${AREAS_ORDEM.map(navItem).join('')}
         </nav>
         <div class="side-foot">
-          <button type="button" class="avatar-btn toque" id="avatar-btn" onclick="abrirAvatar(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta (${esc(USER_EMAIL || '')})">${esc(inicial)}</button>
+          <button type="button" class="avatar-btn toque" id="avatar-btn" onclick="abrirAvatar(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Sua conta (${esc(USER_EMAIL || '')})">${fotoHTML(nomeDeQuem(ROLE))}</button>
         </div>
       </aside>
       <aside class="painel-ciclo" id="painel-ciclo" aria-label="Ciclos, busca e filtros" hidden></aside>
@@ -3640,7 +3652,7 @@ function buildHub() {
 // Menu do avatar: quem entrou, o papel, o link (só o Vitor) e Sair.
 function avatarMenuHTML() {
   const link = (ROLE === 'editor') ? `<button type="button" class="av-op" id="btn-copiar" role="menuitem" onclick="copiarLink()">${ph('link')}<span>Link de redirecionamento</span></button>` : '';
-  return `<div class="av-quem"><span class="av-ini" aria-hidden="true">${esc((USER_EMAIL || '?').charAt(0).toUpperCase())}</span>
+  return `<div class="av-quem"><span class="av-ini" aria-hidden="true">${fotoHTML(nomeDeQuem(ROLE))}</span>
       <div><div class="av-email">${esc(USER_EMAIL || '')}</div><div class="av-papel">${esc(papelRotulo())}</div></div></div>
     ${link}
     <button type="button" class="av-op sair" role="menuitem" onclick="sairHub()">${ph('sign-out')}<span>Sair</span></button>`;
@@ -3784,7 +3796,7 @@ function dvUltimaEdicaoHTML() {
   // quando foi a cliente, a frase fica na cor dela para chamar a atenção
   const cli = u.role === 'cliente';
   const nome = nomeDeQuem(u.por || u.role);
-  return `<span class="hh-ult${cli ? ' cli' : ''}">Atualizado ${quandoRelativo(u.em)}${nome ? ' por ' + (cli ? '<strong>' + esc(nome) + '</strong>' : esc(nome)) : ''}</span>`;
+  return `<span class="hh-ult${cli ? ' cli' : ''}">Atualizado ${quandoRelativo(u.em)}${nome ? ' por ' + fotoHTML(nome) + (cli ? '<strong>' + esc(nome) + '</strong>' : esc(nome)) : ''}</span>`;
 }
 // Topo da Base de Dados: última atualização + engrenagem (Vitor e Gabi; a Bonina só lê).
 function dadosTopoHTML() {
@@ -3807,6 +3819,26 @@ function nomeDeQuem(quem) {
   const p = papelDoEmail(q) || (['editor', 'cliente', 'visualizador'].includes(q) ? q : null);
   return p === 'editor' ? 'Vitor' : p === 'cliente' ? 'Gabi' : p === 'visualizador' ? 'Bonina' : q.split('@')[0];
 }
+// Fotos de quem usa o HUB: hubs/"ze lo__perfis" { fotos: { vitor|gabi|bonina: 'data:image/…' } }.
+// Só leitura: trocar uma foto é gravar esse documento por fora. Como entram por variável de
+// CSS, aparecem em tudo que já está na tela, sem redesenhar nada. Sem a foto, fica a inicial.
+const PERFIS_REF = doc(db, 'hubs', CLIENT_ID + '__perfis');
+const PESSOAS = { Vitor: 'vitor', Gabi: 'gabi', Bonina: 'bonina' };
+async function carregarFotos() {
+  try {
+    const s = await getDoc(PERFIS_REF), fotos = (s.exists() && s.data().fotos) || {}, raiz = document.documentElement;
+    Object.values(PESSOAS).forEach(k => {
+      if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(fotos[k] || '')) return;
+      raiz.style.setProperty('--foto-' + k, `url("${fotos[k]}")`);
+      raiz.classList.add('com-foto-' + k);
+    });
+  } catch (e) { console.warn('Fotos: não li os perfis; ficam as iniciais.', e && e.code); }
+}
+// Enfeite: o nome sempre vem escrito ao lado.
+function fotoHTML(nome) {
+  const n = String(nome || '');
+  return n ? `<span class="foto ${PESSOAS[n] || ''}" data-i="${esc(n.charAt(0).toUpperCase())}" aria-hidden="true"></span>` : '';
+}
 function quandoRelativo(iso) {
   const d = new Date(iso); if (isNaN(d)) return '';
   const hoje = new Date(), dia = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
@@ -3827,7 +3859,7 @@ function ultimoDoHistorico(dados) {
 function atualizadoHTML(ev) {
   if (!ev || !ev.em) return '';
   const quando = quandoRelativo(ev.em), nome = nomeDeQuem(ev.por);
-  return `<span class="hh-ult">Atualizado ${quando}${nome ? ' por ' + esc(nome) : ''}</span>`;
+  return `<span class="hh-ult">Atualizado ${quando}${nome ? ' por ' + fotoHTML(nome) + esc(nome) : ''}</span>`;
 }
 // Título da peça aberta no lugar da grade (para a migalha), ou null.
 function pecaNoCabecalho() {
@@ -4387,7 +4419,7 @@ function renderSprint(){
         <span class="sp-papel">${SPRINT_QUEM[p.quem].papel}</span>
         <span class="sp-p-n">${p.desta.length ? `${p.feito} de ${p.total} nesta semana` : 'livre nesta semana'}</span></div>
       <div class="sp-pista" role="img" aria-label="${p.quem}: ${pct}% da semana"><div class="sp-feito" style="width:${pct}%;background:${cor}"></div>
-        <div class="sp-corredor" style="left:${pct}%;border-color:${cor}">${p.quem[0]}</div></div>
+        <div class="sp-corredor" style="left:${pct}%;border-color:${cor}">${fotoHTML(p.quem)}</div></div>
       ${p.desta.length ? p.desta.map(tarefa).join('') : ''}
       ${p.pend ? `<div class="sp-atras">${ph('arrow-u-up-left')}${p.pend} ainda de semanas anteriores: ${p.atras.map(x => esc(x.t.rotulo || '')).join(' · ')}</div>` : ''}
     </div>`;
@@ -4648,7 +4680,8 @@ const IDEIA_TIPOS = [
 const ideiaTipo = (k) => IDEIA_TIPOS.find(t=>t.k===k) || IDEIA_TIPOS[0];
 let ideiasPainelAberto = false, ideiaAbertaId = null, ideiasVerUsadas = false;
 function ideiasPodeEditar(){ return ROLE==='editor' || ROLE==='cliente' || ROLE==='visualizador'; }
-function nomeCurto(email){ const e=String(email||''); return e.split('@')[0] || 'alguém'; }
+// Quem sugeriu: foto e nome (ideias guardam o e-mail de quem criou).
+function autorIdeiaHTML(i){ const n=nomeDeQuem(i.autor); return n ? fotoHTML(n)+esc(n) : 'alguém'; }
 // Os detalhes da ideia usam o mesmo editor rico da aba Copy e das atas: uma boa
 // ideia costuma vir com referência, print e uma tabelinha de comparação.
 function ensureIdeiaDoc(id){
@@ -4681,7 +4714,7 @@ function renderIdeias(){
     const head=`<div class="ata-item-head" onclick="toggleIdeia(${i.id})">
         <span class="ideia-tipo" title="${t.lbl}">${ph(t.ico)}</span>
         <span class="ata-titulo">${esc(i.titulo||'Ideia sem título')}</span>
-        <span class="ideia-autor">${esc(nomeCurto(i.autor))}</span>
+        <span class="ideia-autor">${autorIdeiaHTML(i)}</span>
         <span class="ata-chev">${ph(ab?'caret-down':'caret-right')}</span>
       </div>`;
     let body='';
@@ -4701,10 +4734,10 @@ function renderIdeias(){
               <button class="ideia-usada" onclick="toggleIdeiaUsada(${i.id})">${i.usada?ph('arrow-u-up-left')+'Voltar para as ativas':ph('check')+'Já virou pauta'}</button>
               <button class="ata-del" onclick="removeIdeia(${i.id})">${ph('x')}Remover</button>
             </div>
-            <div class="ideia-rodape">Sugerida por ${esc(i.autor||'—')} · ${esc(fmtDataAta(i.data))}</div>
+            <div class="ideia-rodape">Sugerida por ${autorIdeiaHTML(i)} · ${esc(fmtDataAta(i.data))}</div>
           </div>`
         : `<div class="ata-item-body">${(i.texto||'').trim()?doc:'<div class="ata-texto">(sem detalhes)</div>'}
-            <div class="ideia-rodape">Sugerida por ${esc(i.autor||'—')} · ${esc(fmtDataAta(i.data))}</div></div>`;
+            <div class="ideia-rodape">Sugerida por ${autorIdeiaHTML(i)} · ${esc(fmtDataAta(i.data))}</div></div>`;
     }
     return `<div class="ata-item${ab?' open':''}${i.usada?' ideia-ok':''}">${head}${body}</div>`;
   }).join('');
@@ -8902,7 +8935,7 @@ function geraisHTML(id, c){
     const corpo = edita
       ? `<textarea class="b-campo" rows="2" placeholder="${ph0}" aria-label="${nome}" oninput="updateCopyField(${+id},'${campo}',this);agendarPosicaoBaloes()">${esc(v)}</textarea>`
       : `<div class="b-texto">${bTexto(v)}</div>`;
-    return `<div class="balao vitor geral" data-geral="${campo}"><div class="quem">${ph(ic)}${nome}</div>${corpo}</div>`;
+    return `<div class="balao vitor geral" data-geral="${campo}"><div class="quem">${campo === 'direcionamento' ? fotoHTML('Vitor') : ''}${ph(ic)}${nome}</div>${corpo}</div>`;
   };
   return g('direcionamento', 'push-pin', 'Direcionamento geral · Vitor', 'TAG, referência visual, o que vale para a peça inteira…')
        + g('materiais', 'folder-simple', 'Materiais (Drive)', 'https://drive.google.com/…');
@@ -8916,7 +8949,7 @@ function balaoHTML(id, c, b){
   const mudou = orfao ? `<div class="b-mudou">${ph('pencil-simple')}<span>Esse trecho mudou desde o balão — compare com a citação.</span></div>` : '';
   const link = b.link && /^https?:\/\//i.test(b.link)
     ? `<a class="b-link" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${ph('arrow-square-out')}<span>${esc(bCurto(b.link.replace(/^https?:\/\/(www\.)?/i, ''), 48))}</span></a>` : '';
-  const resp = (b.respostas || []).map(r => `<div class="b-resp ${corDoAutor(r.autor)}"><b>${esc(r.autor || '')}</b> ${bTexto(r.texto)}</div>`).join('');
+  const resp = (b.respostas || []).map(r => `<div class="b-resp ${corDoAutor(r.autor)}">${fotoHTML(r.autor)}<b>${esc(r.autor || '')}</b> ${bTexto(r.texto)}</div>`).join('');
   const pare = 'event.stopPropagation();';
   const acoes = b.resolvido
     ? `<div class="b-feito">${ph('check')}${b.aceito ? 'Troca aceita' : 'Resolvido'}${b.resolvidoPor ? ' por ' + esc(b.resolvidoPor) : ''}</div>`
@@ -8928,7 +8961,7 @@ function balaoHTML(id, c, b){
       ${!b.legado ? `<div class="b-form" hidden onclick="${pare}"><textarea rows="2" placeholder="Responder…" aria-label="Resposta"></textarea>
         <div class="acoes"><button type="button" class="btn-mini" onclick="abrirResposta(${+id},'${bid}')">Cancelar</button><button type="button" class="btn-mini ok" onclick="enviarResposta(${+id},'${bid}')">${ph('paper-plane-right')}Enviar</button></div></div>` : ''}`;
   return `<div class="balao ${corDoAutor(b.autor)}${orfao ? ' orfao' : ''}${b.resolvido ? ' resolvido' : ''}" id="balao-${bid}" data-bid="${bid}" data-block="${esc(b.block || '')}" onclick="focarBalao(${+id},'${bid}')">
-    <div class="quem">${ph(T.ic)}<span>${T.nome} · ${esc(b.autor || '')}</span><span class="b-onde">${rotuloDoBloco(b.block)}</span></div>${troca}${cit}${mudou}${b.texto ? `<div class="b-texto">${bTexto(b.texto)}</div>` : ''}${link}${resp}${acoes}</div>`;
+    <div class="quem">${fotoHTML(b.autor)}${ph(T.ic)}<span>${T.nome} · ${esc(b.autor || '')}</span><span class="b-onde">${rotuloDoBloco(b.block)}</span></div>${troca}${cit}${mudou}${b.texto ? `<div class="b-texto">${bTexto(b.texto)}</div>` : ''}${link}${resp}${acoes}</div>`;
 }
 // Depois de criar/resolver/responder: com editor aberto, só a coluna e os grifos dele
 // (refazer o card tiraria o cursor do lugar); sem editor, o card inteiro.
@@ -9311,7 +9344,7 @@ function msgArteHTML(id, d, b){
     ? `<button type="button" class="conv-slide" onclick="irParaSlide(${+id},${i})" title="Ver o slide ${i + 1}"${varios ? ` aria-label="Ver o slide ${i + 1}"` : ''}>${varios ? i + 1 : `${ph('image')}Slide ${i + 1}`}</button>`
     : `<span class="conv-slide fora" title="Esta arte foi trocada ou removida depois do comentário">${varios ? de + 1 : `${ph('image')}Slide ${de + 1}`} (trocado)</span>`).join('')}</span>`;
   const quando = b.ts ? `<time>${quandoRelativo(new Date(b.ts).toISOString())}</time>` : '';
-  const resp = (b.respostas || []).map(x => `<div class="b-resp ${corDoAutor(x.autor)}"><b>${esc(x.autor || '')}</b> ${bTexto(x.texto)}</div>`).join('');
+  const resp = (b.respostas || []).map(x => `<div class="b-resp ${corDoAutor(x.autor)}">${fotoHTML(x.autor)}<b>${esc(x.autor || '')}</b> ${bTexto(x.texto)}</div>`).join('');
   const acoes = b.resolvido
     ? `<div class="b-feito">${ph('check')}Resolvido${b.resolvidoPor ? ' por ' + esc(b.resolvidoPor) : ''}</div>`
     : `<div class="acoes"><button type="button" class="btn-mini" onclick="abrirRespostaArte('${bid}')">${ph('arrow-bend-up-left')}Responder</button>
@@ -9319,7 +9352,7 @@ function msgArteHTML(id, d, b){
       <div class="b-form" hidden><textarea rows="2" placeholder="Responder…" aria-label="Resposta"></textarea>
         <div class="acoes"><button type="button" class="btn-mini" onclick="abrirRespostaArte('${bid}')">Cancelar</button><button type="button" class="btn-mini ok" onclick="responderMsgArte(${+id},'${bid}')">${ph('paper-plane-right')}Enviar</button></div></div>`;
   return `<div class="conv-msg ${corDoAutor(b.autor)}${b.resolvido ? ' resolvida' : ''}" id="msg-${bid}">
-    <div class="quem"><span>${esc(b.autor || '')}</span> ${quando}${onde}</div><div class="b-texto">${bTexto(b.texto)}</div>${resp}${acoes}</div>`;
+    <div class="quem">${fotoHTML(b.autor)}<span>${esc(b.autor || '')}</span> ${quando}${onde}</div><div class="b-texto">${bTexto(b.texto)}</div>${resp}${acoes}</div>`;
 }
 function msgAntigaHTML(id, d){
   const feito = d.comentarioResolvido;
@@ -10943,6 +10976,7 @@ async function iniciarHub(role, email) {
   ROLE = role; USER_EMAIL = email;
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('loading').classList.remove('hide');
+  carregarFotos();   // sem esperar: entram na tela quando chegarem
   const leu = await carregarDoFirebase();
   // Só normaliza os ciclos se o documento foi lido de verdade. Rodando sobre os
   // valores padrão, esta linha salvava sozinha e apagava a Base de Dados inteira.
