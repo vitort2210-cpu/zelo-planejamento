@@ -120,6 +120,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .cc.open .cc-corpo{display:block}
 .cc-corpo .pill.p-data,.cc-corpo .pill.p-camp{display:none}   /* a data e a campanha já estão no cabeçalho */
 .cc-cab-camp{display:flex;margin-top:6px}
+.turbo{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border:1px solid var(--z-border);border-radius:99px;background:#fff;font:inherit;font-size:12px;font-weight:600;line-height:1;color:var(--z-text-sec);white-space:nowrap}
+button.turbo{cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease} button.turbo:hover{border-color:#C8784A;color:#8A4009}
+.turbo:focus-visible{outline:2px solid var(--z-teal);outline-offset:2px}
+.turbo.on{background:#FEE8DC;border-color:#E9A57C;color:#8A4009} .turbo .ph{width:15px;height:15px;flex:none;margin:0}
+@media(max-width:620px){ .cc-cab-dir .turbo > span{display:none} .cc-cab-dir .turbo{width:34px;height:34px;padding:0;justify-content:center} }
 @media(max-width:620px){
   .cc-cab{padding:.75rem .8rem}
   .cc-cab-dir{flex-direction:column;align-items:flex-end;gap:4px}
@@ -135,8 +140,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 .pill{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
 .p-camp{display:inline-flex;align-items:center;gap:4px;background:#FEE8DC;color:#8A4009;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-camp > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .p-camp .ph{width:12px;height:12px;flex:none}
-.item-row-resumo .p-camp{margin-left:8px;flex:none}
+.item-row-resumo{flex-wrap:wrap} .item-row-resumo .irs-tit{flex:1 1 calc(100% - 56px);white-space:normal;text-wrap:pretty} .item-row-resumo .p-camp{margin-left:0;flex:0 1 auto}
 .p-pilar{background:var(--z-teal-light);color:var(--z-teal)}
 .p-fmt{background:var(--z-ocre-light);color:var(--z-ocre-dark)}
 .p-data{background:var(--z-bg);color:var(--z-text-sec);border:0.5px solid var(--z-border)}
@@ -507,6 +513,49 @@ let observacoes = {};
 let gabiEdits = {};
 let saveTimeout = null;
 
+// ─── TURBINAR (09/12) ─────────────────────────────────────────────────────────
+// Marca de "este conteúdo deve ser turbinado"; Vitor e Gabi ligam e desligam. Mora na peça
+// de design (design/"ze lo__{ciclo}" → itens.{id}.turbinar), e não nesta grade: a grade é
+// regravada inteira, e uma aba aberta antes apagaria a marca. Aqui só esse campo é escrito.
+let turbinados = new Set(), turboLido = false, turboOuvindo = false;
+const TURBO_REF = () => doc(db, 'design', 'ze lo__' + DOC_ID);
+function ouvirTurbo(){
+  if (turboOuvindo) return; turboOuvindo = true;
+  onSnapshot(TURBO_REF(), (s) => {
+    const it = (s.exists() && s.data().itens) || {};
+    const novo = new Set(Object.keys(it).filter(k => it[k] && it[k].turbinar).map(Number));
+    const mudou = !turboLido || novo.size !== turbinados.size || [...novo].some(x => !turbinados.has(x));
+    turboLido = true; turbinados = novo;
+    if (mudou) { pintarTurbo(); avisarItensHub(); }
+  }, (e) => { turboOuvindo = false; console.warn('Turbinar não carregou:', e && e.code); });
+}
+function turboHTML(id){
+  const on = turbinados.has(+id);
+  if (somenteLeitura) return on ? `<span class="turbo on" data-turbo="${+id}" title="Marcado para turbinar">${ph('rocket-launch')}<span>Turbinar</span></span>` : `<span data-turbo="${+id}" hidden></span>`;
+  return `<button type="button" class="turbo${on ? ' on' : ''}" data-turbo="${+id}" aria-pressed="${on}" title="${on ? 'Marcado para turbinar. Clique para desmarcar' : 'Marcar para turbinar'}" onclick="event.stopPropagation();alternarTurbo(${+id})">${ph('rocket-launch')}<span>Turbinar</span></button>`;
+}
+function pintarTurbo(id){ document.querySelectorAll(id == null ? '[data-turbo]' : `[data-turbo="${+id}"]`).forEach(el => { const f = document.activeElement === el, novo = document.createElement('template'); novo.innerHTML = turboHTML(el.dataset.turbo); const n = novo.content.firstElementChild; el.replaceWith(n); if (f) n.focus({ preventScroll:true }); }); }
+window.alternarTurbo = async function(id){
+  if (somenteLeitura) return;
+  id = +id;
+  const local = ['localhost','127.0.0.1'].includes(location.hostname);
+  if (!turboLido && !local) { showToast('⚠ Ainda carregando — tente de novo em instantes'); ouvirTurbo(); return; }
+  const liga = !turbinados.has(id), aplicar = (v) => { if (v) turbinados.add(id); else turbinados.delete(id); pintarTurbo(id); avisarItensHub(); };
+  aplicar(liga);
+  if (local) { showToast('🔧 Modo local — não salva em produção'); return; }
+  const agora = new Date().toISOString();
+  try {
+    await updateDoc(TURBO_REF(), new FieldPath('itens', String(id), 'turbinar'), liga, 'updatedAt', agora);
+  } catch (e) {
+    try {
+      if (!e || e.code !== 'not-found') throw e;   // ciclo sem nenhuma arte ainda: o documento nasce aqui
+      await setDoc(TURBO_REF(), { itens: { [String(id)]: { turbinar: liga } }, updatedAt: agora }, { merge: true });
+    } catch (x) { aplicar(!liga); showToast('⚠ Erro ao salvar — verifique a conexão'); return; }
+  }
+  showToast(liga ? '🚀 Marcado para turbinar' : '✓ Marca de turbinar retirada');
+  avisarHub(id, liga ? 'marcou para turbinar' : 'tirou a marca de turbinar');
+};
+
 // ─── TRAVA DE GRAVAÇÃO ────────────────────────────────────────────────────────
 // salvarNoFirebase faz setDoc SEM merge: substitui o documento inteiro. Se a leitura
 // falhar, items/estados ficam vazios — e a primeira gravação (um clique de status, uma
@@ -554,7 +603,7 @@ async function carregarCampanhas(){
     if (document.getElementById('screen-doc').classList.contains('active')) buildDoc(); else renderEditItems();
   } catch (e) { console.warn('Campanhas não carregaram:', e && e.code); }
 }
-const pillCampanha = (it) => it.campanha ? `<span class="pill p-camp" title="Campanha: ${esc(nomesCampanha[it.campanha] || it.campanha)}">${ph('flag')}${esc(nomesCampanha[it.campanha] || it.campanha)}</span>` : '';
+const pillCampanha = (it) => it.campanha ? `<span class="pill p-camp" title="Campanha: ${esc(nomesCampanha[it.campanha] || it.campanha)}">${ph('flag')}<span>${esc(nomesCampanha[it.campanha] || it.campanha)}</span></span>` : '';
 
 async function carregarDoFirebase() {
   let _ctx = {};
@@ -577,6 +626,7 @@ async function carregarDoFirebase() {
     leituraFalhou = true;
     avisarGradeNaoCarregada();
   }
+  if (snap) ouvirTurbo();   // a sessão já lê o banco: dá para ouvir as marcas de turbinar
   // Contexto do ciclo: usa o salvo; para ciclo novo, cai nos parâmetros da URL.
   carregarCampanhas();
   if (!_ctx.periodo && _params.get('periodo')) _ctx.periodo = _params.get('periodo');
@@ -722,6 +772,7 @@ function passaHub(it){
   if (!tem(f.formato, String(it.formato || '').trim() || 'Sem formato')) return false;
   if (!tem(f.campanha, it.campanha || '-')) return false;
   if (!tem(f.etapa, estados[it.id] || 'pendente')) return false;
+  if (!tem(f.turbinar, turbinados.has(+it.id) ? 'sim' : 'nao')) return false;
   const d = parseDate(it.data || '');
   if (f.mes && f.mes.length && d && d.mes && !f.mes.includes(d.mes)) return false;   // sem data passa
   const q = normP(f.busca).trim();
@@ -733,7 +784,7 @@ function passaHub(it){
 }
 function filtroHubLigado(){
   const f = filtroHub;
-  return !!f && (['formato','campanha','etapa','mes'].some(k => (f[k] || []).length) || !!String(f.busca || '').trim());
+  return !!f && (['formato','campanha','etapa','mes','turbinar'].some(k => (f[k] || []).length) || !!String(f.busca || '').trim());
 }
 // Conta ao HUB quais conteúdos existem (a árvore e as contagens do painel usam).
 let avisoItensT = null;
@@ -743,7 +794,7 @@ function avisarItensHub(){
   avisoItensT = setTimeout(() => {
     try {
       window.parent.postMessage({ tipo:'zelo:itens', docId: DOC_ID, itens: items.map(it => ({ id: it.id, data: it.data || '', titulo: it.titulo || '',
-        formato: it.formato || '', pilar: it.pilar || '', campanha: it.campanha || '', etapa: estados[it.id] || '' })) }, window.location.origin);
+        formato: it.formato || '', pilar: it.pilar || '', campanha: it.campanha || '', etapa: estados[it.id] || '', turbinar: turbinados.has(+it.id) })) }, window.location.origin);
     } catch (e) { /* sem parent acessível */ }
   }, 120);
 }
@@ -760,7 +811,7 @@ window.addEventListener('message', (e) => {
   if (e.origin !== window.location.origin || e.source !== window.parent) return;
   const d = e.data || {};
   if (d.tipo === 'zelo:filtro') {
-    filtroHub = { formato: d.formato || [], campanha: d.campanha || [], etapa: d.etapa || [], mes: (d.mes || []).map(Number), busca: String(d.busca || '') };
+    filtroHub = { formato: d.formato || [], campanha: d.campanha || [], etapa: d.etapa || [], mes: (d.mes || []).map(Number), turbinar: d.turbinar || [], busca: String(d.busca || '') };
     sempreVisiveis.clear();
     if (telaDocAtiva()) renderCards(); else renderEditItems();
   } else if (d.tipo === 'zelo:ir-para') irParaItem(d.id);
@@ -826,6 +877,7 @@ window.renderEditItems = function() {
         <div class="item-row-title">Conteúdo ${i+1}</div>
         <div class="item-row-resumo" id="irs-${it.id}">${resumoEditRow(it)}</div>
         <div class="item-row-acts" onclick="event.stopPropagation()">
+          ${turboHTML(it.id)}
           <button class="dup-btn" title="Duplicar este conteúdo" onclick="dupItem(${it.id})">⧉ duplicar</button>
           <button class="del-btn" onclick="delItem(${it.id})">${ph('x')}remover</button>
         </div>
@@ -1171,6 +1223,7 @@ function atualizarStats() {
 // status: clicar abre as opções; clicar de novo no status atual desmarca (setStatus).
 // Ícones: Phosphor (regular, licença MIT), embutidos.
 const PH = {
+  'rocket-launch':'M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z',
   'flag':'M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z',
   'lightbulb':'M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z',
   'caret-down':'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
@@ -1285,7 +1338,7 @@ function renderCards() {
           <span class="cc-cab-tit">${esc(it.titulo)||'(sem titulo)'}</span>
           ${it.campanha ? `<span class="cc-cab-camp">${pillCampanha(it)}</span>` : ''}
         </div>
-        <div class="cc-cab-dir">${selo}<span class="cc-cab-chev">${ph('caret-down')}</span></div>
+        <div class="cc-cab-dir">${turboHTML(it.id)}${selo}<span class="cc-cab-chev">${ph('caret-down')}</span></div>
       </div>`;
       hc += `<div class="cc-corpo">`;
 
@@ -1459,6 +1512,7 @@ window.exportarWhatsApp = function() {
 // para o Firestore autenticar a leitura. Carrega uma única vez.
 let _carregou = false;
 onAuthStateChanged(auth, (user) => {
+  if (user) ouvirTurbo();
   if (!_carregou) { _carregou = true; carregarDoFirebase(); }
   // Leu antes de o login resolver e falhou: com a sessão pronta, tenta de novo.
   else if (user && leituraFalhou) carregarDoFirebase();

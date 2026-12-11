@@ -1700,6 +1700,9 @@ span.tr-cancel{cursor:default}
 .lista-cards .card-corpo{display:contents}
 .lista-cards .card-campo{width:52px;aspect-ratio:1;border-radius:14px}
 .lista-cards .card-campo > img:not(.card-arte){width:32px;height:32px}
+.lista-cards .card-campo.com-arte{background:var(--sup-2)}
+.lista-cards .card-campo .card-arte{position:static;width:auto;height:auto;max-width:44px;max-height:44px;border-radius:5px;box-shadow:0 1px 3px rgba(33,30,24,.18)}
+.lista-cards .card-data .turbo{margin-left:6px} .lista-cards .card-data .turbo > span{display:none}
 .lista-cards .card-campo .selo,.lista-cards .paginas,.lista-cards .card-play{display:none}
 .lista-cards .card-tit{min-height:0;font-size:14.5px}
 .lista-cards .card-pe{margin:0;padding:0;gap:18px}
@@ -1747,6 +1750,7 @@ span.tr-cancel{cursor:default}
   .card-tit{font-size:14.5px}
   .lista-cards .card{grid-template-columns:44px minmax(0,1fr) auto;padding-right:12px}
   .lista-cards .card-campo{width:44px}
+  .lista-cards .card-campo .card-arte{max-width:38px;max-height:38px}
   .lista-cards .card-data,.lista-cards .card-pe .etiqueta{display:none}
   .contagem{order:1}
   .ferr .seg{order:2;margin-left:auto}
@@ -1850,6 +1854,22 @@ span.tr-cancel{cursor:default}
 @media (max-width:440px){ .como-grade{gap:28px 18px} .como-tile{width:64px;height:64px} .como-tile img{width:44px;height:44px} .como-item h3{font-size:1.125rem} }
 @media (max-width:330px){ .como-grade{grid-template-columns:1fr} }
 @media(max-width:620px){ .hero{min-height:560px;border-radius:24px} .auth-screen{padding-bottom:40px} }
+/* ── pente fino (09/12): turbinar, sprint em descanso, Base em estrutura ── */
+.turbo{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 10px;border-radius:var(--r-full);background:var(--terra-50);color:var(--terra-700);font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
+.turbo .ph{width:14px;height:14px;margin:0;flex:none}
+.card-data .turbo,.pm-tit .turbo{min-height:20px;margin-left:8px;padding:0 8px;font-size:11.5px;vertical-align:middle}
+.turbo.so-ico{min-height:0;margin-left:6px;padding:0;background:none;vertical-align:-2px} .turbo.so-ico > span{display:none}
+.sp-descanso{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+.sp-descanso > .ph{width:20px;height:20px;margin:0;color:var(--texto-3)}
+.sp-desc-txt{flex:1;min-width:180px;display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--texto-2)} .sp-desc-txt b{font-size:14.5px;font-weight:620;color:var(--texto)}
+.dv-grupo{padding:10px 0;border-top:1px solid var(--linha)} .dv-grupo:first-of-type{border-top:0;padding-top:4px}
+.dv-blk-l + .dv-grupo{border-top:0;padding-top:4px}
+.dv-grupo b{display:block;margin-bottom:7px;font-size:14px;font-weight:620;color:var(--texto)} .dv-grupo p{margin:0;font-size:13.5px;line-height:1.5;color:var(--texto)}
+.dv-num,.dv-metas{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.45;color:var(--texto)}
+.dv-num{counter-reset:n;display:grid;gap:8px} .dv-num li{counter-increment:n;display:flex;align-items:center;gap:11px}
+.dv-num li::before{content:counter(n);display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:9px;background:var(--z-teal-light);color:var(--z-teal);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.dv-metas li{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--linha)} .dv-metas li:first-child{border-top:0;padding-top:2px}
+.dv-metas b{flex:none;min-width:66px;font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acao)}
 /* ── ícones Phosphor no lugar dos emojis de interface ── */
 /* ícone antes do texto ganha um respiro; nos lugares que são só ícone, não */
 .ph:first-child{margin-inline-end:.38em}
@@ -1857,7 +1877,7 @@ span.tr-cancel{cursor:default}
 .save-bar-ico .ph,.dz-erro-ico .ph,.mac-cyc-chev .ph,.pd-chev .ph,.ata-chev .ph,.atas-chev .ph,.dv-q-chev .ph,.cc-chevron .ph,.pd-go .ph,
 .dv-mat-arrow .ph,.dv-rede-seta .ph,.dv-rede-ico .ph,.ideia-tipo .ph,.feed-ico .ph,.tr-box .ph,.abrir-eng .ph,.za-fab .ph,.za-close .ph,.za-send .ph,
 .busca-x .ph,.dz-del .ph,.tb-x .ph,.col-x .ph,.rt-w-x .ph,.mx-del .ph,.dz-erro-x .ph,.fmtb .ph,.plan-newtab .ph,.ciclo-del .ph,.avatar-btn .ph,.cc-date span .ph,
-.sp-chegada b .ph,.abrir-link .ph,.av-op .ph,.tm-op .ph,.trilha .ph,.tr-cancel .ph,.modo-eng .ph{margin-inline-end:0}
+.peca-seta .ph,.sp-seta .ph,.bt-ed:not(.txt) > .ph:only-child,.sp-chegada b .ph,.abrir-link .ph,.av-op .ph,.tm-op .ph,.trilha .ph,.tr-cancel .ph,.modo-eng .ph{margin-inline-end:0}
 .abrir-link .ph,.av-op .ph,.modo-eng .ph{margin:0}
 .mac-destaque-cta .ph,.camp-cta .ph{margin:0 0 0 .3em}
 .pd-ico,.atas-ico,.camp-ico,.mac-destaque-ico,.dv-q-ico,.dv-mat-ico,.feed-abrir-ico{color:var(--acao)}
@@ -2094,6 +2114,8 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
 .conv-msg.gabi .quem{color:var(--gabi)} .conv-msg.vitor .quem{color:var(--vitor)} .conv-msg.bonina .quem{color:var(--bonina)}
 .conv-msg time{font-weight:500;color:var(--texto-3)}
 .conv-slide{display:inline-flex;align-items:center;gap:4px;min-height:24px;margin-left:auto;padding:0 9px;border:0;border-radius:var(--r-full);background:var(--sup-2);font:inherit;font-size:12px;font-weight:600;color:var(--texto);cursor:pointer}
+.conv-alvos{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto;font-size:12px;font-weight:600;color:var(--texto-2)}
+.conv-alvos > .ph{width:14px;height:14px;margin:0} .conv-alvos .conv-slide{margin-left:0;min-width:24px;justify-content:center}
 .conv-slide:hover{background:var(--linha)} .conv-slide.fora{cursor:default;color:var(--texto-3)}
 .conv-slide .ph{width:14px;height:14px}
 .conv-msg .acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -2526,6 +2548,50 @@ function baseRico(path){
   const f = getByPath(estado, path + 'Fmt');
   if (f) { try { const j = JSON.parse(f); if (j && j.type === 'doc' && qNorm(textoDoQuadro(j)) === qNorm(t)) return `<div class="dv-rico">${leituraHTML(j, [])}</div>`; } catch (e) {} }
   return esc(t);
+}
+
+// ── Leitura em estrutura (pente fino, 09/12) ─────────────────────────────────
+// O texto no banco é o mesmo; aqui ele só ganha desenho: "Grupo: a, b e c" vira nome +
+// etiquetas, uma linha por objetivo vira lista numerada, e meta com número ganha destaque.
+// Linha fora do padrão sai como texto; campo com formatação do editor sai como foi formatado.
+function linhasSimples(path){
+  const t = String(getByPath(estado, path) || ''); if (!t.trim()) return null;
+  const f = String(getByPath(estado, path + 'Fmt') || '');
+  if (f && baseRico(path).startsWith('<div class="dv-rico"') && /"marks":\[\{|"type":"(?!doc"|paragraph"|text"|hardBreak")/.test(f)) return null;
+  return t.split(/\n+/).map(s => s.trim()).filter(Boolean);
+}
+const semPonto = (s) => s.replace(/\.$/, '');
+const numerada = (ls) => `<ol class="dv-num">${ls.map(l => `<li><span>${esc(semPonto(l))}</span></li>`).join('')}</ol>`;
+function gruposBase(path){
+  const ls = linhasSimples(path); if (!ls) return '';
+  let achou = false;
+  const html = ls.map(l => {
+    const m = l.match(/^([^:]{2,60}):\s+(.+)$/);
+    const partes = m && m[2].includes(',') ? semPonto(m[2]).split(/,\s*(?:e\s+)?|\s+e\s+(?=[^,]*$)/).map(s => s.trim()).filter(Boolean) : [];
+    if (partes.length < 2 || partes.some(x => x.length > 45)) return `<div class="dv-grupo"><p>${esc(l)}</p></div>`;
+    achou = true;
+    return `<div class="dv-grupo"><b>${esc(m[1])}</b><div class="dv-pills">${partes.map(x => `<span class="doc-pill">${esc(x)}</span>`).join(' ')}</div></div>`;
+  }).join('');
+  return achou ? html : '';
+}
+function listaBase(path){ const ls = linhasSimples(path); return ls && ls.length > 1 ? numerada(ls) : ''; }
+function metasBase(path){
+  const ls = linhasSimples(path); if (!ls) return '';
+  const N = '(\\d+(?:[.,]\\d+)?\\s*%?)', ART = '(?:(?:as?|os?|nas?|nos?|em)\\s+)?';
+  const sobe = new RegExp('^(?:aumentar|crescer|ampliar|elevar|subir)\\s+(?:em\\s+)?' + N + '\\s+' + ART + '(.+)$', 'i');
+  const desce = new RegExp('^(?:reduzir|diminuir|baixar)\\s+(?:em\\s+)?' + N + '\\s+' + ART + '(.+)$', 'i');
+  const gera = new RegExp('^(?:gerar|fechar|conseguir|ter|conquistar|alcançar|atingir)\\s+(ao menos\\s+|pelo menos\\s+|no mínimo\\s+)?' + N + '\\s+(.+)$', 'i');
+  let achou = false;
+  const html = ls.map(l => {
+    let m, n = '', t = '';
+    if ((m = l.match(sobe))) { n = '+' + m[1].trim(); t = m[2]; }
+    else if ((m = l.match(desce))) { n = '−' + m[1].trim(); t = m[2]; }
+    else if ((m = l.match(gera))) { n = m[2].trim() + (m[1] ? '+' : ''); t = m[3]; }   // "ao menos 2" → 2+
+    if (!n) return `<li class="solta"><span>${esc(semPonto(l))}</span></li>`;
+    achou = true;
+    return `<li title="${esc(l)}"><b>${esc(n)}</b> <span>${esc(semPonto(t))}</span></li>`;
+  }).join('');
+  return achou ? `<ul class="dv-metas">${html}</ul>` : ls.length > 1 ? numerada(ls) : '';
 }
 
 // ── FIELD HELPER ─────────────────────────────────────────────────────────────
@@ -3847,6 +3913,7 @@ function buildDocView() {
   // campo de texto corrido: a versão formatada, se houver
   const blkR = (l, path) => { const h = baseRico(path); return h ? `<div class="dv-blk"><div class="dv-blk-l">${l}</div>
 <div class="dv-blk-v">${h}</div></div>` : ''; };
+  const blkE = (l, path, faz) => { const x = faz(path); return x ? `<div class="dv-blk"><div class="dv-blk-l">${l}</div>${x}</div>` : blkR(l, path); };
   const empLinhas = [
     emp.responsavel && `${emp.responsavel}${emp.cargo ? ' · ' + emp.cargo : ''}`,
     emp.email, emp.whatsapp || emp.telefone, emp.site, emp.endereco, emp.cnpj && 'CNPJ ' + emp.cnpj
@@ -3901,15 +3968,15 @@ function buildDocView() {
       </div>
       <div class="dv-card">
         <div class="dv-card-t">${ph('users')}Público-Alvo</div>
-        ${blkR('Quem é', 'publicoAlvo.descricao') || '<div class="dv-blk-v">—</div>'}
+        ${blkE('Quem é', 'publicoAlvo.descricao', gruposBase) || '<div class="dv-blk-v">—</div>'}
         ${blkR('Pergunta que a marca responde', 'publicoAlvo.perguntaChave')}
         ${blkR('O que esse público precisa saber', 'publicoAlvo.oQuePrecisaSaber')}
         ${blkR('Jornada até virar cliente', 'publicoAlvo.jornada')}
       </div>
       <div class="dv-card">
         <div class="dv-card-t">${ph('flag')}Objetivos</div>
-        ${blkR('Objetivo dos próximos 6 meses', 'objetivos.objetivo6m') || '<div class="dv-blk-v">—</div>'}
-        ${blkR('Como medir o sucesso', 'objetivos.metrica')}
+        ${blkE('Próximos 6 meses', 'objetivos.objetivo6m', listaBase) || '<div class="dv-blk-v">—</div>'}
+        ${blkE('Como medir o sucesso', 'objetivos.metrica', metasBase)}
         ${blkR('Eventos e datas à frente', 'objetivos.eventosProximos')}
         ${blkR('O que seria um fracasso', 'objetivos.fracasso')}
       </div>
@@ -4204,9 +4271,15 @@ function renderSprint(){
   if (sprintEd) { renderSprintEd(); return; }
   const lista = sprintsTodos();
   if (!asstCache.carregado) { wrap.innerHTML = ''; return; }
-  if (!lista.length) {
-    wrap.innerHTML = ROLE === 'editor' ? `<div class="sp-panel"><div class="sp-head sp-vazio"><span class="sp-t">${ph('flag-checkered')}Sprint</span>
-      <span class="sp-mini">Nenhum sprint ainda.</span><button type="button" class="btn-mini" onclick="event.stopPropagation();novoSprint()">${ph('calendar-plus')}Novo sprint</button></div></div>` : '';
+  const correndo = sprintCorrendo(lista);
+  // Sem sprint em andamento (nenhum, ou o último já acabou): a caixa de descanso. O que
+  // acabou só abre quando alguém pede ("Ver o último").
+  if (!correndo && !(sprintVer && lista.some(s => s.id === sprintVer.id))) {
+    const u = lista[lista.length - 1];
+    wrap.innerHTML = `<div class="sp-panel sp-descanso">${ph('flag-checkered')}<div class="sp-desc-txt"><b>Nenhum sprint em andamento</b>
+      ${u ? `<span>O último foi de ${fmtDiaMes(u.inicio)} a ${fmtDiaMes(u.fim)}</span>` : ''}</div>
+      ${u ? `<button type="button" class="btn-mini" onclick="verUltimoSprint()">Ver o último</button>` : ''}
+      ${ROLE === 'editor' ? `<button type="button" class="btn-mini ok" onclick="novoSprint()">${ph('calendar-plus')}Novo sprint</button>` : ''}</div>`;
     return;
   }
   const atual = sprintDeAgora(lista);
@@ -4235,7 +4308,7 @@ function renderSprint(){
       <span class="sp-t">${titulo}</span>${resumo}<span class="pd-chev">${ph('caret-right')}</span></div></div>`;
     return;
   }
-  const trilha = sem.map((w, i) => `<button type="button" class="sp-sem${i < iAgora && sp === atual ? ' passou' : ''}${i === iAgora && sp === atual ? ' agora' : ''}${i === ia ? ' vendo' : ''}"
+  const trilha = sem.map((w, i) => `<button type="button" class="sp-sem${i < iAgora && sp === atual && correndo ? ' passou' : ''}${i === iAgora && sp === atual && correndo ? ' agora' : ''}${i === ia ? ' vendo' : ''}"
       onclick="verSemana('${esc(sp.id)}',${i})" aria-pressed="${i === ia}" title="Ver a semana ${esc(w.nome)}"><b>${esc(w.nome)}</b><span>${fmtDiaMes(w.inicio)}</span></button>`).join('')
     + `<div class="sp-sem sp-chegada"><b>${ph('flag-checkered')}</b><span>${fmtDiaMes(sp.chegada || sp.fim)}</span></div>`;
   const notas = (x) => {
@@ -4270,7 +4343,6 @@ function renderSprint(){
       ${p.pend ? `<div class="sp-atras">${ph('arrow-u-up-left')}${p.pend} ainda de semanas anteriores: ${p.atras.map(x => esc(x.t.rotulo || '')).join(' · ')}</div>` : ''}
     </div>`;
   }).join('');
-  const correndo = sprintCorrendo(lista);
   const acoes = ROLE !== 'editor' ? '' : `<div class="sp-acoes">
       ${!sp.legado ? `<button type="button" class="btn-mini" onclick="editarSprint('${esc(sp.id)}')">${ph('pencil-simple')}Editar sprint</button>` : ''}
       <button type="button" class="btn-mini" onclick="novoSprint()" ${correndo ? `disabled title="Um sprint por vez: “${esc(correndo.nome)}” vai até ${fmtDiaMes(correndo.fim)}"` : ''}>${ph('calendar-plus')}Novo sprint</button>
@@ -4279,10 +4351,10 @@ function renderSprint(){
   const troca = lista.length > 1 ? `<span class="sp-troca" onclick="event.stopPropagation()">
       <button type="button" class="sp-seta" ${iSp <= 0 ? 'disabled' : ''} aria-label="Sprint anterior" onclick="verSprint(${iSp - 1})">${ph('caret-left')}</button>
       <button type="button" class="sp-seta" ${iSp >= lista.length - 1 ? 'disabled' : ''} aria-label="Próximo sprint" onclick="verSprint(${iSp + 1})">${ph('caret-right')}</button></span>` : '';
-  const voltaAgora = (sp !== atual || ia !== iAgora) ? `<button type="button" class="sp-agora" onclick="event.stopPropagation();verSemana(null)">Voltar para esta semana</button>` : '';
+  const voltaAgora = !correndo ? `<button type="button" class="sp-agora" onclick="event.stopPropagation();verSemana(null)">Fechar</button>` : (sp !== atual || ia !== iAgora) ? `<button type="button" class="sp-agora" onclick="event.stopPropagation();verSemana(null)">Voltar para esta semana</button>` : '';
   wrap.innerHTML = `<div class="sp-panel aberto">
     <div class="sp-head" onclick="toggleSprint()" role="button" tabindex="0"><span class="sp-t">${titulo}</span>${troca}${voltaAgora}
-      ${faltam != null && sp === atual ? `<span class="sp-faltam">${faltam > 0 ? `faltam ${faltam} dias para a chegada` : 'chegada'}</span>` : ''}<span class="pd-chev">${ph('caret-down')}</span></div>
+      ${faltam != null && sp === atual ? `<span class="sp-faltam">${faltam > 1 ? `faltam ${faltam} dias para a chegada` : faltam === 1 ? 'falta 1 dia para a chegada' : correndo ? 'chegada' : 'encerrado'}</span>` : ''}<span class="pd-chev">${ph('caret-down')}</span></div>
     ${sp.nota ? `<div class="sp-nota">${esc(sp.nota)}</div>` : ''}
     <div class="sp-trilha">${trilha}</div>
     <div class="sp-pistas">${pistas}</div>
@@ -4291,6 +4363,7 @@ function renderSprint(){
   </div>`;
 }
 window.verSemana = function(id, i){ sprintVer = id == null ? null : { id, semana: i }; renderSprint(); };
+window.verUltimoSprint = function(){ const l = sprintsTodos(), u = l[l.length - 1]; if (!u) return; sprintVer = { id: u.id, semana: null }; sprintAberto = true; renderSprint(); };
 window.verSprint = function(i){ const l = sprintsTodos(); const sp = l[i]; if (!sp) return; sprintVer = { id: sp.id, semana: sp === sprintDeAgora(l) ? null : 0 }; renderSprint(); };
 
 // ── Gravação do sprint: por transação, só a `lista` ─────────────────────────────
@@ -4838,8 +4911,8 @@ window.setSubMode = function(m) {
 // assim nada some sem aviso.
 function mesDoItem(it) { const m = String((it && it.data) || '').match(/^(\d{1,2})\/(\d{1,2})/); return m ? +m[2] : 0; }
 let buscaFiltro = '';
-const fCiclo = { formato:new Set(), campanha:new Set(), etapa:new Set(), mes:new Set() };
-let filtrosAbertos = new Set(['formato']);   // grupos de filtro abertos no painel
+const fCiclo = { formato:new Set(), campanha:new Set(), etapa:new Set(), mes:new Set(), turbinar:new Set() };
+let filtrosAbertos = new Set();   // grupos de filtro abertos no painel (todos começam fechados)
 let pecaAberta = null;     // id do conteúdo aberto no lugar da grade (Copy / Conteúdos)
 let pecaPendente = null;   // link direto (campanha, feed, assistente): abre esta peça quando o ciclo montar
 let gradePronta = null;    // docId cuja grade já chegou do banco (antes disso a árvore diz "Carregando…")
@@ -4927,6 +5000,8 @@ const GRUPOS_F = [
     ordem: (a, b) => ((a === '-') - (b === '-')) || nomeCampanha(a).localeCompare(nomeCampanha(b), 'pt') },
   { k:'etapa', nome:'Etapa', de: it => etapaDe(it), rot: v => ((ROT_ETAPA[tabAtivo] || []).find(x => x[0] === v) || [v, v])[1],
     ordem: (a, b) => { const l = (ROT_ETAPA[tabAtivo] || []).map(x => x[0]); return l.indexOf(a) - l.indexOf(b); } },
+  { k:'turbinar', nome:'Turbinar', de: it => (tabAtivo === 'plan' ? it.turbinar : desDe(it.id).turbinar) ? 'sim' : 'nao', rot: v => v === 'sim' ? 'Para turbinar' : 'Sem a marca',
+    ordem: (a, b) => (a === 'nao') - (b === 'nao') },
   { k:'mes', nome:'Mês', de: it => String(mesDoItem(it)), rot: v => capitalizar(MESES_NOMES[+v - 1] || v), ordem: (a, b) => +a - +b },
 ];
 function passaGrupos(it){
@@ -4990,6 +5065,7 @@ function filtrosHTML(c){
     base.forEach(it => { if (g.k === 'mes' && !mesDoItem(it)) return; const v = g.de(it); cont.set(v, (cont.get(v) || 0) + 1); });
     fCiclo[g.k].forEach(v => { if (!cont.has(v)) cont.set(v, 0); });
     if (g.k === 'campanha' && ![...cont.keys()].some(v => v !== '-')) return '';   // ciclo sem campanha: o filtro não ajuda
+    if (g.k === 'turbinar' && !cont.has('sim')) return '';                           // nada marcado ainda
     if (g.k === 'mes' && cont.size < 2) return '';                                   // nem num ciclo de um mês só
     if (!cont.size) return '';
     const n = fCiclo[g.k].size;
@@ -5235,10 +5311,12 @@ window.setVista = function(v){
   if (document.startViewTransition && !semMovimento.matches) document.startViewTransition(desenharGrade); else desenharGrade();
 };
 // Miniatura da capa no próprio Cloudinary (16:10 — a arte cheia tem ~1 MB). Vídeo: o 1º quadro.
-function capaThumb(m){
+// inteira: sem corte, para o quadradinho da Lista; na Grade a capa é uma faixa.
+function capaThumb(m, inteira){
   let u = String((m && m.url) || ''); const at = u.indexOf('/upload/');
   if (at < 0) return u;
-  const tr = m.type === 'video' ? 'so_0,c_fill,w_480,h_300,q_auto' : 'c_fill,g_auto,w_480,h_300,q_auto,f_auto';
+  const tr = inteira ? (m.type === 'video' ? 'so_0,c_limit,w_160,h_160,q_auto' : 'c_limit,w_160,h_160,q_auto,f_auto')
+    : m.type === 'video' ? 'so_0,c_fill,w_480,h_300,q_auto' : 'c_fill,g_auto,w_480,h_300,q_auto,f_auto';
   u = u.slice(0, at + 8) + tr + '/' + u.slice(at + 8);
   return m.type === 'video' ? u.replace(/\.[a-z0-9]+(\?.*)?$/i, '.jpg') : u;
 }
@@ -5259,6 +5337,8 @@ function miniTrilhaHTML(id){
   const rot = `Andamento: ${feitas} de ${ks.length} etapas` + (aj >= 0 ? `; atenção em ${ETAPA[ETAPAS_TODAS[aj]].nome.toLowerCase()}` : '');
   return `<span class="mini" role="img" aria-label="${rot}" title="${rot}">${ks.map(k => `<i${k ? ` class="${k}"` : ''}></i>`).join('')}</span>`;
 }
+// "Turbinar": marcado no Planejamento (Vitor e Gabi); aqui só aparece.
+function turboHTML(id, cls){ return desDe(id).turbinar ? `<span class="turbo${cls ? ' ' + cls : ''}" title="Marcado para turbinar">${ph('rocket-launch')}<span>Turbinar</span></span>` : ''; }
 function cardCicloHTML(it){
   const id = +it.id, f = fmtInfo(it.formato), area = tabAtivo === 'design' ? 'design' : 'copy';
   const mid = desMidias(desDe(id)), capa = mid[0];
@@ -5266,7 +5346,7 @@ function cardCicloHTML(it){
   const c = copyDe(id), nAj = area === 'copy' ? ajustesAbertos(c) : abertosNaArte(desDe(id));
   const cancel = c.statusGabi === 'cancelado';
   const campo = capa
-    ? `<div class="card-campo com-arte"><img class="card-arte" loading="lazy" decoding="async" src="${esc(capaThumb(capa))}" alt="">${capa.type === 'video' ? `<span class="card-play" aria-hidden="true">${ph('play')}</span>` : ''}<span class="selo" title="${esc(it.formato || '')}">${img3d(f.k, 22)}</span>${mid.length > 1 ? `<span class="paginas">1/${mid.length}</span>` : ''}</div>`
+    ? `<div class="card-campo com-arte"><img class="card-arte" loading="lazy" decoding="async" src="${esc(capaThumb(capa, vistaCiclo === 'lista'))}" alt="">${capa.type === 'video' ? `<span class="card-play" aria-hidden="true">${ph('play')}</span>` : ''}<span class="selo" title="${esc(it.formato || '')}">${img3d(f.k, 22)}</span>${mid.length > 1 ? `<span class="paginas">1/${mid.length}</span>` : ''}</div>`
     : `<div class="card-campo" style="--campo:${f.campo}"><span class="grao" aria-hidden="true"></span>${img3d(f.k, 84)}</div>`;
   const etq = it.campanha ? `${ph('flag')}<span title="Campanha: ${esc(nomeCampanha(it.campanha))}">${esc(nomeCampanha(it.campanha))}</span>` : `${ph('file-text')}<span>${esc(it.formato || 'Sem formato')}</span>`;
   const dia = diaSemana(it);
@@ -5274,7 +5354,7 @@ function cardCicloHTML(it){
       aria-label="${esc(titulo)}${it.formato ? ', ' + esc(it.formato) : ''}, ${esc(it.data || 'sem data')}${cancel ? ', cancelado' : ''}" onclick="abrirPeca(${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirPeca(${id})}">
     ${campo}
     <div class="card-corpo">
-      <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}</span>
+      <span class="card-data">${esc(it.data || 'sem data')}${dia ? ' · ' + dia : ''}${cancel ? ' · cancelado' : ''}${turboHTML(id)}</span>
       <h3 class="card-tit">${esc(titulo)}</h3>
       <div class="card-pe"><span class="etiqueta">${etq}</span>${nAj ? `<span class="card-aj" title="${area === 'copy' ? nAj + ' pedido(s) em aberto nos textos' : nAj + ' comentário(s) em aberto na arte'}">${ph(area === 'copy' ? 'pencil-simple' : 'chat-circle-text')}${nAj}</span>` : ''}${miniTrilhaHTML(id)}</div>
     </div>
@@ -5379,7 +5459,7 @@ function enviarFiltroPlan(){
   const f = planIframe(); if (!f || !f.contentWindow) return;
   try {
     f.contentWindow.postMessage({ tipo:'zelo:filtro', formato:[...fCiclo.formato], campanha:[...fCiclo.campanha], etapa:[...fCiclo.etapa],
-      mes:[...fCiclo.mes].map(Number), busca: buscaFiltro }, location.origin);
+      mes:[...fCiclo.mes].map(Number), turbinar:[...fCiclo.turbinar], busca: buscaFiltro }, location.origin);
     planFiltroEnviado = true;
   } catch (e) {}
 }
@@ -5742,6 +5822,7 @@ function gravacaoBloqueada(oque) {
 // campo a campo pelo salvamento de sempre (gravarPecas):
 //   producaoArte  '' | 'producao' | 'preciso'   (Bonina; "arte enviada" é automático)
 //   publicado     '' | 'agendado' | 'publicado' (Vitor, à mão até o robô do Instagram)
+//   turbinar      true | false                  (Vitor e Gabi, pelo planejador)
 //   alerta1…6     { quem, por, em, texto }      o "!" que qualquer pessoa marca
 // E, na peça de COPY, statusAntesDeCancelar: a decisão que havia antes do "Cancelar",
 // devolvida quando o cancelamento é desfeito.
@@ -5977,13 +6058,14 @@ function caixaEtapa(id, n, ro){
     ? `<span class="tr-cx" title="${esc(tit)}" role="img" aria-label="${esc(tit)}">${dentro}</span>`
     : `<button type="button" class="tr-cx" title="${esc(tit)}" aria-label="${esc(tit)}" aria-haspopup="menu" onclick="abrirTrilhaMenu(event,${+id},${n})">${dentro}</button>`;
 }
-// ro: só leitura (Métricas). O "Cancelar" fica à parte, ao lado da trilha.
+// ro: só leitura (Métricas). Desde 09/12 não se cancela mais conteúdo (troca-se direto no
+// planejamento); se algum estiver cancelado, o botão aparece só para desfazer.
 function trilhaHTML(id, etapas, ro){
   const cancelado = copyDe(id).statusGabi === 'cancelado';
   let cancel = '';
-  if (!ro && podeValidarCopy()) {
-    cancel = `<button type="button" class="tr-cancel${cancelado ? ' on' : ''}" onclick="trilhaCancelar(${+id})"
-      title="${cancelado ? 'Conteúdo cancelado — clique para desfazer' : 'Cancelar este conteúdo'}">${ph('prohibit')}<span>${cancelado ? 'Cancelado' : 'Cancelar'}</span></button>`;
+  if (cancelado && !ro && podeValidarCopy()) {
+    cancel = `<button type="button" class="tr-cancel on" onclick="trilhaCancelar(${+id})"
+      title="Conteúdo cancelado — clique para desfazer">${ph('prohibit')}<span>Cancelado</span></button>`;
   } else if (cancelado) {
     cancel = `<span class="tr-cancel on">${ph('prohibit')}<span>Cancelado</span></span>`;
   }
@@ -6017,7 +6099,6 @@ function trilhaMenuHTML(id, n){
       `<button type="button" role="menuitemradio" aria-checked="${k === v}" class="tm-op${k === v ? ' on' : ''}" onclick="trilhaMarcar(${+id},${n},'${k}')"
         ${k === v ? 'aria-description="clique de novo para desmarcar"' : ''}><span class="tr-box ${o[2]}">${ph(o[1])}</span>${o[0]}${k === v ? `<span class="tm-ok">${ph('check')}</span>` : ''}</button>`).join('');
     if (n === 4) h += `<div class="tm-nota">“Arte enviada” marca sozinha quando a arte sobe.</div>`;
-    if (n === 3) h += `<div class="tm-nota">Cancelar o conteúdo é o botão ao lado da trilha.</div>`;
     if (n === 1) h += `<div class="tm-nota">O motivo de ajuste, bloqueio ou redirecionamento se escreve no planejamento.
       <a href="#" onclick="abrirPlanDoCiclo();return false">Abrir o planejamento</a></div>`;
   } else {
@@ -6643,7 +6724,7 @@ function cardInnerHTML(it, c) {
         <div class="cc-tags">
           ${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}
           ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}
-          ${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}
+          ${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}${turboHTML(it.id)}
         </div>
         ${rodadaHTML(c, RODADA_COPY)}
       </div>
@@ -9097,8 +9178,13 @@ function mostrarErroUpload(id, msg){
 // O campo antigo (comentarioDesign) aparece como a primeira mensagem e não é mais escrito.
 const verResolvidosArte = new Set();
 function chaveRasc(id){ return 'zelo:rasc-arte:' + (copyCiclo || '') + ':' + id; }
-function lerRasc(id){ try { return JSON.parse(localStorage.getItem(chaveRasc(id)) || '{}') || {}; } catch (e) { return {}; } }
-function guardarRasc(id, r){ try { if (r && ((r.texto || '').trim() || r.slide != null)) localStorage.setItem(chaveRasc(id), JSON.stringify(r)); else localStorage.removeItem(chaveRasc(id)); } catch (e) {} }
+function lerRasc(id){
+  let r = {}; try { r = JSON.parse(localStorage.getItem(chaveRasc(id)) || '{}') || {}; } catch (e) {}
+  if (!Array.isArray(r.slides)) r.slides = r.slide != null ? [r.slide] : [];   // rascunho de antes: um slide só
+  delete r.slide;
+  return r;
+}
+function guardarRasc(id, r){ try { if (r && ((r.texto || '').trim() || (r.slides || []).length)) localStorage.setItem(chaveRasc(id), JSON.stringify(r)); else localStorage.removeItem(chaveRasc(id)); } catch (e) {} }
 const antigoNaArte = (d) => String((d && d.comentarioDesign) || '').trim();
 const msgsArte = (d) => Object.values((d && d.baloes) || {}).filter(b => b && b.id && b.tipo === 'comentario').sort((a, b) => (a.ts || 0) - (b.ts || 0));
 // Em aberto, para o selo do card. O comentário antigo de uma arte já aprovada não conta.
@@ -9107,16 +9193,17 @@ function abertosNaArte(d){
 }
 // "Comentário seu": o campo antigo não guardava autor; só a Gabi e o Vitor escreviam nele.
 function comenteiNaArte(d){ return msgsArte(d).some(b => !b.resolvido && b.autor === quemSou()) || (!ehVisualizador() && !!antigoNaArte(d) && !d.comentarioResolvido); }
-function slideDaMsg(d, b){
-  if (b.slide == null) return -1;
-  const m = desMidias(d);
-  return b.midia ? m.findIndex(x => x.publicId === b.midia) : (b.slide < m.length ? b.slide : -1);
+// Os slides apontados: `alvos` [{ slide, midia }]; mensagens do começo do 3b têm um só, em
+// `slide`/`midia` (que continuam gravados, com o primeiro, para abas antigas).
+function slidesDaMsg(d, b){
+  const m = desMidias(d), alvos = Array.isArray(b.alvos) && b.alvos.length ? b.alvos : b.slide != null ? [{ slide: b.slide, midia: b.midia }] : [];
+  return alvos.map(a => ({ de: +a.slide, i: a.midia ? m.findIndex(x => x.publicId === a.midia) : (a.slide < m.length ? +a.slide : -1) }));
 }
 function msgArteHTML(id, d, b){
-  const bid = esc(b.id), i = slideDaMsg(d, b);
-  const onde = b.slide == null ? '' : i >= 0
-    ? `<button type="button" class="conv-slide" onclick="irParaSlide(${+id},${i})" title="Ver este slide">${ph('image')}Slide ${i + 1}</button>`
-    : `<span class="conv-slide fora">${ph('image')}Slide ${+b.slide + 1} (trocado)</span>`;
+  const bid = esc(b.id), alvos = slidesDaMsg(d, b), varios = alvos.length > 1;
+  const onde = !alvos.length ? '' : `<span class="conv-alvos">${varios ? `${ph('image')}<span>Slides</span>` : ''}${alvos.map(({ i, de }) => i >= 0
+    ? `<button type="button" class="conv-slide" onclick="irParaSlide(${+id},${i})" title="Ver o slide ${i + 1}"${varios ? ` aria-label="Ver o slide ${i + 1}"` : ''}>${varios ? i + 1 : `${ph('image')}Slide ${i + 1}`}</button>`
+    : `<span class="conv-slide fora" title="Esta arte foi trocada ou removida depois do comentário">${varios ? de + 1 : `${ph('image')}Slide ${de + 1}`} (trocado)</span>`).join('')}</span>`;
   const quando = b.ts ? `<time>${quandoRelativo(new Date(b.ts).toISOString())}</time>` : '';
   const resp = (b.respostas || []).map(x => `<div class="b-resp ${corDoAutor(x.autor)}"><b>${esc(x.autor || '')}</b> ${bTexto(x.texto)}</div>`).join('');
   const acoes = b.resolvido
@@ -9146,9 +9233,9 @@ function conversaArteHTML(id, d){
       <button type="button" class="conv-bt ok" aria-pressed="${st === 'aprovado'}" onclick="decidirArte(${+id},'aprovado')">${ph('check-circle')}${st === 'aprovado' ? 'Aprovada' : 'Aprovar a arte'}</button>
       <button type="button" class="conv-bt aj" aria-pressed="${st === 'ajustes_necessarios'}" onclick="decidirArte(${+id},'ajustes_necessarios')">${ph('warning')}${st === 'ajustes_necessarios' ? 'Ajuste pedido' : 'Pedir ajuste'}</button></div>` : '';
   const selo = st ? `<span class="conv-st ${st === 'aprovado' ? 'ok' : st === 'ajustes_necessarios' ? 'aj' : ''}">${designLabel(st)}</span>` : `<span class="conv-st">${m.length ? 'Aguardando validação' : 'Sem arte ainda'}</span>`;
-  const slides = m.length > 1 ? `<div class="conv-slides" role="group" aria-label="Sobre qual parte é o comentário"><span>Sobre</span>
-      <button type="button" class="chip" aria-pressed="${rasc.slide == null}" onclick="escolherSlideArte(${+id},null)">Peça toda</button>
-      ${m.map((_, i) => `<button type="button" class="chip" aria-pressed="${rasc.slide === i}" aria-label="Slide ${i + 1}" onclick="escolherSlideArte(${+id},${i})">${i + 1}</button>`).join('')}</div>` : '';
+  const slides = m.length > 1 ? `<div class="conv-slides" role="group" aria-label="Sobre qual parte é o comentário"><span title="Dá para escolher mais de um slide">Sobre</span>
+      <button type="button" class="chip" aria-pressed="${!rasc.slides.length}" onclick="escolherSlideArte(${+id},null)">Peça toda</button>
+      ${m.map((_, i) => `<button type="button" class="chip" aria-pressed="${rasc.slides.includes(i)}" aria-label="Slide ${i + 1}" onclick="escolherSlideArte(${+id},${i})">${i + 1}</button>`).join('')}</div>` : '';
   return `<div class="conv-cab"><h3>Validação e comentários</h3> ${selo}</div>${decisao}
     <div class="conv-lista">${lista || `<p class="conv-vazio">Nenhum comentário ${nOk ? 'em aberto' : 'ainda'}.</p>`}</div>${ver}
     <div class="conv-nova">${slides}
@@ -9173,18 +9260,21 @@ window.rascunharArte = function(id, el){
   const a = document.getElementById('conv-aviso-' + id); if (a) a.textContent = el.value.trim() ? AVISO_RASC : '';
 };
 window.escolherSlideArte = function(id, i){
-  const x = lerRasc(id); if (i == null) delete x.slide; else x.slide = i;
+  // liga e desliga: dá para apontar mais de um; "Peça toda" limpa a escolha
+  const x = lerRasc(id), tirou = x.slides.includes(i);
+  x.slides = i == null ? [] : tirou ? x.slides.filter(k => k !== i) : [...x.slides, i].sort((a, b) => a - b);
   guardarRasc(id, x); pintarConversa(id);
-  if (i != null) mostrarSlide(id, i);
+  if (i != null && !tirou) mostrarSlide(id, i);
   const t = document.getElementById('conv-txt-' + id); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
 };
 window.enviarMsgArte = function(id, redesenha){
   const x = lerRasc(id), t = document.getElementById('conv-txt-' + id), txt = ((t ? t.value : x.texto) || '').trim();
   if (!txt) { if (t) t.focus(); return false; }
   if (designFalhou) { gravacaoBloqueada('artes'); return false; }   // o texto continua no rascunho
-  const d = ensureDesign(id), md = x.slide != null ? desMidias(d)[x.slide] : null;
+  const d = ensureDesign(id), m = desMidias(d);
+  const alvos = m.length > 1 ? x.slides.filter(i => m[i]).map(i => ({ slide: i, midia: m[i].publicId || '' })) : [];
   const b = bLimpo({ id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tipo: 'comentario', autor: quemSou(), por: USER_EMAIL || ROLE,
-                     ts: Date.now(), texto: txt, resolvido: false, respostas: [], ...(md ? { slide: x.slide, midia: md.publicId || '' } : {}) });
+                     ts: Date.now(), texto: txt, resolvido: false, respostas: [], ...(alvos.length ? { ...alvos[0], alvos } : {}) });
   if (!d.baloes || typeof d.baloes !== 'object') d.baloes = {};
   d.baloes[b.id] = b;
   gravarNoBalao(id, b.id, { __novo: b }, null, 'design');
@@ -9272,7 +9362,7 @@ function designCardInner(it,d){
       <div class="cc-meta">
         ${dataDoCardHTML(it)}
         <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo||'(sem título)')}</${emPeca ? 'h2' : 'div'}>
-        <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}</div>
+        <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}${turboHTML(it.id)}</div>
         ${rodadaHTML(d, RODADA_DESIGN)}
       </div>
       <div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS)}${emPeca ? '' : openHint('Ver a arte')}</div>
@@ -9618,7 +9708,7 @@ window.addEventListener('message', (ev)=>{
     const f = planIframe(), c = ctxPainel();
     if(!f || ev.source !== f.contentWindow || !c || c.area !== 'plan' || m.docId !== c.docId) return;
     planItens = (Array.isArray(m.itens) ? m.itens : []).map(x => ({ id:+x.id, data:String(x.data||''), titulo:String(x.titulo||''),
-      formato:String(x.formato||''), pilar:String(x.pilar||''), campanha: x.campanha ? String(x.campanha) : '', etapa:String(x.etapa||'') }));
+      formato:String(x.formato||''), pilar:String(x.pilar||''), campanha: x.campanha ? String(x.campanha) : '', etapa:String(x.etapa||''), turbinar: !!x.turbinar }));
     planItensDoc = c.docId;
     pintarPainel();
     if(!planFiltroEnviado && temFiltro()) enviarFiltroPlan();
@@ -9796,7 +9886,7 @@ function baseDeComparacao(p){
   const ant=cicloAnterior(p); if(!ant) return { motivo:'Primeiro ciclo medido' };
   const rot=periodoFrase(ant.periodo), c=asstCache.carregado ? (asstCache.cycles||[]).find(x=>x.docId===cicloDocId(ant)) : null;
   if(!c) return { motivo:'' };
-  if(fCiclo.campanha.size||fCiclo.mes.size||buscaFiltro.trim()) return { motivo:'Sem comparação com este filtro' };
+  if(fCiclo.campanha.size||fCiclo.mes.size||fCiclo.turbinar.size||buscaFiltro.trim()) return { motivo:'Sem comparação com este filtro' };
   const a=agregarPosts((c.items||[]).filter(it=>!fCiclo.formato.size||fCiclo.formato.has(String(it.formato||'').trim()||'Sem formato')), c.posts);
   return a.n ? { a, cic:c.metCiclo||{}, rot } : { motivo:`Sem números de ${rot}` };
 }
@@ -9923,7 +10013,7 @@ function tabelaCicloHTML(itens){
   const linhas=com.map(it=>{
     const p=getPost(it.id), tipo=tipoPost(it), soc=tipo==='social', eng=postEng(p,tipo);
     const c=k=>num(soc?fmtMetric(p[k],'int'):'—');
-    return `<tr><td><button type="button" class="tt" onclick="abrirPm(${+it.id})" title="Ver os números deste conteúdo">${img3d(fmtInfo(it.formato).k,22)}<span><b>${esc(it.titulo||'(sem título)')}</b> <small>${esc(it.data||'sem data')} · ${esc(it.formato||'')}</small></span></button></td>${
+    return `<tr><td><button type="button" class="tt" onclick="abrirPm(${+it.id})" title="Ver os números deste conteúdo">${img3d(fmtInfo(it.formato).k,22)}<span><b>${esc(it.titulo||'(sem título)')}</b> <small>${esc(it.data||'sem data')} · ${esc(it.formato||'')}${turboHTML(it.id,'so-ico')}</small></span></button></td>${
       num(fmtMetric(postAlcance(p,tipo),'int'))}${num(tipo==='blog'?'—':fmtMetric(postInteracoes(p,tipo),'int'))}${c('curtidas')}${c('comentarios')}${c('salvamentos')}${c('compartilhamentos')}${num(tipo==='blog'||eng==null?'—':fmtMetric(eng,'pct'))}</tr>`;
   }).join('');
   return `<div class="tabela-env" tabindex="0" role="region" aria-label="Números por conteúdo"><table class="tabela">
@@ -9968,7 +10058,7 @@ function postMetricaCard(it,p){
   const id=+it.id, ab=metAbertos.has(chavePm(id));
   const cabec=`<button type="button" class="pm-cab" id="pm-cab-${id}" aria-expanded="${ab}" aria-controls="pm-corpo-${id}" onclick="alternarPm(${id})">
       ${img3d(fmtInfo(it.formato).k,30)}
-      <span class="pm-tit"><small>${esc(it.data||'--')}</small> <b>${esc(it.titulo||'(sem título)')}</b></span>
+      <span class="pm-tit"><small>${esc(it.data||'--')}${turboHTML(id)}</small> <b>${esc(it.titulo||'(sem título)')}</b></span>
       <span class="pm-res" id="pm-res-${id}">${pmResumoHTML(p,tipo)}</span> ${miniTrilhaHTML(id)}<span class="pm-seta">${ph('caret-down')}</span></button>`;
   const topo=`<div class="pm-topo"><div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''} ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div> ${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div>`;
   const inputs=campos.map(f=>{
@@ -10084,7 +10174,7 @@ function zaSincAno(c){ if(c && c.ano && c.ano!==anoAtivo) anoAtivo=c.ano; }
 const ZA_STATUS = {
   aprovado:      { plan:'aprovado',      copy:'aprovado',           design:'aprovado',            lbl:'Aprovado' },
   ajuste:        { plan:'ajuste',        copy:'revisao_necessaria', design:'ajustes_necessarios', lbl:'Ajuste / revisão' },
-  bloqueado:     { plan:'bloqueado',     copy:'cancelado',          design:null,                  lbl:'Bloqueado / cancelado' },
+  bloqueado:     { plan:'bloqueado',     copy:null,                 design:null,                  lbl:'Bloqueado' },
   redirecionado: { plan:'redirecionado', copy:null,                 design:null,                  lbl:'Redirecionado' },
 };
 const ZA_AREA_LBL = { plan:'Planejamento', copy:'Copy', design:'Conteúdos' };
