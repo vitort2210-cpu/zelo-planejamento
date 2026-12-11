@@ -2092,9 +2092,13 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
 .cmt-pop textarea{box-sizing:border-box}
 /* No toque: o botão aparece enquanto há texto selecionado, e a caixinha vira uma folha
    embaixo, acima do teclado (--teclado vem do visualViewport). */
-.sel-toque{position:fixed;left:50%;bottom:max(calc(100px + env(safe-area-inset-bottom)), calc(var(--teclado, 0px) + 12px));z-index:1250;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;
+.sel-toque{position:fixed;z-index:1250;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;
   border:0;border-radius:var(--r-full);background:var(--texto);color:var(--sup);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:var(--s-3);cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.vblock{overflow-wrap:anywhere}   /* a linha de traços da copy passava da caixa no celular */
 .sel-toque[hidden]{display:none}
+.dica-toque{display:none;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border-radius:var(--r-2);background:var(--azul-50);font-size:13.5px;line-height:1.4;color:var(--texto-2)}
+.dica-toque .ph{width:19px;height:19px;flex:none;margin:0;color:var(--azul-700)}
+@media (hover:none) and (pointer:coarse){ .dica-toque{display:flex} }
 .sel-toque .ph{width:19px;height:19px;margin:0}
 .cmt-pop.folha{position:fixed;left:16px;right:16px;bottom:calc(var(--teclado, 0px) + 12px + env(safe-area-inset-bottom));z-index:1300;box-sizing:border-box;width:auto;max-width:none;max-height:calc(100dvh - var(--teclado, 0px) - 24px);overflow:auto;padding:16px;border-radius:var(--r-card)}
 .folha .cmt-pop-t{font-size:13px;margin-bottom:8px}
@@ -5407,7 +5411,7 @@ function copyDicaHTML(){
   if (copyMode === 'valida' && podeValidarCopy()) return `<div class="copy-hint howto">
         <div class="howto-t">${ph('pen-nib')}Como pedir uma alteração — é igual ao Google Docs</div>
         <div class="howto-steps">
-          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: segure a palavra, ajuste as alças e toque em “Comentar o trecho”</span></div></div>
+          <div class="howto-step"><span class="howto-n">1</span><div><strong>Selecione com o mouse</strong> o trecho que quer mudar<span class="howto-ex">no celular: segure a palavra, arraste as pontas até pegar o trecho e toque em “Comentar ou sugerir”</span></div></div>
           <div class="howto-step"><span class="howto-n">2</span><div><strong>Comente</strong> na caixinha — ou escolha <strong>Sugestão</strong> e escreva como o trecho deve ficar</div></div>
           <div class="howto-step"><span class="howto-n">3</span><div>O trecho fica <span class="howto-mark">grifado</span> e o balão aparece ao lado; o Vitor recebe o aviso</div></div>
         </div>
@@ -6756,7 +6760,7 @@ function cardInnerHTML(it, c) {
       </div>
       <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${emPeca ? '' : openHint('Ler conteúdo completo')}</div>
     </div>
-    <div class="cc-body"><div class="peca-doc"><div class="peca-texto">${body}</div>
+    <div class="cc-body"><div class="peca-doc"><div class="peca-texto"><p class="dica-toque">${ph('chat-circle-text')}<span>Segure o dedo numa palavra do texto e arraste as pontas até pegar o trecho. Depois, ${ROLE === 'editor' ? 'comente ou direcione' : 'comente ou sugira uma troca'}.</span></p>${body}</div>
       <aside class="baloes" id="baloes-${it.id}" data-item="${it.id}" aria-label="Comentários e orientações">${baloesHTML(it.id, c)}</aside></div></div>`;
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
@@ -8595,7 +8599,15 @@ function trechoNaLeitura(avisar) {
   return b > a ? { itemId, bloco, a, b } : null;
 }
 let ponteiroToque = false;      // o último gesto foi com o dedo?
-document.addEventListener('pointerdown', (e) => { ponteiroToque = e.pointerType === 'touch'; if (!ponteiroToque) esconderSelToque(); }, true);
+// Só vale segurar (ou tocar duas vezes). O Chrome do Android seleciona a palavra num toque
+// simples, para a busca dele: essa seleção não abre o botão.
+let toqueDesde = 0, toqueCurtoEm = 0;
+const noBotaoSel = (e) => !!(e.target.closest && e.target.closest('#sel-toque'));
+document.addEventListener('pointerdown', (e) => { if (noBotaoSel(e)) return;
+  ponteiroToque = e.pointerType === 'touch'; toqueDesde = Date.now(); if (!ponteiroToque) esconderSelToque(); }, true);
+document.addEventListener('pointerup', (e) => { if (noBotaoSel(e) || e.pointerType !== 'touch') return;
+  const agora = Date.now(), curto = agora - toqueDesde < 300, duplo = curto && agora - toqueCurtoEm < 450;
+  toqueCurtoEm = curto && !duplo ? agora : 0; }, true);
 document.addEventListener('mouseup', (e) => {
   if (ponteiroToque || (e.target.closest && e.target.closest('#cmt-pop'))) return;
   if (!(e.target.closest && e.target.closest('.vblock, .quadro-host.q-ro[data-qf="copy"]'))) return;
@@ -8621,15 +8633,38 @@ function lerSelToque(){
   let b = document.getElementById('sel-toque');
   if (!b) {
     b = document.createElement('button'); b.type = 'button'; b.id = 'sel-toque'; b.className = 'sel-toque';
-    b.innerHTML = ph('chat-circle-text') + 'Comentar o trecho';
+    b.innerHTML = ph('chat-circle-text') + '<span></span>';
     b.addEventListener('pointerdown', (e) => e.preventDefault());
     b.addEventListener('mousedown', (e) => e.preventDefault());
     b.addEventListener('click', () => { const f = abrirDoToque; clearTimeout(timerSelToque); esconderSelToque(); if (!f) return; f(); window.getSelection().removeAllRanges(); });
     document.body.appendChild(b);
   }
+  b.lastChild.textContent = ROLE === 'editor' ? 'Comentar ou direcionar' : 'Comentar ou sugerir';
   b.hidden = false;
+  posicionarSelToque();
 }
-document.addEventListener('selectionchange', () => { clearTimeout(timerSelToque); timerSelToque = setTimeout(lerSelToque, 350); });
+// O botão fica junto do trecho, e nunca na faixa de baixo: é lá que o Chrome abre a busca dele
+// ao segurar uma palavra, e o site não tem como desligar isso. Embaixo do trecho sobra espaço
+// para as alças; em cima, para o menu copiar/colar do aparelho.
+function posicionarSelToque(){
+  const b = document.getElementById('sel-toque'), sel = window.getSelection();
+  if (!b || b.hidden || !sel || !sel.rangeCount || sel.isCollapsed) return;
+  const r = sel.getRangeAt(0).getBoundingClientRect();
+  if (!r.width && !r.height) return;
+  const vv = window.visualViewport, alto = vv ? vv.height + vv.offsetTop : window.innerHeight, larg = document.documentElement.clientWidth;
+  const h = b.offsetHeight, w = b.offsetWidth, teclado = parseInt(document.documentElement.style.getPropertyValue('--teclado')) || 0;
+  const piso = alto - h - (teclado ? 12 : 190), teto = 72;
+  let y = r.bottom + 34;
+  if (y > piso) y = r.top - h - 66;
+  b.style.top = Math.round(Math.max(teto, Math.min(y, piso))) + 'px';
+  b.style.left = Math.round(Math.max(16, Math.min(r.left + r.width / 2 - w / 2, larg - w - 16))) + 'px';
+}
+document.addEventListener('scroll', posicionarSelToque, { passive: true, capture: true });
+document.addEventListener('selectionchange', () => {
+  clearTimeout(timerSelToque);
+  if (ponteiroToque && Date.now() - toqueCurtoEm < 600) return esconderSelToque();
+  timerSelToque = setTimeout(lerSelToque, 350);
+});
 // Altura do teclado do celular, para a folha e o botão ficarem acima dele.
 if (window.visualViewport) {
   const medir = () => { const v = window.visualViewport, t = v.scale > 1.05 ? 0 : Math.max(0, window.innerHeight - v.height - v.offsetTop);
