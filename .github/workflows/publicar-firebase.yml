@@ -1,0 +1,28 @@
+name: Publicar no Firebase Hosting
+
+# Publica o HUB em https://hub-zelo.web.app a cada push na main.
+# FIREBASE_HOSTING_KEY: conta de serviço "publicador-hub", que só mexe na hospedagem.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monta a pasta que vai ao ar
+        run: bash .github/scripts/montar-site.sh
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_HOSTING_KEY }}
+          projectId: zelo-planejamento
+          channelId: live
