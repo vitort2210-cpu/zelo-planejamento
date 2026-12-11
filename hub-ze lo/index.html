@@ -920,6 +920,26 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
 .impc-box input[type=file]{display:block;font-size:12px;margin:8px 0}
 .impc-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .impc-actions button{padding:9px 16px;font-size:13px;border-radius:8px;font-family:inherit;font-weight:600;cursor:pointer;border:1px solid var(--z-border);background:#fff;color:var(--z-text-sec)}
+.cx-box{width:min(860px,100%)}
+.cx-lista{display:flex;flex-direction:column;gap:14px}
+.cx-pac{border-top:1px solid var(--linha);padding-top:12px}
+.cx-pac h4{margin:0;font-size:14px;color:var(--texto)}
+.cx-orig{margin:3px 0 0;font-size:12.5px;color:var(--texto-3)}
+.cx-erro{display:flex;gap:6px;align-items:center;margin:6px 0 0;font-size:13px;color:var(--terra-700,#9A4A1F)}
+.cx-erro .ph{width:15px;height:15px;flex:none}
+.cx-peca{margin-top:10px}
+.cx-tit{font-size:13.5px;font-weight:600;color:var(--texto);margin-bottom:4px}
+.cx-tit small{font-weight:400;color:var(--texto-3)}
+.cx-campo{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px dashed var(--linha);cursor:pointer}
+.cx-campo input{margin-top:2px;width:16px;height:16px;accent-color:var(--teal-600,#11808C)}
+.cx-k{font-size:12.5px;font-weight:600;color:var(--texto-2)}
+.cx-ab{grid-column:2;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:12.5px;line-height:1.45}
+.cx-antes,.cx-depois{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;padding:7px 9px;border-radius:8px}
+.cx-antes{background:var(--papel-2,#F5F2ED);color:var(--texto-3)}
+.cx-depois{background:var(--teal-50,#E6F4F5);color:var(--texto)}
+.cx-seta{align-self:center;color:var(--texto-3)}
+.impc-actions .cx-trocar{margin-right:auto}
+@media (max-width:700px){.cx-ab{grid-template-columns:1fr}.cx-seta{display:none}}
 .lib-box ul{list-style:none;margin:0;padding:0}
 .lib-box li label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--linha);font-size:13.5px;cursor:pointer}
 .lib-box li input{margin-top:3px;width:16px;height:16px;accent-color:var(--teal-600,#11808C);flex:none}
@@ -5396,7 +5416,7 @@ function ferrHTML(){
   const pills = ativos.map(a => `<span class="ativo-pill">${esc(a.rot)}<button type="button" class="toque" data-g="${a.g}" data-v="${esc(a.v)}" onclick="tirarFiltro(this)" aria-label="Tirar o filtro ${esc(a.rot)}">${ph('x')}</button></span>`).join('');
   let acoes = '';
   if (tabAtivo === 'copy' && copyMode === 'edit' && ROLE === 'editor')
-    acoes = `<button class="copy-imp-btn" onclick="abrirImportCopy()">${ph('upload-simple')}Importar copy (JSON)</button>${botaoLiberarHTML('copy')}`;
+    acoes = `${caixaSuporta() ? `<button class="copy-imp-btn" onclick="abrirCaixa()">${ph('download-simple')}Caixa do time</button>` : ''}${botaoLiberarHTML('copy')}`;
   else if (tabAtivo === 'design' && podeSubirDesign())
     acoes = botaoLiberarHTML('design');
   const seg = (v, ic, rot) => `<button type="button" data-v="${v}" aria-pressed="${vistaCiclo === v}" onclick="setVista('${v}')">${ph(ic)}<span>${rot}</span></button>`;
@@ -6472,62 +6492,181 @@ async function salvarCopy() {
   } catch(e) { showToast('Erro ao salvar copy. Verifique a conexão.'); console.error(e); }
 }
 
-// ── Importar copy (JSON) — grava os textos do ciclo de uma vez ─────────────────
-window.abrirImportCopy = function() {
-  let m = document.getElementById('impc-modal');
-  if (!m) {
-    m = document.createElement('div');
-    m.id = 'impc-modal'; m.className = 'impc-modal';
-    m.innerHTML = `<div class="impc-box">
-      <h3>Importar copy (JSON)</h3>
-      <p>Selecione o arquivo <strong>copy-…json</strong> ou cole o conteúdo. Isso substitui os textos deste ciclo.</p>
-      <input type="file" accept="application/json,.json" onchange="impcFile(this)">
-      <textarea id="impc-text" placeholder="… ou cole o JSON aqui"></textarea>
-      <div class="impc-actions">
-        <button onclick="fecharImportCopy()">Cancelar</button>
-        <button class="impc-go" onclick="importarCopyJSON()">Importar e salvar</button>
-      </div></div>`;
-    document.body.appendChild(m);
+// ── Caixa do time (P5) ───────────────────────────────────────────────────────────
+// O time de agentes deixa pacotes em hub-saida/{ciclo}/*.copy.json (contrato no README de lá).
+// A caixa lê a pasta pelo navegador (Chrome/Edge: File System Access), mostra o antes → depois
+// de cada campo e grava só os campos marcados, campo a campo — status, comentários e balões da
+// Gabi nunca vêm do pacote. Peça liberada que recebe texto novo conta como edição do Vitor
+// (selo "mudou" para a Gabi); peça não liberada continua rascunho. Aplicado: o arquivo vai para
+// {ciclo}/aplicados/. A pasta escolhida fica guardada no IndexedDB (só o "endereço", não o conteúdo).
+const CAIXA_CAMPOS = ['slides', 'legenda', 'reels', 'blog', 'direcionamento', 'materiais', 'imagens', 'tabelas', 'isVideo', 'statusCopy'];
+const CAIXA_ROT = { slides: 'Texto da arte (slides)', legenda: 'Legenda', reels: 'Roteiro do Reels', blog: 'Blog',
+  direcionamento: 'Direcionamento geral', materiais: 'Materiais', imagens: 'Imagens', tabelas: 'Tabelas', isVideo: 'É vídeo', statusCopy: 'Status da copy' };
+const caixaSuporta = () => typeof window.showDirectoryPicker === 'function';
+let caixaRaiz = null, caixaPacotes = [];
+function caixaIDB(modo, valor){
+  return new Promise((ok, falha) => {
+    const r = indexedDB.open('zelo-hub', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('pastas');
+    r.onerror = () => falha(r.error);
+    r.onsuccess = () => {
+      const tx = r.result.transaction('pastas', modo === 'ler' ? 'readonly' : 'readwrite'), st = tx.objectStore('pastas');
+      const q = modo === 'ler' ? st.get('hub-saida') : modo === 'apagar' ? st.delete('hub-saida') : st.put(valor, 'hub-saida');
+      q.onsuccess = () => ok(q.result); q.onerror = () => falha(q.error);
+    };
+  });
+}
+async function caixaPermissao(h){
+  const op = { mode: 'readwrite' };
+  if ((await h.queryPermission(op)) === 'granted') return true;
+  return (await h.requestPermission(op)) === 'granted';
+}
+async function caixaPasta(trocar){
+  if (!trocar && caixaRaiz) return caixaRaiz;
+  if (!trocar) { try { const h = await caixaIDB('ler'); if (h && await caixaPermissao(h)) return (caixaRaiz = h); } catch (e) {} }
+  const h = await window.showDirectoryPicker({ id: 'hub-saida', mode: 'readwrite' });
+  caixaRaiz = h; try { await caixaIDB('gravar', h); } catch (e) {}
+  return h;
+}
+const caixaIgual = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '');
+function caixaValorHTML(k, v){
+  if (k === 'isVideo') return v ? 'Sim' : 'Não';
+  if (k === 'statusCopy') return esc(({ andamento: 'Em andamento', finalizado: 'Finalizado', bloqueado: 'Bloqueado' })[v] || 'sem status');
+  if (k === 'imagens') return `${(v || []).length} imagem(ns)`;
+  if (k === 'tabelas') return `${(v || []).length} tabela(s)`;
+  if (k === 'slides') { const l = (v || []).map(x => (x && x.texto) || '').filter(Boolean);
+    return l.length ? l.map((x, i) => `<b>Slide ${i + 1}</b>\n${esc(x)}`).join('\n\n') : '<i>vazio</i>'; }
+  return String(v || '').trim() ? esc(v) : '<i>vazio</i>';
+}
+// Lê a pasta do ciclo aberto e monta a lista de pacotes, peças e campos que mudam.
+async function caixaLer(raiz){
+  const out = [];
+  let dir; try { dir = await raiz.getDirectoryHandle(copyCiclo); } catch (e) { return out; }
+  for await (const [nome, h] of dir.entries()) {
+    if (h.kind !== 'file' || !/\.copy\.json$/i.test(nome) || /\.modal\.json$/i.test(nome)) continue;
+    const pac = { nome, h, dir, erros: [], pecas: [], ignorados: [] };
+    try {
+      const j = JSON.parse(await (await h.getFile()).text()), m = j._pacote || {};
+      pac.origem = m.origem || ''; pac.geradoEm = m.geradoEm || '';
+      if (m.area && m.area !== 'copy') pac.erros.push('não é pacote de copy');
+      if (m.ciclo && m.ciclo !== copyCiclo) pac.erros.push(`é do ciclo ${m.ciclo}, não deste`);
+      const itens = j.itens && typeof j.itens === 'object' && !Array.isArray(j.itens) ? j.itens : null;
+      if (!itens) pac.erros.push('sem "itens"');
+      if (!pac.erros.length) for (const [id, peca] of Object.entries(itens)) {
+        const it = (gradeItems || []).find(x => String(x.id) === String(id));
+        if (!it) { pac.erros.push(`peça ${id} não existe na grade deste ciclo`); continue; }
+        const atual = copyDe(+id), campos = [];
+        for (const [k, v] of Object.entries(peca || {})) {
+          if (!CAIXA_CAMPOS.includes(k)) { pac.ignorados.push(k); continue; }
+          if (k === 'statusCopy' && !['andamento', 'finalizado', 'bloqueado', ''].includes(v)) { pac.ignorados.push(k); continue; }
+          campos.push({ k, antes: atual[k], depois: v, igual: caixaIgual(atual[k], v) });
+        }
+        pac.pecas.push({ id: +id, it, campos });
+      }
+    } catch (e) { pac.erros.push('o arquivo não é um JSON válido'); }
+    pac.ignorados = [...new Set(pac.ignorados)];
+    out.push(pac);
   }
-  document.getElementById('impc-text').value = '';
-  m.style.display = 'flex';
+  return out.sort((a, b) => a.nome.localeCompare(b.nome));
 }
-window.fecharImportCopy = function() { const m = document.getElementById('impc-modal'); if (m) m.style.display = 'none'; }
-window.impcFile = function(inp) {
-  const f = inp.files && inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { document.getElementById('impc-text').value = r.result; };
-  r.readAsText(f);
+function caixaHTML(){
+  if (!caixaPacotes.length) return `<div class="lib-vazio">Nenhum pacote do time para este ciclo em <b>${esc(caixaRaiz ? caixaRaiz.name : '')}/${esc(copyCiclo)}</b>.</div>`;
+  return caixaPacotes.map((pac, pi) => {
+    const muda = pac.pecas.some(pe => pe.campos.some(c => !c.igual));
+    return `<section class="cx-pac">
+      <h4>${esc(pac.nome)}</h4>
+      ${pac.origem || pac.geradoEm ? `<p class="cx-orig">${esc([pac.origem, pac.geradoEm && new Date(pac.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })].filter(Boolean).join(' · '))}</p>` : ''}
+      ${pac.erros.length ? `<p class="cx-erro">${ph('warning')}Não dá para aplicar: ${esc(pac.erros.join('; '))}.</p>` : ''}
+      ${pac.ignorados.length ? `<p class="cx-orig">Ignorados (não são do time): ${esc(pac.ignorados.join(', '))}.</p>` : ''}
+      ${!pac.erros.length && !muda ? `<p class="cx-orig">Nada muda: o HUB já está assim. Ao aplicar, o arquivo vai para <b>aplicados</b>.</p>` : ''}
+      ${pac.erros.length ? '' : pac.pecas.map((pe, ei) => pe.campos.some(c => !c.igual) ? `<div class="cx-peca">
+        <div class="cx-tit">${esc((pe.it.data ? pe.it.data + ' — ' : '') + (pe.it.titulo || '(sem título)'))}${liberada(copyDe(pe.id)) ? ' <small>· a Gabi já vê esta peça: o texto novo aparece para ela com o selo “mudou”</small>' : ' <small>· rascunho</small>'}</div>
+        ${pe.campos.filter(c => !c.igual).map(c => `<label class="cx-campo"><input type="checkbox" checked data-p="${pi}" data-e="${ei}" data-k="${c.k}">
+          <span class="cx-k">${esc(CAIXA_ROT[c.k])}</span>
+          <span class="cx-ab"><span class="cx-antes">${caixaValorHTML(c.k, c.antes)}</span><span class="cx-seta">→</span><span class="cx-depois">${caixaValorHTML(c.k, c.depois)}</span></span></label>`).join('')}
+      </div>` : '').join('')}
+    </section>`;
+  }).join('');
 }
-window.importarCopyJSON = async function() {
-  if (!copyCiclo) { showToast('Abra um ciclo primeiro.'); return; }
-  let data;
-  try { data = JSON.parse(document.getElementById('impc-text').value); }
-  catch(e) { showToast('JSON inválido.'); return; }
-  const itens = (data && data.itens && typeof data.itens === 'object') ? data.itens
-    : ((data && typeof data === 'object' && !Array.isArray(data)) ? data : null);
-  if (!itens) { showToast('JSON de copy sem "itens".'); return; }
-  const n = Object.keys(itens).length;
-  const existentes = Object.keys(copyData.itens || {}).length;
-  // Mescla: adiciona os itens novos e atualiza os de mesmo id, mantendo os demais.
-  // Assim dá para subir um conteúdo por vez (a skill de redação escreve um a um).
-  const msg = existentes
-    ? `Adicionar/atualizar ${n} conteúdo(s) de copy neste ciclo, mantendo os ${existentes} já existentes? (itens com o mesmo id são substituídos)`
-    : `Importar ${n} conteúdo(s) de copy para este ciclo?`;
-  if (!confirm(msg)) return;
-  Object.values(itens).forEach(it => { if (it && typeof it === 'object') normalizeCopy(it); });
-  // O histórico e os balões não vêm no JSON e não podem sumir: fica o que a peça já tinha.
-  Object.keys(itens).forEach(id => { const ant = (copyData.itens || {})[id] || {}; if (!itens[id]) return;
-    if (ant.historico) itens[id].historico = ant.historico; if (ant.baloes) itens[id].baloes = ant.baloes;
-    ['liberado', 'liberadoEm', 'gabiViuEm', 'alteradoEm'].forEach(k => { if (ant[k] !== undefined) itens[id][k] = ant[k]; });
-    marcarAlterada(itens[id]); });
-  copyData = { itens: { ...(copyData.itens || {}), ...itens } };
-  Object.keys(itens).forEach(id => registrarHistorico('copy', id, 'importada_do_time'));
-  await salvarCopy();
+function caixaDesenhar(){
+  const m = document.getElementById('cx-modal'); if (!m) return;
+  const ok = caixaPacotes.some(p => !p.erros.length);
+  m.innerHTML = `<div class="impc-box lib-box cx-box" role="dialog" aria-modal="true" aria-labelledby="cx-tit">
+      <h3 id="cx-tit">Caixa do time</h3>
+      <p>Pacotes que o time deixou para <b>${esc(copyCiclo)}</b>. Marque o que entra: só esses campos são gravados; status e comentários da Gabi ficam como estão.</p>
+      <div class="cx-lista">${caixaHTML()}</div>
+      <div class="impc-actions"><button type="button" class="cx-trocar" onclick="caixaTrocarPasta()">Trocar pasta</button>
+        <button type="button" onclick="fecharCaixa()">${ok ? 'Cancelar' : 'Fechar'}</button>
+        ${ok ? `<button type="button" class="impc-go" onclick="aplicarCaixa()">Aplicar marcados</button>` : ''}</div></div>`;
+}
+async function caixaAbrirCom(raiz){
+  caixaRaiz = raiz;
+  let m = document.getElementById('cx-modal');
+  if (!m) { m = document.createElement('div'); m.id = 'cx-modal'; m.className = 'impc-modal';
+    m.addEventListener('click', e => { if (e.target === m) fecharCaixa(); });
+    m.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCaixa(); });
+    document.body.appendChild(m); }
+  caixaPacotes = await caixaLer(raiz);
+  caixaDesenhar(); m.style.display = 'flex';
+  const f = m.querySelector('input,button.impc-go,button'); if (f) f.focus();
+}
+window.abrirCaixa = async function(trocar){
+  if (ROLE !== 'editor' || !copyCiclo) return;
+  if (!caixaSuporta()) { showToast('A Caixa do time funciona no Chrome ou no Edge, no computador.'); return; }
+  let raiz;
+  try { raiz = await caixaPasta(trocar); }
+  catch (e) { if (e && e.name !== 'AbortError') showToast('Não deu para abrir a pasta: ' + (e.message || e)); return; }
+  try { await caixaAbrirCom(raiz); }
+  catch (e) { console.error(e); showToast('Não deu para ler a pasta. Escolha de novo a pasta hub-saida.'); caixaRaiz = null; try { await caixaIDB('apagar'); } catch (_) {} }
+};
+window.caixaTrocarPasta = () => abrirCaixa(true);
+window.fecharCaixa = function(){ const m = document.getElementById('cx-modal'); if (m) m.style.display = 'none'; };
+async function caixaMover(pac){
+  const ap = await pac.dir.getDirectoryHandle('aplicados', { create: true });
+  let destino = pac.nome;
+  try { await ap.getFileHandle(destino); destino = pac.nome.replace(/\.copy\.json$/i, '') + '.' + new Date().toISOString().replace(/[:.]/g, '-') + '.copy.json'; } catch (e) {}
+  if (typeof pac.h.move === 'function') { try { await pac.h.move(ap, destino); return; } catch (e) {} }
+  const txt = await (await pac.h.getFile()).text();
+  const novo = await ap.getFileHandle(destino, { create: true }), w = await novo.createWritable();
+  await w.write(txt); await w.close();
+  await pac.dir.removeEntry(pac.nome);
+}
+// Grava a copy agora e diz se deu certo (o arquivo só sai da caixa depois de gravado).
+async function caixaGravar(){
+  clearTimeout(copySaveTimer);
+  if (copyFalhou) { gravacaoBloqueada('copy'); return false; }
+  if (bloqueiaGravacaoLocal()) return true;
+  Object.values(copyData.itens || {}).forEach(it => { if (it && typeof it === 'object') normalizeCopy(it); });
+  try { await gravarPecas(copyRef(copyCiclo), copyData.itens, copyBase); return true; }
+  catch (e) { console.error(e); showToast('Erro ao salvar copy. Nada saiu da caixa.'); return false; }
+}
+window.aplicarCaixa = async function(){
+  if (ROLE !== 'editor' || !copyCiclo) return;
+  const marcados = [...document.querySelectorAll('#cx-modal input[type=checkbox]:checked')]
+    .map(x => ({ p: +x.dataset.p, e: +x.dataset.e, k: x.dataset.k }));
+  const btn = document.querySelector('#cx-modal .impc-go'); if (btn) btn.disabled = true;
+  const porPeca = new Map(), pacotesUsados = new Set();
+  marcados.forEach(({ p, e, k }) => {
+    const pac = caixaPacotes[p], pe = pac && pac.pecas[e]; if (!pe || pac.erros.length) return;
+    const c = pe.campos.find(x => x.k === k); if (!c) return;
+    const peca = ensureCopy(pe.id);
+    peca[k] = JSON.parse(JSON.stringify(c.depois ?? ''));
+    if (!porPeca.has(pe.id)) porPeca.set(pe.id, { origem: pac.origem || pac.nome, campos: [] });
+    porPeca.get(pe.id).campos.push(k);
+    pacotesUsados.add(p);
+  });
+  // pacote sem diferença nenhuma também sai da caixa
+  caixaPacotes.forEach((pac, i) => { if (!pac.erros.length && !pac.pecas.some(pe => pe.campos.some(c => !c.igual))) pacotesUsados.add(i); });
+  if (!pacotesUsados.size) { showToast('Marque pelo menos um campo.'); if (btn) btn.disabled = false; return; }
+  porPeca.forEach((v, id) => { const peca = ensureCopy(id); normalizeCopy(peca); marcarAlterada(peca); });
+  if (!(await caixaGravar())) { if (btn) btn.disabled = false; return; }
+  porPeca.forEach((v, id) => registrarHistorico('copy', id, 'importada_do_time', { origem: v.origem, campos: v.campos }));
+  let falhou = 0;
+  for (const i of pacotesUsados) { try { await caixaMover(caixaPacotes[i]); } catch (e) { console.error(e); falhou++; } }
   renderCopyCards();
-  fecharImportCopy();
-  showToast('✓ Copy importado: ' + n + ' conteúdo(s)');
-}
+  showToast(`✓ ${porPeca.size} peça(s) atualizada(s)` + (falhou ? ` · ${falhou} arquivo(s) não saíram da pasta — mova para aplicados à mão` : ''));
+  try { caixaPacotes = await caixaLer(caixaRaiz); caixaDesenhar(); } catch (e) { fecharCaixa(); }
+};
 
 // ── Lista de ciclos (boxes) ────────────────────────────────────────────────────
 function buildCopyCiclos() {
@@ -9692,6 +9831,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) {
   window.__setCopyMode = (m) => { copyMode = m; buildCopyTab(); return copyMode; };
   window.__quadro = { quadroDoTexto, quadroSimplesDoTexto, textoDoQuadro, docDoBloco, leituraHTML, quadros, fontes: QUADRO_FONTES, copy: () => copyData };
   window.__copyTxt = (id, block) => blockText(getCopy(id), block);
+  window.__caixa = (raiz) => caixaAbrirCom(raiz);
   window.__p4 = { texto: (id, block, txt) => { rtGravarTexto(id, block, txt); agendarSaveCopy(); }, copyDe, desDe, candidatos: candidatosLiberar, liberada };
   // O que o próximo salvamento gravaria, campo a campo (itens.{id}.{campo}) — para
   // conferir em teste sem gravar nada. Mesma conta de gravarPecas.
@@ -10979,6 +11119,9 @@ const NOVIDADES = [
   { id:'nov-liberar-copy', area:'copy', papeis:['editor'], ate:'2027-02-15',
     alvo: () => document.querySelector('.avisar-btn'),
     todos:['Liberar para a Gabi','Agora o texto novo é rascunho: a Gabi só vê depois que você liberar aqui. Sai um e-mail só, com a lista.'] },
+  { id:'nov-caixa-time', area:'copy', papeis:['editor'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.copy-imp-btn'),
+    todos:['Caixa do time','Os pacotes que o time deixa na pasta hub-saida aparecem aqui, com o antes e o depois. Só entra o que você marcar; status e comentários da Gabi não mudam.'] },
   { id:'nov-liberar-arte', area:'design', papeis:['editor','visualizador'], ate:'2027-02-15',
     alvo: () => document.querySelector('.avisar-btn'),
     todos:['Liberar para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui. Sai um e-mail só, com a lista.'] },
