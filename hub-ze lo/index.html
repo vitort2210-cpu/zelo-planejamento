@@ -788,6 +788,9 @@ button.sp-sem{font:inherit;cursor:pointer}
 .pd-secao{font-size:11px;font-weight:800;color:var(--z-text-sec);padding:12px 10px 2px;margin-top:4px;border-top:1px dashed var(--z-border)}
 .pd-secao span{font-weight:600}
 .pd-row.outro .pd-txt{color:var(--z-text-sec)}
+.pd-espera{display:block;margin-top:2px;font-size:11.5px;color:var(--texto-3,var(--z-text-sec))}
+.pd-espera b{font-weight:650;color:var(--terra-700,#9A4A1F)}
+.prazo-dica{margin:4px 0 0;font-size:12px;color:var(--z-text-sec);line-height:1.4}
 .pd-row.outro .pd-n{background:transparent;border:1px solid var(--z-border)}
 .pd-quem{font-weight:700;color:var(--z-text)}
 .pd-vazio{font-size:12.5px;color:var(--z-text-sec);padding:9px 10px}
@@ -3816,11 +3819,12 @@ function buildEditSections() {
     ${sc('i','t3','I','Análise estratégica','SWOT e análise de concorrentes')}
     ${sc('j','t3','J','Guia de voz e comunicação','Tom, vocabulário e referências de texto')}
     ${sc('k','t3','K','Contrato e condições','Status, link para o PDF, datas e valor')}
-    ${sc('l','t3','L','Materiais de apoio e links','Branding, moodboard, referências internas')}`;
+    ${sc('l','t3','L','Materiais de apoio e links','Branding, moodboard, referências internas')}
+    ${ROLE === 'editor' ? sc('prazos','t3','P','Prazos de validação','Quando um texto ou uma arte parada entra no lembrete diário') : ''}`;
 
   renderSecA(); renderSecB(); renderSecC(); renderSecD();
   renderSecE(); renderSecF(); renderSecG(); renderSecH();
-  renderSecI(); renderSecJ(); renderSecK(); renderSecL();
+  renderSecI(); renderSecJ(); renderSecK(); renderSecL(); renderSecPrazos();
 }
 
 // ── VISUALIZAÇÃO (Base de Dados > Visualização) ───────────────────────────────
@@ -3859,6 +3863,64 @@ function nomeDeQuem(quem) {
   const p = papelDoEmail(q) || (['editor', 'cliente', 'visualizador'].includes(q) ? q : null);
   return p === 'editor' ? 'Vitor' : p === 'cliente' ? 'Gabi' : p === 'visualizador' ? 'Bonina' : q.split('@')[0];
 }
+// ── Prazos de validação (P6) ──────────────────────────────────────────────────────
+// hubs/"ze lo__prazos" { gabi, bonina } em dias úteis (sem feriados). O prazo da Gabi conta da
+// liberação (`liberadoEm`); o da Bonina, do "aprovado" da Gabi no texto (histórico). Peça
+// liberada antes do P4 não tem a data: conta de PRAZO_DESDE (o dia em que o P6 foi ao ar).
+// O robô do e-mail (.github/scripts/lembrete-prazo.mjs) faz a mesma conta — mudou aqui, muda lá.
+const PRAZOS_REF = doc(db, 'hubs', CLIENT_ID + '__prazos');
+const PRAZO_DESDE = '2026-12-12';
+let prazos = { gabi: 3, bonina: 3 };
+const prazoNum = (v, d) => { const n = parseInt(v, 10); return n >= 1 && n <= 30 ? n : d; };
+async function carregarPrazos() {
+  try { const s = await getDoc(PRAZOS_REF); if (s.exists()) { const d = s.data(); prazos = { gabi: prazoNum(d.gabi, 3), bonina: prazoNum(d.bonina, 3) }; } }
+  catch (e) { console.warn('Prazos: não li; ficam 3 dias úteis.', e && e.code); }
+  if (asstCache.carregado) renderPendencias();
+}
+const diaLocal = (x) => { const d = new Date(x); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+function somarDiasUteis(inicio, n) {
+  const d = diaLocal(inicio);
+  while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+  return d;
+}
+// Início da espera: a data registrada, ou o dia em que o P6 entrou no ar (o que for mais novo
+// conta só quando há data; sem data, PRAZO_DESDE).
+const inicioGabi = (p) => (p && p.liberadoEm) || PRAZO_DESDE + 'T12:00:00';
+function inicioBonina(copia) {
+  const h = ((copia && copia.historico) || []).filter(e => e && e.acao === 'gabi_aprovou').map(e => e.em).sort();
+  return h.length ? h[h.length - 1] : PRAZO_DESDE + 'T12:00:00';
+}
+// { dias: parada há quantos dias (corridos), atrasada: passou do prazo em dias úteis }
+function esperaDe(inicio, prazo) {
+  const hoje = diaLocal(Date.now());
+  return { dias: Math.max(0, Math.round((hoje - diaLocal(inicio)) / 864e5)), atrasada: hoje > somarDiasUteis(inicio, prazo) };
+}
+function esperaResumo(lista) {
+  if (!lista.length) return null;
+  return { maisAntiga: Math.max(...lista.map(x => x.dias)), atrasadas: lista.filter(x => x.atrasada).length };
+}
+window.salvarPrazo = async function(quem, el) {
+  if (ROLE !== 'editor') return;
+  const n = prazoNum(el.value, null);
+  if (n == null) { el.value = prazos[quem]; showToast('Use um número de 1 a 30.'); return; }
+  if (n === prazos[quem]) return;
+  prazos[quem] = n;
+  if (bloqueiaGravacaoLocal()) { showToast('Prazo atualizado (teste local, não gravado).'); return; }
+  try { await setDoc(PRAZOS_REF, { [quem]: n, atualizadoEm: new Date().toISOString(), por: USER_EMAIL || ROLE }, { merge: true }); showToast('✓ Prazo salvo'); }
+  catch (e) { console.error(e); showToast('Não deu para salvar o prazo. Verifique a conexão.'); }
+};
+function renderSecPrazos() {
+  const el = document.getElementById('bod-prazos'); if (!el) return;
+  const campo = (quem, rot, dica) => `<div class="fld"><label class="fl" for="prazo-${quem}">${rot}</label>
+      <input type="text" inputmode="numeric" id="prazo-${quem}" value="${prazos[quem]}" onchange="salvarPrazo('${quem}', this)" style="max-width:90px">
+      <div class="prazo-dica">${dica}</div></div>`;
+  el.innerHTML = `<div class="two-col">
+      ${campo('gabi', 'Gabi: dias úteis para validar', 'Contados da liberação do texto ou da arte.')}
+      ${campo('bonina', 'Bonina: dias úteis para produzir a arte', 'Contados do “aprovado” da Gabi no texto.')}
+    </div>
+    <p class="prazo-dica">Passou do prazo: entra no e-mail das 9h (segunda a sexta) de quem precisa agir, e no seu resumo. Dia sem atraso, nenhum e-mail.</p>`;
+}
+
 // Fotos de quem usa o HUB: hubs/"ze lo__perfis" { fotos: { vitor|gabi|bonina: 'data:image/…' } }.
 // Só leitura: trocar uma foto é gravar esse documento por fora. Como entram por variável de
 // CSS, aparecem em tudo que já está na tela, sem redesenhar nada. Sem a foto, fica a inicial.
@@ -4174,7 +4236,7 @@ function ciclosDoPainel(){
 function pendCalcular(){
   const linhas=[];
   // `dono`: 'voce' quando quem age é quem está olhando; senão, o nome de quem age.
-  const add=(ico,txt,n,area,docId,filtro,urg,dono)=>{ if(n>0) linhas.push({ico,txt,n,area,docId,filtro,urg,dono:dono||'voce'}); };
+  const add=(ico,txt,n,area,docId,filtro,urg,dono,espera)=>{ if(n>0) linhas.push({ico,txt,n,area,docId,filtro,urg,dono:dono||'voce',espera:espera||null}); };
   ciclosDoPainel().forEach(c=>{
     const its=c.items||[];
     const temTexto=(id)=>{ const x=c.copy[id]; return x && (x.legenda||x.reels||x.blog||(Array.isArray(x.slides)&&x.slides.some(s=>s.texto))); };
@@ -4188,33 +4250,49 @@ function pendCalcular(){
     //  • Bonina → texto já aprovado (é o sinal verde para produzir) + ajustes.
     //  • Vitor  → o processo inteiro, porque é quem coordena.
     const planPendente = its.filter(it=>!c.estados[it.id]).length;
-    const textoPronto  = (id)=>temTexto(id) && !['aprovado','cancelado','revisao_necessaria'].includes(gabi(id));
-    const artePronta   = (id)=>temArte(id)  && !['aprovado','ajustes_necessarios'].includes(des(id));
+    // Com a Gabi = liberado (P4). Rascunho ainda está com quem produz.
+    const textoPronto  = (id)=>temTexto(id) && liberada(c.copy[id]) && !['aprovado','cancelado','revisao_necessaria'].includes(gabi(id));
+    const artePronta   = (id)=>temArte(id)  && liberada(c.design[id]) && !['aprovado','ajustes_necessarios'].includes(des(id));
+    const textoParaLiberar = its.filter(it=>temTexto(it.id) && !liberada(c.copy[it.id]) && (c.copy[it.id]||{}).statusCopy==='finalizado' && gabi(it.id)!=='cancelado').length;
+    const arteParaLiberar  = its.filter(it=>temArte(it.id) && !liberada(c.design[it.id])).length;
+    // há quantos dias cada fila está parada (P6): a mais antiga e quantas passaram do prazo
+    const espTexto = esperaResumo(its.filter(it=>textoPronto(it.id)).map(it=>esperaDe(inicioGabi(c.copy[it.id]), prazos.gabi)));
+    const espArte  = esperaResumo(its.filter(it=>artePronta(it.id)).map(it=>esperaDe(inicioGabi(c.design[it.id]), prazos.gabi)));
+    const semArte  = its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id));
+    const espBon   = esperaResumo(semArte.map(it=>esperaDe(inicioBonina(c.copy[it.id]), prazos.bonina)));
 
     if (ehCliente()) {
       add('calendar-blank', 'Planejamento do ciclo para validar', planPendente, 'plan', c.docId, null, true);
-      add('pen-nib', 'Textos prontos esperando sua validação', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', true);
-      add('palette', 'Artes e vídeos esperando sua validação', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', true);
+      add('pen-nib', 'Textos prontos esperando sua validação', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', true, null, espTexto);
+      add('palette', 'Artes e vídeos esperando sua validação', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', true, null, espArte);
     } else if (ehVisualizador()) {
       // Texto aprovado pela Gabi = liberado para produzir. É a fila da Bonina.
-      add('check-circle', 'Textos aprovados, prontos para produzir', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'copy', c.docId, 'aprovado', true);
+      add('check-circle', 'Textos aprovados, prontos para produzir', semArte.length, 'copy', c.docId, 'aprovado', true, null, espBon);
       add('pencil-simple', 'Artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', true);
+      add('bell-ringing', 'Artes prontas esperando o “Liberar para a Gabi”', arteParaLiberar, 'design', c.docId, null, true);
     } else {
       // O Vitor coordena, então vê o processo inteiro — mas separado: o que está NA MÃO
       // dele conta no número; o que está com a Gabi ou com a Bonina fica numa fila à
       // parte. Misturar as duas fazia a fila dos outros parecer cobrança para ele.
       add('pencil-simple', 'Textos com ajuste pedido pela Gabi', its.filter(it=>gabi(it.id)==='revisao_necessaria').length, 'copy', c.docId, 'ajustes', true);
+      add('bell-ringing', 'Textos finalizados esperando o “Liberar para a Gabi”', textoParaLiberar, 'copy', c.docId, null, true);
+      add('bell-ringing', 'artes esperando o “Liberar para a Gabi”', arteParaLiberar, 'design', c.docId, null, false, 'Bonina');
       add('note-pencil', 'Conteúdos ainda sem copy', its.filter(it=>!temTexto(it.id)).length, 'copy', c.docId, 'semtexto', false);
       add('chart-bar', `No ar há mais de ${DIAS_CARENCIA_METRICA} dias e ainda sem métrica`, its.filter(it=>pendDataPassou(it.data, c.ano, DIAS_CARENCIA_METRICA) && (temTexto(it.id)||temArte(it.id)) && !comDados(it.id)).length, 'metricas', c.docId, null, false);
       add('calendar-blank', 'planejamento para validar', planPendente, 'plan', c.docId, null, false, 'Gabi');
-      add('hourglass-simple', 'textos para validar', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', false, 'Gabi');
-      add('hourglass-simple', 'artes para validar', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', false, 'Gabi');
-      add('image', 'textos aprovados ainda sem arte', its.filter(it=>gabi(it.id)==='aprovado' && !temArte(it.id)).length, 'design', c.docId, 'semtexto', false, 'Bonina');
+      add('hourglass-simple', 'textos para validar', its.filter(it=>textoPronto(it.id)).length, 'copy', c.docId, 'pendente', false, 'Gabi', espTexto);
+      add('hourglass-simple', 'artes para validar', its.filter(it=>artePronta(it.id)).length, 'design', c.docId, 'pendente', false, 'Gabi', espArte);
+      add('image', 'textos aprovados ainda sem arte', semArte.length, 'design', c.docId, 'semtexto', false, 'Bonina', espBon);
       add('pencil-simple', 'artes com ajuste pedido pela Gabi', its.filter(it=>des(it.id)==='ajustes_necessarios').length, 'design', c.docId, 'ajustes', false, 'Bonina');
     }
   });
   linhas.sort((a,b)=>(b.urg?1:0)-(a.urg?1:0));
   return linhas;
+}
+function esperaHTML(e){
+  if (!e) return '';
+  const dias = e.maisAntiga === 0 ? 'desde hoje' : e.maisAntiga === 1 ? 'há 1 dia' : `há ${e.maisAntiga} dias`;
+  return `<span class="pd-espera">${e.atrasadas ? `<b>${e.atrasadas} fora do prazo</b> · ` : ''}a mais antiga parada ${dias}</span>`;
 }
 function renderPendencias(){
   const wrap=document.getElementById('pend-wrap'); if(!wrap) return;
@@ -4259,7 +4337,7 @@ function renderPendencias(){
           const txt = outro ? `${ph(l.ico)}<span class="pd-quem">${esc(l.dono)}</span> · ${esc(l.txt)}` : `${ph(l.ico)}${esc(l.txt)}`;
           return `<button class="pd-row${l.urg&&!outro?' urg':''}${outro?' outro':''}" onclick="irPend(${i})">
            <span class="pd-n">${l.n}</span>
-           <span class="pd-txt">${txt}</span>
+           <span class="pd-txt">${txt}${esperaHTML(l.espera)}</span>
            <span class="pd-go">${ph('arrow-right')}</span>
          </button>`;
         }).join('');
@@ -11242,6 +11320,7 @@ async function iniciarHub(role, email) {
   ROLE = role; USER_EMAIL = email;
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('loading').classList.remove('hide');
+  carregarPrazos();
   carregarFotos();   // sem esperar: entram na tela quando chegarem
   const leu = await carregarDoFirebase();
   // Só normaliza os ciclos se o documento foi lido de verdade. Rodando sobre os

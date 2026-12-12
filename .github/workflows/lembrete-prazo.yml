@@ -1,13 +1,18 @@
 name: Lembrete de prazo (Zelo HUB)
 
-# DESATIVADO (a pedido do Vitor): o lembrete automático diário foi desligado.
-# A validação passa a ser avisada MANUALMENTE, pelo botão "Avisar a Gabi das
-# novidades" dentro do HUB (Planejamento / Copy / Conteúdos).
-# Para reativar o resumo automático, descomente o bloco `schedule` abaixo.
+# P6: às 9h (Brasília), de segunda a sexta, um e-mail por pessoa só com o que passou do
+# prazo de validação. Dia sem atraso = nenhum e-mail. Calcula do banco; nunca por salvamento.
+# Segredos: FIREBASE_LEITURA_KEY (conta de serviço só de leitura, "backup-leitura") e
+# EMAILJS_PRIVATE_KEY. "Run workflow" à mão tem a opção de só simular (não manda e-mail).
 on:
-  # schedule:
-  #   - cron: '0 12 * * *'   # 12:00 UTC = 09:00 (Brasília), todo dia
-  workflow_dispatch:          # só roda se disparado manualmente pela aba Actions
+  schedule:
+    - cron: '0 12 * * 1-5'   # 12:00 UTC = 09:00 em Brasília, segunda a sexta
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só simular (mostra o resumo e não manda e-mail)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -20,21 +25,10 @@ jobs:
   lembrete:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Node 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Instalar dependências
-        working-directory: .github/scripts
-        run: npm install --no-audit --no-fund
+      - uses: actions/checkout@v5
       - name: Rodar lembrete
-        working-directory: .github/scripts
-        run: node lembrete-prazo.mjs
+        run: node .github/scripts/lembrete-prazo.mjs
         env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_LEITURA_KEY }}
           EMAILJS_PRIVATE_KEY: ${{ secrets.EMAILJS_PRIVATE_KEY }}
-          # Opcionais (têm padrão no script):
-          # LEMBRETE_DESTINOS: "consultoria.zelo@gmail.com,vitort2210@gmail.com"
-          # DIAS_AVISO: "14"
+          LEMBRETE_SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && '1' || '0' }}

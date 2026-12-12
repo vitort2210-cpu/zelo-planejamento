@@ -1,9 +1,6 @@
 {
-  "name": "zelo-lembrete-prazo",
+  "name": "zelo-scripts",
   "private": true,
   "type": "module",
-  "description": "Resumo diario: avisa a Gabi de conteudos chegando ao prazo sem validacao.",
-  "dependencies": {
-    "firebase-admin": "^12.6.0"
-  }
+  "description": "Scripts dos robôs do HUB (publicação e lembrete de prazo). Sem dependências."
 }
