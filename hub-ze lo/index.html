@@ -2479,6 +2479,13 @@ const WHATSAPP_ALVOS    = [];   // WhatsApp cancelado por enquanto (código fica
 
 // ── ESTADO DA ABA COPY (cross-doc: grade do planejamento + conteúdo de copy) ──
 let gradeItems = [];          // itens da grade vindos de planejamentos/{docId}
+// Pilar = tema; série e tipo de peça vêm separados nos ciclos novos (13/12). "Padrão" não vira etiqueta.
+const TIPO_PECA_ROT = { collab: 'Collab', tbt: 'TBT', dataComemorativa: 'Data comemorativa', criativo: 'Criativo' };
+function etiquetasItemHTML(it){
+  const tipo = it.tipoPeca && it.tipoPeca !== 'padrao' ? (TIPO_PECA_ROT[it.tipoPeca] || it.tipoPeca) : '';
+  return [it.pilar, it.serie, tipo].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).map(v => `<span class="cc-tag">${esc(String(v))}</span>`).join('');
+}
+const textoEtiquetas = (it) => [it.pilar, it.serie, it.tipoPeca && it.tipoPeca !== 'padrao' ? (TIPO_PECA_ROT[it.tipoPeca] || it.tipoPeca) : ''].filter(Boolean).join(' ');
 let copyData   = { itens:{} };// conteúdo de copy de copies/{CLIENT_ID}__{docId}
 let copyCiclo  = null;        // docId do ciclo selecionado (compartilhado copy/design)
 let copyMode   = null;        // null = lista de ciclos | 'edit' | 'valida'
@@ -3896,28 +3903,18 @@ function buildEditSections() {
   }
   document.getElementById('sub-content').innerHTML = `
     <div class="save-bar saved" id="save-bar"><span class="save-bar-ico">${ph('check')}</span> As alterações são salvas automaticamente</div>
-    <div class="tier-lbl t1"><span class="tier-badge">Tier 1</span> Cliente preenche sozinho</div>
-    ${sc('a','t1','A','Dados da empresa','Informações básicas de cadastro')}
-    ${sc('b','t1','B','Dados fiscais para NF-e','Para emissão de nota fiscal eletrônica')}
-    ${sc('c','t1','C','Presença digital atual','Quais plataformas usa e com que frequência')}
-    ${sc('d','t1','D','Relação com as redes','Histórico, expectativas e disponibilidade')}
-
-    <div class="tier-lbl t2"><span class="tier-badge">Tier 2</span> Vitor + cliente juntos na reunião</div>
-    ${sc('e','t2','E','Identidade de marca','Posicionamento, tom, o que é e o que não é')}
-    ${sc('f','t2','F','Público-alvo aprofundado','Quem a marca quer alcançar e o que esse público precisa')}
-    ${sc('g','t2','G','Objetivos e definição de sucesso','O que queremos conquistar e como medir')}
-    ${sc('h','t2','H','Referências e inspirações','Marcas admiradas, formatos a evitar, referências de voz')}
-
-    <div class="tier-lbl t3"><span class="tier-badge">Tier 3</span> Vitor preenche internamente</div>
-    ${sc('i','t3','I','Análise estratégica','SWOT e análise de concorrentes')}
-    ${sc('j','t3','J','Guia de voz e comunicação','Tom, vocabulário e referências de texto')}
-    ${sc('k','t3','K','Contrato e condições','Status, link para o PDF, datas e valor')}
-    ${sc('l','t3','L','Materiais de apoio e links','Branding, moodboard, referências internas')}
-    ${ROLE === 'editor' ? sc('prazos','t3','P','Prazos de validação','Quando um texto ou uma arte parada entra no lembrete diário') : ''}`;
-
-  renderSecA(); renderSecB(); renderSecC(); renderSecD();
+    ${sc('e','t2','A','Identidade de marca','Posicionamento, tom, o que é e o que não é')}
+    ${sc('f','t2','B','Público-alvo aprofundado','Quem a marca quer alcançar e o que esse público precisa')}
+    ${sc('g','t2','C','Objetivos e definição de sucesso','O que queremos conquistar e como medir')}
+    ${sc('h','t2','D','Referências e inspirações','Marcas admiradas, formatos a evitar, referências de voz')}
+    ${sc('i','t3','E','Análise estratégica','SWOT e análise de concorrentes')}
+    ${sc('j','t3','F','Guia de voz e comunicação','Tom, vocabulário e referências de texto')}
+    ${sc('l','t3','G','Materiais de apoio e links','Branding, moodboard, referências internas')}`;
+  // Fora da tela desde 13/12 (pedido do Vitor): dados da empresa, fiscais, presença digital, relação com
+  // as redes (antigo Tier 1), contrato e prazos. Os dados continuam no banco e em `defaults` — não tirar
+  // de lá (armadilha 4); os prazos seguem valendo (padrão 3 dias úteis).
   renderSecE(); renderSecF(); renderSecG(); renderSecH();
-  renderSecI(); renderSecJ(); renderSecK(); renderSecL(); renderSecPrazos();
+  renderSecI(); renderSecJ(); renderSecL();
 }
 
 // ── VISUALIZAÇÃO (Base de Dados > Visualização) ───────────────────────────────
@@ -5303,7 +5300,7 @@ function passaGrupos(it){
 // O que a busca enxerga: título, pilar, formato, data e, na Copy e em Conteúdos, os textos
 // (slides, legenda, roteiro, blog, direcionamento) — sem as letras negritas do Unicode.
 function textoDaPeca(it){
-  const partes = [it.titulo, it.pilar, it.formato, it.data, it.descricao];
+  const partes = [it.titulo, textoEtiquetas(it), it.formato, it.data, it.descricao];
   if (tabAtivo !== 'plan' && !rascunhoParaGabi('copy', it.id)) {
     const c = (copyData.itens || {})[it.id] || {};
     partes.push(c.legenda, c.reels, c.blog, c.linkedin, c.direcionamento);
@@ -6134,7 +6131,7 @@ function rascunhoGabiHTML(it, area){
   const emPeca = +pecaAberta === +it.id;
   return `<div class="cc-head"><div class="cc-meta">${dataDoCardHTML(it)}
       <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo || '(sem título)')}</${emPeca ? 'h2' : 'div'}>
-      <div class="cc-tags">${it.pilar ? `<span class="cc-tag">${esc(it.pilar)}</span>` : ''}${it.formato ? `<span class="cc-tag fmt">${esc(it.formato)}</span>` : ''}${it.campanha ? `<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>` : ''}</div></div></div>
+      <div class="cc-tags">${etiquetasItemHTML(it)}${it.formato ? `<span class="cc-tag fmt">${esc(it.formato)}</span>` : ''}${it.campanha ? `<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>` : ''}</div></div></div>
     <div class="rasc-g">${img3d('ampulheta', 64)}
       <h3>${area === 'design' ? 'A arte ainda está em produção' : 'O Vitor ainda está escrevendo'}</h3>
       <p>${area === 'design' ? 'Ela aparece aqui quando for liberada para você, e você recebe um e-mail.' : 'O texto aparece aqui quando ele liberar para você, e você recebe um e-mail.'}</p></div>`;
@@ -7407,7 +7404,7 @@ function cardInnerHTML(it, c) {
         ${dataDoCardHTML(it)}
         <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo||'(sem título)')}</${emPeca ? 'h2' : 'div'}>
         <div class="cc-tags">
-          ${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}
+          ${etiquetasItemHTML(it)}
           ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}
           ${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}${turboHTML(it.id)}
         </div>
@@ -10298,7 +10295,7 @@ function designCardInner(it,d){
       <div class="cc-meta">
         ${dataDoCardHTML(it)}
         <${emPeca ? 'h2' : 'div'} class="cc-title">${esc(it.titulo||'(sem título)')}</${emPeca ? 'h2' : 'div'}>
-        <div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}${turboHTML(it.id)}</div>
+        <div class="cc-tags">${etiquetasItemHTML(it)}${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}${it.campanha?`<span class="cc-tag camp" title="Campanha">${ph('flag')}${esc(nomeCampanha(it.campanha))}</span>`:''}${turboHTML(it.id)}</div>
         ${rodadaHTML(d, RODADA_DESIGN)}
       </div>
       <div class="cc-head-right">${trilhaHTML(it.id, ETAPAS_TODAS)}${emPeca ? '' : openHint('Ver a arte')}</div>
@@ -10983,7 +10980,7 @@ function postMetricaCard(it,p){
       ${img3d(fmtInfo(it.formato).k,30)}
       <span class="pm-tit"><small>${esc(it.data||'--')}${turboHTML(id)}</small> <b>${esc(it.titulo||'(sem título)')}</b></span>
       <span class="pm-res" id="pm-res-${id}">${pmResumoHTML(p,tipo)}</span> ${miniTrilhaHTML(id)}<span class="pm-seta">${ph('caret-down')}</span></button>`;
-  const topo=`<div class="pm-topo"><div class="cc-tags">${it.pilar?`<span class="cc-tag">${esc(it.pilar)}</span>`:''} ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div> ${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div>`;
+  const topo=`<div class="pm-topo"><div class="cc-tags">${etiquetasItemHTML(it)} ${it.formato?`<span class="cc-tag fmt">${esc(it.formato)}</span>`:''}</div> ${trilhaHTML(it.id, ETAPAS_TODAS, true)}</div>`;
   const inputs=campos.map(f=>{
     const val=(p[f.k]===undefined)?'':p[f.k];
     return `<div class="pm-field"><label${podeEditarMetricas()?` for="pm-${it.id}-${f.k}"`:''}>${f.lbl}</label>${
@@ -11132,7 +11129,7 @@ function zaBuscar(query){
   const q=zaNorm(query); const qt=q.split(/\s+/).filter(w=>w.length>2); const res=[];
   (asstCache.cycles||[]).forEach(c=>{
     (c.items||[]).forEach(it=>{
-      const hay=zaNorm([it.titulo,it.pilar,it.formato,it.data].join(' '));
+      const hay=zaNorm([it.titulo,textoEtiquetas(it),it.formato,it.data].join(' '));
       let sc=0;
       if(q.length>2 && hay.includes(q)) sc+=12;
       qt.forEach(w=>{ if(hay.includes(w)) sc+=3; });
@@ -11219,7 +11216,7 @@ function zaResponder(txt){
   return zaBot('Não achei uma resposta pronta pra isso 🤔.\nToque em **☰ Início** no menu abaixo para ver as opções — ou tente pelo título do conteúdo (ex.: "reels do brincar").');
 }
 function zaMostrar(m){
-  zaBot(`📌 **${esc(m.it.titulo)}**\n📅 ${esc(m.it.data||'--')} · ${esc(m.c.periodo)} · ${esc(m.it.pilar||'')} ${esc(m.it.formato||'')}\n${zaStatusAtual(m.c,m.it)}\n\nAbrir em:`,
+  zaBot(`📌 **${esc(m.it.titulo)}**\n📅 ${esc(m.it.data||'--')} · ${esc(m.c.periodo)} · ${esc(textoEtiquetas(m.it))} ${esc(m.it.formato||'')}\n${zaStatusAtual(m.c,m.it)}\n\nAbrir em:`,
     [{lbl:'✍️ Copy',act:`go:${m.c.idx}:${m.it.id}:copy`},{lbl:'🎨 Conteúdos',act:`go:${m.c.idx}:${m.it.id}:design`},{lbl:'📅 Planejamento',act:`go:${m.c.idx}:${m.it.id}:plan`}]);
 }
 function zaPrepararMarcar(c,it,area,alvo){
@@ -11589,8 +11586,6 @@ const TUTORIAL = {
       todos:['Suas tarefas da semana','Quando houver um sprint, as suas tarefas aparecem aqui. Marque as que terminar.'] },
     { id:'espera', alvo: () => document.querySelector('#pend-wrap .pd-load') ? null : document.querySelector('#pend-wrap .pd-panel'),
       todos:['Comece por aqui','Esta caixa junta tudo o que depende de você, em todas as abas, com o prazo de cada coisa. Clique para abrir a lista.'] },
-    { id:'prazos', alvo: () => { const b = document.getElementById('bod-prazos'); return b && b.closest('.sec-card'); }, onde:'Fica na edição da Base de Dados.',
-      editor:['Prazos','Quantos dias úteis a Gabi e a Bonina têm. O que passar disso entra no lembrete das 9h.'] },
     { id:'ideias', alvo: () => document.querySelector('.ideias-panel'),
       todos:['Teve uma ideia? Anote','Vale qualquer coisa, mesmo pela metade. Todos da equipe podem escrever no brainstorming.'] },
   ],

@@ -248,11 +248,11 @@ textarea{field-sizing:content;min-height:3.2em}
 .metodo-item{margin-top:10px;padding:10px 12px;border-radius:12px;background:#EEEBFF}
 .metodo-item .edit-label{color:#5B4FC4}
 .mi-rot{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B4FC4;margin-bottom:6px}
-.der-linha{display:grid;grid-template-columns:110px 64px minmax(0,1fr) 28px;gap:6px;align-items:center;margin-bottom:5px}
+.der-linha{display:grid;grid-template-columns:150px 76px minmax(0,1fr) 28px;gap:6px;align-items:center;margin-bottom:5px}
 .der-tirar{border:0;background:none;color:#5A5A5A;cursor:pointer;display:grid;place-items:center}
 .der-tirar .ph{width:14px;height:14px}
 .der-add{border:1px dashed #CFC9F2;background:#fff;border-radius:8px;padding:3px 9px;font-size:12px;color:#5B4FC4;cursor:pointer}
-@media(max-width:560px){.der-linha{grid-template-columns:1fr 64px 28px}.der-linha input:nth-of-type(2){grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.der-linha{grid-template-columns:1fr 76px 28px}.der-linha input:nth-of-type(2){grid-column:1/-1;grid-row:2}}
 .page-title{font-size:18px;font-weight:600;color:var(--z-teal);margin-bottom:4px}
 .page-sub{font-size:13px;color:var(--z-text-sec);margin-bottom:1.5rem}
 
@@ -490,7 +490,12 @@ const CTX_FIELDS = { periodo:'e-periodo', ciclo:'e-ciclo', cicloNome:'e-ciclo-no
 const camadaCor = {autoridade:"#11808C",comunidade:"#7F77DD",causa:"#D9814E",institucional:"#9A7A1F"};
 // Os quadros/séries fixos viraram pilares próprios (antes ficavam sob "Quadro Mensal",
 // com a série só na TAG) — assim o card mostra o quadro direto.
-const PILARES_BASE = ["#FormaçãoZelo","#DireitodasCrianças","#ConsultoriaZelo","Collab","Blog Post","Data Comemorativa","Mentes da Primeira Infância","TBT da Zelo","Aprendendo com o Brincar","Quadro Mensal","Criativo"];
+// 13/12: Pilar = só o tema. Série e tipo de peça têm campo próprio (serie, tipoPeca) nos ciclos novos;
+// os ciclos antigos guardam série/tipo dentro do Pilar e continuam assim (o valor usado entra na lista).
+const PILARES_BASE = ["#FormaçãoZelo","#DireitodasCrianças","#ConsultoriaZelo"];
+const SERIES_BASE = ["Mentes da Primeira Infância","Aprendendo com o Brincar","Quadro Mensal","TBT da Zelo"];
+const TIPOS_PECA = { padrao: 'Padrão', collab: 'Collab', dataComemorativa: 'Data comemorativa', criativo: 'Criativo' };
+const tipoRot = (t) => t && t !== 'padrao' ? (TIPOS_PECA[t] || (t === 'tbt' ? 'TBT' : t)) : '';
 const CAMADAS_BASE = ["autoridade","comunidade","causa","institucional"];
 const formatos = ["Carrossel","Post estático","Blog Post","Reels","Story"];
 // Tags/categorias criadas pelo editor no botão "+ nova" — persistidas no doc do ciclo.
@@ -601,6 +606,7 @@ function aplicarDadosDoDoc(data) {
   if (Array.isArray(data.pilaresCustom)) pilaresCustom = data.pilaresCustom;
   if (Array.isArray(data.camadasCustom)) camadasCustom = data.camadasCustom;
   pilares = PILARES_BASE.concat(pilaresCustom.filter(p => !PILARES_BASE.includes(p)));
+  items.forEach(it => { if (it.pilar && !pilares.includes(it.pilar)) pilares.push(it.pilar); });   // ciclo antigo: Quadro Mensal etc.
   camadas = CAMADAS_BASE.concat(camadasCustom.filter(c => !CAMADAS_BASE.includes(c)));
   return data.contexto || {};
 }
@@ -791,7 +797,7 @@ function passaHub(it){
   if (f.mes && f.mes.length && d && d.mes && !f.mes.includes(d.mes)) return false;   // sem data passa
   const q = normP(f.busca).trim();
   if (q) {
-    const t = normP([it.titulo, it.pilar, it.formato, it.data, it.descricao, it.camada].join(' '));
+    const t = normP([it.titulo, it.pilar, it.serie, tipoRot(it.tipoPeca), it.formato, it.data, it.descricao, it.camada].join(' '));
     if (!q.split(/\s+/).every(x => t.includes(x))) return false;
   }
   return true;
@@ -928,6 +934,7 @@ window.renderEditItems = function() {
           </div>
         </div>
       </div>
+      ${serieTipoHTML(it)}
       <div class="edit-field" style="margin-top:6px;margin-bottom:0">
         <label class="edit-label">Descrição / ideia do conteúdo</label>
         <textarea rows="2" class="cresce" onchange="updateItem(${it.id},'descricao',this.value)" placeholder="Explique a ideia deste conteúdo para a cliente — ângulo, referências, o que precisa transmitir...">${esc(it.descricao||'')}</textarea>
@@ -951,33 +958,36 @@ window.renderEditItems = function() {
 }
 
 // ─── MÉTODO DO ITEM (P9) ──────────────────────────────────────────────────────
-// Série, tipo de peça, função no arco e derivados — só na edição (a validação da Gabi
-// não mostra). Ficam em items[] e chegam também pelo "Importar planejamento" (mesclar).
-const TIPOS_PECA = { padrao: 'Padrão', collab: 'Collab', tbt: 'TBT', dataComemorativa: 'Data comemorativa' };
-const FORMATOS_DERIVADO = { legenda: 'Legenda', story: 'Story', reels: 'Reels', carrossel: 'Carrossel', post: 'Post', blog: 'Blog', linkedin: 'LinkedIn' };
+// Derivados — só na edição (a validação da Gabi não mostra). Série e tipo de peça ficam ao lado do
+// Pilar (serieTipoHTML) e a Gabi vê como etiqueta. funcaoNoArco saiu da tela em 13/12 (o dado fica). Ficam em items[] e chegam também pelo "Importar planejamento" (mesclar).
+const FORMATOS_DERIVADO = { legenda: 'Legenda', story: 'Story', reels: 'Reels', carrossel: 'Carrossel', post: 'Post', blog: 'Blog', linkedin: 'LinkedIn', emailMarketing: 'E-mail marketing', landingPage: 'Landing page', whatsapp: 'WhatsApp' };
+function serieTipoHTML(it){
+  const escS = (v) => esc(String(v ?? '')), id = +it.id;
+  const series = [...new Set(SERIES_BASE.concat(items.map(x => x.serie).filter(Boolean)))];
+  const tipos = { ...TIPOS_PECA }; if (it.tipoPeca && !tipos[it.tipoPeca]) tipos[it.tipoPeca] = tipoRot(it.tipoPeca);
+  return `<div class="two-col" style="margin-top:6px">
+        <div class="edit-field" style="margin-bottom:0"><label class="edit-label">Série</label>
+          <input type="text" list="series-${id}" value="${escS(it.serie || '')}" placeholder="Nenhuma (escolha ou escreva uma nova)" onchange="updateItem(${id},'serie',this.value.trim()||null)">
+          <datalist id="series-${id}">${series.map(x => `<option value="${escS(x)}">`).join('')}</datalist></div>
+        <div class="edit-field" style="margin-bottom:0"><label class="edit-label">Tipo de peça</label>
+          <select onchange="updateItem(${id},'tipoPeca',this.value||null)"><option value="">—</option>${Object.entries(tipos).map(([k, l]) => `<option value="${escS(k)}"${it.tipoPeca === k ? ' selected' : ''}>${escS(l)}</option>`).join('')}</select></div>
+      </div>`;
+}
+// Etiquetas de leitura (a Gabi vê, só o Vitor troca).
+const pillsSerieTipo = (it) => (it.serie ? `<span class="pill p-pilar">${esc(String(it.serie))}</span>` : '') + (tipoRot(it.tipoPeca) ? `<span class="pill p-pilar">${esc(tipoRot(it.tipoPeca))}</span>` : '');
 function metodoItemHTML(it){
   const escS = (v) => esc(String(v ?? ''));   // o que vem do import pode não ser texto
   const id = +it.id, ders = Array.isArray(it.derivados) ? it.derivados : [];
-  const series = [...new Set(items.map(x => x.serie).filter(Boolean))];
   const opt = (v, l, atual) => `<option value="${escS(v)}"${String(atual ?? '') === String(v) ? ' selected' : ''}>${escS(l)}</option>`;
   const fmts = (atual) => { const o = { ...FORMATOS_DERIVADO }; if (atual && !o[atual]) o[atual] = atual; return Object.entries(o).map(([k, l]) => opt(k, l, atual)).join(''); };
   const der = ders.map((d, i) => `<div class="der-linha">
       <select aria-label="Formato do derivado ${i + 1}" onchange="setDerivado(${id},${i},'formato',this.value)">${fmts(d && d.formato)}</select>
-      <input type="text" inputmode="numeric" aria-label="Semana do derivado ${i + 1}" placeholder="sem." value="${escS(String(d && d.semana != null ? d.semana : ''))}" onchange="setDerivado(${id},${i},'semana',this.value)">
-      <input type="text" aria-label="Função do derivado ${i + 1}" placeholder="Função (ex.: contexto e convite)" value="${escS((d && d.funcao) || '')}" onchange="setDerivado(${id},${i},'funcao',this.value)">
+      <input type="text" inputmode="numeric" aria-label="Semana do derivado ${i + 1}" placeholder="Semana" value="${escS(String(d && d.semana != null ? d.semana : ''))}" onchange="setDerivado(${id},${i},'semana',this.value)">
+      <input type="text" aria-label="Para que serve o derivado ${i + 1}" placeholder="Para quê (ex.: levar para a inscrição)" value="${escS((d && d.funcao) || '')}" onchange="setDerivado(${id},${i},'funcao',this.value)">
       <button type="button" class="der-tirar" aria-label="Remover derivado ${i + 1}" onclick="tirarDerivado(${id},${i})">${ph('x')}</button></div>`).join('');
   return `<div class="metodo-item">
-      <div class="mi-rot">Método · só você vê</div>
-      <div class="two-col">
-        <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Série</label>
-          <input type="text" list="series-${id}" value="${escS(it.serie || '')}" placeholder="Nenhuma" onchange="updateItem(${id},'serie',this.value.trim()||null)">
-          <datalist id="series-${id}">${series.map(x => `<option value="${escS(x)}">`).join('')}</datalist></div>
-        <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Tipo de peça</label>
-          <select onchange="updateItem(${id},'tipoPeca',this.value||null)">${opt('', '—', it.tipoPeca)}${Object.entries(TIPOS_PECA).map(([k, l]) => opt(k, l, it.tipoPeca)).join('')}</select></div>
-      </div>
-      <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Função no arco do ciclo</label>
-        <input type="text" value="${escS(it.funcaoNoArco || '')}" placeholder="ex.: movimento 1 — quebra a premissa" onchange="updateItem(${id},'funcaoNoArco',this.value.trim()||null)"></div>
-      <div class="edit-field" style="margin-bottom:0"><label class="edit-label">Derivados (desdobramentos da peça)</label>
+      <div class="mi-rot">Derivados · só você vê</div>
+      <div class="edit-field" style="margin-bottom:0"><label class="edit-label">O que nasce desta peça (formato, semana do ciclo, para quê)</label>
         <div id="ders-${id}">${der}</div>
         <button type="button" class="der-add" onclick="addDerivado(${id})">+ derivado</button></div>
     </div>`;
@@ -1263,11 +1273,12 @@ function buildChecklist() {
   });
   document.getElementById('d-bars-fmt').innerHTML = hf;
   const quadros = [
-    {label:"O que a Zelo pensa sobre", ok:items.some(c=>c.pilar==="Quadro Mensal"&&c.formato==="Blog Post")},
-    {label:"Aprendendo com o brincar", ok:items.some(c=>c.pilar==="Aprendendo com o Brincar"||(c.titulo.toLowerCase().includes("brincar")&&c.formato==="Reels"))},
-    {label:"TBT da Zelo", ok:items.some(c=>c.pilar==="TBT da Zelo"||(c.pilar==="Quadro Mensal"&&c.formato==="Story"))},
-    {label:"Mentes da PI", ok:items.some(c=>c.pilar==="Mentes da Primeira Infância"||c.titulo.toLowerCase().includes("mentes"))},
-    {label:"Collab (mín. 1)", ok:items.filter(c=>c.pilar==="Collab").length>=1},
+    // Série vem de "serie" (ciclos novos) ou do Pilar (ciclos antigos); collab, de "tipoPeca" ou do Pilar.
+    {label:"O que a Zelo pensa sobre", ok:items.some(c=>(c.serie||c.pilar)==="Quadro Mensal"&&c.formato==="Blog Post")},
+    {label:"Aprendendo com o brincar", ok:items.some(c=>(c.serie||c.pilar)==="Aprendendo com o Brincar"||((c.titulo||'').toLowerCase().includes("brincar")&&c.formato==="Reels"))},
+    {label:"TBT da Zelo", ok:items.some(c=>(c.serie||c.pilar)==="TBT da Zelo"||c.tipoPeca==="tbt"||((c.serie||c.pilar)==="Quadro Mensal"&&c.formato==="Story"))},
+    {label:"Mentes da PI", ok:items.some(c=>(c.serie||c.pilar)==="Mentes da Primeira Infância"||(c.titulo||'').toLowerCase().includes("mentes"))},
+    {label:"Collab (mín. 1)", ok:items.filter(c=>c.pilar==="Collab"||c.tipoPeca==="collab").length>=1},
     {label:"Blog Post (mín. 1)", ok:items.filter(c=>c.formato==="Blog Post").length>=1}
   ];
   let hq = '';
@@ -1426,6 +1437,7 @@ function renderCards() {
             ${pilares.map(p=>`<option value="${p}"${p===it.pilar?' selected':''}>${p}</option>`).join('')}
           </select>
         </div>`;
+        hc += pillsSerieTipo(it);
         hc += `<div class="field-wrap${gf.formato?' gabi-modified':''}" id="gf-${it.id}-formato">
           <select class="gabi-select-fmt" onchange="saveGabiField(${it.id},'formato',this.value)">
             ${formatos.map(f=>`<option value="${f}"${f===it.formato?' selected':''}>${f}</option>`).join('')}
@@ -1438,7 +1450,7 @@ function renderCards() {
         if (gabiEditedAny) hc += `<div class="cc-title"><span class="gabi-badge">${ph('arrow-u-up-left')}Gabi editou</span></div>`;
         hc += `<div class="pills">
           <span class="pill p-data${gf.data?' pill-modified':''}">${ph('calendar-blank')}${esc(it.data)||'--'}</span>
-          <span class="pill p-pilar${gf.pilar?' pill-modified':''}">${esc(it.pilar)}</span>
+          <span class="pill p-pilar${gf.pilar?' pill-modified':''}">${esc(it.pilar)}</span>${pillsSerieTipo(it)}
           <span class="pill p-fmt${gf.formato?' pill-modified':''}">${esc(it.formato)}</span>
           <span class="pill p-camada">${it.camada}</span>${pillCampanha(it)}
         </div>`;
