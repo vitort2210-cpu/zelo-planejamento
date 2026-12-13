@@ -11588,7 +11588,9 @@ const TUTORIAL = {
       editor:['Crie o sprint da equipe','Defina as datas e as tarefas de cada pessoa. Só existe um sprint por vez: quando ele termina, você cria o próximo.'],
       todos:['Suas tarefas da semana','Quando houver um sprint, as suas tarefas aparecem aqui. Marque as que terminar.'] },
     { id:'espera', alvo: () => document.querySelector('#pend-wrap .pd-load') ? null : document.querySelector('#pend-wrap .pd-panel'),
-      todos:['Comece por aqui','Esta caixa junta tudo o que depende de você, em todas as abas. Clique para abrir a lista.'] },
+      todos:['Comece por aqui','Esta caixa junta tudo o que depende de você, em todas as abas, com o prazo de cada coisa. Clique para abrir a lista.'] },
+    { id:'prazos', alvo: () => { const b = document.getElementById('bod-prazos'); return b && b.closest('.sec-card'); }, onde:'Fica na edição da Base de Dados.',
+      editor:['Prazos','Quantos dias úteis a Gabi e a Bonina têm. O que passar disso entra no lembrete das 9h.'] },
     { id:'ideias', alvo: () => document.querySelector('.ideias-panel'),
       todos:['Teve uma ideia? Anote','Vale qualquer coisa, mesmo pela metade. Todos da equipe podem escrever no brainstorming.'] },
   ],
@@ -11617,6 +11619,15 @@ const TUTORIAL = {
       visualizador:['Olhe os direcionamentos','Os balões do Vitor dizem o que fazer na arte. Clique em um para ver o trecho grifado.'] },
     { id:'decisao', alvo: () => comTexto('.copy-card .trilha .tr-cx:nth-child(3)'), onde:'Aparece ao abrir um conteúdo.',
       cliente:['No fim, dê a sua decisão','Clique em “Val. copy” para aprovar ou pedir ajuste. Quando você aprova, o Bonina já pode começar a arte. Tudo salva sozinho.'] },
+    { id:'liberar', visto:'nov-liberar-copy', alvo: () => document.querySelector('.avisar-btn'), onde:'Aparece ao abrir um ciclo.',
+      editor:['Libere para a Gabi','Texto novo é rascunho: a Gabi só vê depois que você liberar aqui. Sai um e-mail só, com a lista.'] },
+    { id:'preparo', alvo: () => document.querySelector('.card.rascunho-g'), onde:'Aparece quando há um conteúdo em preparo.',
+      cliente:['Ainda em preparo','Cartão tracejado e apagado é conteúdo que o Vitor ainda está preparando. Ele avisa quando liberar.'] },
+    { id:'caixa', visto:'nov-caixa-time', alvo: () => document.querySelector('.copy-imp-btn'), onde:'Aparece ao abrir um ciclo.',
+      editor:['Caixa do time','Os pacotes do time aparecem aqui com o antes e o depois. Só entra o que você marcar.'] },
+    { id:'metodo', visto:'nov-metodo', alvo: () => document.querySelector('.metodo, .balao.brief'), onde:'Aparece ao abrir um conteúdo.',
+      editor:['Método e briefing','Nível, arco, superfícies, versão e o briefing de arte da peça. Só você e a Bonina veem; a Gabi não.'],
+      visualizador:['Método e briefing','O Vitor deixa aqui o nível da peça e o briefing de arte: o que é obrigatório, o que é proibido e as referências.'] },
     { id:'vista', alvo: () => comTexto('#ferr .seg'), onde:'Aparece ao abrir um ciclo.',
       todos:['Grade ou lista','A grade mostra as artes grandes. A lista mostra mais conteúdos de uma vez.'] },
   ],
@@ -11624,6 +11635,18 @@ const TUTORIAL = {
     { id:'subir', alvo: () => document.querySelector('.dz-area .dz-btn'), onde:'Aparece ao abrir um conteúdo.',
       editor:['Suba a arte aqui','Vale imagem e vídeo, e tudo salva sozinho. A ordem das miniaturas é a ordem do carrossel.'],
       visualizador:['Suba a arte aqui','Vale imagem e vídeo, e tudo salva sozinho. A ordem das miniaturas é a ordem do carrossel.'] },
+    { id:'trocar', visto:'nov-trocar-slide', alvo: () => document.querySelector('.dz-trocar'), onde:'Aparece ao abrir um conteúdo com arte.',
+      editor:['Trocar um slide','Para ajustar um slide, use “Trocar”: o novo entra no mesmo lugar e o antigo fica guardado. O “×” tira de vez.'],
+      visualizador:['Trocar um slide','Para ajustar um slide, use “Trocar”: o novo entra no mesmo lugar e o antigo fica guardado. O “×” tira de vez.'] },
+    { id:'liberar', visto:'nov-liberar-arte', alvo: () => document.querySelector('.avisar-btn'), onde:'Aparece ao abrir um ciclo.',
+      editor:['Libere para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui.'],
+      visualizador:['Libere para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui.'] },
+    { id:'briefing', visto:'nov-briefing-arte', alvo: () => document.querySelector('.brief-arte'), onde:'Aparece ao abrir um conteúdo com briefing.',
+      visualizador:['Briefing ao lado da arte','Clique para abrir o briefing da peça sem sair da arte.'] },
+    { id:'alfinete', visto:'nov-alfinete', alvo: () => document.querySelector('.btn-pino'), onde:'Aparece ao abrir um conteúdo com arte.',
+      todos:['Marque na arte','Aperte aqui e clique no ponto da imagem: o comentário sai com um alfinete numerado no lugar exato.'] },
+    { id:'versoes', visto:'nov-versoes', alvo: () => document.querySelector('.ver-btn'), onde:'Aparece num slide que já foi trocado.',
+      todos:['Antes × depois','Slide trocado mostra a versão. Aqui você vê a anterior ao lado da atual, com o comentário que pediu a troca.'] },
     { id:'slides', alvo: () => document.querySelector('.conv-slides'), onde:'Aparece ao abrir um carrossel.',
       todos:['Comente mais de um slide','Escolha os slides 1, 2 e 5 e escreva uma vez só. Quem lê clica no número e vai direto ao slide.'] },
     { id:'validar', alvo: () => document.querySelector('.conv-dec'), onde:'Aparece ao abrir um conteúdo.',
@@ -11645,31 +11668,7 @@ const TUTORIAL = {
 // até a data "ate". Ex.: { id:'nov-x', area:'copy', papeis:['cliente'], ate:'2027-02-01',
 // alvo: () => document.querySelector('…'), todos:['Título','Texto'] }
 const NOVIDADES = [
-  { id:'nov-liberar-copy', area:'copy', papeis:['editor'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.avisar-btn'),
-    todos:['Liberar para a Gabi','Agora o texto novo é rascunho: a Gabi só vê depois que você liberar aqui. Sai um e-mail só, com a lista.'] },
-  { id:'nov-caixa-time', area:'copy', papeis:['editor'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.copy-imp-btn'),
-    todos:['Caixa do time','Os pacotes que o time deixa na pasta hub-saida aparecem aqui, com o antes e o depois. Só entra o que você marcar; status e comentários da Gabi não mudam.'] },
-  { id:'nov-liberar-arte', area:'design', papeis:['editor','visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.avisar-btn'),
-    todos:['Liberar para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui. Sai um e-mail só, com a lista.'] },
-  { id:'nov-metodo', area:'copy', papeis:['editor','visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.metodo, .balao.brief'),
-    editor:['Método e briefing','Nível, arco, superfícies, versão e o briefing de arte da peça. Só você e a Bonina veem; a Gabi não.'],
-    visualizador:['Método e briefing','O Vitor deixa aqui o nível da peça e o briefing de arte: o que é obrigatório, o que é proibido e as referências.'] },
-  { id:'nov-trocar-slide', area:'design', papeis:['editor','visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.dz-trocar'),
-    todos:['Trocar um slide','Para ajustar um slide, use “Trocar”: o arquivo novo entra no mesmo lugar e o antigo fica guardado para comparar. O “×” tira de vez.'] },
-  { id:'nov-versoes', area:'design', papeis:['editor','cliente','visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.ver-btn'),
-    todos:['Antes × depois','Slide trocado mostra a versão. Aqui você vê a anterior ao lado da atual, com o comentário que pediu a troca.'] },
-  { id:'nov-alfinete', area:'design', papeis:['editor','cliente','visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.btn-pino'),
-    todos:['Marcar na arte','Aperte aqui e clique no ponto da imagem: o comentário sai com um alfinete numerado no lugar exato.'] },
-  { id:'nov-briefing-arte', area:'design', papeis:['visualizador'], ate:'2027-02-15',
-    alvo: () => document.querySelector('.brief-arte'),
-    todos:['Briefing ao lado da arte','Clique para abrir o briefing da peça sem sair da arte.'] },
+  // As de P4–P9 viraram dicas do TUTORIAL (com `visto`: quem já viu a novidade não vê a dica de novo).
 ];
 const tutTexto = (d) => d[ROLE] || d.todos || null;
 const tutChave = (area, d) => d.nov ? d.id : area + '_' + d.id;
@@ -11714,7 +11713,7 @@ function olharTutorial(){
     || [...document.querySelectorAll('#cmt-pop, #za-panel, .impc-modal, .tr-menu')].some(e => e.getClientRects().length);
   const foco = document.activeElement, sel = window.getSelection();
   if (ocupado || (foco && (foco.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName))) || (sel && !sel.isCollapsed)) { tutAntes = ''; return; }
-  const area = tabAtivo, novas = (TUTORIAL[area] || []).filter(d => tutTexto(d) && !tutVistos.has(tutChave(area, d)) && tutNaTela(d.alvo()));
+  const area = tabAtivo, novas = (TUTORIAL[area] || []).filter(d => tutTexto(d) && !tutVistos.has(tutChave(area, d)) && !(d.visto && tutVistos.has(d.visto)) && tutNaTela(d.alvo()));
   if (!novas.length) {
     const hoje = new Date().toISOString().slice(0, 10);
     const nv = NOVIDADES.find(d => d.area === area && d.ate >= hoje && (!d.papeis || d.papeis.includes(ROLE)) && !tutVistos.has(d.id) && tutNaTela(d.alvo()));
