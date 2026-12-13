@@ -2242,6 +2242,39 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
 .conv-msg{--cor:var(--linha-2);position:relative;padding:12px 14px 12px 16px;border-radius:16px;background:var(--sup);box-shadow:var(--s-1);font-size:13.5px;line-height:1.5;color:var(--texto)}
 .conv-msg::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--cor)}
 .conv-msg.gabi{--cor:var(--gabi-borda)} .conv-msg.vitor{--cor:var(--vitor-borda)} .conv-msg.bonina{--cor:var(--bonina-borda)}
+/* P7: alfinete na arte */
+.pin-camada{position:absolute;pointer-events:none}
+.car-viewport.marcando{cursor:crosshair}
+.car-viewport.marcando .pin-camada{box-shadow:inset 0 0 0 3px var(--gabi-borda)}
+.car-viewport.marcando .pin-camada{pointer-events:auto}
+.pino{--c:var(--gabi);position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;padding:0;border:2px solid #fff;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--c);box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;pointer-events:auto}
+.pino>span{rotate:45deg;font-size:13px;font-weight:750;color:#fff;line-height:1}
+.pino.vitor{--c:var(--vitor)} .pino.bonina{--c:var(--bonina)}
+.pino.rasc{opacity:.8;border-style:dashed}
+.pino.ok{--c:#9A958D;opacity:.6}
+.pino.pulsa{animation:pinoPulsa .9s ease 2}
+@keyframes pinoPulsa{50%{transform:translate(-50%,-100%) scale(1.35)}}
+.conv-pino{--c:var(--gabi);border:0;border-radius:999px;padding:1px 8px;font:inherit;font-size:11.5px;font-weight:700;color:#fff;background:var(--c);cursor:pointer}
+.conv-pino.vitor{--c:var(--vitor)} .conv-pino.bonina{--c:var(--bonina)}
+.conv-pino.fora{background:var(--ocre-100,#FEEBC2);color:var(--ocre-800,#8A5A00)}
+.conv-marcar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.btn-pino{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--gabi-borda);background:var(--ocre-50,#FFF8EA);color:var(--gabi);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-pino .ph{width:14px;height:14px}
+.btn-pino[aria-pressed=true]{background:var(--gabi);border-style:solid;color:#fff}
+.chip-pino{--c:var(--gabi);display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 3px 2px 9px;font-size:12px;font-weight:650;color:#fff;background:var(--c)}
+.chip-pino.vitor{--c:var(--vitor)} .chip-pino.bonina{--c:var(--bonina)}
+.chip-pino button{display:grid;place-items:center;width:18px;height:18px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;cursor:pointer;padding:0}
+.chip-pino .ph{width:11px;height:11px}
+.conv-dica{font-size:12px;color:var(--texto-3)}
+.conv-msg.piscar{animation:msgPisca 1.4s ease}
+@keyframes msgPisca{0%,40%{background:color-mix(in oklch,var(--ocre-200,#FFE2A0) 60%,transparent)}}
+.pa-veu{position:fixed;inset:0;z-index:300;background:rgba(33,30,24,.55);display:grid;place-items:center;padding:16px}
+.pa-caixa{background:#fff;border-radius:18px;padding:12px;max-width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px}
+.pa-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.pa-img{position:relative;align-self:center;line-height:0}
+.pa-img img{max-width:100%;max-height:75vh;display:block;border-radius:10px}
+.pa-img .pino{cursor:default}
+@media (prefers-reduced-motion: reduce){.pino.pulsa,.conv-msg.piscar{animation:none}}
 .conv-msg .quem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px;font-weight:620;color:var(--texto-2)}
 .conv-msg.gabi .quem{color:var(--gabi)} .conv-msg.vitor .quem{color:var(--vitor)} .conv-msg.bonina .quem{color:var(--bonina)}
 .conv-msg time{font-weight:500;color:var(--texto-3)}
@@ -9878,10 +9911,11 @@ function chaveRasc(id){ return 'zelo:rasc-arte:' + (copyCiclo || '') + ':' + id;
 function lerRasc(id){
   let r = {}; try { r = JSON.parse(localStorage.getItem(chaveRasc(id)) || '{}') || {}; } catch (e) {}
   if (!Array.isArray(r.slides)) r.slides = r.slide != null ? [r.slide] : [];   // rascunho de antes: um slide só
+  if (!Array.isArray(r.pinos)) r.pinos = [];
   delete r.slide;
   return r;
 }
-function guardarRasc(id, r){ try { if (r && ((r.texto || '').trim() || (r.slides || []).length)) localStorage.setItem(chaveRasc(id), JSON.stringify(r)); else localStorage.removeItem(chaveRasc(id)); } catch (e) {} }
+function guardarRasc(id, r){ try { if (r && ((r.texto || '').trim() || (r.slides || []).length || (r.pinos || []).length)) localStorage.setItem(chaveRasc(id), JSON.stringify(r)); else localStorage.removeItem(chaveRasc(id)); } catch (e) {} }
 const antigoNaArte = (d) => String((d && d.comentarioDesign) || '').trim();
 const msgsArte = (d) => Object.values((d && d.baloes) || {}).filter(b => b && b.id && b.tipo === 'comentario').sort((a, b) => (a.ts || 0) - (b.ts || 0));
 // Em aberto, para o selo do card. O comentário antigo de uma arte já aprovada não conta.
@@ -9896,9 +9930,96 @@ function slidesDaMsg(d, b){
   const m = desMidias(d), alvos = Array.isArray(b.alvos) && b.alvos.length ? b.alvos : b.slide != null ? [{ slide: b.slide, midia: b.midia }] : [];
   return alvos.map(a => ({ de: +a.slide, i: a.midia ? m.findIndex(x => x.publicId === a.midia) : (a.slide < m.length ? +a.slide : -1) }));
 }
+// ── Alfinete na arte (P7) ───────────────────────────────────────────────────────
+// Um comentário da conversa pode levar pinos [{ n, midia, url, slide, x, y }]: o ponto clicado
+// (x/y em % da imagem), preso ao arquivo (midia = publicId) e não ao número do slide. Trocou a
+// imagem: o pino não aparece na arte nova; o comentário avisa "arte trocada" e mostra a antiga.
+// Os três papéis marcam; vídeo fica sem pino. Resolvido sai da arte (cinza em "Ver resolvidos").
+const marcandoArte = new Set();
+const idDaMidia = (md) => (md && (md.publicId || md.url)) || '';
+const pinosDaMsg = (b) => Array.isArray(b && b.pinos) ? b.pinos : [];
+function proxPino(d){ let mx = 0; msgsArte(d).forEach(b => pinosDaMsg(b).forEach(p => { mx = Math.max(mx, +p.n || 0); })); return mx + 1; }
+const temImagemArte = (d) => desMidias(d).some(m => m && m.type !== 'video');
+function pinosNoSlide(id, d, md){
+  const k = idDaMidia(md), vendo = verResolvidosArte.has(+id), out = [];
+  msgsArte(d).forEach(b => { if (!!b.resolvido !== vendo) return;
+    pinosDaMsg(b).forEach(p => { if (p.midia === k) out.push({ ...p, cor: corDoAutor(b.autor), bid: b.id, ok: !!b.resolvido }); }); });
+  const base = proxPino(d);
+  lerRasc(id).pinos.forEach((p, i) => { if (p.midia === k) out.push({ ...p, n: base + i, cor: corDoAutor(quemSou()), rasc: i }); });
+  return out;
+}
+function pinoHTML(id, p){
+  const cls = `pino ${p.cor}${p.ok ? ' ok' : ''}${p.rasc != null ? ' rasc' : ''}`, pos = `left:${+p.x}%;top:${+p.y}%`;
+  const acao = p.rasc != null ? `tirarPinoRasc(${+id},${+p.rasc})` : `irParaMsgArte('${esc(p.bid)}')`;
+  const rot = p.rasc != null ? `Tirar o alfinete ${+p.n} (ainda não enviado)` : `Alfinete ${+p.n}: ver o comentário`;
+  return `<button type="button" class="${cls}" data-n="${+p.n}" style="${pos}" onclick="event.stopPropagation();${acao}" aria-label="${rot}" title="${rot}"><span>${+p.n}</span></button>`;
+}
+// O slide da aba Conteúdos: imagem + camada dos alfinetes, do tamanho exato da imagem (object-fit: contain).
+function slideArteHTML(id, d, md, idx){
+  if (!md || md.type === 'video') return slideInner(md, idx);
+  return `<img src="${esc(md.url)}" alt="slide ${(idx || 0) + 1}" onload="ajustarCamada(this)"><div class="pin-camada" onclick="marcarPino(event,${+id})">${pinosNoSlide(id, d, md).map(p => pinoHTML(id, p)).join('')}</div>`;
+}
+window.ajustarCamada = function(img){
+  const cam = img && img.nextElementSibling, vp = img && img.parentElement;
+  if (!cam || !cam.classList.contains('pin-camada') || !img.naturalWidth) return;
+  const W = vp.clientWidth, H = vp.clientHeight, e = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+  const w = img.naturalWidth * e, h = img.naturalHeight * e;
+  Object.assign(cam.style, { left: (W - w) / 2 + 'px', top: (H - h) / 2 + 'px', width: w + 'px', height: h + 'px' });
+};
+window.addEventListener('resize', () => document.querySelectorAll('.pin-camada').forEach(c => ajustarCamada(c.previousElementSibling)));
+window.alternarMarcarArte = function(id){
+  id = +id;
+  if (marcandoArte.has(id)) marcandoArte.delete(id); else marcandoArte.add(id);
+  pintarConversa(id); updateCarousel(id, 'ig');
+  if (marcandoArte.has(id)) { const q = document.getElementById('car-' + id + '-ig'); if (q) { const t = q.getBoundingClientRect(); if (t.top < 60 || t.bottom > innerHeight) q.scrollIntoView({ behavior: semMovimento.matches ? 'auto' : 'smooth', block: 'start' }); } }
+};
+window.marcarPino = function(ev, id){
+  if (!marcandoArte.has(+id)) return;
+  const d = getDesign(id), m = desMidias(d), idx = carouselIdx[carKey(id, 'ig')] || 0, md = m[idx];
+  if (!md || md.type === 'video') return;
+  const r = ev.currentTarget.getBoundingClientRect();
+  const x = Math.round(Math.min(100, Math.max(0, (ev.clientX - r.left) / r.width * 100)) * 10) / 10;
+  const y = Math.round(Math.min(100, Math.max(0, (ev.clientY - r.top) / r.height * 100)) * 10) / 10;
+  const rs = lerRasc(id); rs.pinos.push({ midia: idDaMidia(md), url: md.url || '', slide: idx, x, y }); guardarRasc(id, rs);
+  pintarConversa(id); updateCarousel(id, 'ig');
+  const t = document.getElementById('conv-txt-' + id); if (t) t.focus({ preventScroll: true });
+};
+window.tirarPinoRasc = function(id, i){
+  const rs = lerRasc(id); rs.pinos.splice(i, 1); guardarRasc(id, rs);
+  pintarConversa(id); updateCarousel(id, 'ig');
+};
+window.irParaPino = function(id, midia, n){
+  const i = desMidias(getDesign(id)).findIndex(x => idDaMidia(x) === midia); if (i < 0) return;
+  irParaSlide(id, i);
+  const p = document.querySelector(`#car-${+id}-ig .pino[data-n="${+n}"]`);
+  if (p) { p.classList.remove('pulsa'); void p.offsetWidth; p.classList.add('pulsa'); }
+};
+window.irParaMsgArte = function(bid){
+  const el = document.getElementById('msg-' + bid); if (!el) return;
+  el.scrollIntoView({ behavior: semMovimento.matches ? 'auto' : 'smooth', block: 'nearest' });
+  el.classList.remove('piscar'); void el.offsetWidth; el.classList.add('piscar');
+};
+// Arte trocada: mostra a imagem em que o alfinete foi feito.
+window.verPinoAntigo = function(id, bid, n){
+  const b = (getDesign(id).baloes || {})[bid], p = pinosDaMsg(b).find(x => +x.n === +n); if (!p || !p.url) return;
+  fecharPinoAntigo();
+  const v = document.createElement('div'); v.id = 'pino-antigo'; v.className = 'pa-veu'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Arte anterior, com o alfinete ' + (+n));
+  v.innerHTML = `<div class="pa-caixa"><div class="pa-cab"><b>Arte anterior · alfinete ${+n}</b><button type="button" class="btn-mini" onclick="fecharPinoAntigo()">${ph('x')}Fechar</button></div>
+    <div class="pa-img"><img src="${esc(p.url)}" alt="Arte anterior"><span class="pino ${corDoAutor(b.autor)}" style="left:${+p.x}%;top:${+p.y}%"><span>${+n}</span></span></div></div>`;
+  v.addEventListener('click', e => { if (e.target === v) fecharPinoAntigo(); });
+  document.body.appendChild(v); v.querySelector('button').focus();
+};
+window.fecharPinoAntigo = function(){ const v = document.getElementById('pino-antigo'); if (v) v.remove(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharPinoAntigo(); });
+function pinosDaMsgHTML(id, d, b){
+  const m = desMidias(d);
+  return pinosDaMsg(b).map(p => m.some(x => idDaMidia(x) === p.midia)
+    ? `<button type="button" class="conv-pino ${corDoAutor(b.autor)}" onclick="irParaPino(${+id},'${esc(p.midia)}',${+p.n})" aria-label="Ver o alfinete ${+p.n} na arte" title="Ver o alfinete ${+p.n} na arte">${+p.n}</button>`
+    : `<button type="button" class="conv-pino fora" onclick="verPinoAntigo(${+id},'${esc(b.id)}',${+p.n})" title="A imagem foi trocada depois do comentário: ver a anterior">${+p.n} · arte trocada</button>`).join('');
+}
 function msgArteHTML(id, d, b){
   const bid = esc(b.id), alvos = slidesDaMsg(d, b), varios = alvos.length > 1;
-  const onde = !alvos.length ? '' : `<span class="conv-alvos">${varios ? `${ph('image')}<span>Slides</span>` : ''}${alvos.map(({ i, de }) => i >= 0
+  const onde = pinosDaMsg(b).length ? `<span class="conv-alvos">${ph('map-pin')}${pinosDaMsgHTML(id, d, b)}</span>` : !alvos.length ? '' : `<span class="conv-alvos">${varios ? `${ph('image')}<span>Slides</span>` : ''}${alvos.map(({ i, de }) => i >= 0
     ? `<button type="button" class="conv-slide" onclick="irParaSlide(${+id},${i})" title="Ver o slide ${i + 1}"${varios ? ` aria-label="Ver o slide ${i + 1}"` : ''}>${varios ? i + 1 : `${ph('image')}Slide ${i + 1}`}</button>`
     : `<span class="conv-slide fora" title="Esta arte foi trocada ou removida depois do comentário">${varios ? de + 1 : `${ph('image')}Slide ${de + 1}`} (trocado)</span>`).join('')}</span>`;
   const quando = b.ts ? `<time>${quandoRelativo(new Date(b.ts).toISOString())}</time>` : '';
@@ -9933,15 +10054,19 @@ function conversaArteHTML(id, d){
   const slides = m.length > 1 ? `<div class="conv-slides" role="group" aria-label="Sobre qual parte é o comentário"><span title="Dá para escolher mais de um slide">Sobre</span>
       <button type="button" class="chip" aria-pressed="${!rasc.slides.length}" onclick="escolherSlideArte(${+id},null)">Peça toda</button>
       ${m.map((_, i) => `<button type="button" class="chip" aria-pressed="${rasc.slides.includes(i)}" aria-label="Slide ${i + 1}" onclick="escolherSlideArte(${+id},${i})">${i + 1}</button>`).join('')}</div>` : '';
+  const marcando = marcandoArte.has(+id), base = proxPino(d);
+  const marcarHTML = temImagemArte(d) ? `<div class="conv-marcar"><button type="button" class="btn-pino" aria-pressed="${marcando}" onclick="alternarMarcarArte(${+id})">${ph('map-pin')}${marcando ? 'Clique no ponto da arte' : 'Marcar na arte'}</button>${
+      rasc.pinos.map((p, i) => `<span class="chip-pino ${corDoAutor(quemSou())}">${base + i}${m.length > 1 ? ` · slide ${p.slide + 1}` : ''}<button type="button" onclick="tirarPinoRasc(${+id},${i})" aria-label="Tirar o alfinete ${base + i}">${ph('x')}</button></span>`).join('')}${
+      marcando ? `<span class="conv-dica">Clique na imagem. Dá para marcar vários pontos, em slides diferentes.</span>` : ''}</div>` : '';
   return `<div class="conv-cab"><h3>Validação e comentários</h3> ${selo}</div>${decisao}
     <div class="conv-lista">${lista || `<p class="conv-vazio">Nenhum comentário ${nOk ? 'em aberto' : 'ainda'}.</p>`}</div>${ver}
-    <div class="conv-nova">${slides}
+    <div class="conv-nova">${marcarHTML}${slides}
       <textarea id="conv-txt-${+id}" rows="3" aria-label="Escrever um comentário sobre a arte" placeholder="${podeValidarDesign() ? 'O que precisa mudar, ou o que ficou bom…' : 'Responda ou pergunte sobre a arte…'}" oninput="rascunharArte(${+id},this)">${esc(rasc.texto || '')}</textarea>
       <div class="conv-pe"><span class="conv-aviso" id="conv-aviso-${+id}">${(rasc.texto || '').trim() ? AVISO_RASC : ''}</span>
       <button type="button" class="btn-mini ok" onclick="enviarMsgArte(${+id},true)">${ph('paper-plane-right')}Enviar comentário</button></div></div>`;
 }
 const AVISO_RASC = 'Rascunho: ninguém vê até você enviar.';
-function pintarConversa(id){ const el = document.getElementById('conv-' + id); if (el) el.innerHTML = conversaArteHTML(id, getDesign(id)); }
+function pintarConversa(id){ const el = document.getElementById('conv-' + id); if (el) el.innerHTML = conversaArteHTML(id, getDesign(id)); updateCarousel(+id, 'ig'); }
 function avisarDaArte(id, oque){
   if (ehCliente()) registrarAtividadeGabi('design', id, oque);
   else if (ehVisualizador()) registrarBoninaCopy(id, oque, true);
@@ -9966,18 +10091,21 @@ window.escolherSlideArte = function(id, i){
 };
 window.enviarMsgArte = function(id, redesenha){
   const x = lerRasc(id), t = document.getElementById('conv-txt-' + id), txt = ((t ? t.value : x.texto) || '').trim();
-  if (!txt) { if (t) t.focus(); return false; }
+  if (!txt) { if (t) t.focus(); if (x.pinos.length) showToast('Escreva o que precisa mudar no ponto marcado.'); return false; }
   if (designFalhou) { gravacaoBloqueada('artes'); return false; }   // o texto continua no rascunho
-  const d = ensureDesign(id), m = desMidias(d);
-  const alvos = m.length > 1 ? x.slides.filter(i => m[i]).map(i => ({ slide: i, midia: m[i].publicId || '' })) : [];
+  const d = ensureDesign(id), m = desMidias(d), n0 = proxPino(d);
+  const pinos = x.pinos.map(p => ({ ...p, slide: m.findIndex(k => idDaMidia(k) === p.midia) })).filter(p => p.slide >= 0)
+    .map((p, i) => ({ n: n0 + i, midia: p.midia, url: p.url || '', slide: p.slide, x: +p.x, y: +p.y }));
+  const sl = [...new Set([...x.slides, ...pinos.map(p => p.slide)])].sort((a, b) => a - b);
+  const alvos = m.length > 1 ? sl.filter(i => m[i]).map(i => ({ slide: i, midia: m[i].publicId || '' })) : [];
   const b = bLimpo({ id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tipo: 'comentario', autor: quemSou(), por: USER_EMAIL || ROLE,
-                     ts: Date.now(), texto: txt, resolvido: false, respostas: [], ...(alvos.length ? { ...alvos[0], alvos } : {}) });
+                     ts: Date.now(), texto: txt, resolvido: false, respostas: [], ...(alvos.length ? { ...alvos[0], alvos } : {}), ...(pinos.length ? { pinos } : {}) });
   if (!d.baloes || typeof d.baloes !== 'object') d.baloes = {};
   d.baloes[b.id] = b;
   gravarNoBalao(id, b.id, { __novo: b }, null, 'design');
   guardarRasc(id, null); if (t) t.value = '';
-  verResolvidosArte.delete(+id);
-  avisarDaArte(id, 'comentou a arte');
+  verResolvidosArte.delete(+id); marcandoArte.delete(+id);
+  avisarDaArte(id, pinos.length ? 'marcou um ponto na arte' : 'comentou a arte');
   if (redesenha) { pintarConversa(id); const nt = document.getElementById('conv-txt-' + id); if (nt) nt.focus({ preventScroll: true }); }
   return true;
 };
@@ -10032,7 +10160,7 @@ function carouselHTML(id,plat,d){
   const vpClass=vert?'car-viewport is-reels':'car-viewport';
   let body;
   if(imgs.length){
-    body=`<div class="${vpClass}">${slideInner(imgs[0],0)}</div>
+    body=`<div class="${vpClass}${plat==='ig'&&marcandoArte.has(+id)?' marcando':''}">${plat==='ig'?slideArteHTML(id,d,imgs[0],0):slideInner(imgs[0],0)}</div>
       ${imgs.length>1?`<button class="car-arrow left" onclick="carNav(${id},'${plat}',-1)">‹</button><button class="car-arrow right" onclick="carNav(${id},'${plat}',1)">›</button>`:''}`;
   } else {
     body=`<div class="car-viewport car-empty">Sem artes ainda</div>`;
@@ -10103,7 +10231,8 @@ function updateCarousel(id,plat){
   if(!wrap || desIsReels(d) || !m.length) return;
   let idx=carouselIdx[carKey(id,plat)]||0; if(idx>=m.length) idx=0;
   carouselIdx[carKey(id,plat)]=idx;
-  const vp=wrap.querySelector('.car-viewport'); if(vp) vp.innerHTML=slideInner(m[idx],idx);
+  const vp=wrap.querySelector('.car-viewport');
+  if(vp){ vp.innerHTML = plat==='ig' ? slideArteHTML(id,d,m[idx],idx) : slideInner(m[idx],idx); vp.classList.toggle('marcando', plat==='ig' && marcandoArte.has(+id) && !!m[idx] && m[idx].type!=='video'); }
   const c=wrap.querySelector('.car-counter'); if(c) c.textContent=`${idx+1}/${m.length}`;
   const dots=wrap.querySelector('.car-dots'); if(dots) dots.innerHTML=m.map((_,i)=>`<span class="car-dot${i===idx?' on':''}"></span>`).join('');
 }
@@ -11419,6 +11548,9 @@ const NOVIDADES = [
     alvo: () => document.querySelector('.metodo, .balao.brief'),
     editor:['Método e briefing','Nível, arco, superfícies, versão e o briefing de arte da peça. Só você e a Bonina veem; a Gabi não.'],
     visualizador:['Método e briefing','O Vitor deixa aqui o nível da peça e o briefing de arte: o que é obrigatório, o que é proibido e as referências.'] },
+  { id:'nov-alfinete', area:'design', papeis:['editor','cliente','visualizador'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.btn-pino'),
+    todos:['Marcar na arte','Aperte aqui e clique no ponto da imagem: o comentário sai com um alfinete numerado no lugar exato.'] },
   { id:'nov-briefing-arte', area:'design', papeis:['visualizador'], ate:'2027-02-15',
     alvo: () => document.querySelector('.brief-arte'),
     todos:['Briefing ao lado da arte','Clique para abrir o briefing da peça sem sair da arte.'] },
