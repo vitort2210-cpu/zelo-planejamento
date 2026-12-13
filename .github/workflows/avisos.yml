@@ -1,0 +1,42 @@
+name: Avisos do HUB (Zelo)
+
+# O HUB anota os avisos na coleção `avisos`; este robô entrega. A cada 15 min, de segunda a
+# sexta, das 8h às 20h (Brasília): por pessoa, manda um e-mail só quando há 30 min sem aviso
+# novo (ou a sessão passa de 2 h; "Avisar já" não espera). Fora do horário a fila espera.
+# Segredos: FIREBASE_AVISOS_KEY (conta "avisos-hub", Usuário do Cloud Datastore),
+# GMAIL_USER e GMAIL_APP_PASSWORD. "Run workflow" à mão: simular ou mandar um teste.
+on:
+  schedule:
+    - cron: '*/15 11-22 * * 1-5'   # 11:00–22:45 UTC = 08:00–19:45 em Brasília, segunda a sexta
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só simular (mostra o que sairia; não manda nem marca)'
+        type: boolean
+        default: true
+      teste:
+        description: 'Mandar um e-mail de teste para o editor'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Entregar avisos
+        run: node .github/scripts/avisos.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_AVISOS_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          AVISOS_SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && '1' || '0' }}
+          AVISOS_TESTE: ${{ github.event_name == 'workflow_dispatch' && inputs.teste && '1' || '0' }}

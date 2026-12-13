@@ -2,8 +2,8 @@ name: Lembrete de prazo (Zelo HUB)
 
 # P6: às 9h (Brasília), de segunda a sexta, um e-mail por pessoa só com o que passou do
 # prazo de validação. Dia sem atraso = nenhum e-mail. Calcula do banco; nunca por salvamento.
-# Segredos: FIREBASE_LEITURA_KEY (conta de serviço só de leitura, "backup-leitura") e
-# EMAILJS_PRIVATE_KEY. "Run workflow" à mão tem a opção de só simular (não manda e-mail).
+# Segredos: FIREBASE_LEITURA_KEY (conta de serviço só de leitura, "backup-leitura"),
+# GMAIL_USER e GMAIL_APP_PASSWORD (o Gmail do HUB). "Run workflow" à mão tem a opção de só simular (não manda e-mail).
 on:
   schedule:
     - cron: '0 12 * * 1-5'   # 12:00 UTC = 09:00 em Brasília, segunda a sexta
@@ -30,5 +30,6 @@ jobs:
         run: node .github/scripts/lembrete-prazo.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_LEITURA_KEY }}
-          EMAILJS_PRIVATE_KEY: ${{ secrets.EMAILJS_PRIVATE_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           LEMBRETE_SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && '1' || '0' }}

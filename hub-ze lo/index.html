@@ -977,6 +977,8 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
 .impc-actions .cx-trocar{margin-right:auto}
 @media (max-width:700px){.cx-ab{grid-template-columns:1fr}.cx-seta{display:none}}
 .lib-box ul{list-style:none;margin:0;padding:0}
+.lib-ja{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;cursor:pointer}
+.lib-ja input{margin-top:3px}.lib-ja b{display:block;font-size:14px}.lib-ja small{display:block;color:var(--texto-2);font-size:12.5px;line-height:1.4}
 .lib-box li label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--linha);font-size:13.5px;cursor:pointer}
 .lib-box li input{margin-top:3px;width:16px;height:16px;accent-color:var(--teal-600,#11808C);flex:none}
 .lib-box li small{display:block;font-size:12px;color:var(--texto-3)}
@@ -2421,10 +2423,9 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
   <div id="view-edit"></div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, updateDoc, deleteField, FieldPath, runTransaction, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, updateDoc, deleteField, FieldPath, runTransaction, arrayUnion, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -2479,10 +2480,6 @@ const podeValidarCopy   = () => ROLE === 'editor' || ROLE === 'cliente';
 // ── SERVIÇOS EXTERNOS (preencher quando as contas estiverem prontas) ───────────
 const CLOUDINARY_CLOUD  = "ozg85i01";
 const CLOUDINARY_PRESET = "zelo_consultoria";   // upload preset UNSIGNED
-const EMAILJS_SERVICE   = "service_3uv68w3";
-const EMAILJS_TEMPLATE  = "template_p66vskp";
-const EMAILJS_PUBLIC    = "eBaosKiJh8yqHfEWN";
-const WHATSAPP_ALVOS    = [];   // WhatsApp cancelado por enquanto (código fica dormente)
 
 // ── ESTADO DA ABA COPY (cross-doc: grade do planejamento + conteúdo de copy) ──
 let gradeItems = [];          // itens da grade vindos de planejamentos/{docId}
@@ -3364,7 +3361,7 @@ window.trocarModoPlan = function() {
 window.avisarPlanCiclo = function(idx) {
   const p = (estado.planejamentos || [])[idx] || {};
   notificarNovidades('Planejamento', ['Grade do ciclo pronta para validação'], p.periodo || '', { destinos: AVISAR_GABI });
-  showToast('🔔 A Gabi foi avisada sobre o planejamento deste ciclo.');
+  showToast('🔔 A Gabi recebe o aviso do planejamento no próximo resumo.');
 };
 window.abrirPlan = function(idx, mode) { zerarFiltros(); planOpen = { idx, mode }; renderTabContent(); navegou(); window.scrollTo(0, 0); };
 window.voltarPlan = function() { planOpen = null; renderTabContent(); navegou(); window.scrollTo(0, 0); };
@@ -6153,10 +6150,11 @@ window.abrirLiberar = function(area){
   const cs = candidatosLiberar(area), oque = area === 'design' ? 'estas artes' : 'estes textos';
   m.innerHTML = `<div class="impc-box lib-box" role="dialog" aria-modal="true" aria-labelledby="lib-tit">
       <h3 id="lib-tit">Liberar para a Gabi</h3>
-      <p>${cs.length ? `Ela passa a ver ${oque} e recebe <strong>um</strong> e-mail com a lista.` : ''}</p>
+      <p>${cs.length ? `Ela passa a ver ${oque} e recebe <strong>um</strong> e-mail com a lista, no próximo resumo dela.` : ''}</p>
       ${cs.length ? `<ul>${cs.map(x => `<li${x.marcado ? '' : ' class="fora"'}><label><input type="checkbox" value="${x.id}"${x.marcado ? ' checked' : ''}>
         <span>${esc((x.it.data ? x.it.data + ' — ' : '') + (x.it.titulo || '(sem título)'))}<small>${esc(x.nota)}</small></span></label></li>`).join('')}</ul>`
         : `<div class="lib-vazio">Nada para liberar: ${area === 'design' ? 'as artes deste ciclo' : 'os textos deste ciclo'} já estão com a Gabi, e nada mudou desde então.</div>`}
+      ${cs.length ? `<label class="lib-ja"><input type="checkbox" id="lib-ja"><span><b>Avisar já</b><small>Não espera o resumo: o e-mail sai na próxima passada do robô (até uns 15 min). À noite e no fim de semana, às 8h do dia útil.</small></span></label>` : ''}
       <div class="impc-actions"><button type="button" onclick="fecharLiberar()">${cs.length ? 'Cancelar' : 'Fechar'}</button>
         ${cs.length ? `<button type="button" class="impc-go" onclick="confirmarLiberar('${area}')">Liberar e avisar</button>` : ''}</div></div>`;
   m.style.display = 'flex';
@@ -6166,7 +6164,8 @@ window.fecharLiberar = function(){ const m = document.getElementById('lib-modal'
 window.confirmarLiberar = function(area){
   if (!podeLiberar(area)) return;
   if (area === 'design' ? designFalhou : copyFalhou) { gravacaoBloqueada(area === 'design' ? 'artes' : 'copy'); return; }
-  const ids = [...document.querySelectorAll('#lib-modal input[type=checkbox]:checked')].map(x => +x.value);
+  const ids = [...document.querySelectorAll('#lib-modal li input[type=checkbox]:checked')].map(x => +x.value);
+  const ja = !!(document.getElementById('lib-ja') || {}).checked;
   if (!ids.length) { showToast('Marque pelo menos um.'); return; }
   const agora = new Date().toISOString(), novos = [], mudaram = [];
   ids.forEach(id => {
@@ -6184,8 +6183,8 @@ window.confirmarLiberar = function(area){
   fecharLiberar();
   if (area === 'design') { agendarSaveDesign(); renderDesignCards(); } else { agendarSaveCopy(); renderCopyCards(); }
   const lista = [...novos.map(x => 'Novo: ' + x), ...mudaram.map(x => 'Mudou: ' + x)];
-  notificarNovidades(area === 'design' ? 'Conteúdos' : 'Copy', lista, null, { destinos: AVISAR_GABI, titulo: 'Liberado para você' });
-  showToast(`🔔 ${lista.length} ${area === 'design' ? 'conteúdo(s)' : 'texto(s)'} liberado(s). A Gabi recebe um e-mail.`);
+  notificarNovidades(area === 'design' ? 'Conteúdos' : 'Copy', lista, null, { destinos: AVISAR_GABI, titulo: 'Liberado para você', urgente: ja });
+  showToast(`🔔 ${lista.length} ${area === 'design' ? 'conteúdo(s)' : 'texto(s)'} liberado(s). A Gabi recebe um e-mail ${ja ? 'em até uns 15 min' : 'no próximo resumo'}.`);
 };
 function contarNoHistorico(peca, acao){ return ((peca && peca.historico) || []).filter(h => h.acao === acao).length; }
 // Rodada = pedido de ajuste DEPOIS de a peça mudar. Desmarcar e marcar de novo, sem a
@@ -9441,7 +9440,7 @@ function registrarBoninaCopy(id, oque, naArte){
   if (!ehVisualizador()) return;
   const chave = (naArte ? 'arte#' : '') + id + '#' + (copyCiclo || '');
   let reg = bonCopyFila.get(chave);
-  if (!reg) { reg = { rotulo: rotuloDoItem(naArte ? 'design' : 'copy', id, copyCiclo), oque: new Set(), naArte: !!naArte }; bonCopyFila.set(chave, reg); }
+  if (!reg) { reg = { chave: 'comentou#' + chave, rotulo: rotuloDoItem(naArte ? 'design' : 'copy', id, copyCiclo), oque: new Set(), naArte: !!naArte }; bonCopyFila.set(chave, reg); }
   reg.oque.add(oque);
   clearTimeout(timerBonCopy);
   timerBonCopy = setTimeout(() => despacharBoninaCopy(false), AVISO_ESPERA_MS);
@@ -9450,16 +9449,11 @@ function despacharBoninaCopy(fechando){
   clearTimeout(timerBonCopy);
   if (!bonCopyFila.size) return;
   const regs = [...bonCopyFila.values()]; bonCopyFila.clear();
-  const lista = regs.map(r => `${r.rotulo} — ${[...r.oque].join('; ')}`);
-  const n = lista.length;
-  const artes = regs.some(r => r.naArte), textos = regs.some(r => !r.naArte);
-  notificarNovidades(artes && !textos ? 'Artes' : 'Copy', lista, null, {
+  const lista = regs.map(r => ({ chave: r.chave, rotulo: (r.naArte ? 'Arte · ' : 'Texto · ') + r.rotulo, oque: [...r.oque] }));
+  notificarNovidades('Comentários da Bonina', lista, null, {
     destinos: [...new Set([...EDITOR_EMAILS, ...CLIENTE_EMAILS])],
-    titulo: 'A Bonina comentou ' + (artes && textos ? 'nos textos e nas artes' : artes ? 'nas artes' : 'nos textos'),
-    resumo: `${n} conteúdo${n > 1 ? 's' : ''} com comentário ou sugestão da Bonina.`,
-    beacon: !!fechando,
+    titulo: 'A Bonina comentou',
   });
-  if (!fechando) showToast(`🔔 Vitor e Gabi avisados (${n} conteúdo${n > 1 ? 's' : ''}).`);
 }
 window.addEventListener('pagehide', () => despacharBoninaCopy(true));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') despacharBoninaCopy(true); });
@@ -10476,60 +10470,32 @@ window.setDesignStatus=function(id,val){
   else if (d.statusDesign === 'ajustes_necessarios') registrarHistorico('design', id, 'arte_ajuste');
   agendarSaveDesign(); renderDesignCard(id);
 };
-// Envio de um email. Em condicoes normais usa o SDK; quando a aba esta fechando
-// o SDK nao termina a tempo, entao vai por sendBeacon (a REST do EmailJS aceita
-// o mesmo payload com o public key como user_id).
-function enviarEmailJS(params, usarBeacon){
-  if(!EMAILJS_SERVICE || !EMAILJS_TEMPLATE || !EMAILJS_PUBLIC) return Promise.resolve();
-  // Mesma trava da gravação: rodando em localhost (teste) não dispara email de
-  // verdade para ninguém — só registra no console o que teria sido enviado.
-  if(ehLocal()){
-    // Em teste o email não sai; mostra o que teria saído, inteiro, para dar
-    // para conferir a diagramação e a lista sem mandar nada para ninguém.
-    console.warn('🔧 Modo local — email NÃO enviado:', params.destino, '|', params.titulo, '\n' + params.lista);
-    (window.__emailsLocais = window.__emailsLocais || []).push(params);
-    return Promise.resolve();
-  }
-  if(usarBeacon){
-    // fetch com keepalive, e não sendBeacon: o corpo precisa ir como
-    // application/json, o que exige preflight de CORS — e o sendBeacon não sabe
-    // fazer preflight, então a requisição morreria calada.
-    const corpo = JSON.stringify({ service_id:EMAILJS_SERVICE, template_id:EMAILJS_TEMPLATE,
-                                   user_id:EMAILJS_PUBLIC, template_params:params });
-    return fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body:corpo
-    }).catch(e=>console.warn('Aviso de produção não saiu:', e));
-  }
-  if(window.emailjs) return window.emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, params, { publicKey:EMAILJS_PUBLIC });
-  return Promise.resolve();
-}
-
-// Envia UM email consolidado com a lista (não mais um por item). Reusado por
-// Conteúdos, Copy e Planejamento. area = rótulo; lista = array de strings.
+// ── AVISOS: o HUB só anota; quem entrega é o robô (.github/workflows/avisos.yml) ──
+// Cada aviso vira um documento na coleção `avisos` (um por destinatário). O robô junta
+// por pessoa e manda UM e-mail depois de 30 min sem novidade (teto de 2 h; fora do
+// horário espera até 8h do dia útil). `urgente` (o "Avisar já" do Liberar) não espera.
+// lista: textos, ou { chave, rotulo, oque:[...] } — o robô junta pela chave o que foi
+// feito no mesmo conteúdo em momentos diferentes. Em localhost nada é anotado.
 async function notificarNovidades(area, lista, cicloPeriodo, opts){
   opts = opts || {};
-  const destinos = opts.destinos || NOTIFY_EMAILS;
+  const destinos = [...new Set((opts.destinos || NOTIFY_EMAILS).map(e => String(e || '').toLowerCase()).filter(Boolean))];
   const ciclo = cicloPeriodo || (estado.planejamentos||[]).find(p=>cicloDocId(p)===copyCiclo)?.periodo || copyCiclo || '';
-  const quem=USER_EMAIL||ROLE||'equipe';
-  const link=location.href.split('?')[0];
-  const n=lista.length;
-  const ehPlan = area==='Planejamento';
-  // Mensagem clara e concisa, com campos SEPARADOS (assunto curto, resumo, lista) —
-  // o template do EmailJS diagrama cada um. Nada de despejar a lista no assunto.
-  const resumo = ehPlan
-    ? 'O planejamento deste ciclo está pronto para a sua validação.'
-    : `${n} ${area==='Copy'?'texto(s)':'conteúdo(s)'} ${n===1?'aguarda':'aguardam'} a sua validação.`;
-  const listaTxt = ehPlan ? 'A grade do ciclo está montada — abra para revisar e validar.' : lista.map(s=>'• '+s).join('\n');
-  const titulo = opts.titulo || (ehPlan ? 'Planejamento pronto para validar' : `Novidades em ${area}`);
-  const txtResumo = opts.resumo || resumo;
-  const assunto = `🔔 ${area} · ${ciclo}`;
-  const base = { assunto, area, titulo, ciclo, resumo:txtResumo, lista:listaTxt, quem, link, item:txtResumo };
-  try{
-    for(const to of destinos){ await enviarEmailJS({ ...base, destino:to }, opts.beacon); }
-  }catch(e){ console.warn('Falha ao notificar por email', e); }
-  const msg=`${assunto}%0A${resumo}%0A${ehPlan?'':lista.map(s=>'• '+s).join('%0A')}%0A${link}`;
-  for(const a of WHATSAPP_ALVOS){
-    try{ if(a.phone && a.apikey){ await fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(a.phone)}&text=${msg}&apikey=${encodeURIComponent(a.apikey)}`, { mode:'no-cors' }); } }catch(e){}
+  const itens = (lista || []).map(x => typeof x === 'string' ? { chave: x, rotulo: x, oque: [] }
+    : { chave: String(x.chave || x.rotulo || ''), rotulo: String(x.rotulo || ''), oque: [...(x.oque || [])].map(String) })
+    .filter(x => x.rotulo);
+  if (!itens.length || !destinos.length) return;
+  const base = { area: String(area || ''), titulo: String(opts.titulo || `Novidades em ${area}`), itens,
+                 ciclo: String(ciclo || ''), de: USER_EMAIL || ROLE || '', urgente: !!opts.urgente, entregue: false };
+  if (ehLocal() && !window.__filaDeVerdade) {
+    destinos.forEach(para => {
+      console.warn('🔧 Modo local — aviso NÃO anotado:', para, '|', base.titulo, itens);
+      (window.__avisosLocais = window.__avisosLocais || []).push({ para, ...base });
+    });
+    return;
+  }
+  for (const para of destinos) {
+    try { await addDoc(collection(db, 'avisos'), { para, ...base, criadoEm: serverTimestamp() }); }
+    catch (e) { console.warn('Aviso não anotado na fila', e); }
   }
 }
 // ── TEXTO APROVADO → AVISA A PRODUÇÃO ────────────────────────────────────────
@@ -10537,7 +10503,7 @@ async function notificarNovidades(area, lista, cicloPeriodo, opts){
 // não pode depender de ela lembrar de apertar um botão — mas também não pode
 // virar um email por texto. Solução: junta as aprovações e manda UM aviso
 // quando ela para de mexer (90s), ou na hora em que fecha a aba (sendBeacon).
-const AVISO_ESPERA_MS = 90000;
+const AVISO_ESPERA_MS = 5000;   // só junta os cliques; a espera de 30 min é a do robô
 let aprovadosNaFila = [];
 let timerAvisoProducao = null;
 function agendarAvisoProducao(){
@@ -10554,11 +10520,8 @@ function enviarAvisoProducao(fechando){
   // mesmo, receber a própria ação de volta é só ruído.
   notificarNovidades('Copy aprovado', lista, null, {
     destinos: VISUALIZADOR_EMAILS,
-    titulo: 'Texto liberado para produção',
-    resumo: `A Gabi aprovou ${n} texto${n>1?'s':''} — já dá para começar a arte.`,
-    beacon: !!fechando,
+    titulo: 'Texto aprovado: pode começar a arte',
   });
-  if(!fechando) showToast(`🔔 A equipe de design foi avisada (${n} texto${n>1?'s':''} aprovado${n>1?'s':''}).`);
 }
 // A aba fechando ainda tem uma última chance de despachar o aviso.
 window.addEventListener('pagehide', ()=>enviarAvisoProducao(true));
@@ -10594,7 +10557,7 @@ function registrarAtividadeGabi(area, id, oque, docId){
   if(!ehCliente()) return;                       // só a Gabi alimenta esta fila
   const chave = area + '#' + id + '#' + (docId||copyCiclo||'');
   let reg = ativFila.get(chave);
-  if(!reg){ reg = { area, rotulo: rotuloDoItem(area, id, docId), oque: new Set() }; ativFila.set(chave, reg); }
+  if(!reg){ reg = { chave, area, rotulo: rotuloDoItem(area, id, docId), oque: new Set() }; ativFila.set(chave, reg); }
   reg.oque.add(oque);
   clearTimeout(timerAtividade);
   timerAtividade = setTimeout(()=>despacharAtividadeGabi(false), AVISO_ESPERA_MS);
@@ -10603,27 +10566,12 @@ function despacharAtividadeGabi(fechando){
   clearTimeout(timerAtividade);
   if(!ativFila.size) return;
   const regs = [...ativFila.values()]; ativFila.clear();
-  const linha = (r) => `${ATIV_AREAS[r.area]||r.area} · ${r.rotulo} — ${[...r.oque].join('; ')}`;
+  const linha = (r) => ({ chave: r.chave, rotulo: `${ATIV_AREAS[r.area]||r.area} · ${r.rotulo}`, oque: [...r.oque] });
   const todas = regs.map(linha);
   const artes = regs.filter(r=>r.area==='design').map(linha);
-  const n = todas.length;
-  // Vitor: tudo. Sempre um email só, com uma linha por conteúdo.
-  notificarNovidades('Atividade da Gabi', todas, null, {
-    destinos: EDITOR_EMAILS,
-    titulo: 'A Gabi mexeu no HUB',
-    resumo: `${n} novidade${n>1?'s':''} da Gabi — uma linha por conteúdo.`,
-    beacon: !!fechando,
-  });
-  // Bonina: só o que é arte, e só se houver.
-  if(artes.length){
-    notificarNovidades('Artes', artes, null, {
-      destinos: VISUALIZADOR_EMAILS,
-      titulo: 'A Gabi avaliou artes',
-      resumo: `${artes.length} arte${artes.length>1?'s':''} com retorno da Gabi.`,
-      beacon: !!fechando,
-    });
-  }
-  if(!fechando) showToast(`🔔 Aviso enviado (${n} conteúdo${n>1?'s':''}).`);
+  // Vitor: tudo. Bonina: só o que é arte, e só se houver.
+  notificarNovidades('Atividade da Gabi', todas, null, { destinos: EDITOR_EMAILS, titulo: 'A Gabi mexeu no HUB' });
+  if(artes.length) notificarNovidades('Artes', artes, null, { destinos: VISUALIZADOR_EMAILS, titulo: 'A Gabi avaliou artes' });
 }
 window.addEventListener('pagehide', ()=>despacharAtividadeGabi(true));
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') despacharAtividadeGabi(true); });
@@ -10639,7 +10587,7 @@ function registrarAtividadeBonina(id, oque){
   if(!ehVisualizador()) return;               // só a equipe de design alimenta esta fila
   const chave = id + '#' + (copyCiclo||'');
   let reg = bonFila.get(chave);
-  if(!reg){ reg = { rotulo: rotuloDoItem('design', id, copyCiclo), oque: new Set() }; bonFila.set(chave, reg); }
+  if(!reg){ reg = { chave: 'subiu#' + chave, rotulo: rotuloDoItem('design', id, copyCiclo), oque: new Set() }; bonFila.set(chave, reg); }
   reg.oque.add(oque);
   clearTimeout(timerBonina);
   timerBonina = setTimeout(()=>despacharAtividadeBonina(false), AVISO_ESPERA_MS);
@@ -10648,15 +10596,8 @@ function despacharAtividadeBonina(fechando){
   clearTimeout(timerBonina);
   if(!bonFila.size) return;
   const regs = [...bonFila.values()]; bonFila.clear();
-  const lista = regs.map(r => `${r.rotulo} — ${[...r.oque].join('; ')}`);
-  const n = lista.length;
-  notificarNovidades('Artes novas', lista, null, {
-    destinos: EDITOR_EMAILS,
-    titulo: 'A Bonina subiu material',
-    resumo: `${n} conteúdo${n>1?'s':''} com arte nova no HUB.`,
-    beacon: !!fechando,
-  });
-  if(!fechando) showToast(`🔔 Vitor avisado (${n} conteúdo${n>1?'s':''}).`);
+  const lista = regs.map(r => ({ chave: r.chave, rotulo: r.rotulo, oque: [...r.oque] }));
+  notificarNovidades('Artes novas', lista, null, { destinos: EDITOR_EMAILS, titulo: 'A Bonina subiu material' });
 }
 window.addEventListener('pagehide', ()=>despacharAtividadeBonina(true));
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') despacharAtividadeBonina(true); });

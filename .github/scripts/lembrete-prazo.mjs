@@ -13,17 +13,16 @@
 // Só lê o Firestore (uma conta de serviço de leitura basta). Os destinatários vêm de
 // config/papeis — nenhum e-mail no código. Sem dependências: Firestore pela API REST.
 //
-// Segredos: FIREBASE_SERVICE_ACCOUNT (JSON da conta) e EMAILJS_PRIVATE_KEY.
+// Segredos: FIREBASE_SERVICE_ACCOUNT (JSON da conta), GMAIL_USER e GMAIL_APP_PASSWORD (o Gmail do HUB,
+// o mesmo do robô dos avisos — gmail.mjs).
 // LEMBRETE_SIMULAR=1 monta tudo e mostra, sem mandar e-mail.
 // LEMBRETE_HOJE=AAAA-MM-DD finge outro dia (para testar).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { enviarEmail, emailHTML, emailTexto, credenciais } from './gmail.mjs';
 
 const CLIENT_ID = 'ze lo';
 const PRAZO_DESDE = '2026-12-12';
-const HUB_URL = 'https://hub-zelo.web.app/';
-const EMAILJS = { service: 'service_3uv68w3', template: 'template_p66vskp', publicKey: 'eBaosKiJh8yqHfEWN',
-                  privateKey: process.env.EMAILJS_PRIVATE_KEY || '' };
 const SIMULAR = process.env.LEMBRETE_SIMULAR === '1';
 
 const sum = (t) => {
@@ -138,15 +137,16 @@ async function run() {
   if (!envios.length) { sum('Nada fora do prazo: nenhum e-mail hoje. ✅'); return; }
   for (const e of envios) sum(`\n**Para ${e.quem}** — ${e.assunto}\n\`\`\`\n${e.lista}\n\`\`\``);
   if (SIMULAR) { sum('\n(simulação: nenhum e-mail enviado)'); return; }
-  if (!EMAILJS.privateKey) falha('EMAILJS_PRIVATE_KEY ausente: o resumo foi montado, mas nenhum e-mail saiu.');
+  if (!credenciais()) falha('GMAIL_USER ou GMAIL_APP_PASSWORD ausente: o resumo foi montado, mas nenhum e-mail saiu.');
+  const rodape = 'Lembrete diário do HUB da Zelo: só o que passou do prazo, às 9h dos dias úteis.';
   let erros = 0;
   for (const e of envios) {
-    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service_id: EMAILJS.service, template_id: EMAILJS.template, user_id: EMAILJS.publicKey, accessToken: EMAILJS.privateKey,
-        template_params: { assunto: e.assunto, area: 'Prazos', titulo: 'Fora do prazo', ciclo: 'Todos os ciclos', resumo: e.resumo,
-          lista: e.lista, quem: 'Lembrete diário do HUB', link: HUB_URL, item: e.resumo, destino: e.to } }) });
-    if (!r.ok) erros++;
-    sum(`📧 ${e.quem}: HTTP ${r.status}${r.ok ? ' ✅' : ' ❌ ' + (await r.text()).slice(0, 200)}`);
+    const secoes = [{ titulo: 'Fora do prazo', resumo: e.resumo, linhas: e.lista.split('\n') }];
+    try {
+      await enviarEmail({ para: e.to, assunto: e.assunto, texto: emailTexto({ titulo: e.assunto, secoes, rodape }),
+        html: emailHTML({ etiqueta: 'Prazos', titulo: e.assunto.replace(/^⏳\s*/, ''), secoes, rodape }) });
+      sum(`📧 ${e.quem}: enviado ✅`);
+    } catch (x) { erros++; sum(`📧 ${e.quem}: ❌ ${x.message}`); }
   }
   if (erros) process.exit(1);
 }
