@@ -248,11 +248,10 @@ textarea{field-sizing:content;min-height:3.2em}
 .metodo-item{margin-top:10px;padding:10px 12px;border-radius:12px;background:#EEEBFF}
 .metodo-item .edit-label{color:#5B4FC4}
 .mi-rot{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B4FC4;margin-bottom:6px}
-.der-linha{display:grid;grid-template-columns:150px 76px minmax(0,1fr) 28px;gap:6px;align-items:center;margin-bottom:5px}
-.der-tirar{border:0;background:none;color:#5A5A5A;cursor:pointer;display:grid;place-items:center}
-.der-tirar .ph{width:14px;height:14px}
-.der-add{border:1px dashed #CFC9F2;background:#fff;border-radius:8px;padding:3px 9px;font-size:12px;color:#5B4FC4;cursor:pointer}
-@media(max-width:560px){.der-linha{grid-template-columns:1fr 76px 28px}.der-linha input:nth-of-type(2){grid-column:1/-1;grid-row:2}}
+.der-chips{display:flex;flex-wrap:wrap;gap:6px}
+.der-chip{border:1px solid #CFC9F2;background:#fff;color:#5B4FC4;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.der-chip[aria-pressed=true]{background:#5B4FC4;border-color:#5B4FC4;color:#fff}
+.der-chip[aria-pressed=true]::before{content:'✓ '}
 .page-title{font-size:18px;font-weight:600;color:var(--z-teal);margin-bottom:4px}
 .page-sub{font-size:13px;color:var(--z-text-sec);margin-bottom:1.5rem}
 
@@ -975,41 +974,27 @@ function serieTipoHTML(it){
 }
 // Etiquetas de leitura (a Gabi vê, só o Vitor troca).
 const pillsSerieTipo = (it) => (it.serie ? `<span class="pill p-pilar">${esc(String(it.serie))}</span>` : '') + (tipoRot(it.tipoPeca) ? `<span class="pill p-pilar">${esc(tipoRot(it.tipoPeca))}</span>` : '');
+// Derivados (13/12): só quais formatos nascem desta peça — um botão por formato, liga/desliga.
+// Guardado como [{ formato }] (semana/funcao de antes continuam no dado, só não aparecem).
 function metodoItemHTML(it){
-  const escS = (v) => esc(String(v ?? ''));   // o que vem do import pode não ser texto
+  const escS = (v) => esc(String(v ?? ''));
   const id = +it.id, ders = Array.isArray(it.derivados) ? it.derivados : [];
-  const opt = (v, l, atual) => `<option value="${escS(v)}"${String(atual ?? '') === String(v) ? ' selected' : ''}>${escS(l)}</option>`;
-  const fmts = (atual) => { const o = { ...FORMATOS_DERIVADO }; if (atual && !o[atual]) o[atual] = atual; return Object.entries(o).map(([k, l]) => opt(k, l, atual)).join(''); };
-  const der = ders.map((d, i) => `<div class="der-linha">
-      <select aria-label="Formato do derivado ${i + 1}" onchange="setDerivado(${id},${i},'formato',this.value)">${fmts(d && d.formato)}</select>
-      <input type="text" inputmode="numeric" aria-label="Semana do derivado ${i + 1}" placeholder="Semana" value="${escS(String(d && d.semana != null ? d.semana : ''))}" onchange="setDerivado(${id},${i},'semana',this.value)">
-      <input type="text" aria-label="Para que serve o derivado ${i + 1}" placeholder="Para quê (ex.: levar para a inscrição)" value="${escS((d && d.funcao) || '')}" onchange="setDerivado(${id},${i},'funcao',this.value)">
-      <button type="button" class="der-tirar" aria-label="Remover derivado ${i + 1}" onclick="tirarDerivado(${id},${i})">${ph('x')}</button></div>`).join('');
-  return `<div class="metodo-item">
+  const ligados = new Set(ders.map(d => d && d.formato).filter(Boolean));
+  const fmts = { ...FORMATOS_DERIVADO }; ligados.forEach(f => { if (!fmts[f]) fmts[f] = f; });
+  const botoes = Object.entries(fmts).map(([k, l]) => `<button type="button" class="der-chip" aria-pressed="${ligados.has(k)}" onclick="alternarDerivado(${id},'${escS(k)}')">${escS(l)}</button>`).join('');
+  return `<div class="metodo-item" id="ders-${id}">
       <div class="mi-rot">Derivados · só você vê</div>
-      <div class="edit-field" style="margin-bottom:0"><label class="edit-label">O que nasce desta peça (formato, semana do ciclo, para quê)</label>
-        <div id="ders-${id}">${der}</div>
-        <button type="button" class="der-add" onclick="addDerivado(${id})">+ derivado</button></div>
+      <div class="edit-label" style="margin-bottom:6px">Em que mais esta peça pode virar? Clique para marcar.</div>
+      <div class="der-chips">${botoes}</div>
     </div>`;
 }
-function redesenharDerivados(id){
-  const it = items.find(x => x.id === id), box = document.getElementById('ders-' + id);
-  if (it && box) { const t = document.createElement('div'); t.innerHTML = metodoItemHTML(it); box.replaceWith(t.querySelector('#ders-' + id)); }
-}
-window.addDerivado = function(id){
+window.alternarDerivado = function(id, formato){
   const it = items.find(x => x.id === id); if (!it) return;
-  it.derivados = (Array.isArray(it.derivados) ? it.derivados : []).concat([{ formato: 'legenda', semana: null, funcao: '' }]);
-  redesenharDerivados(id); avisarItensHub();
-};
-window.tirarDerivado = function(id, i){
-  const it = items.find(x => x.id === id); if (!it || !Array.isArray(it.derivados)) return;
-  it.derivados.splice(i, 1); if (!it.derivados.length) delete it.derivados;
-  redesenharDerivados(id); avisarItensHub();
-};
-window.setDerivado = function(id, i, campo, v){
-  const it = items.find(x => x.id === id), d = it && Array.isArray(it.derivados) && it.derivados[i]; if (!d) return;
-  if (campo === 'semana') { const n = parseInt(v, 10); d.semana = n >= 1 ? n : null; }
-  else d[campo] = String(v);
+  const ders = Array.isArray(it.derivados) ? it.derivados : [];
+  it.derivados = ders.some(d => d && d.formato === formato) ? ders.filter(d => !d || d.formato !== formato) : ders.concat([{ formato }]);
+  if (!it.derivados.length) delete it.derivados;
+  const box = document.getElementById('ders-' + id);
+  if (box) { const t = document.createElement('div'); t.innerHTML = metodoItemHTML(it); box.replaceWith(t.firstElementChild); }
   avisarItensHub();
 };
 
