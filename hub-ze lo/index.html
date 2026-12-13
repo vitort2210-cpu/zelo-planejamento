@@ -2189,7 +2189,14 @@ mark.cmt.bonina:hover,mark.cmt.bonina.ativo{background:var(--terra-200)}
 .bp-tipo .ph{width:14px;height:14px}
 .bp-tipo[aria-checked="true"]{background:var(--texto);border-color:var(--texto)!important;color:var(--sup)}
 .cmt-pop [data-so]{display:none}
-.cmt-pop[data-tipo="sugestao"] [data-so="sugestao"],.cmt-pop[data-tipo="referencia"] [data-so="referencia"]{display:block}
+.cmt-pop[data-tipo="sugestao"] [data-so="sugestao"],.cmt-pop[data-tipo="referencia"] [data-so="referencia"],.cmt-pop[data-tipo="formato"] [data-so="formato"]{display:block}
+.bp-fmts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.cmt-pop .bp-fmt{border:1px solid var(--linha);background:var(--sup);color:var(--texto);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.cmt-pop .bp-fmt[aria-checked="true"]{background:var(--acao);border-color:var(--acao);color:#fff}
+.b-fmt{display:inline-block;margin:2px 0 4px;padding:1px 9px;border-radius:999px;background:color-mix(in oklch, var(--acao) 12%, transparent);color:var(--acao);font-size:12px;font-weight:650}
+.slide-nota{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--acao);background:var(--sup);color:var(--acao);border-radius:999px;padding:2px 10px;font:inherit;font-size:11.5px;font-weight:650;cursor:pointer}
+.slide-nota .ph{width:12px;height:12px}
+.slide-nota:hover{background:color-mix(in oklch, var(--acao) 10%, transparent)}
 .bp-rot{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;color:var(--texto-2)}
 .cmt-pop input#bp-link{width:100%;box-sizing:border-box;font-size:12px;padding:6px 8px;border:0.5px solid var(--z-border);border-radius:6px;font-family:inherit;margin-bottom:6px;color:var(--z-text)}
 .cmt-pop textarea{box-sizing:border-box}
@@ -7412,7 +7419,7 @@ function cardInnerHTML(it, c) {
       </div>
       <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${emPeca ? '' : openHint('Ler conteúdo completo')}</div>
     </div>
-    <div class="cc-body">${metodoHTML(it.id, c)}<div class="peca-doc"><div class="peca-texto"><p class="dica-toque">${ph('chat-circle-text')}<span>Segure o dedo numa palavra do texto e arraste as pontas até pegar o trecho. Depois, ${ROLE === 'editor' ? 'comente ou direcione' : 'comente ou sugira uma troca'}.</span></p>${body}</div>
+    <div class="cc-body"><div class="peca-doc"><div class="peca-texto"><p class="dica-toque">${ph('chat-circle-text')}<span>Segure o dedo numa palavra do texto e arraste as pontas até pegar o trecho. Depois, ${ROLE === 'editor' ? 'comente ou direcione' : 'comente ou sugira uma troca'}.</span></p>${body}</div>
       <aside class="baloes" id="baloes-${it.id}" data-item="${it.id}" aria-label="Comentários e orientações">${baloesHTML(it.id, c)}</aside></div></div>`;
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
@@ -8566,7 +8573,8 @@ function slidesHTML(id, c) {
   return c.slides.map((s, i) => `
     <div class="slide-card">
       <div class="slide-head"><span class="slide-num">Slide ${i+1}</span>
-        ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">${ph('x')}remover</button>`:''}</div>
+        ${c.slides.length>1?`<button class="slide-del" onclick="removeSlide(${id},${i})">${ph('x')}remover</button>`:''}
+        ${ROLE === 'editor' ? `<button type="button" class="slide-nota" aria-haspopup="dialog" onclick="abrirNotaSlide(${id},${i},this)">${ph('plus')}Para a arte</button>` : ''}</div>
       ${quadroHTML('copy', id, 'slide:'+i, 'Texto do slide '+(i+1)+'…', 'Texto do slide '+(i+1))}
     </div>`).join('');
 }
@@ -8718,11 +8726,11 @@ function offsetInBlock(block, node, nodeOffset) {
 // só o Vitor. opts.quote/antes/depois vêm do editor (o texto dele pode estar à frente do
 // gravado); na leitura, saem do texto gravado.
 const BP_TEXTOS = { comentario: ['Escreva o comentário…', 'Comentar'], sugestao: ['Por quê? (opcional)', 'Sugerir'],
-  direcionamento: ['O que fazer com este trecho na arte…', 'Direcionar'], referencia: ['O que olhar nesta referência (opcional)', 'Salvar'] };
-const tiposDoPapel = () => ROLE === 'editor' ? ['comentario', 'sugestao', 'direcionamento', 'referencia'] : ['comentario', 'sugestao'];
+  direcionamento: ['O que fazer com este trecho na arte…', 'Direcionar'], referencia: ['O que olhar nesta referência (opcional)', 'Salvar'], formato: ['Observação (opcional) — ex.: o diagrama com os 5 círculos', 'Salvar'] };
+const tiposDoPapel = () => ROLE === 'editor' ? ['comentario', 'sugestao', 'direcionamento', 'referencia', 'formato'] : ['comentario', 'sugestao'];
 function showCmtPopover(itemId, block, a, b, x, y, opts) {
   opts = opts || {};
-  const tipos = (opts.tipos || tiposDoPapel()).filter(t => tiposDoPapel().includes(t));
+  const tipos = (opts.tipos || tiposDoPapel().filter(t => t !== 'formato')).filter(t => tiposDoPapel().includes(t));
   const tipo = tipos.includes(opts.tipo) ? opts.tipo : tipos[0];
   const canon = blockText(getCopy(itemId), block);
   pendingSel = { itemId, block, a, b, tipos,
@@ -8731,11 +8739,15 @@ function showCmtPopover(itemId, block, a, b, x, y, opts) {
   if (!pop) { pop = document.createElement('div'); pop.id = 'cmt-pop'; pop.className = 'cmt-pop'; document.body.appendChild(pop); }
   const folha = !!opts.folha;
   pop.classList.toggle('folha', folha);
-  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}Sobre o trecho selecionado</div>${folha ? `<div class="bp-cit">“${esc(pendingSel.quote)}”</div>` : ''}
+  const inteiro = !!opts.inteiro;   // nota para o slide inteiro ("+ Para a arte"), sem trecho
+  pendingSel.inteiro = inteiro;
+  pop.innerHTML = `<div class="cmt-pop-t">${ph('pen-nib')}${inteiro ? 'Para a arte do ' + rotuloDoBloco(block).toLowerCase() : 'Sobre o trecho selecionado'}</div>${folha && !inteiro ? `<div class="bp-cit">“${esc(pendingSel.quote)}”</div>` : ''}
     ${tipos.length > 1 ? `<div class="bp-tipos" role="radiogroup" aria-label="Tipo de balão">${tipos.map(t =>
       `<button type="button" class="bp-tipo" role="radio" data-tipo="${t}" aria-checked="false" onclick="escolherTipoBalao('${t}')">${ph(B_TIPOS[t].ic)}${B_TIPOS[t].nome}</button>`).join('')}</div>` : ''}
     <div data-so="sugestao"><label class="bp-rot" for="bp-novo">Trocar por</label><textarea id="bp-novo" rows="2">${esc(pendingSel.quote)}</textarea></div>
     <div data-so="referencia"><label class="bp-rot" for="bp-link">Link</label><input id="bp-link" type="url" placeholder="https://…" autocomplete="off"></div>
+    <div data-so="formato"><div class="bp-fmts" role="radiogroup" aria-label="Formato visual">${FORMATOS_VISUAIS.map(f =>
+      `<button type="button" class="bp-fmt" role="radio" aria-checked="false" onclick="escolherFormatoVisual(this)">${esc(f)}</button>`).join('')}</div></div>
     <textarea id="cmt-pop-ta" rows="3" aria-label="Texto do balão"></textarea>
     <div class="pop-actions"><button class="pop-cancel" onclick="cancelCmt()">Cancelar</button><button class="pop-save" id="bp-salvar" onclick="salvarCmt()">Comentar</button></div>`;
   pop.style.display = 'block';
@@ -8753,6 +8765,16 @@ window.escolherTipoBalao = function(t, semFoco){
   if (semFoco) return;   // na folha do celular, o teclado só sobe quando a pessoa toca no campo
   foco.focus({ preventScroll: true });
   if (t === 'sugestao') foco.select();
+};
+window.escolherFormatoVisual = function(bt){
+  bt.parentElement.querySelectorAll('.bp-fmt').forEach(x => x.setAttribute('aria-checked', String(x === bt)));
+};
+// "+ Para a arte" no cabeçalho do slide (Vitor, na edição): direcionamento, referência ou
+// formato visual para o slide inteiro. Vira um balão como os outros, preso ao slide.
+window.abrirNotaSlide = function(id, i, btn){
+  const r = btn.getBoundingClientRect();
+  showCmtPopover(+id, 'slide:' + i, 0, 0, r.left + scrollX - 180, r.bottom + scrollY,
+    { inteiro: true, quote: '', antes: '', depois: '', tipos: ['direcionamento', 'referencia', 'formato'], folha: innerWidth < 700 });
 };
 function hideCmtPopover() { const p = document.getElementById('cmt-pop'); if (p) p.style.display = 'none'; }
 
@@ -9222,8 +9244,11 @@ window.salvarCmt = function() {
   if (tipo === 'referencia' && !link && !txt) return foco('bp-link', 'Cole o link da referência.');
   if (tipo === 'referencia' && link && !/^https?:\/\/\S+$/i.test(link)) return foco('bp-link', 'O link precisa começar com http:// ou https://');
   // o que vem em volta (antes/depois) desempata quando a citação aparece mais de uma vez
-  const { itemId, block, a, b, quote, antes, depois } = pendingSel;
-  const dados = { tipo, block, start: a, end: b, quote, antes, depois, texto: txt };
+  const fmt = pop && pop.querySelector('.bp-fmt[aria-checked="true"]');
+  if (tipo === 'formato' && !fmt) { showToast('Escolha o formato do slide.'); return; }
+  const { itemId, block, a, b, quote, antes, depois, inteiro } = pendingSel;
+  const dados = inteiro ? { tipo, block, inteiro: true, texto: txt } : { tipo, block, start: a, end: b, quote, antes, depois, texto: txt };
+  if (tipo === 'formato') dados.formato = fmt.textContent;
   if (tipo === 'sugestao') dados.novo = novo;
   if (tipo === 'referencia' && link) dados.link = link;
   hideCmtPopover();
@@ -9351,7 +9376,10 @@ const B_TIPOS = {
   sugestao:       { nome: 'Sugestão',       ic: 'swap' },
   direcionamento: { nome: 'Direcionamento', ic: 'flag' },
   referencia:     { nome: 'Referência',     ic: 'link' },
+  formato:        { nome: 'Formato visual', ic: 'squares-four' },
 };
+// Formato visual do slide (13/12): nota do Vitor para a arte, pelo "+ Para a arte" do slide.
+const FORMATOS_VISUAIS = ['Capa', 'Citação', 'Dado ou gráfico', 'Foto', 'Ilustração ou diagrama', 'Lista', 'Texto corrido'];
 const corDoAutor = (a) => a === 'Vitor' ? 'vitor' : a === 'Bonina' ? 'bonina' : 'gabi';
 const podeAceitarB = () => ROLE === 'editor' || ROLE === 'cliente';
 const podeResolverB = (b) => ROLE === 'editor' || ROLE === 'cliente' || (ROLE === 'visualizador' && b.autor === 'Bonina' && !b.legado);
@@ -9553,11 +9581,12 @@ function geraisHTML(id, c){
   };
   return g('direcionamento', 'push-pin', 'Direcionamento geral · Vitor', 'TAG, referência visual, o que vale para a peça inteira…')
        + g('materiais', 'folder-simple', 'Materiais (Drive)', 'https://drive.google.com/…')
-       + briefingBalaoHTML(id, c);
+       ;   // o briefing de arte saiu da tela em 13/12 (o dado fica)
 }
 function balaoHTML(id, c, b){
   const T = B_TIPOS[b.tipo] || B_TIPOS.comentario, bid = esc(b.id);
-  const orfao = !b.resolvido && !ancoraDoComentario(blockText(c, b.block), b);
+  const orfao = !b.resolvido && !b.inteiro && !ancoraDoComentario(blockText(c, b.block), b);
+  const fmtV = b.tipo === 'formato' && b.formato ? `<span class="b-fmt">${esc(b.formato)}</span>` : '';
   const troca = b.tipo === 'sugestao'
     ? `<p class="b-troca"><del>${esc(bCurto(b.quote, 160))}</del> → <ins>${b.novo ? esc(b.novo) : '<em>(apagar o trecho)</em>'}</ins></p>` : '';
   const cit = b.tipo !== 'sugestao' && (orfao || b.resolvido) && b.quote ? `<div class="b-cit">“${esc(bCurto(b.quote))}”</div>` : '';
@@ -9576,7 +9605,7 @@ function balaoHTML(id, c, b){
       ${!b.legado ? `<div class="b-form" hidden onclick="${pare}"><textarea rows="2" placeholder="Responder…" aria-label="Resposta"></textarea>
         <div class="acoes"><button type="button" class="btn-mini" onclick="abrirResposta(${+id},'${bid}')">Cancelar</button><button type="button" class="btn-mini ok" onclick="enviarResposta(${+id},'${bid}')">${ph('paper-plane-right')}Enviar</button></div></div>` : ''}`;
   return `<div class="balao ${corDoAutor(b.autor)}${orfao ? ' orfao' : ''}${b.resolvido ? ' resolvido' : ''}" id="balao-${bid}" data-bid="${bid}" data-block="${esc(b.block || '')}" onclick="focarBalao(${+id},'${bid}')">
-    <div class="quem">${fotoHTML(b.autor)}${ph(T.ic)}<span>${T.nome} · ${esc(b.autor || '')}</span><span class="b-onde">${rotuloDoBloco(b.block)}</span></div>${troca}${cit}${mudou}${b.texto ? `<div class="b-texto">${bTexto(b.texto)}</div>` : ''}${link}${resp}${acoes}</div>`;
+    <div class="quem">${fotoHTML(b.autor)}${ph(T.ic)}<span>${T.nome} · ${esc(b.autor || '')}</span><span class="b-onde">${rotuloDoBloco(b.block)}</span></div>${troca}${cit}${mudou}${fmtV}${b.texto ? `<div class="b-texto">${bTexto(b.texto)}</div>` : ''}${link}${resp}${acoes}</div>`;
 }
 // Depois de criar/resolver/responder: com editor aberto, só a coluna e os grifos dele
 // (refazer o card tiraria o cursor do lugar); sem editor, o card inteiro.
@@ -10158,16 +10187,13 @@ function conversaArteHTML(id, d){
       <button type="button" class="conv-bt ok" aria-pressed="${st === 'aprovado'}" onclick="decidirArte(${+id},'aprovado')">${ph('check-circle')}${st === 'aprovado' ? 'Aprovada' : 'Aprovar a arte'}</button>
       <button type="button" class="conv-bt aj" aria-pressed="${st === 'ajustes_necessarios'}" onclick="decidirArte(${+id},'ajustes_necessarios')">${ph('warning')}${st === 'ajustes_necessarios' ? 'Ajuste pedido' : 'Pedir ajuste'}</button></div>` : '';
   const selo = st ? `<span class="conv-st ${st === 'aprovado' ? 'ok' : st === 'ajustes_necessarios' ? 'aj' : ''}">${designLabel(st)}</span>` : `<span class="conv-st">${m.length ? 'Aguardando validação' : 'Sem arte ainda'}</span>`;
-  const slides = m.length > 1 ? `<div class="conv-slides" role="group" aria-label="Sobre qual parte é o comentário"><span title="Dá para escolher mais de um slide">Sobre</span>
-      <button type="button" class="chip" aria-pressed="${!rasc.slides.length}" onclick="escolherSlideArte(${+id},null)">Peça toda</button>
-      ${m.map((_, i) => `<button type="button" class="chip" aria-pressed="${rasc.slides.includes(i)}" aria-label="Slide ${i + 1}" onclick="escolherSlideArte(${+id},${i})">${i + 1}</button>`).join('')}</div>` : '';
   const marcando = marcandoArte.has(+id), base = proxPino(d);
   const marcarHTML = temImagemArte(d) ? `<div class="conv-marcar"><button type="button" class="btn-pino" aria-pressed="${marcando}" onclick="alternarMarcarArte(${+id})">${ph('map-pin')}${marcando ? 'Clique no ponto da arte' : 'Marcar na arte'}</button>${
       rasc.pinos.map((p, i) => `<span class="chip-pino ${corDoAutor(quemSou())}">${base + i}${m.length > 1 ? ` · slide ${p.slide + 1}` : ''}<button type="button" onclick="tirarPinoRasc(${+id},${i})" aria-label="Tirar o alfinete ${base + i}">${ph('x')}</button></span>`).join('')}${
       marcando ? `<span class="conv-dica">Clique na imagem. Dá para marcar vários pontos, em slides diferentes.</span>` : ''}</div>` : '';
   return `<div class="conv-cab"><h3>Validação e comentários</h3> ${selo}</div>${decisao}
     <div class="conv-lista">${lista || `<p class="conv-vazio">Nenhum comentário ${nOk ? 'em aberto' : 'ainda'}.</p>`}</div>${ver}
-    <div class="conv-nova">${marcarHTML}${slides}
+    <div class="conv-nova">${marcarHTML}
       <textarea id="conv-txt-${+id}" rows="3" aria-label="Escrever um comentário sobre a arte" placeholder="${podeValidarDesign() ? 'O que precisa mudar, ou o que ficou bom…' : 'Responda ou pergunte sobre a arte…'}" oninput="rascunharArte(${+id},this)">${esc(rasc.texto || '')}</textarea>
       <div class="conv-pe"><span class="conv-aviso" id="conv-aviso-${+id}">${(rasc.texto || '').trim() ? AVISO_RASC : ''}</span>
       <button type="button" class="btn-mini ok" onclick="enviarMsgArte(${+id},true)">${ph('paper-plane-right')}Enviar comentário</button></div></div>`;
@@ -10310,7 +10336,7 @@ function designCardInner(it,d){
   const upload = podeSubirDesign() ? uploadAreaHTML(it.id,d) : '';
   const enviar = (podeSubirDesign() && d.enviadoEm) ? `<div class="enviar-row"><span class="enviado-tag">${ph('check')}enviado para validação</span></div>` : '';
   const corpo = `${upload}<div class="arte-doc"><div class="arte-col">${previews}${baixar}</div>
-    <div class="arte-lado">${briefingArteHTML(it.id)}<section class="conv" id="conv-${it.id}" aria-label="Validação e comentários da arte">${conversaArteHTML(it.id,d)}</section>${enviar}</div></div>`;
+    <div class="arte-lado"><section class="conv" id="conv-${it.id}" aria-label="Validação e comentários da arte">${conversaArteHTML(it.id,d)}</section>${enviar}</div></div>`;
   return header+`<div class="cc-body">${corpo}</div>`;
 }
 // Baixar os arquivos direto do HUB — sem pedir o material de volta ao design.
@@ -11620,9 +11646,8 @@ const TUTORIAL = {
       cliente:['Ainda em preparo','Cartão tracejado e apagado é conteúdo que o Vitor ainda está preparando. Ele avisa quando liberar.'] },
     { id:'caixa', visto:'nov-caixa-time', alvo: () => document.querySelector('.copy-imp-btn'), onde:'Aparece ao abrir um ciclo.',
       editor:['Caixa do time','Os pacotes do time aparecem aqui com o antes e o depois. Só entra o que você marcar.'] },
-    { id:'metodo', visto:'nov-metodo', alvo: () => document.querySelector('.metodo, .balao.brief'), onde:'Aparece ao abrir um conteúdo.',
-      editor:['Método e briefing','Nível, arco, superfícies, versão e o briefing de arte da peça. Só você e a Bonina veem; a Gabi não.'],
-      visualizador:['Método e briefing','O Vitor deixa aqui o nível da peça e o briefing de arte: o que é obrigatório, o que é proibido e as referências.'] },
+    { id:'notaslide', alvo: () => document.querySelector('.slide-nota'), onde:'Aparece ao editar um conteúdo com slides.',
+      editor:['Uma nota para a arte de cada slide','“+ Para a arte” no slide: direcionamento, referência ou formato visual (capa, citação, dado…). Vale para o slide inteiro, sem selecionar texto.'] },
     { id:'vista', alvo: () => comTexto('#ferr .seg'), onde:'Aparece ao abrir um ciclo.',
       todos:['Grade ou lista','A grade mostra as artes grandes. A lista mostra mais conteúdos de uma vez.'] },
   ],
@@ -11636,14 +11661,10 @@ const TUTORIAL = {
     { id:'liberar', visto:'nov-liberar-arte', alvo: () => document.querySelector('.avisar-btn'), onde:'Aparece ao abrir um ciclo.',
       editor:['Libere para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui.'],
       visualizador:['Libere para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui.'] },
-    { id:'briefing', visto:'nov-briefing-arte', alvo: () => document.querySelector('.brief-arte'), onde:'Aparece ao abrir um conteúdo com briefing.',
-      visualizador:['Briefing ao lado da arte','Clique para abrir o briefing da peça sem sair da arte.'] },
     { id:'alfinete', visto:'nov-alfinete', alvo: () => document.querySelector('.btn-pino'), onde:'Aparece ao abrir um conteúdo com arte.',
-      todos:['Marque na arte','Aperte aqui e clique no ponto da imagem: o comentário sai com um alfinete numerado no lugar exato.'] },
+      todos:['Marque na arte','Aperte aqui e clique no ponto da imagem: o comentário sai com um alfinete no lugar exato. Sem alfinete, o comentário vale para a peça toda.'] },
     { id:'versoes', visto:'nov-versoes', alvo: () => document.querySelector('.ver-btn'), onde:'Aparece num slide que já foi trocado.',
       todos:['Antes × depois','Slide trocado mostra a versão. Aqui você vê a anterior ao lado da atual, com o comentário que pediu a troca.'] },
-    { id:'slides', alvo: () => document.querySelector('.conv-slides'), onde:'Aparece ao abrir um carrossel.',
-      todos:['Comente mais de um slide','Escolha os slides 1, 2 e 5 e escreva uma vez só. Quem lê clica no número e vai direto ao slide.'] },
     { id:'validar', alvo: () => document.querySelector('.conv-dec'), onde:'Aparece ao abrir um conteúdo.',
       editor:['A decisão fica junto da conversa','Aprove ou peça ajuste no mesmo lugar dos comentários.'],
       cliente:['Aprove ou peça ajuste','Se pedir ajuste, diga o que mudar nos comentários logo abaixo.'] },
