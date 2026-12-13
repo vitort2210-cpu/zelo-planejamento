@@ -245,6 +245,14 @@ textarea{field-sizing:content;min-height:3.2em}
 .imp-actions button{padding:9px 16px;font-size:13px;border-radius:8px;font-family:inherit;font-weight:600;cursor:pointer;border:1px solid var(--z-border);background:#fff;color:var(--z-text-sec)}
 .imp-actions .imp-go{border-color:var(--z-teal);background:var(--z-teal);color:#fff}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.metodo-item{margin-top:10px;padding:10px 12px;border-radius:12px;background:#EEEBFF}
+.metodo-item .edit-label{color:#5B4FC4}
+.mi-rot{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B4FC4;margin-bottom:6px}
+.der-linha{display:grid;grid-template-columns:110px 64px minmax(0,1fr) 28px;gap:6px;align-items:center;margin-bottom:5px}
+.der-tirar{border:0;background:none;color:#5A5A5A;cursor:pointer;display:grid;place-items:center}
+.der-tirar .ph{width:14px;height:14px}
+.der-add{border:1px dashed #CFC9F2;background:#fff;border-radius:8px;padding:3px 9px;font-size:12px;color:#5B4FC4;cursor:pointer}
+@media(max-width:560px){.der-linha{grid-template-columns:1fr 64px 28px}.der-linha input:nth-of-type(2){grid-column:1/-1;grid-row:2}}
 .page-title{font-size:18px;font-weight:600;color:var(--z-teal);margin-bottom:4px}
 .page-sub{font-size:13px;color:var(--z-text-sec);margin-bottom:1.5rem}
 
@@ -924,6 +932,7 @@ window.renderEditItems = function() {
         <label class="edit-label">Descrição / ideia do conteúdo</label>
         <textarea rows="2" class="cresce" onchange="updateItem(${it.id},'descricao',this.value)" placeholder="Explique a ideia deste conteúdo para a cliente — ângulo, referências, o que precisa transmitir...">${esc(it.descricao||'')}</textarea>
       </div>
+      ${metodoItemHTML(it)}
       </div>
     </div>`;
   });
@@ -940,6 +949,59 @@ window.renderEditItems = function() {
   crescerTudo(document.getElementById('items-list'));
   avisarItensHub();
 }
+
+// ─── MÉTODO DO ITEM (P9) ──────────────────────────────────────────────────────
+// Série, tipo de peça, função no arco e derivados — só na edição (a validação da Gabi
+// não mostra). Ficam em items[] e chegam também pelo "Importar planejamento" (mesclar).
+const TIPOS_PECA = { padrao: 'Padrão', collab: 'Collab', tbt: 'TBT', dataComemorativa: 'Data comemorativa' };
+const FORMATOS_DERIVADO = { legenda: 'Legenda', story: 'Story', reels: 'Reels', carrossel: 'Carrossel', post: 'Post', blog: 'Blog', linkedin: 'LinkedIn' };
+function metodoItemHTML(it){
+  const escS = (v) => esc(String(v ?? ''));   // o que vem do import pode não ser texto
+  const id = +it.id, ders = Array.isArray(it.derivados) ? it.derivados : [];
+  const series = [...new Set(items.map(x => x.serie).filter(Boolean))];
+  const opt = (v, l, atual) => `<option value="${escS(v)}"${String(atual ?? '') === String(v) ? ' selected' : ''}>${escS(l)}</option>`;
+  const fmts = (atual) => { const o = { ...FORMATOS_DERIVADO }; if (atual && !o[atual]) o[atual] = atual; return Object.entries(o).map(([k, l]) => opt(k, l, atual)).join(''); };
+  const der = ders.map((d, i) => `<div class="der-linha">
+      <select aria-label="Formato do derivado ${i + 1}" onchange="setDerivado(${id},${i},'formato',this.value)">${fmts(d && d.formato)}</select>
+      <input type="text" inputmode="numeric" aria-label="Semana do derivado ${i + 1}" placeholder="sem." value="${escS(String(d && d.semana != null ? d.semana : ''))}" onchange="setDerivado(${id},${i},'semana',this.value)">
+      <input type="text" aria-label="Função do derivado ${i + 1}" placeholder="Função (ex.: contexto e convite)" value="${escS((d && d.funcao) || '')}" onchange="setDerivado(${id},${i},'funcao',this.value)">
+      <button type="button" class="der-tirar" aria-label="Remover derivado ${i + 1}" onclick="tirarDerivado(${id},${i})">${ph('x')}</button></div>`).join('');
+  return `<div class="metodo-item">
+      <div class="mi-rot">Método · só você vê</div>
+      <div class="two-col">
+        <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Série</label>
+          <input type="text" list="series-${id}" value="${escS(it.serie || '')}" placeholder="Nenhuma" onchange="updateItem(${id},'serie',this.value.trim()||null)">
+          <datalist id="series-${id}">${series.map(x => `<option value="${escS(x)}">`).join('')}</datalist></div>
+        <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Tipo de peça</label>
+          <select onchange="updateItem(${id},'tipoPeca',this.value||null)">${opt('', '—', it.tipoPeca)}${Object.entries(TIPOS_PECA).map(([k, l]) => opt(k, l, it.tipoPeca)).join('')}</select></div>
+      </div>
+      <div class="edit-field" style="margin-bottom:6px"><label class="edit-label">Função no arco do ciclo</label>
+        <input type="text" value="${escS(it.funcaoNoArco || '')}" placeholder="ex.: movimento 1 — quebra a premissa" onchange="updateItem(${id},'funcaoNoArco',this.value.trim()||null)"></div>
+      <div class="edit-field" style="margin-bottom:0"><label class="edit-label">Derivados (desdobramentos da peça)</label>
+        <div id="ders-${id}">${der}</div>
+        <button type="button" class="der-add" onclick="addDerivado(${id})">+ derivado</button></div>
+    </div>`;
+}
+function redesenharDerivados(id){
+  const it = items.find(x => x.id === id), box = document.getElementById('ders-' + id);
+  if (it && box) { const t = document.createElement('div'); t.innerHTML = metodoItemHTML(it); box.replaceWith(t.querySelector('#ders-' + id)); }
+}
+window.addDerivado = function(id){
+  const it = items.find(x => x.id === id); if (!it) return;
+  it.derivados = (Array.isArray(it.derivados) ? it.derivados : []).concat([{ formato: 'legenda', semana: null, funcao: '' }]);
+  redesenharDerivados(id); avisarItensHub();
+};
+window.tirarDerivado = function(id, i){
+  const it = items.find(x => x.id === id); if (!it || !Array.isArray(it.derivados)) return;
+  it.derivados.splice(i, 1); if (!it.derivados.length) delete it.derivados;
+  redesenharDerivados(id); avisarItensHub();
+};
+window.setDerivado = function(id, i, campo, v){
+  const it = items.find(x => x.id === id), d = it && Array.isArray(it.derivados) && it.derivados[i]; if (!d) return;
+  if (campo === 'semana') { const n = parseInt(v, 10); d.semana = n >= 1 ? n : null; }
+  else d[campo] = String(v);
+  avisarItensHub();
+};
 
 window.updateItem = function(id, field, val) {
   const it = items.find(x => x.id === id);
@@ -1089,7 +1151,7 @@ window.delItem = function(id) {
 window.dupItem = function(id) {
   const i = items.findIndex(x => x.id === id);
   if (i < 0) return;
-  const copia = { ...items[i], id: nextId++, data: '', titulo: (items[i].titulo || '') + ' (cópia)' };
+  const copia = { ...JSON.parse(JSON.stringify(items[i])), id: nextId++, data: '', titulo: (items[i].titulo || '') + ' (cópia)' };
   items.splice(i + 1, 0, copia);
   editAbertos.add(copia.id);
   sempreVisiveis.add(copia.id);

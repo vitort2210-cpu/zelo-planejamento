@@ -941,6 +941,39 @@ mark.cmt.cmt-flash{background:#F6C9A8;box-shadow:0 0 0 2px var(--z-terra)}
 .cx-antes{background:var(--papel-2,#F5F2ED);color:var(--texto-3)}
 .cx-depois{background:var(--teal-50,#E6F4F5);color:var(--texto)}
 .cx-seta{align-self:center;color:var(--texto-3)}
+/* P9: método da peça e briefing de arte (o Vitor edita, a Bonina lê) */
+.metodo{--p9:#5B4FC4;--p9-1:#EEEBFF;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;padding:9px 12px;border-radius:14px;background:var(--p9-1);font-size:13px;color:var(--texto-2)}
+.metodo label,.mt-sup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.metodo select,.metodo input{border:1px solid #CFC9F2;border-radius:8px;background:#fff;padding:3px 6px;font:inherit;font-size:13px;color:var(--texto)}
+.mt-rot{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--p9)}
+.mt-chip{border:1px solid #CFC9F2;background:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;color:var(--texto-2);cursor:pointer}
+.mt-chip.on{background:var(--p9);border-color:var(--p9);color:#fff}
+.mt-nota{font-size:12px;color:var(--texto-3);margin-left:auto}
+.metodo.leitura{background:none;padding:0;gap:6px}
+.mt-tag{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--p9-1);color:var(--p9)}
+.balao.brief,.brief-arte{--p9:#5B4FC4;box-shadow:inset 0 0 0 2px var(--p9);background:#fff}
+.balao.brief .quem,.brief-arte summary{color:var(--p9)}
+.balao.brief .quem small{font-weight:400;color:var(--texto-3)}
+.bf{display:block;margin:8px 0 0;font-size:13px;color:var(--texto)}
+.bf>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--texto-3);margin-bottom:2px}
+.bf ul{margin:0;padding-left:17px}
+.bf ul.pro{color:var(--terra-700,#9A4A1F)}
+.bf-t{white-space:pre-wrap}
+.bf input.b-campo{width:100%}
+.bf-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bf-ref{position:relative;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:var(--papel-2,#F5F2ED);font-size:11.5px;color:var(--texto-2);text-decoration:none}
+.bf-ref img{width:100%;height:64px;object-fit:cover;display:block}
+.bf-ref span{padding:4px 6px}
+.bf-ref input.b-campo{border-radius:0;font-size:11.5px}
+.bf-tirar{position:absolute;top:3px;right:3px;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:999px;background:rgba(255,255,255,.9);cursor:pointer}
+.bf-tirar .ph{width:12px;height:12px}
+.bf-add{display:inline-flex;align-items:center;gap:5px;margin-top:6px;border:1px dashed #CFC9F2;border-radius:8px;padding:3px 9px;font-size:12px;color:#5B4FC4;cursor:pointer}
+.bf-add .ph{width:14px;height:14px}
+.bf-prog{font-size:12px;color:var(--texto-3);margin-left:6px}
+.brief-arte{border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}
+.brief-arte summary{cursor:pointer;font-weight:650;display:flex;gap:6px;align-items:center}
+.brief-arte summary .ph{width:16px;height:16px}
+.cx-brief .bf:first-child{margin-top:0}
 .impc-actions .cx-trocar{margin-right:auto}
 @media (max-width:700px){.cx-ab{grid-template-columns:1fr}.cx-seta{display:none}}
 .lib-box ul{list-style:none;margin:0;padding:0}
@@ -4239,7 +4272,7 @@ function pendCalcular(){
   const add=(ico,txt,n,area,docId,filtro,urg,dono,espera)=>{ if(n>0) linhas.push({ico,txt,n,area,docId,filtro,urg,dono:dono||'voce',espera:espera||null}); };
   ciclosDoPainel().forEach(c=>{
     const its=c.items||[];
-    const temTexto=(id)=>{ const x=c.copy[id]; return x && (x.legenda||x.reels||x.blog||(Array.isArray(x.slides)&&x.slides.some(s=>s.texto))); };
+    const temTexto=(id)=>{ const x=c.copy[id]; return x && (x.legenda||x.reels||x.blog||x.linkedin||(Array.isArray(x.slides)&&x.slides.some(s=>s.texto))); };
     const temArte=(id)=>{ const d=c.design[id]; return d && desMidias(d).length>0; };
     const gabi=(id)=>((c.copy[id]||{}).statusGabi||'');
     const des =(id)=>((c.design[id]||{}).statusDesign||'');
@@ -5133,7 +5166,7 @@ function normTxt(s){ return String(s==null?'':s).toLowerCase().normalize('NFD').
 // trabalhar: falta escrever/subir, esperando a Gabi, com ajuste, aprovado (e cancelado).
 function situacaoCopy(it){
   const c=(copyData.itens||{})[it.id];
-  const temTexto = c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some(s=>s.texto)));
+  const temTexto = c && (c.legenda || c.reels || c.blog || c.linkedin || (Array.isArray(c.slides) && c.slides.some(s=>s.texto)));
   const g=(c&&c.statusGabi)||'';
   if(g==='cancelado') return 'cancelado';
   if(!temTexto || rascunhoParaGabi('copy', it.id)) return 'semtexto';
@@ -5213,7 +5246,7 @@ function textoDaPeca(it){
   const partes = [it.titulo, it.pilar, it.formato, it.data, it.descricao];
   if (tabAtivo !== 'plan' && !rascunhoParaGabi('copy', it.id)) {
     const c = (copyData.itens || {})[it.id] || {};
-    partes.push(c.legenda, c.reels, c.blog, c.direcionamento);
+    partes.push(c.legenda, c.reels, c.blog, c.linkedin, c.direcionamento);
     (Array.isArray(c.slides) ? c.slides : []).forEach(s => partes.push(s && s.texto));
   }
   return normTxt(_unstyleStr(partes.filter(Boolean).join(' '))).replace(/\[(tabela|imagem|colunas) \d+\]/g, ' ');
@@ -5835,7 +5868,7 @@ function blocosArte(c){ return c.isVideo ? ['reels'] : (c.slides||[]).map((_,i)=
 function migrarTabelasParaArte(c){
   const arte = blocosArte(c);
   const padrao = arte[0] || 'slide:0';
-  const todoTexto = () => [c.reels, c.legenda, c.blog].concat((c.slides||[]).map(s=>s.texto)).join('\n');
+  const todoTexto = () => [c.reels, c.legenda, c.blog, c.linkedin].concat((c.slides||[]).map(s=>s.texto)).join('\n');
   (c.tabelas||[]).forEach((t, ti) => {
     if (!t.block) return;            // tabela atual: a posição já é a marca no texto
     const marca = '[tabela ' + (ti+1) + ']';
@@ -5858,10 +5891,13 @@ function ensureCopy(id) {
   if (!copyData.itens[id]) copyData.itens[id] = defaultCopy(id);
   return normalizeCopy(copyData.itens[id]);
 }
+// Legenda e LinkedIn são texto corrido: sem tabela, imagem nem formatação guardada.
+const blocoSimples = (b) => b === 'legenda' || b === 'linkedin';
 function blockText(c, block) {
   if (block === 'reels')   return c.reels || '';
   if (block === 'legenda') return c.legenda || '';
   if (block === 'blog')    return c.blog || '';
+  if (block === 'linkedin') return c.linkedin || '';
   if (block.startsWith('slide:')) { const i = +block.split(':')[1]; return (c.slides[i] && c.slides[i].texto) || ''; }
   return '';
 }
@@ -5982,7 +6018,7 @@ function registrarHistorico(onde, id, acao, extra){
 // grava `alteradoEm`: a Gabi vê a versão nova com o selo "mudou" até abrir a peça
 // (`gabiViuEm`), e a peça entra no próximo "Liberar". Texto: libera o Vitor. Arte: o
 // Vitor ou a Bonina.
-const temTextoCopy = (c) => !!(c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some(x => x && x.texto))));
+const temTextoCopy = (c) => !!(c && (c.legenda || c.reels || c.blog || c.linkedin || (Array.isArray(c.slides) && c.slides.some(x => x && x.texto))));
 // O que conta como "tem o que mostrar" na copy: texto ou a orientação do Vitor (ex.: o roteiro de um vídeo).
 const temConteudoCopy = (c) => temTextoCopy(c) || !!(c && String(c.direcionamento || '').trim());
 const temArteDes   = (d) => !!(d && desMidias(d).length);
@@ -6570,6 +6606,168 @@ async function salvarCopy() {
   } catch(e) { showToast('Erro ao salvar copy. Verifique a conexão.'); console.error(e); }
 }
 
+// ── Método da peça e briefing de arte (P9) ───────────────────────────────────────
+// Campos que o método do time produz. Na peça de copy: nivel (1–5), arco, superficies[],
+// versaoCopy e briefing { direcao, mandatorios{formato, obrigatorio[], proibido[], textoCabeEm,
+// cores}, referencias[{url, oQueInteressa}], abertoAoDesign }. O Vitor edita; a Bonina lê (na
+// copy e ao lado da arte); a Gabi não vê nenhum deles. Gravam campo a campo como o resto.
+const ARCOS = { TESE: 'Tese', TENSAO: 'Tensão', MITO: 'Mito', PERCURSO: 'Percurso', PERGUNTA_FREQUENTE: 'Pergunta frequente', CONCEITOS_PARALELOS: 'Conceitos paralelos' };
+const SUPERFICIES = { arte: 'Arte', legenda: 'Legenda', blog: 'Blog', linkedin: 'LinkedIn' };
+const CAMPOS_METODO = ['nivel', 'arco', 'superficies', 'versaoCopy', 'briefing'];
+const veMetodo = () => ROLE === 'editor' || ROLE === 'visualizador';
+const p9Txt = (v) => typeof v === 'string' ? v : (v == null ? '' : String(v));
+const p9Lista = (v) => (Array.isArray(v) ? v : String(v || '').split('\n')).map(x => p9Txt(x).trim()).filter(Boolean);
+function briefingLimpo(b){
+  b = b && typeof b === 'object' && !Array.isArray(b) ? b : {};
+  const m = b.mandatorios && typeof b.mandatorios === 'object' && !Array.isArray(b.mandatorios) ? b.mandatorios : {};
+  return {
+    direcao: p9Txt(b.direcao),
+    mandatorios: { formato: p9Txt(m.formato), obrigatorio: p9Lista(m.obrigatorio), proibido: p9Lista(m.proibido), textoCabeEm: p9Txt(m.textoCabeEm), cores: p9Txt(m.cores) },
+    referencias: (Array.isArray(b.referencias) ? b.referencias : []).filter(r => r && r.url).map(r => ({ url: p9Txt(r.url), oQueInteressa: p9Txt(r.oQueInteressa) })),
+    abertoAoDesign: p9Txt(b.abertoAoDesign),
+  };
+}
+const briefingTem = (b) => !!(b.direcao.trim() || b.abertoAoDesign.trim() || b.referencias.length
+  || Object.values(b.mandatorios).some(v => Array.isArray(v) ? v.length : String(v).trim()));
+// Valor que chega da Caixa do time: devolve o valor arrumado, ou undefined se não serve.
+function metodoValido(k, v){
+  if (k === 'nivel') { const n = parseInt(v, 10); return n >= 1 && n <= 5 ? n : undefined; }
+  if (k === 'versaoCopy') { const n = parseInt(v, 10); return n >= 1 ? n : undefined; }
+  if (k === 'arco') return ARCOS[v] ? v : undefined;
+  if (k === 'superficies') return Array.isArray(v) ? Object.keys(SUPERFICIES).filter(s => v.includes(s)) : undefined;
+  if (k === 'briefing') return v && typeof v === 'object' && !Array.isArray(v) ? briefingLimpo(v) : undefined;
+  if (k === 'linkedin') return typeof v === 'string' ? v : undefined;
+  return v;
+}
+function metodoHTML(id, c){
+  if (!veMetodo()) return '';
+  const sup = Array.isArray(c.superficies) ? c.superficies : [];
+  if (!(ROLE === 'editor' && copyMode === 'edit')) {
+    const t = [];
+    if (c.nivel) t.push('Nível ' + c.nivel);
+    if (c.arco) t.push('Arco: ' + (ARCOS[c.arco] || c.arco));
+    if (sup.length) t.push(sup.map(s => SUPERFICIES[s] || s).join(' · '));
+    if (c.versaoCopy) t.push('Versão ' + c.versaoCopy);
+    return t.length ? `<div class="metodo leitura" aria-label="Método da peça">${t.map(x => `<span class="mt-tag">${esc(x)}</span>`).join('')}</div>` : '';
+  }
+  const opt = (v, l, atual) => `<option value="${v}"${String(atual ?? '') === String(v) ? ' selected' : ''}>${l}</option>`;
+  return `<div class="metodo" role="group" aria-label="Método da peça">
+    <span class="mt-rot">Método</span>
+    <label>Nível <select onchange="setMetodo(${+id},'nivel',this.value)">${opt('', '—', c.nivel)}${[1, 2, 3, 4, 5].map(n => opt(n, n, c.nivel)).join('')}</select></label>
+    <label>Arco <select onchange="setMetodo(${+id},'arco',this.value)">${opt('', '—', c.arco)}${Object.entries(ARCOS).map(([k, l]) => opt(k, l, c.arco)).join('')}</select></label>
+    <span class="mt-sup" role="group" aria-label="Superfícies">Superfícies ${Object.entries(SUPERFICIES).map(([k, l]) =>
+      `<button type="button" class="mt-chip${sup.includes(k) ? ' on' : ''}" aria-pressed="${sup.includes(k)}" onclick="alternarSuperficie(${+id},'${k}',this)">${l}</button>`).join('')}</span>
+    <label>Versão <input type="text" inputmode="numeric" size="3" value="${esc(c.versaoCopy || '')}" onchange="setMetodo(${+id},'versaoCopy',this.value,this)"></label>
+    <span class="mt-nota">só você e a Bonina veem</span>
+  </div>`;
+}
+window.setMetodo = function(id, campo, v, el){
+  if (ROLE !== 'editor') return;
+  const c = ensureCopy(id), ok = metodoValido(campo, v);
+  if (ok === undefined) delete c[campo]; else c[campo] = ok;
+  if (el) el.value = c[campo] || '';
+  agendarSaveCopy();
+};
+window.alternarSuperficie = function(id, s, el){
+  if (ROLE !== 'editor') return;
+  const c = ensureCopy(id), atual = new Set(Array.isArray(c.superficies) ? c.superficies : []);
+  if (atual.has(s)) atual.delete(s); else atual.add(s);
+  const nova = Object.keys(SUPERFICIES).filter(x => atual.has(x));
+  if (nova.length) c.superficies = nova; else delete c.superficies;
+  if (el) { el.classList.toggle('on', atual.has(s)); el.setAttribute('aria-pressed', atual.has(s)); }
+  agendarSaveCopy();
+};
+// Leitura do briefing (Bonina, e o Vitor fora da edição): só o que estiver preenchido.
+function briefingLeituraHTML(b){
+  const m = b.mandatorios, sec = (rot, corpo) => corpo ? `<div class="bf"><b>${rot}</b>${corpo}</div>` : '';
+  const ul = (l, cls) => l.length ? `<ul${cls ? ` class="${cls}"` : ''}>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const fmt = [m.formato, m.textoCabeEm, m.cores].map(x => x.trim()).filter(Boolean).join(' · ');
+  const refs = b.referencias.length ? `<div class="bf-refs">${b.referencias.map(r =>
+    `<a class="bf-ref" href="${esc(r.url)}" target="_blank" rel="noopener"><img src="${esc(r.url)}" alt="" loading="lazy"><span>${esc(r.oQueInteressa || 'abrir')}</span></a>`).join('')}</div>` : '';
+  return sec('Direção', b.direcao.trim() && `<div class="bf-t">${esc(b.direcao)}</div>`)
+    + sec('Obrigatório', ul(m.obrigatorio)) + sec('Proibido', ul(m.proibido, 'pro'))
+    + sec('Formato · texto · cores', fmt && esc(fmt)) + sec('Referências', refs)
+    + sec('Livre para o design', b.abertoAoDesign.trim() && esc(b.abertoAoDesign));
+}
+// Balão do briefing na coluna da copy, embaixo do direcionamento geral.
+function briefingBalaoHTML(id, c){
+  if (!veMetodo()) return '';
+  const b = briefingLimpo(c.briefing);
+  if (!(ROLE === 'editor' && copyMode === 'edit')) {
+    return briefingTem(b) ? `<div class="balao geral brief" data-geral="briefing"><div class="quem">${ph('palette')}Briefing de arte</div>${briefingLeituraHTML(b)}</div>` : '';
+  }
+  const m = b.mandatorios;
+  const area = (cam, rot, v, dica, rows) => `<label class="bf"><b>${rot}</b><textarea class="b-campo" rows="${rows || 2}" placeholder="${dica}" oninput="setBriefing(${+id},'${cam}',this)">${esc(v)}</textarea></label>`;
+  const linha = (cam, rot, v, dica) => `<label class="bf"><b>${rot}</b><input class="b-campo" type="text" placeholder="${dica}" value="${esc(v)}" oninput="setBriefing(${+id},'${cam}',this)"></label>`;
+  const refs = b.referencias.map((r, i) => `<div class="bf-ref"><img src="${esc(r.url)}" alt="Referência ${i + 1}" loading="lazy">
+      <input class="b-campo" type="text" placeholder="O que interessa nela" aria-label="O que interessa na referência ${i + 1}" value="${esc(r.oQueInteressa)}" oninput="setBriefingRef(${+id},${i},this)">
+      <button type="button" class="bf-tirar" onclick="tirarBriefingRef(${+id},${i})" aria-label="Remover referência ${i + 1}">${ph('x')}</button></div>`).join('');
+  return `<div class="balao vitor geral brief" data-geral="briefing"><div class="quem">${ph('palette')}Briefing de arte <small>· só você e a Bonina veem</small></div>
+    ${area('direcao', 'Direção', b.direcao, 'O que a peça precisa comunicar e por quê')}
+    ${area('obrigatorio', 'Obrigatório', m.obrigatorio.join('\n'), 'Um por linha')}
+    ${area('proibido', 'Proibido', m.proibido.join('\n'), 'Um por linha')}
+    ${linha('formato', 'Formato', m.formato, '4:5')}
+    ${linha('textoCabeEm', 'O texto cabe em', m.textoCabeEm, 'headline de até 7 palavras')}
+    ${linha('cores', 'Cores', m.cores, 'só as oficiais do brand kit')}
+    <div class="bf"><b>Referências</b><div class="bf-refs">${refs}</div>
+      <label class="bf-add">${ph('image')}Referência (imagem)<input type="file" accept="image/*" multiple hidden onchange="onBriefingRef(${+id},this)"></label><span class="bf-prog" id="bf-prog-${+id}"></span></div>
+    ${linha('abertoAoDesign', 'Livre para o design', b.abertoAoDesign, 'composição, tratamento…')}
+  </div>`;
+}
+function gravarBriefing(id, b){
+  const c = ensureCopy(id);
+  if (briefingTem(b)) c.briefing = b; else delete c.briefing;
+  agendarSaveCopy();
+}
+window.setBriefing = function(id, cam, el){
+  if (ROLE !== 'editor') return;
+  const b = briefingLimpo(ensureCopy(id).briefing);
+  if (cam === 'direcao' || cam === 'abertoAoDesign') b[cam] = el.value;
+  else if (cam === 'obrigatorio' || cam === 'proibido') b.mandatorios[cam] = p9Lista(el.value);
+  else b.mandatorios[cam] = el.value;
+  if (el.tagName === 'TEXTAREA') autoGrow(el);
+  gravarBriefing(id, b); agendarPosicaoBaloes();
+};
+window.setBriefingRef = function(id, i, el){
+  if (ROLE !== 'editor') return;
+  const b = briefingLimpo(ensureCopy(id).briefing);
+  if (b.referencias[i]) { b.referencias[i].oQueInteressa = el.value; gravarBriefing(id, b); }
+};
+window.tirarBriefingRef = function(id, i){
+  if (ROLE !== 'editor' || !confirm(`Remover a referência ${i + 1} do briefing?`)) return;
+  const b = briefingLimpo(ensureCopy(id).briefing);
+  b.referencias.splice(i, 1); gravarBriefing(id, b); renderOneCard(id);
+};
+window.onBriefingRef = async function(id, input){
+  const files = [...input.files]; input.value = '';
+  if (!files.length || ROLE !== 'editor') return;
+  if (!CLOUDINARY_CLOUD || !CLOUDINARY_PRESET) { showToast('Upload ainda não configurado (Cloudinary).'); return; }
+  const prog = document.getElementById('bf-prog-' + id); let erro = '';
+  for (const f of files) {
+    if (!/^image\//.test(f.type)) { erro = `“${f.name}” não é imagem.`; continue; }
+    const barra = barrarPorTamanho(f); if (barra) { erro = barra; continue; }
+    try {
+      const r = await uploadCloudinary(f, (pct) => { if (prog) prog.textContent = `Enviando ${f.name} — ${pct}%`; });
+      const b = briefingLimpo(ensureCopy(id).briefing);   // de novo depois do envio (armadilha 10)
+      b.referencias.push({ url: r.url, oQueInteressa: '' }); gravarBriefing(id, b);
+    } catch (e) { console.error(e); erro = `Não deu para enviar “${f.name}”: ${e.message}`; }
+  }
+  if (prog) prog.textContent = '';
+  if (erro) showToast(erro);
+  renderOneCard(id);
+};
+// Ao lado da arte (aba Conteúdos), fechado: a Bonina confere o briefing sem ir até a copy.
+const briefingArteAberto = new Set();
+function briefingArteHTML(id){
+  if (!veMetodo()) return '';
+  const c = copyDe(id), b = briefingLimpo(c.briefing);
+  const tit = ['Briefing de arte', c.nivel && 'Nível ' + c.nivel, c.arco && (ARCOS[c.arco] || c.arco)].filter(Boolean).join(' · ');
+  if (!briefingTem(b)) return '';
+  return `<details class="brief-arte"${briefingArteAberto.has(+id) ? ' open' : ''} ontoggle="briefingArteAberto[this.open ? 'add' : 'delete'](${+id})">
+    <summary>${ph('palette')}${esc(tit)}</summary>${briefingLeituraHTML(b)}</details>`;
+}
+window.briefingArteAberto = briefingArteAberto;
+
 // ── Caixa do time (P5) ───────────────────────────────────────────────────────────
 // O time de agentes deixa pacotes em hub-saida/{ciclo}/*.copy.json (contrato no README de lá).
 // A caixa lê a pasta pelo navegador (Chrome/Edge: File System Access), mostra o antes → depois
@@ -6577,8 +6775,9 @@ async function salvarCopy() {
 // Gabi nunca vêm do pacote. Peça liberada que recebe texto novo conta como edição do Vitor
 // (selo "mudou" para a Gabi); peça não liberada continua rascunho. Aplicado: o arquivo vai para
 // {ciclo}/aplicados/. A pasta escolhida fica guardada no IndexedDB (só o "endereço", não o conteúdo).
-const CAIXA_CAMPOS = ['slides', 'legenda', 'reels', 'blog', 'direcionamento', 'materiais', 'imagens', 'tabelas', 'isVideo', 'statusCopy'];
-const CAIXA_ROT = { slides: 'Texto da arte (slides)', legenda: 'Legenda', reels: 'Roteiro do Reels', blog: 'Blog',
+const CAIXA_CAMPOS = ['slides', 'legenda', 'reels', 'blog', 'linkedin', 'nivel', 'arco', 'superficies', 'versaoCopy', 'briefing', 'direcionamento', 'materiais', 'imagens', 'tabelas', 'isVideo', 'statusCopy'];
+const CAIXA_ROT = { slides: 'Texto da arte (slides)', legenda: 'Legenda', reels: 'Roteiro do Reels', blog: 'Blog', linkedin: 'LinkedIn',
+  nivel: 'Nível', arco: 'Arco', superficies: 'Superfícies', versaoCopy: 'Versão da copy', briefing: 'Briefing de arte',
   direcionamento: 'Direcionamento geral', materiais: 'Materiais', imagens: 'Imagens', tabelas: 'Tabelas', isVideo: 'É vídeo', statusCopy: 'Status da copy' };
 const caixaSuporta = () => typeof window.showDirectoryPicker === 'function';
 let caixaRaiz = null, caixaPacotes = [];
@@ -6612,6 +6811,9 @@ function caixaValorHTML(k, v){
   if (k === 'statusCopy') return esc(({ andamento: 'Em andamento', finalizado: 'Finalizado', bloqueado: 'Bloqueado' })[v] || 'sem status');
   if (k === 'imagens') return `${(v || []).length} imagem(ns)`;
   if (k === 'tabelas') return `${(v || []).length} tabela(s)`;
+  if (k === 'arco') return v ? esc(ARCOS[v] || v) : '<i>vazio</i>';
+  if (k === 'superficies') return (v || []).length ? esc(v.map(s => SUPERFICIES[s] || s).join(' · ')) : '<i>vazio</i>';
+  if (k === 'briefing') { const b = briefingLimpo(v); return briefingTem(b) ? `<div class="cx-brief">${briefingLeituraHTML(b)}</div>` : '<i>vazio</i>'; }
   if (k === 'slides') { const l = (v || []).map(x => (x && x.texto) || '').filter(Boolean);
     return l.length ? l.map((x, i) => `<b>Slide ${i + 1}</b>\n${esc(x)}`).join('\n\n') : '<i>vazio</i>'; }
   return String(v || '').trim() ? esc(v) : '<i>vazio</i>';
@@ -6637,7 +6839,9 @@ async function caixaLer(raiz){
         for (const [k, v] of Object.entries(peca || {})) {
           if (!CAIXA_CAMPOS.includes(k)) { pac.ignorados.push(k); continue; }
           if (k === 'statusCopy' && !['andamento', 'finalizado', 'bloqueado', ''].includes(v)) { pac.ignorados.push(k); continue; }
-          campos.push({ k, antes: atual[k], depois: v, igual: caixaIgual(atual[k], v) });
+          const val = CAMPOS_METODO.includes(k) || k === 'linkedin' ? metodoValido(k, v) : v;
+          if (val === undefined) { pac.ignorados.push(k); continue; }
+          campos.push({ k, antes: atual[k], depois: val, igual: caixaIgual(atual[k], val) });
         }
         pac.pecas.push({ id: +id, it, campos });
       }
@@ -6655,7 +6859,7 @@ function caixaHTML(){
       <h4>${esc(pac.nome)}</h4>
       ${pac.origem || pac.geradoEm ? `<p class="cx-orig">${esc([pac.origem, pac.geradoEm && new Date(pac.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })].filter(Boolean).join(' · '))}</p>` : ''}
       ${pac.erros.length ? `<p class="cx-erro">${ph('warning')}Não dá para aplicar: ${esc(pac.erros.join('; '))}.</p>` : ''}
-      ${pac.ignorados.length ? `<p class="cx-orig">Ignorados (não são do time): ${esc(pac.ignorados.join(', '))}.</p>` : ''}
+      ${pac.ignorados.length ? `<p class="cx-orig">Ignorados (campo que o time não grava, ou valor que não serve): ${esc(pac.ignorados.join(', '))}.</p>` : ''}
       ${!pac.erros.length && !muda ? `<p class="cx-orig">Nada muda: o HUB já está assim. Ao aplicar, o arquivo vai para <b>aplicados</b>.</p>` : ''}
       ${pac.erros.length ? '' : pac.pecas.map((pe, ei) => pe.campos.some(c => !c.igual) ? `<div class="cx-peca">
         <div class="cx-tit">${esc((pe.it.data ? pe.it.data + ' — ' : '') + (pe.it.titulo || '(sem título)'))}${liberada(copyDe(pe.id)) ? ' <small>· a Gabi já vê esta peça: o texto novo aparece para ela com o selo “mudou”</small>' : ' <small>· rascunho</small>'}</div>
@@ -6736,7 +6940,8 @@ window.aplicarCaixa = async function(){
   // pacote sem diferença nenhuma também sai da caixa
   caixaPacotes.forEach((pac, i) => { if (!pac.erros.length && !pac.pecas.some(pe => pe.campos.some(c => !c.igual))) pacotesUsados.add(i); });
   if (!pacotesUsados.size) { showToast('Marque pelo menos um campo.'); if (btn) btn.disabled = false; return; }
-  porPeca.forEach((v, id) => { const peca = ensureCopy(id); normalizeCopy(peca); marcarAlterada(peca); });
+  // Só método/briefing (a Gabi não vê) não conta como mudança para ela.
+  porPeca.forEach((v, id) => { const peca = ensureCopy(id); normalizeCopy(peca); if (v.campos.some(k => !CAMPOS_METODO.includes(k))) marcarAlterada(peca); });
   if (!(await caixaGravar())) { if (btn) btn.disabled = false; return; }
   porPeca.forEach((v, id) => registrarHistorico('copy', id, 'importada_do_time', { origem: v.origem, campos: v.campos }));
   let falhou = 0;
@@ -7150,7 +7355,7 @@ function cardInnerHTML(it, c) {
       </div>
       <div class="cc-head-right">${selo}${trilhaHTML(it.id, ETAPAS_COPY)}${emPeca ? '' : openHint('Ler conteúdo completo')}</div>
     </div>
-    <div class="cc-body"><div class="peca-doc"><div class="peca-texto"><p class="dica-toque">${ph('chat-circle-text')}<span>Segure o dedo numa palavra do texto e arraste as pontas até pegar o trecho. Depois, ${ROLE === 'editor' ? 'comente ou direcione' : 'comente ou sugira uma troca'}.</span></p>${body}</div>
+    <div class="cc-body">${metodoHTML(it.id, c)}<div class="peca-doc"><div class="peca-texto"><p class="dica-toque">${ph('chat-circle-text')}<span>Segure o dedo numa palavra do texto e arraste as pontas até pegar o trecho. Depois, ${ROLE === 'editor' ? 'comente ou direcione' : 'comente ou sugira uma troca'}.</span></p>${body}</div>
       <aside class="baloes" id="baloes-${it.id}" data-item="${it.id}" aria-label="Comentários e orientações">${baloesHTML(it.id, c)}</aside></div></div>`;
 }
 // Indicação clara de "clique para abrir" (troca para "Fechar" quando aberto via CSS).
@@ -7467,6 +7672,7 @@ function rtGravarTexto(id, block, txt){
   if(block === 'reels') c.reels = txt;
   else if(block === 'legenda') c.legenda = txt;
   else if(block === 'blog') c.blog = txt;
+  else if(block === 'linkedin') c.linkedin = txt;
   else if(block.startsWith('slide:')) { const i = +block.split(':')[1]; if(c.slides[i]) c.slides[i].texto = txt; }
   if (antigo !== txt) { marcarAlteradaAposLiberar(id, c); if (ROLE === 'editor') marcarAlterada(c); }
 }
@@ -7814,7 +8020,7 @@ const QUADRO_FONTES = {
     gravar:   (id, b, txt) => rtGravarTexto(id, b, txt),
     salvar:   () => agendarSaveCopy(),
     editavel: () => copyMode === 'edit' && ROLE === 'editor',
-    simples:  (b) => b === 'legenda',
+    simples:  (b) => blocoSimples(b),
     // tabela, imagem, vídeo e PDF são instrução de diagramação: só no texto da arte
     midia:    (b) => blocoEhArte(b),
     ondeMidia: 'no texto da arte (slide ou roteiro do reels)',
@@ -7860,6 +8066,7 @@ function quadroHTML(fonte, id, block, placeholder, rotulo){
 const quadros = new Map();      // host → { ed, host, fonte, id, block, simples, midia }
 let quadroAtivo = null;         // último em que o cursor esteve: é nele que a barra age
 const LIMITE_LEGENDA = 2200;
+const LIMITE_LINKEDIN = 3000;   // post do LinkedIn
 function desmontarSoltos(){
   for (const [host, q] of quadros) if (!host.isConnected) {
     try { q.ed.destroy(); } catch (e) {}
@@ -7995,9 +8202,9 @@ function montarQuadro(tt, host){
 }
 function contarLegenda(q){
   const c = q.host.querySelector('.q-contador'); if (!c) return;
-  const n = q.ed.storage.characterCount.characters();
-  c.textContent = `${n.toLocaleString('pt-BR')} / ${LIMITE_LEGENDA.toLocaleString('pt-BR')} caracteres`;
-  c.classList.toggle('passou', n > LIMITE_LEGENDA);
+  const n = q.ed.storage.characterCount.characters(), lim = q.block === 'linkedin' ? LIMITE_LINKEDIN : LIMITE_LEGENDA;
+  c.textContent = `${n.toLocaleString('pt-BR')} / ${lim.toLocaleString('pt-BR')} caracteres`;
+  c.classList.toggle('passou', n > lim);
 }
 
 // ── Barra de formatação ───────────────────────────────────────────────────────
@@ -8327,6 +8534,9 @@ function cardEdit(it, c) {
     <div class="cf"><label class="cf-lbl">Texto de blog (opcional)</label>
       ${quadroHTML('copy', it.id, 'blog', 'Texto do blog, se houver…', 'Texto de blog')}
 </div>
+    <div class="cf"><label class="cf-lbl">Texto de LinkedIn (opcional)</label>
+      ${quadroHTML('copy', it.id, 'linkedin', 'Post do LinkedIn, se houver…', 'Texto de LinkedIn')}
+</div>
     ${copyImagensHTML(it.id, c)}
 `;
 }
@@ -8367,7 +8577,7 @@ function inlineTabelasRef(html, c){
 }
 function vblockHTML(id, c, block, label, text) {
   // O texto formatado (ou, sem ele, o texto puro) — com tabela, imagem e grifos no lugar.
-  const doc = block === 'legenda' ? quadroSimplesDoTexto(text) : docDoBloco(c, block, text);
+  const doc = blocoSimples(block) ? quadroSimplesDoTexto(text) : docDoBloco(c, block, text);
   const corpo = text ? `<div class="q-leitura">${leituraHTML(doc, grifosDoTexto(grifosDoBloco(c, block), text))}</div>` : '<span class="vblock-empty">— sem texto —</span>';
   // Todos selecionam um trecho para abrir um balão (Vitor, Gabi e Bonina).
   return `<div class="cf">
@@ -8384,6 +8594,7 @@ function cardValidacao(it, c) {
   }
   blocks.push(vblockHTML(it.id, c, 'legenda', 'Texto da legenda', c.legenda));
   if (c.blog) blocks.push(vblockHTML(it.id, c, 'blog', 'Texto de blog', c.blog));
+  if (c.linkedin) blocks.push(vblockHTML(it.id, c, 'linkedin', 'Texto de LinkedIn', c.linkedin));
   return `${blocks.join('')}
     ${copyImagensHTML(it.id, c)}
 `;
@@ -8626,7 +8837,7 @@ window.removeCopyImg = function(id,i){
   c.imagens.splice(i,1);
   removerMarcaERenumerar(c,'imagem',i);
   guardados.forEach(([b, t]) => {   // a renumeração do texto não vale para eles (já feita)
-    if (b === 'reels') c.reels = t; else if (b === 'legenda') c.legenda = t; else if (b === 'blog') c.blog = t;
+    if (b === 'reels') c.reels = t; else if (b === 'legenda') c.legenda = t; else if (b === 'blog') c.blog = t; else if (b === 'linkedin') c.linkedin = t;
     else if (b.startsWith('slide:') && c.slides[+b.split(':')[1]]) c.slides[+b.split(':')[1]].texto = t;
   });
   agendarSaveCopy(); renderOneCard(id);
@@ -8692,7 +8903,7 @@ function copyImagensHTML(id, c){
 function tabelaVazia(){ return { titulo:'', cols:['Coluna A','Coluna B'], rows:[{cels:['','']},{cels:['','']}] }; }
 function ensureTab(id, ti, escopo){ const d=rtEsc(escopo||'copy').doc(id); return (d.tabelas||[])[ti]; }
 function celsDa(r){ return (r && Array.isArray(r.cels)) ? r.cels : (Array.isArray(r) ? r : []); }
-const COPY_BLOCOS = (c) => ['reels','legenda','blog'].concat((c.slides||[]).map((_,i)=>'slide:'+i));
+const COPY_BLOCOS = (c) => ['reels','legenda','blog','linkedin'].concat((c.slides||[]).map((_,i)=>'slide:'+i));
 // Reescreve as marcas de todos os campos de texto (usado ao remover imagem/tabela).
 // A ata tem um campo só; o copy tem legenda, blog, reels e os slides.
 function reescreverMarcas(c, tipo, fn){
@@ -8704,7 +8915,7 @@ function reescreverMarcas(c, tipo, fn){
     return antes.replace(re,(m,n)=>fn(+n,m)).replace(/\n{3,}/g,'\n\n');
   };
   if('texto' in c && !('slides' in c)){ c.texto=sub(c.texto); return; }   // ata
-  c.reels=sub(c.reels); c.legenda=sub(c.legenda); c.blog=sub(c.blog);
+  c.reels=sub(c.reels); c.legenda=sub(c.legenda); c.blog=sub(c.blog); if(c.linkedin) c.linkedin=sub(c.linkedin);
   (c.slides||[]).forEach(s=>{ s.texto=sub(s.texto); });
 }
 // Ao apagar o item idx (0-based): tira a marca dele e puxa as de cima uma casa.
@@ -9099,11 +9310,11 @@ function baloesDe(c){
 // Ordem da coluna: na ordem dos blocos da peça (reels/slides, legenda, blog) e do texto.
 function ordemDoBloco(block){
   const m = /^slide:(\d+)$/.exec(block || '');
-  return m ? 1 + (+m[1]) / 1000 : ({ reels: 1, legenda: 2, blog: 3 }[block] ?? 4);
+  return m ? 1 + (+m[1]) / 1000 : ({ reels: 1, legenda: 2, blog: 3, linkedin: 3.5 }[block] ?? 4);
 }
 function rotuloDoBloco(block){
   const m = /^slide:(\d+)$/.exec(block || '');
-  return m ? 'Slide ' + (+m[1] + 1) : ({ reels: 'Reels', legenda: 'Legenda', blog: 'Blog' }[block] || '');
+  return m ? 'Slide ' + (+m[1] + 1) : ({ reels: 'Reels', legenda: 'Legenda', blog: 'Blog', linkedin: 'LinkedIn' }[block] || '');
 }
 const bCurto = (s, n = 90) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 // Texto do balão: escapado, com link clicável (só http/https).
@@ -9219,7 +9430,7 @@ window.aceitarSugestao = function(id, bid){
   if (!a) { showToast('Esse trecho mudou desde a sugestão. Faça a troca à mão e resolva o balão.'); return; }
   const novo = String(b.novo ?? '');
   const novoTxt = canon.slice(0, a.start) + novo + canon.slice(a.end);
-  if (b.block !== 'legenda') {
+  if (!blocoSimples(b.block)) {
     const f = fmtDoBloco(c, b.block);
     let doc = null;
     try { const j = f ? JSON.parse(f) : null; if (j && j.type === 'doc' && qNorm(textoDoQuadro(j)) === qNorm(canon)) doc = j; } catch (e) {}
@@ -9284,7 +9495,8 @@ function geraisHTML(id, c){
     return `<div class="balao vitor geral" data-geral="${campo}"><div class="quem">${campo === 'direcionamento' ? fotoHTML('Vitor') : ''}${ph(ic)}${nome}</div>${corpo}</div>`;
   };
   return g('direcionamento', 'push-pin', 'Direcionamento geral · Vitor', 'TAG, referência visual, o que vale para a peça inteira…')
-       + g('materiais', 'folder-simple', 'Materiais (Drive)', 'https://drive.google.com/…');
+       + g('materiais', 'folder-simple', 'Materiais (Drive)', 'https://drive.google.com/…')
+       + briefingBalaoHTML(id, c);
 }
 function balaoHTML(id, c, b){
   const T = B_TIPOS[b.tipo] || B_TIPOS.comentario, bid = esc(b.id);
@@ -9863,7 +10075,7 @@ function designCardInner(it,d){
   const upload = podeSubirDesign() ? uploadAreaHTML(it.id,d) : '';
   const enviar = (podeSubirDesign() && d.enviadoEm) ? `<div class="enviar-row"><span class="enviado-tag">${ph('check')}enviado para validação</span></div>` : '';
   const corpo = `${upload}<div class="arte-doc"><div class="arte-col">${previews}${baixar}</div>
-    <div class="arte-lado"><section class="conv" id="conv-${it.id}" aria-label="Validação e comentários da arte">${conversaArteHTML(it.id,d)}</section>${enviar}</div></div>`;
+    <div class="arte-lado">${briefingArteHTML(it.id)}<section class="conv" id="conv-${it.id}" aria-label="Validação e comentários da arte">${conversaArteHTML(it.id,d)}</section>${enviar}</div></div>`;
   return header+`<div class="cc-body">${corpo}</div>`;
 }
 // Baixar os arquivos direto do HUB — sem pedir o material de volta ao design.
@@ -11203,6 +11415,13 @@ const NOVIDADES = [
   { id:'nov-liberar-arte', area:'design', papeis:['editor','visualizador'], ate:'2027-02-15',
     alvo: () => document.querySelector('.avisar-btn'),
     todos:['Liberar para a Gabi','Arte nova é rascunho: a Gabi só vê depois que alguém liberar aqui. Sai um e-mail só, com a lista.'] },
+  { id:'nov-metodo', area:'copy', papeis:['editor','visualizador'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.metodo, .balao.brief'),
+    editor:['Método e briefing','Nível, arco, superfícies, versão e o briefing de arte da peça. Só você e a Bonina veem; a Gabi não.'],
+    visualizador:['Método e briefing','O Vitor deixa aqui o nível da peça e o briefing de arte: o que é obrigatório, o que é proibido e as referências.'] },
+  { id:'nov-briefing-arte', area:'design', papeis:['visualizador'], ate:'2027-02-15',
+    alvo: () => document.querySelector('.brief-arte'),
+    todos:['Briefing ao lado da arte','Clique para abrir o briefing da peça sem sair da arte.'] },
 ];
 const tutTexto = (d) => d[ROLE] || d.todos || null;
 const tutChave = (area, d) => d.nov ? d.id : area + '_' + d.id;

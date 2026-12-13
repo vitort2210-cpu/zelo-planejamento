@@ -87,7 +87,7 @@ const espera = (inicio, prazo) => {
 };
 const prazoNum = (v, d) => { const n = parseInt(v, 10); return n >= 1 && n <= 30 ? n : d; };
 
-const temTexto = (c) => !!(c && (c.legenda || c.reels || c.blog || (Array.isArray(c.slides) && c.slides.some((s) => s && s.texto))));
+const temTexto = (c) => !!(c && (c.legenda || c.reels || c.blog || c.linkedin || (Array.isArray(c.slides) && c.slides.some((s) => s && s.texto))));
 const midias = (d) => (d && ((Array.isArray(d.midias) && d.midias.length && d.midias) || (Array.isArray(d.imagens) && d.imagens.length && d.imagens) || (d.video && d.video.url && [d.video]))) || [];
 const liberada = (p) => !!(p && p.liberado === true);
 const inicioGabi = (p) => (p && p.liberadoEm) || PRAZO_DESDE + 'T12:00:00';
