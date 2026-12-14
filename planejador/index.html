@@ -1056,15 +1056,20 @@ function itensDoImport(data) {
   if (data.titulo != null || data.data != null || data.id != null) return [data];
   return null;
 }
-// Ordena por data (DD/MM). Sem data vai para o fim, mantendo a ordem relativa.
+// Ordena por data (DD/MM). Sem data vai para o fim; mesma data mantém a ordem relativa.
+// Ciclo que vira o ano (ex.: dezembro → janeiro): os meses do começo do ano vêm depois.
 function ordenarPorData(lista) {
+  const ds = lista.map(it => parseDate(it.data || '')).filter(d => d && d.mes >= 1 && d.mes <= 12);
+  const vira = ds.some(d => d.mes >= 10) && ds.some(d => d.mes <= 3);
+  const chave = (d) => (vira && d.mes <= 6 ? d.mes + 12 : d.mes) * 100 + d.dia;
   return lista
     .map((it, i) => ({ it, i, d: parseDate(it.data || '') }))
+    .map(x => ({ ...x, k: x.d && x.d.mes >= 1 && x.d.mes <= 12 && x.d.dia >= 1 ? chave(x.d) : null }))
     .sort((a, b) => {
-      if (!a.d && !b.d) return a.i - b.i;
-      if (!a.d) return 1;
-      if (!b.d) return -1;
-      return (a.d.mes - b.d.mes) || (a.d.dia - b.d.dia) || (a.i - b.i);
+      if (a.k == null && b.k == null) return a.i - b.i;
+      if (a.k == null) return 1;
+      if (b.k == null) return -1;
+      return (a.k - b.k) || (a.i - b.i);
     })
     .map(x => x.it);
 }
@@ -1161,6 +1166,9 @@ window.dupItem = function(id) {
 }
 
 window.salvarEVisualizar = async function() {
+  // Salvar põe a grade na ordem das datas (o "Conteúdo 1" é o primeiro a sair). A ordem
+  // é só a posição na lista: ids, status, observações, copy e arte continuam presos a cada um.
+  if (baseCarregada) items = ordenarPorData(items);
   await salvarNoFirebase();
   if (!baseCarregada) return;   // a grade não foi lida: fica na tela com o aviso
   buildDoc();
